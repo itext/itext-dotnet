@@ -34,6 +34,8 @@ namespace iText.Signatures.Validation.V1 {
     public class SignatureValidationProperties {
         public const bool DEFAULT_CONTINUE_AFTER_FAILURE = true;
 
+        public const bool DEFAULT_STRICT_DOCUMENT_REVISIONS_VALIDATION = false;
+
         public static readonly TimeSpan DEFAULT_FRESHNESS_PRESENT_CRL = TimeSpan.FromDays(30);
 
         public static readonly TimeSpan DEFAULT_FRESHNESS_PRESENT_OCSP = TimeSpan.FromDays(30);
@@ -53,6 +55,7 @@ namespace iText.Signatures.Validation.V1 {
         /// </summary>
         public SignatureValidationProperties() {
             SetContinueAfterFailure(ValidatorContexts.All(), CertificateSources.All(), DEFAULT_CONTINUE_AFTER_FAILURE);
+            SetStrictDocumentRevisionsValidation(DEFAULT_STRICT_DOCUMENT_REVISIONS_VALIDATION);
             SetRevocationOnlineFetching(ValidatorContexts.All(), CertificateSources.All(), TimeBasedContexts.All(), DEFAULT_ONLINE_FETCHING
                 );
             SetFreshness(ValidatorContexts.All(), CertificateSources.All(), TimeBasedContexts.Of(TimeBasedContext.HISTORICAL
@@ -139,6 +142,35 @@ namespace iText.Signatures.Validation.V1 {
              validatorContexts, CertificateSources certificateSources, bool value) {
             SetParameterValueFor(validatorContexts.GetSet(), certificateSources.GetSet(), TimeBasedContexts.All().GetSet
                 (), (p) => p.SetContinueAfterFailure(value));
+            return this;
+        }
+
+        /// <summary>Returns the strict document revisions validation setting for the provided context or the default context.
+        ///     </summary>
+        /// <param name="validationContext">the context for which to retrieve the strict document revisions validation setting
+        ///     </param>
+        /// <returns>the strict document revisions validation setting for the provided context or the default context</returns>
+        public virtual bool GetStrictDocumentRevisionsValidation(ValidationContext validationContext) {
+            return this.GetParametersValueFor<bool>(validationContext.GetValidatorContext(), 
+                validationContext.GetCertificateSource(), validationContext.GetTimeBasedContext(), 
+                (p) => p.GetStrictDocumentRevisionsValidation().GetValueOrDefault());
+        }
+
+        /// <summary>
+        /// Sets the strict document revisions validation setting for the provided context.
+        /// When enabled, document revisions validation forbids more than one signature with an appearance stream and
+        /// also treats signature appearance stream modifications as invalid in the document revision checks.
+        /// </summary>
+        /// <param name="value">the strict document revisions validation setting</param>
+        /// <returns>
+        /// this same
+        /// <see cref="SignatureValidationProperties"/>
+        /// instance.
+        /// </returns>
+        public iText.Signatures.Validation.V1.SignatureValidationProperties SetStrictDocumentRevisionsValidation(bool
+             value) {
+            SetParameterValueFor(ValidatorContexts.All().GetSet(), CertificateSources.All().GetSet(), TimeBasedContexts
+                .All().GetSet(), (p) => p.SetStrictDocumentRevisionsValidation(value));
             return this;
         }
 
@@ -300,43 +332,53 @@ namespace iText.Signatures.Validation.V1 {
 
             private bool? continueAfterFailure;
 
+            private bool? strictDocumentRevisionsValidation;
+
             private SignatureValidationProperties.OnlineFetching onlineFetching;
 
             private IList<CertificateExtension> requiredExtensions;
 
-            public ContextProperties() {
+            internal ContextProperties() {
             }
 
             // Empty constructor.
-            public virtual bool? GetContinueAfterFailure() {
+            internal virtual bool? GetContinueAfterFailure() {
                 return continueAfterFailure;
             }
 
-            public virtual void SetContinueAfterFailure(bool? continueAfterFailure) {
+            internal virtual void SetContinueAfterFailure(bool? continueAfterFailure) {
                 this.continueAfterFailure = continueAfterFailure;
             }
 
-            public virtual TimeSpan GetFreshness() {
+            internal virtual bool? GetStrictDocumentRevisionsValidation() {
+                return strictDocumentRevisionsValidation;
+            }
+
+            internal virtual void SetStrictDocumentRevisionsValidation(bool? strictDocumentRevisionsValidation) {
+                this.strictDocumentRevisionsValidation = strictDocumentRevisionsValidation;
+            }
+
+            internal virtual TimeSpan GetFreshness() {
                 return freshness;
             }
 
-            public virtual void SetFreshness(TimeSpan value) {
+            internal virtual void SetFreshness(TimeSpan value) {
                 freshness = value;
             }
 
-            public virtual SignatureValidationProperties.OnlineFetching GetOnlineFetching() {
+            internal virtual SignatureValidationProperties.OnlineFetching GetOnlineFetching() {
                 return onlineFetching;
             }
 
-            public virtual void SetOnlineFetching(SignatureValidationProperties.OnlineFetching onlineFetching) {
+            internal virtual void SetOnlineFetching(SignatureValidationProperties.OnlineFetching onlineFetching) {
                 this.onlineFetching = onlineFetching;
             }
 
-            public virtual IList<CertificateExtension> GetRequiredExtensions() {
+            internal virtual IList<CertificateExtension> GetRequiredExtensions() {
                 return requiredExtensions;
             }
 
-            public virtual void SetRequiredExtensions(IList<CertificateExtension> requiredExtensions) {
+            internal virtual void SetRequiredExtensions(IList<CertificateExtension> requiredExtensions) {
                 this.requiredExtensions = requiredExtensions;
             }
         }
