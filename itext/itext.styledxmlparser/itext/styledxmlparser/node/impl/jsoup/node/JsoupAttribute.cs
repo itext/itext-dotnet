@@ -28,16 +28,16 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
     /// Implementation of the
     /// <see cref="iText.StyledXmlParser.Node.IAttribute"/>
     /// interface; wrapper for the JSoup
-    /// <see cref="iText.StyledXmlParser.Jsoup.Nodes.Attribute"/>
+    /// <see cref="Org.Jsoup.Nodes.Attribute"/>
     /// class.
     /// </summary>
     public class JsoupAttribute : IAttribute {
         /// <summary>
         /// The JSoup
-        /// <see cref="iText.StyledXmlParser.Jsoup.Nodes.Attribute"/>
+        /// <see cref="Org.Jsoup.Nodes.Attribute"/>
         /// instance.
         /// </summary>
-        private iText.StyledXmlParser.Jsoup.Nodes.Attribute attribute;
+        private Org.Jsoup.Nodes.Attribute attribute;
 
         /// <summary>
         /// Creates a new
@@ -45,7 +45,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
         /// instance.
         /// </summary>
         /// <param name="attribute">the attribute</param>
-        public JsoupAttribute(iText.StyledXmlParser.Jsoup.Nodes.Attribute attribute) {
+        public JsoupAttribute(Org.Jsoup.Nodes.Attribute attribute) {
             this.attribute = attribute;
         }
 

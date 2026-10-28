@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.Jsoup.Parser;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Svg.Dummy.Factories;
@@ -38,16 +39,15 @@ namespace iText.Svg.Renderers {
         [LogMessage(SvgLogMessageConstant.UNMAPPED_TAG)]
         public virtual void NonExistingTagTest() {
             ISvgNodeRendererFactory factory = new DefaultSvgNodeRendererFactory();
-            iText.StyledXmlParser.Jsoup.Nodes.Element nonExistingElement = new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("notAnExistingTag"), "");
+            Org.Jsoup.Nodes.Element nonExistingElement = new Org.Jsoup.Nodes.Element(Tag.ValueOf("notAnExistingTag"), 
+                "");
             IElementNode tag = new JsoupElementNode(nonExistingElement);
             factory.CreateSvgNodeRendererForTag(tag, null);
         }
 
         [NUnit.Framework.Test]
         public virtual void ArgumentedConstructorTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element protectedElement = new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("argumented"), "");
+            Org.Jsoup.Nodes.Element protectedElement = new Org.Jsoup.Nodes.Element(Tag.ValueOf("argumented"), "");
             IElementNode tag = new JsoupElementNode(protectedElement);
             ISvgNodeRenderer renderer = fact.CreateSvgNodeRendererForTag(tag, null);
             NUnit.Framework.Assert.IsTrue(renderer is DummyArgumentedConstructorSvgNodeRenderer);
@@ -56,8 +56,7 @@ namespace iText.Svg.Renderers {
 
         [NUnit.Framework.Test]
         public virtual void RootTagTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("dummy"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("dummy"), "");
             IElementNode tag = new JsoupElementNode(element);
             ISvgNodeRenderer childRenderer = fact.CreateSvgNodeRendererForTag(tag, null);
             NUnit.Framework.Assert.IsTrue(childRenderer is DummySvgNodeRenderer);
@@ -80,8 +79,7 @@ namespace iText.Svg.Renderers {
         [NUnit.Framework.Test]
         public virtual void CustomMapperTest() {
             ISvgNodeRendererFactory factory = new DefaultSvgNodeRendererFactoryTest.LocalSvgNodeRendererFactory();
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("test"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("test"), "");
             IElementNode tag = new JsoupElementNode(element);
             ISvgNodeRenderer rend = factory.CreateSvgNodeRendererForTag(tag, null);
             NUnit.Framework.Assert.IsTrue(rend is DummyProcessableSvgNodeRenderer);
@@ -89,11 +87,9 @@ namespace iText.Svg.Renderers {
 
         [NUnit.Framework.Test]
         public virtual void HierarchyTagTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element parentEl = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("dummy"), "");
+            Org.Jsoup.Nodes.Element parentEl = new Org.Jsoup.Nodes.Element(Tag.ValueOf("dummy"), "");
             IElementNode parentTag = new JsoupElementNode(parentEl);
-            iText.StyledXmlParser.Jsoup.Nodes.Element childEl = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("dummy"), "");
+            Org.Jsoup.Nodes.Element childEl = new Org.Jsoup.Nodes.Element(Tag.ValueOf("dummy"), "");
             IElementNode childTag = new JsoupElementNode(childEl);
             ISvgNodeRenderer parentRenderer = fact.CreateSvgNodeRendererForTag(parentTag, null);
             ISvgNodeRenderer childRenderer = fact.CreateSvgNodeRendererForTag(childTag, parentRenderer);

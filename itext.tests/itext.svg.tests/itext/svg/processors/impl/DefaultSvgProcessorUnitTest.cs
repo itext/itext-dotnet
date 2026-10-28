@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.IO.Util;
 using iText.StyledXmlParser.Node;
@@ -45,12 +46,9 @@ namespace iText.Svg.Processors.Impl {
         [NUnit.Framework.Test]
         public virtual void DummyProcessingTestCorrectSimple() {
             //Setup nodes
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGPath = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("path"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGPath = new Org.Jsoup.Nodes.Element(Tag.ValueOf("path"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGCircle));
             root.AddChild(new JsoupElementNode(jsoupSVGPath));
@@ -69,12 +67,9 @@ namespace iText.Svg.Processors.Impl {
         [NUnit.Framework.Test]
         public virtual void DummyProcessingTestCorrectNested() {
             //Setup nodes
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGPath = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("path"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGPath = new Org.Jsoup.Nodes.Element(Tag.ValueOf("path"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGCircle));
             root.AddChild(new JsoupElementNode(jsoupSVGPath));
@@ -105,10 +100,8 @@ namespace iText.Svg.Processors.Impl {
         */
         [LogMessage(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.ERROR_ADDING_CHILD_NODE)]
         public virtual void DummyProcessingTestNodeHasNullChild() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGCircle));
             root.AddChild(null);
@@ -124,12 +117,9 @@ namespace iText.Svg.Processors.Impl {
 
         [NUnit.Framework.Test]
         public virtual void DummyProcessingSvgTagIsNotRootOfInput() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupRandomElement = new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("body"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupRandomElement = new Org.Jsoup.Nodes.Element(Tag.ValueOf("body"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
             INode root = new JsoupElementNode(jsoupRandomElement);
             INode svg = new JsoupElementNode(jsoupSVGRoot);
             svg.AddChild(new JsoupElementNode(jsoupSVGCircle));
@@ -146,10 +136,8 @@ namespace iText.Svg.Processors.Impl {
 
         [NUnit.Framework.Test]
         public virtual void DummyProcessingNoSvgTagInInput() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("polygon"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("polygon"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGCircle));
             //Run
@@ -168,8 +156,7 @@ namespace iText.Svg.Processors.Impl {
 
         [NUnit.Framework.Test]
         public virtual void ProcessWithNullPropertiesTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             DefaultSvgProcessor processor = new DefaultSvgProcessor();
             SvgConverterProperties convProps = new SvgConverterProperties();
@@ -183,12 +170,9 @@ namespace iText.Svg.Processors.Impl {
         [NUnit.Framework.Test]
         public virtual void DefaultProcessingCorrectlyNestedRenderersTest() {
             //Setup nodes
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGCircle = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("circle"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGPath = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("path"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGCircle = new Org.Jsoup.Nodes.Element(Tag.ValueOf("circle"), "");
+            Org.Jsoup.Nodes.Element jsoupSVGPath = new Org.Jsoup.Nodes.Element(Tag.ValueOf("path"), "");
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGCircle));
             root.AddChild(new JsoupElementNode(jsoupSVGPath));
@@ -213,8 +197,8 @@ namespace iText.Svg.Processors.Impl {
         [NUnit.Framework.Test]
         [LogMessage(SvgLogMessageConstant.UNMAPPED_TAG)]
         public virtual void DepthFirstNullRendererTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupNonExistingElement = new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("nonExisting"), "");
+            Org.Jsoup.Nodes.Element jsoupNonExistingElement = new Org.Jsoup.Nodes.Element(Tag.ValueOf("nonExisting"), 
+                "");
             INode root = new JsoupElementNode(jsoupNonExistingElement);
             DefaultSvgProcessor dsp = new DefaultSvgProcessor();
             ISvgConverterProperties scp = new SvgConverterProperties();
@@ -258,12 +242,10 @@ namespace iText.Svg.Processors.Impl {
         }
 
         private INode CreateSvgContainingImage() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGRoot = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Attributes attr = new iText.StyledXmlParser.Jsoup.Nodes.Attributes();
-            attr.Put(SvgConstants.Attributes.XLINK_HREF, "img.png");
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupSVGImage = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("image"), "", attr);
+            Org.Jsoup.Nodes.Element jsoupSVGRoot = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Attributes attr = new Org.Jsoup.Nodes.Attributes();
+            attr.Put(SvgConstants.Attributes.XLINK_HREF, (String)"img.png");
+            Org.Jsoup.Nodes.Element jsoupSVGImage = new Org.Jsoup.Nodes.Element(Tag.ValueOf("image"), "", attr);
             INode root = new JsoupElementNode(jsoupSVGRoot);
             root.AddChild(new JsoupElementNode(jsoupSVGImage));
             return root;

@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.StyledXmlParser.Css;
 using iText.StyledXmlParser.Node;
@@ -279,8 +280,8 @@ namespace iText.Svg.Processors.Impl {
             if (parentRenderer is TextSvgBranchRenderer || isForeignObject) {
                 String wholeText = textNode.WholeText();
                 if (!"".Equals(wholeText) && (isForeignObject || !SvgTextUtil.IsOnlyWhiteSpace(wholeText))) {
-                    IElementNode textLeafElement = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                        .ValueOf(SvgConstants.Tags.TEXT_LEAF), ""));
+                    IElementNode textLeafElement = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf(SvgConstants.Tags
+                        .TEXT_LEAF), ""));
                     ISvgTextNodeRenderer textLeaf = (ISvgTextNodeRenderer)this.rendererFactory.CreateSvgNodeRendererForTag(textLeafElement
                         , parentRenderer);
                     textLeaf.SetParent(parentRenderer);

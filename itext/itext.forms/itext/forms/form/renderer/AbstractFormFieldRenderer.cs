@@ -86,7 +86,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Gets the default value of the form field.</summary>
         /// <returns>the default value of the form field.</returns>
         public virtual String GetDefaultValue() {
-            String defaultValue = this.GetProperty<String>(FormProperty.FORM_FIELD_VALUE);
+            String defaultValue = ((String)this.GetProperty<String>(FormProperty.FORM_FIELD_VALUE));
             return defaultValue == null ? modelElement.GetDefaultProperty<String>(FormProperty.FORM_FIELD_VALUE) : defaultValue;
         }
 
@@ -104,7 +104,8 @@ namespace iText.Forms.Form.Renderer {
                 renderer.SetProperty(Property.OVERFLOW_Y, OverflowPropertyValue.VISIBLE);
             }
             AddChild(renderer);
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             if (taggingHelper != null) {
                 taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList(renderer));
                 LayoutTaggingHelper.AddTreeHints(taggingHelper, renderer);
@@ -229,8 +230,8 @@ namespace iText.Forms.Form.Renderer {
                 return false;
             }
             return availableHeight >= occupiedArea.GetBBox().GetHeight() && ((availableWidth >= occupiedArea.GetBBox()
-                .GetWidth()) || (this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X) == OverflowPropertyValue
-                .VISIBLE));
+                .GetWidth()) || (((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X
+                )) == OverflowPropertyValue.VISIBLE));
         }
 
         /// <summary>
@@ -251,7 +252,8 @@ namespace iText.Forms.Form.Renderer {
         /// <param name="document">the document</param>
         /// <returns>the conformance or null if the conformance is not set.</returns>
         protected internal virtual PdfConformance GetConformance(PdfDocument document) {
-            PdfConformance conformance = this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL);
+            PdfConformance conformance = ((PdfConformance)this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL
+                ));
             if (conformance != null) {
                 return conformance;
             }

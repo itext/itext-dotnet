@@ -96,7 +96,7 @@ namespace iText.Layout.Element {
         /// <summary>Gets the text rise.</summary>
         /// <returns>the vertical distance from the text's default base line, as a float.</returns>
         public virtual float GetTextRise() {
-            return (float)(float)this.GetProperty<float?>(Property.TEXT_RISE);
+            return (float)(float)((float?)this.GetProperty<float?>(Property.TEXT_RISE));
         }
 
         /// <summary>Sets the text rise.</summary>
@@ -113,7 +113,7 @@ namespace iText.Layout.Element {
         /// </summary>
         /// <returns>the horizontal spacing, as a <c>float</c></returns>
         public virtual float? GetHorizontalScaling() {
-            return this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
+            return ((float?)this.GetProperty<float?>(Property.HORIZONTAL_SCALING));
         }
 
         /// <summary>Skews the text to simulate italic and other effects.</summary>

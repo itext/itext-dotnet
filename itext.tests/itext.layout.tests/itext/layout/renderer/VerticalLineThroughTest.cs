@@ -85,7 +85,7 @@ namespace iText.Layout.Renderer {
                     (100, 100, 400, 400)))).GetStatus());
                 VerticalLineThroughTest.RecordingCanvas canvas = new VerticalLineThroughTest.RecordingCanvas(document.GetPdfDocument
                     ());
-                Underline underline = text.GetProperty<Underline>(Property.UNDERLINE);
+                Underline underline = ((Underline)text.GetProperty<Underline>(Property.UNDERLINE));
                 renderer.DrawSingleUnderline(underline, new TransparentColor(ColorConstants.BLACK), canvas, fontSize, 0);
                 Rectangle actual = canvas.rectangle;
                 Rectangle inner = renderer.GetInnerAreaBBox();

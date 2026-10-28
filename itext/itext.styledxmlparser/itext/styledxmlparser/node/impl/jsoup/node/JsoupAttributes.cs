@@ -20,20 +20,26 @@ Copyright (c) 1998-2026 Apryse Group NV
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-using iText.StyledXmlParser.Jsoup.Nodes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-
+using Org.Jsoup.Nodes;
 
 namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
     /// <summary>
-    /// Implementation of the <see cref="IAttributes"/> interface; wrapper for the JSoup <see cref="Attributes"/> class.
+    /// Implementation of the <see cref="IAttributes"/> interface; wrapper for the JSoup
+    /// <see cref="Org.Jsoup.Nodes.Attributes"/> class.
     /// </summary>
     public class JsoupAttributes : IAttributes {
-        private Attributes attributes;
+        private Org.Jsoup.Nodes.Attributes attributes;
 
-        public JsoupAttributes(Attributes attributes) {
+        /// <summary>
+        /// Creates a new
+        /// <see cref="JsoupAttributes"/>
+        /// instance.
+        /// </summary>
+        /// <param name="attributes">the attributes</param>
+        public JsoupAttributes(Org.Jsoup.Nodes.Attributes attributes) {
             this.attributes = attributes;
         }
 
@@ -45,6 +51,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
             if (attributes.HasKey(key)) {
                 attributes.Remove(key);
             }
+
             attributes.Put(key, value);
         }
 
@@ -53,9 +60,9 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
         }
 
         private class AttributeIterator : IEnumerator<IAttribute> {
-            private IEnumerator<iText.StyledXmlParser.Jsoup.Nodes.Attribute> iterator;
+            private IEnumerator<Org.Jsoup.Nodes.Attribute> iterator;
 
-            public AttributeIterator(IEnumerator<iText.StyledXmlParser.Jsoup.Nodes.Attribute> iterator) {
+            public AttributeIterator(IEnumerator<Org.Jsoup.Nodes.Attribute> iterator) {
                 this.iterator = iterator;
             }
 
@@ -73,7 +80,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
             }
 
             public IAttribute Current {
-                get { return new JsoupAttribute(iterator.Current); }
+                get { return new JsoupAttribute((Org.Jsoup.Nodes.Attribute) iterator.Current); }
             }
 
             object IEnumerator.Current {

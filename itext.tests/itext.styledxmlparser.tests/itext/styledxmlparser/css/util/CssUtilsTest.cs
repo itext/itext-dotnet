@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Utils;
 using iText.Layout.Properties;
 using iText.StyledXmlParser;
@@ -157,8 +158,7 @@ namespace iText.StyledXmlParser.Css.Util {
         // wrong syntax
         [NUnit.Framework.Test]
         public virtual void ElementNodeIsStyleSheetLink() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("link"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("link"), "");
             element.Attr(CommonAttributeConstants.REL, CommonAttributeConstants.STYLESHEET);
             JsoupElementNode elementNode = new JsoupElementNode(element);
             NUnit.Framework.Assert.IsTrue(CssUtils.IsStyleSheetLink(elementNode));
@@ -166,8 +166,7 @@ namespace iText.StyledXmlParser.Css.Util {
 
         [NUnit.Framework.Test]
         public virtual void ElementNodeIsNotLink() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("p"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("p"), "");
             element.Attr(CommonAttributeConstants.REL, CommonAttributeConstants.STYLESHEET);
             JsoupElementNode elementNode = new JsoupElementNode(element);
             NUnit.Framework.Assert.IsFalse(CssUtils.IsStyleSheetLink(elementNode));
@@ -175,8 +174,7 @@ namespace iText.StyledXmlParser.Css.Util {
 
         [NUnit.Framework.Test]
         public virtual void ElementNodeAttributeIsNotStylesheet() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("link"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("link"), "");
             element.Attr(CommonAttributeConstants.REL, "");
             JsoupElementNode elementNode = new JsoupElementNode(element);
             NUnit.Framework.Assert.IsFalse(CssUtils.IsStyleSheetLink(elementNode));

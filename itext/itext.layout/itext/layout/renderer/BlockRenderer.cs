@@ -71,9 +71,11 @@ namespace iText.Layout.Renderer {
             bool isPositioned = IsPositioned();
             Rectangle parentBBox = layoutContext.GetArea().GetBBox().Clone();
             IList<Rectangle> floatRendererAreas = layoutContext.GetFloatRendererAreas();
-            FloatPropertyValue? floatPropertyValue = this.GetProperty<FloatPropertyValue?>(Property.FLOAT);
+            FloatPropertyValue? floatPropertyValue = ((FloatPropertyValue?)this.GetProperty<FloatPropertyValue?>(Property
+                .FLOAT));
             float? rotation = this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
-            OverflowPropertyValue? overflowX = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X);
+            OverflowPropertyValue? overflowX = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property
+                .OVERFLOW_X));
             MarginsCollapseHandler marginsCollapseHandler = null;
             bool marginsCollapsingEnabled = true.Equals(GetPropertyAsBoolean(Property.COLLAPSING_MARGINS));
             if (marginsCollapsingEnabled) {
@@ -117,8 +119,8 @@ namespace iText.Layout.Renderer {
             ApplyPaddings(parentBBox, paddings, false);
             float? blockMaxHeight = RetrieveMaxHeight();
             OverflowPropertyValue? overflowY = (null == blockMaxHeight || (float)blockMaxHeight > parentBBox.GetHeight
-                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>
-                (Property.OVERFLOW_Y);
+                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : ((OverflowPropertyValue?)this.GetProperty
+                <OverflowPropertyValue?>(Property.OVERFLOW_Y));
             ApplyWidth(parentBBox, blockWidth, overflowX);
             wasHeightClipped = ApplyMaxHeight(parentBBox, blockMaxHeight, marginsCollapseHandler, isCellRenderer, overflowY
                 );
@@ -373,8 +375,8 @@ namespace iText.Layout.Renderer {
             if (isPositioned) {
                 CorrectFixedLayout();
             }
-            ContinuousContainer continuousContainer = this.GetProperty<ContinuousContainer>(Property.TREAT_AS_CONTINUOUS_CONTAINER_RESULT
-                );
+            ContinuousContainer continuousContainer = ((ContinuousContainer)this.GetProperty<ContinuousContainer>(Property
+                .TREAT_AS_CONTINUOUS_CONTAINER_RESULT));
             if (continuousContainer != null && overflowRenderer_1 == null) {
                 continuousContainer.ReApplyProperties(this);
                 paddings = GetPaddings();
@@ -426,7 +428,7 @@ namespace iText.Layout.Renderer {
             bool isTagged = drawContext.IsTaggingEnabled();
             LayoutTaggingHelper taggingHelper = null;
             if (isTagged) {
-                taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+                taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER));
                 if (taggingHelper == null) {
                     isTagged = false;
                 }
@@ -505,7 +507,7 @@ namespace iText.Layout.Renderer {
 
         public override Rectangle GetOccupiedAreaBBox() {
             Rectangle bBox = occupiedArea.GetBBox().Clone();
-            float? rotationAngle = this.GetProperty<float?>(Property.ROTATION_ANGLE);
+            float? rotationAngle = ((float?)this.GetProperty<float?>(Property.ROTATION_ANGLE));
             if (rotationAngle != null) {
                 if (HasOwnProperty(Property.ROTATION_INITIAL_WIDTH) && HasOwnProperty(Property.ROTATION_INITIAL_HEIGHT)) {
                     float initialWidth = (float)(float)this.GetPropertyAsFloat(Property.ROTATION_INITIAL_WIDTH);
@@ -561,13 +563,14 @@ namespace iText.Layout.Renderer {
         /// of the renderer and its children renderers.
         /// </summary>
         protected internal virtual void ApplyVerticalAlignment() {
-            VerticalAlignment? verticalAlignment = this.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT);
+            VerticalAlignment? verticalAlignment = ((VerticalAlignment?)this.GetProperty<VerticalAlignment?>(Property.
+                VERTICAL_ALIGNMENT));
             if (childRenderers.IsEmpty() || verticalAlignment == null) {
                 return;
             }
             bool isVerticalWriting = IsVerticalWriting();
-            bool isVerticalRl = isVerticalWriting && WritingMode.VERTICAL_RL == this.GetProperty<WritingMode?>(Property
-                .WRITING_MODE);
+            bool isVerticalRl = isVerticalWriting && WritingMode.VERTICAL_RL == ((WritingMode?)this.GetProperty<WritingMode?
+                >(Property.WRITING_MODE));
             if (!isVerticalRl && verticalAlignment == VerticalAlignment.TOP) {
                 return;
             }
@@ -709,7 +712,7 @@ namespace iText.Layout.Renderer {
         /// that rotates the content and places it inside occupied area.
         /// </returns>
         protected internal virtual AffineTransform CreateRotationTransformInsideOccupiedArea() {
-            float? angle = this.GetProperty<float?>(Property.ROTATION_ANGLE);
+            float? angle = ((float?)this.GetProperty<float?>(Property.ROTATION_ANGLE));
             AffineTransform rotationTransform = AffineTransform.GetRotateInstance((float)(float)angle);
             Rectangle contentBox = this.GetOccupiedAreaBBox();
             IList<Point> rotatedContentBoxPoints = TransformPoints(RectangleToPointsList(contentBox), rotationTransform
@@ -785,7 +788,8 @@ namespace iText.Layout.Renderer {
             if (retrievedFont is PdfFont) {
                 return (PdfFont)retrievedFont;
             }
-            if (this.GetProperty<FontProvider>(Property.FONT_PROVIDER) != null && retrievedFont != null) {
+            if (((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER)) != null && retrievedFont != null
+                ) {
                 return ResolveFirstPdfFont();
             }
             if (pdfDocument != null) {
@@ -1203,7 +1207,7 @@ namespace iText.Layout.Renderer {
         }
 
         private void AddMarkedContent(DrawContext drawContext, bool isBegin) {
-            if (true.Equals(this.GetProperty<bool?>(Property.ADD_MARKED_CONTENT_TEXT))) {
+            if (true.Equals(((bool?)this.GetProperty<bool?>(Property.ADD_MARKED_CONTENT_TEXT)))) {
                 PdfCanvas canvas = drawContext.GetCanvas();
                 if (isBegin) {
                     canvas.BeginVariableText().SaveState().EndPath();

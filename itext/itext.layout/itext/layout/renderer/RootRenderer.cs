@@ -76,7 +76,8 @@ namespace iText.Layout.Renderer {
         private bool floatOverflowedCompletely = false;
 
         public override void AddChild(IRenderer renderer) {
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             if (taggingHelper != null) {
                 LayoutTaggingHelper.AddTreeHints(taggingHelper, renderer);
             }
@@ -420,7 +421,8 @@ namespace iText.Layout.Renderer {
                 AddChild(rendererToBeAdded);
             }
             FlushOnClose();
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             if (taggingHelper != null) {
                 taggingHelper.ReleaseAllHints();
             }

@@ -30,7 +30,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
     /// Implementation of the
     /// <see cref="iText.StyledXmlParser.Node.INode"/>
     /// interface; wrapper for the JSoup
-    /// <see cref="iText.StyledXmlParser.Jsoup.Nodes.Node"/>
+    /// <see cref="Org.Jsoup.Nodes.Node"/>
     /// class.
     /// </summary>
     public class JsoupNode : INode {
@@ -38,7 +38,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
             ));
 
         /// <summary>The JSoup node instance.</summary>
-        private iText.StyledXmlParser.Jsoup.Nodes.Node node;
+        private Org.Jsoup.Nodes.Node node;
 
         /// <summary>The child nodes.</summary>
         private IList<INode> childNodes = new List<INode>();
@@ -54,7 +54,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
         /// instance.
         /// </summary>
         /// <param name="node">the node</param>
-        public JsoupNode(iText.StyledXmlParser.Jsoup.Nodes.Node node) {
+        public JsoupNode(Org.Jsoup.Nodes.Node node) {
             this.node = node;
         }
 

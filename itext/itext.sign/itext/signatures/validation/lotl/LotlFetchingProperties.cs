@@ -275,8 +275,8 @@ namespace iText.Signatures.Validation.Lotl {
 
 //\cond DO_NOT_DOCUMENT
         internal virtual IList<String> GetSchemaNames() {
-            return JavaCollectionsUtil.UnmodifiableList(JavaUtil.ArraysAsList<String>(schemaNames.ToArray(new String[0
-                ])));
+            return JavaCollectionsUtil.UnmodifiableList(JavaUtil.ArraysAsList<String>(((String[])schemaNames.ToArray(new 
+                String[0]))));
         }
 //\endcond
     }

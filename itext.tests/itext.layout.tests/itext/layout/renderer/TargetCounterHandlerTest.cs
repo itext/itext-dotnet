@@ -167,7 +167,8 @@ namespace iText.Layout.Renderer {
             }
 
             public override LayoutResult Layout(LayoutContext layoutContext) {
-                int? targetPageNumber = TargetCounterHandler.GetPageByID(this, this.GetProperty<String>(Property.ID));
+                int? targetPageNumber = TargetCounterHandler.GetPageByID(this, ((String)this.GetProperty<String>(Property.
+                    ID)));
                 if (targetPageNumber != null) {
                     SetText(targetPageNumber.ToString());
                 }

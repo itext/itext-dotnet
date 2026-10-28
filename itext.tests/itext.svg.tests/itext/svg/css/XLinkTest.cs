@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.IO.Source;
 using iText.Kernel.Pdf;
@@ -39,11 +40,10 @@ namespace iText.Svg.Css {
         [NUnit.Framework.Test]
         [LogMessage(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.UNABLE_TO_RESOLVE_IMAGE_URL)]
         public virtual void SvgCssResolveMalformedXlinkTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupImage = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("image"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Attributes imageAttributes = jsoupImage.Attributes();
+            Org.Jsoup.Nodes.Element jsoupImage = new Org.Jsoup.Nodes.Element(Tag.ValueOf("image"), "");
+            Org.Jsoup.Nodes.Attributes imageAttributes = jsoupImage.Attributes();
             String value = "http://are::";
-            imageAttributes.Put(new iText.StyledXmlParser.Jsoup.Nodes.Attribute("xlink:href", value));
+            imageAttributes.Put(new Org.Jsoup.Nodes.Attribute("xlink:href", value));
             JsoupElementNode node = new JsoupElementNode(jsoupImage);
             SvgStyleResolver sr = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
             IDictionary<String, String> attr = sr.ResolveStyles(node, new SvgCssContext());
@@ -52,22 +52,21 @@ namespace iText.Svg.Css {
 
         [NUnit.Framework.Test]
         public virtual void SvgCssResolveDataXlinkTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element jsoupImage = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(SvgConstants.Tags.IMAGE), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Attributes imageAttributes = jsoupImage.Attributes();
+            Org.Jsoup.Nodes.Element jsoupImage = new Org.Jsoup.Nodes.Element(Tag.ValueOf(SvgConstants.Tags.IMAGE), "");
+            Org.Jsoup.Nodes.Attributes imageAttributes = jsoupImage.Attributes();
             JsoupElementNode node = new JsoupElementNode(jsoupImage);
             String value1 = "data:image/png;base64,iVBORw0KGgoAAAANSU";
-            imageAttributes.Put(new iText.StyledXmlParser.Jsoup.Nodes.Attribute("xlink:href", value1));
+            imageAttributes.Put(new Org.Jsoup.Nodes.Attribute("xlink:href", value1));
             SvgStyleResolver sr = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
             IDictionary<String, String> attr = sr.ResolveStyles(node, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual(value1, attr.Get("xlink:href"));
             String value2 = "data:...,.";
-            imageAttributes.Put(new iText.StyledXmlParser.Jsoup.Nodes.Attribute("xlink:href", value2));
+            imageAttributes.Put(new Org.Jsoup.Nodes.Attribute("xlink:href", value2));
             sr = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
             attr = sr.ResolveStyles(node, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual(value2, attr.Get("xlink:href"));
             String value3 = "dAtA:...,.";
-            imageAttributes.Put(new iText.StyledXmlParser.Jsoup.Nodes.Attribute("xlink:href", value3));
+            imageAttributes.Put(new Org.Jsoup.Nodes.Attribute("xlink:href", value3));
             sr = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
             attr = sr.ResolveStyles(node, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual(value3, attr.Get("xlink:href"));

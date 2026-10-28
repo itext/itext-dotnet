@@ -374,7 +374,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="iText.Kernel.Font.PdfFont"/>
         /// </returns>
         public virtual PdfFont GetPropertyAsFont(int property) {
-            return this.GetProperty<PdfFont>(property);
+            return ((PdfFont)this.GetProperty<PdfFont>(property));
         }
 
         /// <summary>Returns a property with a certain key, as a color.</summary>
@@ -387,7 +387,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="iText.Kernel.Colors.Color"/>
         /// </returns>
         public virtual Color GetPropertyAsColor(int property) {
-            return this.GetProperty<Color>(property);
+            return ((Color)this.GetProperty<Color>(property));
         }
 
         /// <summary>
@@ -403,7 +403,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="iText.Layout.Properties.TransparentColor"/>
         /// </returns>
         public virtual TransparentColor GetPropertyAsTransparentColor(int property) {
-            return this.GetProperty<TransparentColor>(property);
+            return ((TransparentColor)this.GetProperty<TransparentColor>(property));
         }
 
         /// <summary>Returns a property with a certain key, as a floating point value.</summary>
@@ -443,7 +443,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="bool?"/>
         /// </returns>
         public virtual bool? GetPropertyAsBoolean(int property) {
-            return this.GetProperty<bool?>(property);
+            return ((bool?)this.GetProperty<bool?>(property));
         }
 
         /// <summary>Returns a property with a certain key, as a unit value.</summary>
@@ -456,7 +456,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="iText.Layout.Properties.UnitValue"/>
         /// </returns>
         public virtual UnitValue GetPropertyAsUnitValue(int property) {
-            return this.GetProperty<UnitValue>(property);
+            return ((UnitValue)this.GetProperty<UnitValue>(property));
         }
 
         /// <summary>Returns a property with a certain key, as an integer value.</summary>
@@ -519,9 +519,9 @@ namespace iText.Layout.Renderer {
         /// </summary>
         /// <param name="drawContext">the context (canvas, document, etc.) of this drawing operation.</param>
         public virtual void DrawBackground(DrawContext drawContext) {
-            Background background = this.GetProperty<Background>(Property.BACKGROUND);
-            IList<BackgroundImage> backgroundImagesList = this.GetProperty<IList<BackgroundImage>>(Property.BACKGROUND_IMAGE
-                );
+            Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
+            IList<BackgroundImage> backgroundImagesList = ((IList<BackgroundImage>)this.GetProperty<IList<BackgroundImage
+                >>(Property.BACKGROUND_IMAGE));
             if (background != null || backgroundImagesList != null) {
                 Rectangle bBox = GetOccupiedAreaBBox();
                 bool isTagged = drawContext.IsTaggingEnabled();
@@ -1293,7 +1293,8 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual bool IsOverflowProperty(OverflowPropertyValue? equalsTo, int overflowProperty) {
-            return IsOverflowProperty(equalsTo, this.GetProperty<OverflowPropertyValue?>(overflowProperty));
+            return IsOverflowProperty(equalsTo, ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(overflowProperty
+                )));
         }
 
         protected internal static bool IsOverflowProperty(OverflowPropertyValue? equalsTo, IRenderer renderer, int
@@ -1385,10 +1386,10 @@ namespace iText.Layout.Renderer {
                 divOccupiedArea.SetWidth(divOccupiedArea.GetWidth() + 2 * offset).SetHeight(divOccupiedArea.GetHeight() + 
                     2 * offset);
                 div.occupiedArea = new LayoutArea(abstractChild.GetOccupiedArea().GetPageNumber(), divOccupiedArea);
-                float outlineWidthTop = div.GetProperty<Border>(Property.BORDER_TOP).GetWidth();
-                float outlineWidthBottom = div.GetProperty<Border>(Property.BORDER_BOTTOM).GetWidth();
-                float outlineWidthLeft = div.GetProperty<Border>(Property.BORDER_LEFT).GetWidth();
-                float outlineWidthRight = div.GetProperty<Border>(Property.BORDER_RIGHT).GetWidth();
+                float outlineWidthTop = ((Border)div.GetProperty<Border>(Property.BORDER_TOP)).GetWidth();
+                float outlineWidthBottom = ((Border)div.GetProperty<Border>(Property.BORDER_BOTTOM)).GetWidth();
+                float outlineWidthLeft = ((Border)div.GetProperty<Border>(Property.BORDER_LEFT)).GetWidth();
+                float outlineWidthRight = ((Border)div.GetProperty<Border>(Property.BORDER_RIGHT)).GetWidth();
                 if (divOccupiedArea.GetWidth() >= (outlineWidthLeft + outlineWidthRight) && divOccupiedArea.GetHeight() >=
                      (outlineWidthTop + outlineWidthBottom)) {
                     waitingDrawing.Add(div);
@@ -1747,7 +1748,7 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual float? RetrieveUnitValue(float baseValue, int property, bool pointOnly) {
-            UnitValue value = this.GetProperty<UnitValue>(property);
+            UnitValue value = ((UnitValue)this.GetProperty<UnitValue>(property));
             if (pointOnly && value.GetUnitType() == UnitValue.POINT) {
                 LOGGER.Error(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.PROPERTY_IN_PERCENTS_NOT_SUPPORTED
                     , property));
@@ -1908,8 +1909,8 @@ namespace iText.Layout.Renderer {
             float? bottom = this.GetPropertyAsFloat(Property.BOTTOM);
             float? left = this.GetPropertyAsFloat(Property.LEFT);
             float? right = this.GetPropertyAsFloat(Property.RIGHT);
-            if (right == null && left == null && BaseDirection.RIGHT_TO_LEFT == this.GetProperty<BaseDirection?>(Property
-                .BASE_DIRECTION)) {
+            if (right == null && left == null && BaseDirection.RIGHT_TO_LEFT == ((BaseDirection?)this.GetProperty<BaseDirection?
+                >(Property.BASE_DIRECTION))) {
                 right = 0f;
             }
             try {
@@ -2000,7 +2001,8 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual void ApplyDestination(PdfDocument document) {
-            ICollection<Object> destinations = this.GetProperty<ICollection<Object>>(Property.DESTINATION);
+            ICollection<Object> destinations = ((ICollection<Object>)this.GetProperty<ICollection<Object>>(Property.DESTINATION
+                ));
             if (destinations == null) {
                 return;
             }
@@ -2049,13 +2051,14 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual void ApplyAction(PdfDocument document) {
-            PdfAction action = this.GetProperty<PdfAction>(Property.ACTION);
+            PdfAction action = ((PdfAction)this.GetProperty<PdfAction>(Property.ACTION));
             if (action != null) {
-                PdfLinkAnnotation link = this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION);
+                PdfLinkAnnotation link = ((PdfLinkAnnotation)this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION)
+                    );
                 if (link == null) {
                     link = (PdfLinkAnnotation)new PdfLinkAnnotation(new Rectangle(0, 0, 0, 0)).SetFlags(PdfAnnotation.PRINT);
                     // For now, we set left border to an annotation, but appropriate borders for an element will be drawn.
-                    Border border = this.GetProperty<Border>(Property.BORDER_LEFT);
+                    Border border = ((Border)this.GetProperty<Border>(Property.BORDER_LEFT));
                     if (border != null) {
                         link.SetBorder(new PdfArray(new float[] { 0, 0, border.GetWidth() }));
                     }
@@ -2069,7 +2072,8 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual void ApplyLinkAnnotation(PdfDocument document) {
-            PdfLinkAnnotation linkAnnotation = this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION);
+            PdfLinkAnnotation linkAnnotation = ((PdfLinkAnnotation)this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION
+                ));
             if (linkAnnotation == null) {
                 return;
             }
@@ -2113,7 +2117,7 @@ namespace iText.Layout.Renderer {
         /// cannot be resolved. The float value of the resolved height otherwise
         /// </returns>
         protected internal virtual float? RetrieveResolvedDeclaredHeight() {
-            if (this.GetProperty<UnitValue>(Property.HEIGHT) != null) {
+            if (((UnitValue)this.GetProperty<UnitValue>(Property.HEIGHT)) != null) {
                 UnitValue heightUV = GetPropertyAsUnitValue(this, Property.HEIGHT);
                 if (heightUV.IsPointValue()) {
                     return heightUV.GetValue();
@@ -2415,14 +2419,14 @@ namespace iText.Layout.Renderer {
             iText.Layout.Renderer.AbstractRenderer renderer = this;
             while (renderer.parent != null) {
                 if (renderer is BlockRenderer) {
-                    float? angle = renderer.GetProperty<float?>(Property.ROTATION_ANGLE);
+                    float? angle = ((float?)renderer.GetProperty<float?>(Property.ROTATION_ANGLE));
                     if (angle != null) {
                         BlockRenderer blockRenderer = (BlockRenderer)renderer;
                         AffineTransform rotationTransform = blockRenderer.CreateRotationTransformInsideOccupiedArea();
                         TransformPoints(contentBoxPoints, rotationTransform);
                     }
                 }
-                if (renderer.GetProperty<Transform>(Property.TRANSFORM) != null) {
+                if (((Transform)renderer.GetProperty<Transform>(Property.TRANSFORM)) != null) {
                     if (renderer is BlockRenderer || renderer is ImageRenderer || renderer is TableRenderer) {
                         AffineTransform rotationTransform = renderer.CreateTransformationInsideOccupiedArea();
                         TransformPoints(contentBoxPoints, rotationTransform);
@@ -2482,7 +2486,7 @@ namespace iText.Layout.Renderer {
         /// </param>
         /// <returns>false if property value either null, or percent, otherwise true.</returns>
         protected internal virtual bool HasAbsoluteUnitValue(int property) {
-            UnitValue value = this.GetProperty<UnitValue>(property);
+            UnitValue value = ((UnitValue)this.GetProperty<UnitValue>(property));
             return value != null && value.IsPointValue();
         }
 
@@ -2493,7 +2497,7 @@ namespace iText.Layout.Renderer {
         /// </param>
         /// <returns>false if property value either null, or point, otherwise true.</returns>
         protected internal virtual bool HasRelativeUnitValue(int property) {
-            UnitValue value = this.GetProperty<UnitValue>(property);
+            UnitValue value = ((UnitValue)this.GetProperty<UnitValue>(property));
             return value != null && value.IsPercentValue();
         }
 
@@ -2608,7 +2612,7 @@ namespace iText.Layout.Renderer {
             if (IsAbsolutePosition()) {
                 float? left = this.GetPropertyAsFloat(Property.LEFT);
                 float? right = this.GetPropertyAsFloat(Property.RIGHT);
-                UnitValue width = this.GetProperty<UnitValue>(Property.WIDTH);
+                UnitValue width = ((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH));
                 if (left == null && right == null && width == null) {
                     occupiedArea.GetBBox().SetWidth(0);
                 }
@@ -2678,12 +2682,12 @@ namespace iText.Layout.Renderer {
             }
             else {
                 if (font is String[]) {
-                    FontProvider provider = this.GetProperty<FontProvider>(Property.FONT_PROVIDER);
+                    FontProvider provider = ((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER));
                     if (provider == null) {
                         throw new InvalidOperationException(LayoutExceptionMessageConstant.FONT_PROVIDER_NOT_SET_FONT_FAMILY_NOT_RESOLVED
                             );
                     }
-                    FontSet fontSet = this.GetProperty<FontSet>(Property.FONT_SET);
+                    FontSet fontSet = ((FontSet)this.GetProperty<FontSet>(Property.FONT_SET));
                     if (provider.GetFontSet().IsEmpty() && (fontSet == null || fontSet.IsEmpty())) {
                         throw new InvalidOperationException(LayoutExceptionMessageConstant.FONT_PROVIDER_NOT_SET_FONT_FAMILY_NOT_RESOLVED
                             );
@@ -2843,21 +2847,21 @@ namespace iText.Layout.Renderer {
             float width = backgroundArea.GetWidth();
             AffineTransform transform = AffineTransform.GetTranslateInstance(-1 * (x + width / 2), -1 * (y + height / 
                 2));
-            transform.PreConcatenate(Transform.GetAffineTransform(this.GetProperty<Transform>(Property.TRANSFORM), width
-                , height));
+            transform.PreConcatenate(Transform.GetAffineTransform(((Transform)this.GetProperty<Transform>(Property.TRANSFORM
+                )), width, height));
             transform.PreConcatenate(AffineTransform.GetTranslateInstance(x + width / 2, y + height / 2));
             return transform;
         }
 
         protected internal virtual void BeginTransformationIfApplied(PdfCanvas canvas) {
-            if (this.GetProperty<Transform>(Property.TRANSFORM) != null) {
+            if (((Transform)this.GetProperty<Transform>(Property.TRANSFORM)) != null) {
                 AffineTransform transform = CreateTransformationInsideOccupiedArea();
                 canvas.SaveState().ConcatMatrix(transform);
             }
         }
 
         protected internal virtual void EndTransformationIfApplied(PdfCanvas canvas) {
-            if (this.GetProperty<Transform>(Property.TRANSFORM) != null) {
+            if (((Transform)this.GetProperty<Transform>(Property.TRANSFORM)) != null) {
                 canvas.RestoreState();
             }
         }
@@ -3088,9 +3092,9 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
         internal virtual bool IsVerticalWriting() {
             if (isVerticalMode == null) {
-                WritingMode? writingMode = this.GetProperty<WritingMode?>(Property.WRITING_MODE);
-                isVerticalMode = (writingMode == WritingMode.VERTICAL_LR || writingMode == WritingMode.VERTICAL_RL) && this
-                    .GetProperty<VerticalTextOrientation?>(Property.TEXT_ORIENTATION) == VerticalTextOrientation.UPRIGHT;
+                WritingMode? writingMode = ((WritingMode?)this.GetProperty<WritingMode?>(Property.WRITING_MODE));
+                isVerticalMode = (writingMode == WritingMode.VERTICAL_LR || writingMode == WritingMode.VERTICAL_RL) && ((VerticalTextOrientation
+                    )this.GetProperty<VerticalTextOrientation?>(Property.TEXT_ORIENTATION)) == VerticalTextOrientation.UPRIGHT;
             }
             return isVerticalMode.Value;
         }

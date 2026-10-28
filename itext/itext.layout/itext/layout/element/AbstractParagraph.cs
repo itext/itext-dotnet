@@ -219,7 +219,8 @@ namespace iText.Layout.Element {
         /// objects to be added
         /// </param>
         protected internal virtual void AddTabStopsAsProperty(IList<TabStop> newTabStops) {
-            IDictionary<float, TabStop> tabStops = this.GetProperty<IDictionary<float, TabStop>>(Property.TAB_STOPS);
+            IDictionary<float, TabStop> tabStops = ((IDictionary<float, TabStop>)this.GetProperty<IDictionary<float, TabStop
+                >>(Property.TAB_STOPS));
             if (tabStops == null) {
                 tabStops = new SortedDictionary<float, TabStop>();
                 SetProperty(Property.TAB_STOPS, tabStops);

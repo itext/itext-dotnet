@@ -76,13 +76,13 @@ namespace iText.Layout.Renderer {
         /// <inheritDoc/>
         /// </param>
         public override void AddChild(IRenderer renderer) {
-            if (this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS) == null) {
+            if (((bool?)this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS)) == null) {
                 LOGGER.Warn(() => LayoutLogMessageConstant.SECTION_BREAK_UNEXPECTED);
             }
         }
 
         public override LayoutResult Layout(LayoutContext layoutContext) {
-            if (true.Equals(this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS))) {
+            if (true.Equals(((bool?)this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS)))) {
                 if (occupiedArea == null) {
                     LOGGER.Warn(() => LayoutLogMessageConstant.SECTION_BREAK_IGNORED);
                 }
@@ -143,7 +143,7 @@ namespace iText.Layout.Renderer {
         /// <inheritDoc/>
         /// </param>
         public override void Draw(DrawContext drawContext) {
-            if (this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS) == null) {
+            if (((bool?)this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS)) == null) {
                 LOGGER.Warn(() => LayoutLogMessageConstant.SECTION_BREAK_UNEXPECTED);
             }
         }
@@ -157,7 +157,7 @@ namespace iText.Layout.Renderer {
         /// <inheritDoc/>
         /// </returns>
         public override LayoutArea GetOccupiedArea() {
-            if (true.Equals(this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS))) {
+            if (true.Equals(((bool?)this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS)))) {
                 return occupiedArea;
             }
             throw new NotSupportedException();
@@ -182,7 +182,7 @@ namespace iText.Layout.Renderer {
         /// <inheritDoc/>
         /// </param>
         public override void Move(float dx, float dy) {
-            if (this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS) == null) {
+            if (((bool?)this.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS)) == null) {
                 LOGGER.Warn(() => LayoutLogMessageConstant.SECTION_BREAK_UNEXPECTED);
             }
         }

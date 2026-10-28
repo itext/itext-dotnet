@@ -67,7 +67,8 @@ namespace iText.Layout.Properties.Margins {
             }
             foreach (FootnoteRenderer footnoteRederer in footnotesToAdd) {
                 Footnote footnote = (Footnote)footnoteRederer.GetModelElement();
-                footnotesContainer.Add(footnote, footnoteRederer.GetProperty<TaggingHintKey>(Property.TAGGING_HINT_KEY));
+                footnotesContainer.Add(footnote, ((TaggingHintKey)footnoteRederer.GetProperty<TaggingHintKey>(Property.TAGGING_HINT_KEY
+                    )));
                 if (footnote.GetInjectedFootnoteAnchor() != null) {
                     footnote.anchors.Put(pageNum, footnote.GetInjectedFootnoteAnchor());
                     footnote.ResetFootnoteAnchor();

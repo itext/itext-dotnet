@@ -23,6 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Pdf;
@@ -230,8 +231,7 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void ProcessNodeWithCustomFactory() {
-            INode svg = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), ""));
+            INode svg = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), ""));
             DummySvgConverterProperties props = new DummySvgConverterProperties();
             IBranchSvgNodeRenderer node = (IBranchSvgNodeRenderer)SvgConverter.Process(svg, props).GetRootRenderer();
             NUnit.Framework.Assert.IsTrue(node is DummySvgNodeRenderer);
@@ -241,8 +241,7 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void ProcessNode() {
-            INode svg = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), ""));
+            INode svg = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), ""));
             IBranchSvgNodeRenderer node = (IBranchSvgNodeRenderer)SvgConverter.Process(svg, null).GetRootRenderer();
             NUnit.Framework.Assert.IsTrue(node is SvgTagSvgNodeRenderer);
             NUnit.Framework.Assert.AreEqual(0, node.GetChildren().Count);

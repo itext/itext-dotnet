@@ -22,15 +22,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.IO;
+using Org.Jsoup.Nodes;
 using iText.Commons.Logs;
 using iText.Commons.Utils;
 using iText.StyledXmlParser;
-using iText.StyledXmlParser.Jsoup.Nodes;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 
 namespace iText.StyledXmlParser.Node.Impl.Jsoup {
-    /// <summary>Class that uses JSoup to parse HTML.</summary>
+    /// <summary>Class that uses JSoup to parse XML.</summary>
     public class JsoupXmlParser : IXmlParser {
         /// <summary>The logger.</summary>
         private static readonly LazyLogger LOGGER = new LazyLogger(typeof(JsoupXmlParser));
@@ -42,8 +42,8 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup {
             // Based on some brief investigations, it seems that Jsoup uses baseUri for resolving relative uri's into absolute
             // on user demand. We perform such resolving in ResourceResolver class, therefore it is not needed here.
             String baseUri = "";
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse(xmlStream, charset, baseUri, iText.StyledXmlParser.Jsoup.Parser.Parser
-                .XmlParser());
+            Document doc = Org.Jsoup.Jsoup.Parse(xmlStream, (String)charset, baseUri, Org.Jsoup.Parser.Parser.XmlParser
+                ());
             INode result = WrapJsoupHierarchy(doc);
             if (result is IDocumentNode) {
                 return (IDocumentNode)result;
@@ -57,8 +57,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup {
         * @see com.itextpdf.styledxmlparser.html.IXmlParser#parse(java.lang.String)
         */
         public virtual IDocumentNode Parse(String xml) {
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse(xml, "", iText.StyledXmlParser.Jsoup.Parser.Parser.
-                XmlParser());
+            Document doc = Org.Jsoup.Jsoup.Parse(xml, "", Org.Jsoup.Parser.Parser.XmlParser());
             INode result = WrapJsoupHierarchy(doc);
             if (result is IDocumentNode) {
                 return (IDocumentNode)result;
@@ -79,7 +78,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup {
         /// <see cref="iText.StyledXmlParser.Node.INode"/>
         /// instance
         /// </returns>
-        private INode WrapJsoupHierarchy(iText.StyledXmlParser.Jsoup.Nodes.Node jsoupNode) {
+        private INode WrapJsoupHierarchy(Org.Jsoup.Nodes.Node jsoupNode) {
             INode resultNode = null;
             if (jsoupNode is Document) {
                 resultNode = new JsoupDocumentNode((Document)jsoupNode);
@@ -89,8 +88,8 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup {
                     resultNode = new JsoupTextNode((TextNode)jsoupNode);
                 }
                 else {
-                    if (jsoupNode is iText.StyledXmlParser.Jsoup.Nodes.Element) {
-                        resultNode = new JsoupElementNode((iText.StyledXmlParser.Jsoup.Nodes.Element)jsoupNode);
+                    if (jsoupNode is Org.Jsoup.Nodes.Element) {
+                        resultNode = new JsoupElementNode((Org.Jsoup.Nodes.Element)jsoupNode);
                     }
                     else {
                         if (jsoupNode is DataNode) {
@@ -118,7 +117,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup {
                     }
                 }
             }
-            foreach (iText.StyledXmlParser.Jsoup.Nodes.Node node in jsoupNode.ChildNodes()) {
+            foreach (Org.Jsoup.Nodes.Node node in jsoupNode.ChildNodes()) {
                 INode childNode = WrapJsoupHierarchy(node);
                 if (childNode != null) {
                     resultNode.AddChild(childNode);

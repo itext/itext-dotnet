@@ -133,7 +133,7 @@ namespace iText.Svg.Renderers {
                     );
             }
             if (svgImageXObject.IsCreatedByImg() && viewBoxValues == null) {
-                if (this.GetProperty<UnitValue>(Property.WIDTH) == null) {
+                if (((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH)) == null) {
                     this.SetProperty(Property.WIDTH, UnitValue.CreatePointValue(finalArea.width));
                 }
                 if (RetrieveHeight() == null) {

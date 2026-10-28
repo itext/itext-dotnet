@@ -186,7 +186,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary><inheritDoc/></summary>
         protected override bool SetMinMaxWidthBasedOnFixedWidth(MinMaxWidth minMaxWidth) {
             if (!HasAbsoluteUnitValue(Property.WIDTH)) {
-                UnitValue width = this.GetProperty<UnitValue>(Property.WIDTH);
+                UnitValue width = ((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH));
                 bool restoreWidth = HasOwnProperty(Property.WIDTH);
                 SetProperty(Property.WIDTH, null);
                 bool result = base.SetMinMaxWidthBasedOnFixedWidth(minMaxWidth);

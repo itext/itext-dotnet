@@ -60,7 +60,8 @@ namespace iText.Layout.Renderer {
         }
 
         public override void Draw(DrawContext drawContext) {
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             FootnoteTaggingHelper.RepairFootnoteTagIfNeeded(this, taggingHelper);
             if (!childRenderers.IsEmpty() && !childRenderers[0].GetChildRenderers().IsEmpty()) {
                 IRenderer footnoteParagraphContainer = childRenderers[0];
@@ -85,14 +86,14 @@ namespace iText.Layout.Renderer {
             UnitValue resolvedFontSize = null;
             if (!footnote.GetChildren().IsEmpty() && footnote.GetChildren()[0] is Paragraph) {
                 Paragraph paragraph = (Paragraph)footnote.GetChildren()[0];
-                resolvedFontSize = paragraph.GetProperty<UnitValue>(Property.FONT_SIZE);
+                resolvedFontSize = ((UnitValue)paragraph.GetProperty<UnitValue>(Property.FONT_SIZE));
             }
             if (resolvedFontSize == null) {
-                resolvedFontSize = footnote.GetProperty<UnitValue>(Property.FONT_SIZE);
+                resolvedFontSize = ((UnitValue)footnote.GetProperty<UnitValue>(Property.FONT_SIZE));
             }
             if (resolvedFontSize == null) {
                 // Renderer lookup resolves inheritable properties from parent renderers.
-                resolvedFontSize = this.GetProperty<UnitValue>(Property.FONT_SIZE);
+                resolvedFontSize = ((UnitValue)this.GetProperty<UnitValue>(Property.FONT_SIZE));
             }
             IElement injectedAnchor = FootnotesUtil.GetInjectedFootnoteAnchor(footnote);
             Style defaultStyle = FootnotesUtil.CreateDefaultFootnoteAnchorStyle(resolvedFontSize);

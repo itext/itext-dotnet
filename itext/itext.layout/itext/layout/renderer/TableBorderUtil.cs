@@ -34,9 +34,9 @@ namespace iText.Layout.Renderer {
 
 //\cond DO_NOT_DOCUMENT
         internal static Border GetCellSideBorder(Cell cellModel, int borderType) {
-            Border cellModelSideBorder = cellModel.GetProperty<Border>(borderType);
+            Border cellModelSideBorder = ((Border)cellModel.GetProperty<Border>(borderType));
             if (null == cellModelSideBorder && !cellModel.HasProperty(borderType)) {
-                cellModelSideBorder = cellModel.GetDefaultProperty<Border>(borderType);
+                cellModelSideBorder = ((Border)cellModel.GetDefaultProperty<Border>(borderType));
             }
             return cellModelSideBorder;
         }

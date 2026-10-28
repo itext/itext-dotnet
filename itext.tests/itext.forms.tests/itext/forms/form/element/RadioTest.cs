@@ -296,14 +296,14 @@ namespace iText.Forms.Form.Element {
                 radio.SetProperty(Property.PADDING_LEFT, UnitValue.CreatePointValue(20));
                 radio.SetProperty(Property.PADDING_RIGHT, UnitValue.CreatePointValue(20));
                 // Paddings are always 0 for radio buttons
-                NUnit.Framework.Assert.AreEqual(radio.GetProperty<UnitValue>(Property.PADDING_BOTTOM), UnitValue.CreatePointValue
-                    (0));
-                NUnit.Framework.Assert.AreEqual(radio.GetProperty<UnitValue>(Property.PADDING_TOP), UnitValue.CreatePointValue
-                    (0));
-                NUnit.Framework.Assert.AreEqual(radio.GetProperty<UnitValue>(Property.PADDING_LEFT), UnitValue.CreatePointValue
-                    (0));
-                NUnit.Framework.Assert.AreEqual(radio.GetProperty<UnitValue>(Property.PADDING_RIGHT), UnitValue.CreatePointValue
-                    (0));
+                NUnit.Framework.Assert.AreEqual(((UnitValue)radio.GetProperty<UnitValue>(Property.PADDING_BOTTOM)), UnitValue
+                    .CreatePointValue(0));
+                NUnit.Framework.Assert.AreEqual(((UnitValue)radio.GetProperty<UnitValue>(Property.PADDING_TOP)), UnitValue
+                    .CreatePointValue(0));
+                NUnit.Framework.Assert.AreEqual(((UnitValue)radio.GetProperty<UnitValue>(Property.PADDING_LEFT)), UnitValue
+                    .CreatePointValue(0));
+                NUnit.Framework.Assert.AreEqual(((UnitValue)radio.GetProperty<UnitValue>(Property.PADDING_RIGHT)), UnitValue
+                    .CreatePointValue(0));
                 radio.SetSize(100);
                 div.Add(radio);
                 document.Add(div);

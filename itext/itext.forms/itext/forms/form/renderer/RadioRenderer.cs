@@ -126,12 +126,14 @@ namespace iText.Forms.Form.Renderer {
             SetProperty(Property.WIDTH, UnitValue.CreatePointValue(width));
             Paragraph paragraph = new Paragraph().SetWidth(size).SetHeight(size).SetHorizontalAlignment(DEFAULT_HORIZONTAL_ALIGNMENT
                 ).SetVerticalAlignment(DEFAULT_VERTICAL_ALIGNMENT).SetMargin(0);
-            paragraph.SetProperty(Property.BOX_SIZING, this.GetProperty<BoxSizingPropertyValue?>(Property.BOX_SIZING));
-            paragraph.SetBorderTop(this.GetProperty<Border>(Property.BORDER_TOP));
-            paragraph.SetBorderRight(this.GetProperty<Border>(Property.BORDER_RIGHT));
-            paragraph.SetBorderBottom(this.GetProperty<Border>(Property.BORDER_BOTTOM));
-            paragraph.SetBorderLeft(this.GetProperty<Border>(Property.BORDER_LEFT));
-            paragraph.SetProperty(Property.BACKGROUND, this.GetProperty<Background>(Property.BACKGROUND));
+            paragraph.SetProperty(Property.BOX_SIZING, ((BoxSizingPropertyValue?)this.GetProperty<BoxSizingPropertyValue?
+                >(Property.BOX_SIZING)));
+            paragraph.SetBorderTop(((Border)this.GetProperty<Border>(Property.BORDER_TOP)));
+            paragraph.SetBorderRight(((Border)this.GetProperty<Border>(Property.BORDER_RIGHT)));
+            paragraph.SetBorderBottom(((Border)this.GetProperty<Border>(Property.BORDER_BOTTOM)));
+            paragraph.SetBorderLeft(((Border)this.GetProperty<Border>(Property.BORDER_LEFT)));
+            paragraph.SetProperty(Property.BACKGROUND, ((Background)this.GetProperty<Background>(Property.BACKGROUND))
+                );
             paragraph.SetBorderRadius(new BorderRadius(UnitValue.CreatePercentValue(50)));
             paragraph.GetAccessibilityProperties().SetRole(StandardRoles.LBL);
             return new RadioRenderer.FlatParagraphRenderer(this, paragraph);
@@ -145,7 +147,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Defines whether the radio is checked or not.</summary>
         /// <returns>the default value of the radio field</returns>
         public virtual bool IsBoxChecked() {
-            return true.Equals(this.GetProperty<bool?>(FormProperty.FORM_FIELD_CHECKED));
+            return true.Equals(((bool?)this.GetProperty<bool?>(FormProperty.FORM_FIELD_CHECKED)));
         }
 
         /// <summary><inheritDoc/></summary>
@@ -155,7 +157,7 @@ namespace iText.Forms.Form.Renderer {
             Rectangle area = flatRenderer.GetOccupiedArea().GetBBox().Clone();
             IDictionary<int, Object> properties = FormFieldRendererUtil.RemoveProperties(this.modelElement);
             PdfPage page = doc.GetPage(occupiedArea.GetPageNumber());
-            String groupName = this.GetProperty<String>(FormProperty.FORM_FIELD_RADIO_GROUP_NAME);
+            String groupName = ((String)this.GetProperty<String>(FormProperty.FORM_FIELD_RADIO_GROUP_NAME));
             if (groupName == null || String.IsNullOrEmpty(groupName)) {
                 throw new PdfException(FormsExceptionMessageConstant.EMPTY_RADIO_GROUP_NAME);
             }
@@ -175,7 +177,7 @@ namespace iText.Forms.Form.Renderer {
             PdfFormAnnotation radio = new RadioFormFieldBuilder(doc, null).SetConformance(GetConformance(doc)).CreateRadioButton
                 (GetModelId(), area);
             radio.DisableFieldRegeneration();
-            Background background = this.GetProperty<Background>(Property.BACKGROUND);
+            Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
             if (background != null) {
                 radio.SetBackgroundColor(background.GetColor());
             }
@@ -194,7 +196,7 @@ namespace iText.Forms.Form.Renderer {
         }
 
         private bool IsDrawCircledBorder() {
-            return true.Equals(this.GetProperty<bool?>(FormProperty.FORM_FIELD_RADIO_BORDER_CIRCLE));
+            return true.Equals(((bool?)this.GetProperty<bool?>(FormProperty.FORM_FIELD_RADIO_BORDER_CIRCLE)));
         }
 
         private class FlatParagraphRenderer : ParagraphRenderer {
@@ -211,7 +213,8 @@ namespace iText.Forms.Form.Renderer {
                 PdfCanvas canvas = drawContext.GetCanvas();
                 bool isTaggingEnabled = drawContext.IsTaggingEnabled();
                 if (isTaggingEnabled) {
-                    LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+                    LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                        ));
                     bool isArtifact = taggingHelper != null && taggingHelper.IsArtifact(this);
                     if (isArtifact) {
                         canvas.OpenTag(new CanvasArtifact());
@@ -222,10 +225,10 @@ namespace iText.Forms.Form.Renderer {
                     }
                 }
                 Rectangle rectangle = this.GetOccupiedArea().GetBBox().Clone();
-                Border borderTop = this.GetProperty<Border>(Property.BORDER_TOP);
-                Border borderRight = this.GetProperty<Border>(Property.BORDER_RIGHT);
-                Border borderBottom = this.GetProperty<Border>(Property.BORDER_BOTTOM);
-                Border borderLeft = this.GetProperty<Border>(Property.BORDER_LEFT);
+                Border borderTop = ((Border)this.GetProperty<Border>(Property.BORDER_TOP));
+                Border borderRight = ((Border)this.GetProperty<Border>(Property.BORDER_RIGHT));
+                Border borderBottom = ((Border)this.GetProperty<Border>(Property.BORDER_BOTTOM));
+                Border borderLeft = ((Border)this.GetProperty<Border>(Property.BORDER_LEFT));
                 rectangle.ApplyMargins(borderTop == null ? 0 : borderTop.GetWidth(), borderRight == null ? 0 : borderRight
                     .GetWidth(), borderBottom == null ? 0 : borderBottom.GetWidth(), borderLeft == null ? 0 : borderLeft.GetWidth
                     (), false);
@@ -288,7 +291,7 @@ namespace iText.Forms.Form.Renderer {
                 // That is why we draw a real circle here by default
                 // Draw a circle
                 float borderWidth = border.GetWidth();
-                Background background = this.GetProperty<Background>(Property.BACKGROUND);
+                Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
                 Color backgroundColor = background == null ? null : background.GetColor();
                 if (backgroundColor != null) {
                     Rectangle rectangle = this.GetOccupiedArea().GetBBox().Clone();

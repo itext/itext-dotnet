@@ -79,8 +79,8 @@ namespace iText.Layout.Renderer {
                 .GetHeight()));
             GridContainerRenderer.GridLayoutResult layoutResult = LayoutGrid(layoutContext, actualBBox, grid);
             if (layoutResult.GetOverflowRenderers().IsEmpty()) {
-                ContinuousContainer continuousContainer = this.GetProperty<ContinuousContainer>(Property.TREAT_AS_CONTINUOUS_CONTAINER_RESULT
-                    );
+                ContinuousContainer continuousContainer = ((ContinuousContainer)this.GetProperty<ContinuousContainer>(Property
+                    .TREAT_AS_CONTINUOUS_CONTAINER_RESULT));
                 continuousContainer.ReApplyProperties(this);
                 this.occupiedArea = CalculateContainerOccupiedArea(layoutContext, true);
                 return new LayoutResult(LayoutResult.FULL, this.occupiedArea, null, null);
@@ -277,19 +277,19 @@ namespace iText.Layout.Renderer {
         // This method creates grid, positions items on it and sizes grid tracks
         private static Grid ConstructGrid(iText.Layout.Renderer.GridContainerRenderer renderer, Rectangle actualBBox
             ) {
-            float? columnGapProp = renderer.GetProperty<float?>(Property.COLUMN_GAP);
-            float? rowGapProp = renderer.GetProperty<float?>(Property.ROW_GAP);
+            float? columnGapProp = ((float?)renderer.GetProperty<float?>(Property.COLUMN_GAP));
+            float? rowGapProp = ((float?)renderer.GetProperty<float?>(Property.ROW_GAP));
             float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
             float rowGap = rowGapProp == null ? 0f : (float)(float)rowGapProp;
             // Resolving repeats
             GridTemplateResolver rowRepeatResolver = new GridTemplateResolver(actualBBox.GetHeight(), rowGap);
             GridTemplateResolver columnRepeatResolver = new GridTemplateResolver(actualBBox.GetWidth(), columnGap);
-            IList<GridValue> templateRows = rowRepeatResolver.ResolveTemplate(renderer.GetProperty<IList<TemplateValue
-                >>(Property.GRID_TEMPLATE_ROWS));
-            IList<GridValue> templateColumns = columnRepeatResolver.ResolveTemplate(renderer.GetProperty<IList<TemplateValue
-                >>(Property.GRID_TEMPLATE_COLUMNS));
-            GridFlow flow = renderer.GetProperty<GridFlow?>(Property.GRID_FLOW) == null ? GridFlow.ROW : (GridFlow)(renderer
-                .GetProperty<GridFlow?>(Property.GRID_FLOW));
+            IList<GridValue> templateRows = rowRepeatResolver.ResolveTemplate(((IList<TemplateValue>)renderer.GetProperty
+                <IList<TemplateValue>>(Property.GRID_TEMPLATE_ROWS)));
+            IList<GridValue> templateColumns = columnRepeatResolver.ResolveTemplate(((IList<TemplateValue>)renderer.GetProperty
+                <IList<TemplateValue>>(Property.GRID_TEMPLATE_COLUMNS)));
+            GridFlow flow = ((GridFlow)renderer.GetProperty<GridFlow?>(Property.GRID_FLOW)) == null ? GridFlow.ROW : (
+                GridFlow)(((GridFlow)renderer.GetProperty<GridFlow?>(Property.GRID_FLOW)));
             foreach (IRenderer child in renderer.GetChildRenderers()) {
                 child.SetParent(renderer);
             }
@@ -307,8 +307,8 @@ namespace iText.Layout.Renderer {
                     , columnRepeatResolver.GetFixedValuesCount()));
             }
             // 12. Grid Layout Algorithm
-            GridValue columnAutoWidth = renderer.GetProperty<GridValue>(Property.GRID_AUTO_COLUMNS);
-            GridValue rowAutoHeight = renderer.GetProperty<GridValue>(Property.GRID_AUTO_ROWS);
+            GridValue columnAutoWidth = ((GridValue)renderer.GetProperty<GridValue>(Property.GRID_AUTO_COLUMNS));
+            GridValue rowAutoHeight = ((GridValue)renderer.GetProperty<GridValue>(Property.GRID_AUTO_ROWS));
             GridSizer gridSizer = new GridSizer(grid, templateColumns, templateRows, columnAutoWidth, rowAutoHeight, columnGap
                 , rowGap, actualBBox);
             gridSizer.SizeGrid();

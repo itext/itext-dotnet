@@ -110,7 +110,7 @@ namespace iText.Forms.Form.Renderer {
                 }
             }
             else {
-                if (this.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT) == null) {
+                if (((VerticalAlignment?)this.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT)) == null) {
                     // Apply middle vertical alignment for children including floats.
                     float lowestChildBottom = GetLowestChildBottom(flatRenderer, flatRenderer.GetOccupiedArea().GetBBox().GetBottom
                         ());
@@ -167,8 +167,8 @@ namespace iText.Forms.Form.Renderer {
             float? height = RetrieveHeight();
             if (height == null) {
                 float buttonPadding = DEFAULT_Y_OFFSET;
-                if (this.GetProperty<UnitValue>(Property.FONT_SIZE) != null) {
-                    float fontSize = (this.GetProperty<UnitValue>(Property.FONT_SIZE)).GetValue();
+                if (((UnitValue)this.GetProperty<UnitValue>(Property.FONT_SIZE)) != null) {
+                    float fontSize = (((UnitValue)this.GetProperty<UnitValue>(Property.FONT_SIZE))).GetValue();
                     buttonPadding = Math.Min(DEFAULT_Y_OFFSET, RELATIVE_PADDING_FOR_SMALL_SIZES * fontSize);
                 }
                 // 0 - top, 2 - bottom
@@ -233,7 +233,7 @@ namespace iText.Forms.Form.Renderer {
             ApplyMargins(area, false);
             IDictionary<int, Object> properties = FormFieldRendererUtil.RemoveProperties(modelElement);
             PdfPage page = doc.GetPage(occupiedArea.GetPageNumber());
-            Background background = this.GetProperty<Background>(Property.BACKGROUND);
+            Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
             // Background is light gray by default, but can be set to null by user.
             Color backgroundColor = background == null ? null : background.GetColor();
             float fontSizeValue = fontSize.GetValue();
@@ -243,9 +243,10 @@ namespace iText.Forms.Form.Renderer {
             // Some properties are set to the HtmlDocumentRenderer, which is root renderer for this ButtonRenderer, but
             // in forms logic root renderer is CanvasRenderer, and these properties will have default values. So
             // we get them from renderer and set these properties to model element, which will be passed to forms logic.
-            modelElement.SetProperty(Property.FONT_PROVIDER, this.GetProperty<FontProvider>(Property.FONT_PROVIDER));
-            modelElement.SetProperty(Property.RENDERING_MODE, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
-                ));
+            modelElement.SetProperty(Property.FONT_PROVIDER, ((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER
+                )));
+            modelElement.SetProperty(Property.RENDERING_MODE, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
+                .RENDERING_MODE)));
             PdfButtonFormField button = new PushButtonFormFieldBuilder(doc, name).SetWidgetRectangle(area).SetFont(font
                 ).SetConformance(GetConformance(doc)).CreatePushButton();
             button.DisableFieldRegeneration();

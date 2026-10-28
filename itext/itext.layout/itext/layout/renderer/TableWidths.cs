@@ -622,7 +622,7 @@ namespace iText.Layout.Renderer {
         private void CalculateTableWidth(float availableWidth, bool calculateTableMaxWidth) {
             fixedTableLayout = "fixed".Equals(StringNormalizer.ToLowerCase(tableRenderer.GetProperty<String>(Property.
                 TABLE_LAYOUT, "auto")));
-            UnitValue width = tableRenderer.GetProperty<UnitValue>(Property.WIDTH);
+            UnitValue width = ((UnitValue)tableRenderer.GetProperty<UnitValue>(Property.WIDTH));
             if (fixedTableLayout && width != null && width.GetValue() >= 0) {
                 if (0 != GetTable().GetLastRowBottomBorder().Count) {
                     width = GetTable().GetWidth();
@@ -655,8 +655,10 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            float? min = RetrieveTableWidth(tableRenderer.GetProperty<UnitValue>(Property.MIN_WIDTH), availableWidth);
-            float? max = RetrieveTableWidth(tableRenderer.GetProperty<UnitValue>(Property.MAX_WIDTH), availableWidth);
+            float? min = RetrieveTableWidth(((UnitValue)tableRenderer.GetProperty<UnitValue>(Property.MIN_WIDTH)), availableWidth
+                );
+            float? max = RetrieveTableWidth(((UnitValue)tableRenderer.GetProperty<UnitValue>(Property.MAX_WIDTH)), availableWidth
+                );
             tableMinWidth = min != null ? (float)(float)min : layoutMinWidth;
             tableMaxWidth = max != null ? (float)(float)max : tableWidth;
             if (tableMinWidth > tableMaxWidth) {
@@ -679,8 +681,8 @@ namespace iText.Layout.Renderer {
         }
 
         private float RetrieveTableWidth(float width) {
-            if (BorderCollapsePropertyValue.SEPARATE.Equals(tableRenderer.GetProperty<BorderCollapsePropertyValue?>(Property
-                .BORDER_COLLAPSE))) {
+            if (BorderCollapsePropertyValue.SEPARATE.Equals(((BorderCollapsePropertyValue)tableRenderer.GetProperty<BorderCollapsePropertyValue?
+                >(Property.BORDER_COLLAPSE)))) {
                 width -= (rightBorderMaxWidth + leftBorderMaxWidth);
                 width -= (numberOfColumns + 1) * horizontalBorderSpacing;
             }
@@ -702,8 +704,8 @@ namespace iText.Layout.Renderer {
             foreach (TableWidths.CellInfo cell in cells) {
                 cell.SetParent(tableRenderer);
                 MinMaxWidth minMax = cell.GetCell().GetMinMaxWidth();
-                if (BorderCollapsePropertyValue.SEPARATE.Equals(tableRenderer.GetProperty<BorderCollapsePropertyValue?>(Property
-                    .BORDER_COLLAPSE))) {
+                if (BorderCollapsePropertyValue.SEPARATE.Equals(((BorderCollapsePropertyValue)tableRenderer.GetProperty<BorderCollapsePropertyValue?
+                    >(Property.BORDER_COLLAPSE)))) {
                     minMax.SetAdditionalWidth((float)(minMax.GetAdditionalWidth() - horizontalBorderSpacing));
                 }
                 else {
@@ -962,12 +964,12 @@ namespace iText.Layout.Renderer {
 
         private UnitValue ResolveMinMaxCollision(CellRenderer cell, UnitValue widthValue) {
             System.Diagnostics.Debug.Assert(widthValue.IsPointValue());
-            UnitValue minWidthValue = cell.GetProperty<UnitValue>(Property.MIN_WIDTH);
+            UnitValue minWidthValue = ((UnitValue)cell.GetProperty<UnitValue>(Property.MIN_WIDTH));
             if (minWidthValue != null && minWidthValue.IsPointValue() && minWidthValue.GetValue() > widthValue.GetValue
                 ()) {
                 return minWidthValue;
             }
-            UnitValue maxWidthValue = cell.GetProperty<UnitValue>(Property.MAX_WIDTH);
+            UnitValue maxWidthValue = ((UnitValue)cell.GetProperty<UnitValue>(Property.MAX_WIDTH));
             if (maxWidthValue != null && maxWidthValue.IsPointValue() && maxWidthValue.GetValue() < widthValue.GetValue
                 ()) {
                 return maxWidthValue;

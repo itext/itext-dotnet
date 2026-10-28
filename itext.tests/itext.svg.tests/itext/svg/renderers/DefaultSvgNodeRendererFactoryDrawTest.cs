@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.Jsoup.Parser;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Svg.Dummy.Factories;
@@ -34,8 +35,7 @@ namespace iText.Svg.Renderers {
 
         [NUnit.Framework.Test]
         public virtual void BasicProcessedRendererTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("processable"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("processable"), "");
             IElementNode tag = new JsoupElementNode(element);
             ISvgNodeRenderer renderer = fact.CreateSvgNodeRendererForTag(tag, null);
             NUnit.Framework.Assert.IsTrue(renderer is DummyProcessableSvgNodeRenderer);
@@ -46,10 +46,8 @@ namespace iText.Svg.Renderers {
 
         [NUnit.Framework.Test]
         public virtual void NestedProcessedRendererTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element parentEl = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("processable"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element childEl = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("processable"), "");
+            Org.Jsoup.Nodes.Element parentEl = new Org.Jsoup.Nodes.Element(Tag.ValueOf("processable"), "");
+            Org.Jsoup.Nodes.Element childEl = new Org.Jsoup.Nodes.Element(Tag.ValueOf("processable"), "");
             IElementNode parentTag = new JsoupElementNode(parentEl);
             IElementNode childTag = new JsoupElementNode(childEl);
             ISvgNodeRenderer parentRenderer = fact.CreateSvgNodeRendererForTag(parentTag, null);

@@ -85,12 +85,12 @@ namespace iText.Layout.Renderer {
                 FloatingHelper.AdjustLineAreaAccordingToFloats(floatRendererAreas, layoutBox);
                 if (layoutWidth > layoutBox.GetWidth() || layoutHeight > layoutBox.GetHeight()) {
                     floatsPlacedBeforeLine = true;
-                    oldOverflow = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X);
+                    oldOverflow = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X));
                     wasOverflowChanged = true;
                     SetProperty(Property.OVERFLOW_X, OverflowPropertyValue.FIT);
                 }
             }
-            bool noSoftWrap = true.Equals(this.GetOwnProperty<bool?>(Property.NO_SOFT_WRAP_INLINE));
+            bool noSoftWrap = true.Equals(((bool?)this.GetOwnProperty<bool?>(Property.NO_SOFT_WRAP_INLINE)));
             LineLayoutContext lineLayoutContext = layoutContext is LineLayoutContext ? (LineLayoutContext)layoutContext
                  : new LineLayoutContext(layoutContext);
             if (lineLayoutContext.GetTextIndent() != 0) {
@@ -108,8 +108,8 @@ namespace iText.Layout.Renderer {
             UpdateChildrenParent();
             TargetCounterHandler.AddPageByID(this);
             float curMainAxisOccupiedSize = 0;
-            if (RenderingMode.HTML_MODE.Equals(this.GetProperty<RenderingMode?>(Property.RENDERING_MODE)) && HasChildRendererInHtmlMode
-                ()) {
+            if (RenderingMode.HTML_MODE.Equals(((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ))) && HasChildRendererInHtmlMode()) {
                 float[] ascenderDescender = LineHeightHelper.GetActualAscenderDescender(this);
                 maxAscent = ascenderDescender[0];
                 maxDescent = ascenderDescender[1];
@@ -240,7 +240,7 @@ namespace iText.Layout.Renderer {
                     // html when floating span is split on other line;
                     // TODO DEVSIX-1730: may be process floating spans as inline blocks always?
                     if (!wasOverflowChanged && childPos > 0) {
-                        oldOverflow = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X);
+                        oldOverflow = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X));
                         wasOverflowChanged = true;
                         SetProperty(Property.OVERFLOW_X, OverflowPropertyValue.FIT);
                     }
@@ -353,7 +353,8 @@ namespace iText.Layout.Renderer {
                         if (childBlockMinMaxWidth != null) {
                             childMaxWidth += MIN_MAX_WIDTH_CORRECTION_EPS;
                             float inlineBlockWidth = Math.Min(childMaxWidth, lineFullAvailableWidth);
-                            if (!IsOverflowFit(this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X))) {
+                            if (!IsOverflowFit(((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X))
+                                )) {
                                 float childMinWidth = childBlockMinMaxWidth.GetMinWidth() + MIN_MAX_WIDTH_CORRECTION_EPS;
                                 inlineBlockWidth = Math.Max(childMinWidth, inlineBlockWidth);
                             }
@@ -381,7 +382,7 @@ namespace iText.Layout.Renderer {
                          is TextRenderer && !((TextRenderer)childRenderer).TextContainsSpecialScriptGlyphs(true);
                     if (!wasOverflowChanged && (childPos > 0 || setOverflowFitCausedBySpecialScripts || setOverflowFitCausedByTextRendererInHtmlMode
                         ) && !textSequenceOverflowProcessing) {
-                        oldOverflow = this.GetProperty<OverflowPropertyValue?>(overflowProperty);
+                        oldOverflow = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(overflowProperty));
                         wasOverflowChanged = true;
                         SetProperty(overflowProperty, OverflowPropertyValue.FIT);
                     }
@@ -456,8 +457,8 @@ namespace iText.Layout.Renderer {
                     }
                     else {
                         if (enableSpecialScriptsWrapping) {
-                            bool isOverflowFit = wasOverflowChanged ? (oldOverflow == OverflowPropertyValue.FIT) : IsOverflowFit(this.
-                                GetProperty<OverflowPropertyValue?>(overflowProperty));
+                            bool isOverflowFit = wasOverflowChanged ? (oldOverflow == OverflowPropertyValue.FIT) : IsOverflowFit(((OverflowPropertyValue?
+                                )this.GetProperty<OverflowPropertyValue?>(overflowProperty)));
                             TextSequenceWordWrapping.LastFittingChildRendererData lastFittingChildRendererData = TextSequenceWordWrapping
                                 .GetIndexAndLayoutResultOfTheLastTextRendererContainingSpecialScripts(this, childPos, specialScriptLayoutResults
                                 , wasParentsHeightClipped, isOverflowFit);
@@ -479,8 +480,8 @@ namespace iText.Layout.Renderer {
                         }
                         else {
                             if (enableTextSequenceWrapping) {
-                                bool isOverflowFit = wasOverflowChanged ? (oldOverflow == OverflowPropertyValue.FIT) : IsOverflowFit(this.
-                                    GetProperty<OverflowPropertyValue?>(overflowProperty));
+                                bool isOverflowFit = wasOverflowChanged ? (oldOverflow == OverflowPropertyValue.FIT) : IsOverflowFit(((OverflowPropertyValue?
+                                    )this.GetProperty<OverflowPropertyValue?>(overflowProperty)));
                                 TextSequenceWordWrapping.LastFittingChildRendererData lastFittingChildRendererData = TextSequenceWordWrapping
                                     .GetIndexAndLayoutResultOfTheLastTextRendererWithNoSpecialScripts(this, childPos, textRendererLayoutResults
                                     , wasParentsHeightClipped, isOverflowFit, floatsPlacedInLine || floatsPlacedBeforeLine);
@@ -980,8 +981,8 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual LineRenderer AdjustChildrenYLine() {
-            if (RenderingMode.HTML_MODE == this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) && HasInlineBlocksWithVerticalAlignment
-                ()) {
+            if (RenderingMode.HTML_MODE == ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE))
+                 && HasInlineBlocksWithVerticalAlignment()) {
                 InlineVerticalAlignmentHelper.AdjustChildrenYLineHtmlMode(this);
             }
             else {
@@ -1326,8 +1327,8 @@ namespace iText.Layout.Renderer {
         }
 
         private TabStop GetNextTabStop(float curWidth) {
-            SortedDictionary<float, TabStop> tabStops = this.GetProperty<SortedDictionary<float, TabStop>>(Property.TAB_STOPS
-                );
+            SortedDictionary<float, TabStop> tabStops = ((SortedDictionary<float, TabStop>)this.GetProperty<SortedDictionary
+                <float, TabStop>>(Property.TAB_STOPS));
             KeyValuePair<float, TabStop>? nextTabStopEntry = null;
             TabStop nextTabStop = null;
             if (tabStops != null) {
@@ -1468,7 +1469,7 @@ namespace iText.Layout.Renderer {
         /// <summary>Apply OTF features and return the last(!) base direction of child renderer</summary>
         /// <returns>the last(!) base direction of child renderer.</returns>
         private BaseDirection? ApplyOtf() {
-            BaseDirection? baseDirection = this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION);
+            BaseDirection? baseDirection = ((BaseDirection?)this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION));
             foreach (IRenderer renderer in GetChildRenderers()) {
                 IRenderer rendererToCheck = UnwrapChildRendererIfNeeded(renderer);
                 if (rendererToCheck is TextRenderer) {
@@ -1769,7 +1770,8 @@ namespace iText.Layout.Renderer {
                 if (!unicodeIdsReorderingList.IsEmpty()) {
                     PdfDocument pdfDocument = GetPdfDocument();
                     SequenceId sequenceId = pdfDocument == null ? null : pdfDocument.GetDocumentIdWrapper();
-                    MetaInfoContainer metaInfoContainer = this.GetProperty<MetaInfoContainer>(Property.META_INFO);
+                    MetaInfoContainer metaInfoContainer = ((MetaInfoContainer)this.GetProperty<MetaInfoContainer>(Property.META_INFO
+                        ));
                     IMetaInfo metaInfo = metaInfoContainer == null ? null : metaInfoContainer.GetMetaInfo();
                     levels = typographyApplier.GetBidiLevels(baseDirection, ArrayUtil.ToIntArray(unicodeIdsReorderingList), sequenceId
                         , metaInfo);
@@ -1869,7 +1871,7 @@ namespace iText.Layout.Renderer {
         }
 
         private void AdjustChildrenXLine() {
-            RenderingMode? mode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
+            RenderingMode? mode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
             if (RenderingMode.SVG_MODE != mode) {
                 return;
             }

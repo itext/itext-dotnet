@@ -338,7 +338,7 @@ namespace iText.Layout {
                 pageNumber = 1;
             }
             div.SetFixedPosition(pageNumber, divX, divY, divSize).SetMinHeight(divSize);
-            if (p.GetProperty<Leading>(Property.LEADING) == null) {
+            if (((Leading)p.GetProperty<Leading>(Property.LEADING)) == null) {
                 p.SetMultipliedLeading(1);
             }
             div.Add(p.SetMargins(0, 0, 0, 0));

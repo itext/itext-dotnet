@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using Org.Jsoup.Parser;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Svg;
@@ -70,8 +71,7 @@ namespace iText.Svg.Renderers.Factories {
         }
 
         private static IElementNode CreateElementNode(String tagName) {
-            return new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(tagName), ""));
+            return new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf(tagName), ""));
         }
     }
 }

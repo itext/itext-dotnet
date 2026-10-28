@@ -23,6 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.StyledXmlParser.Css;
 using iText.StyledXmlParser.Node;
@@ -39,8 +40,7 @@ namespace iText.Svg.Css {
         [NUnit.Framework.Test]
         public virtual void CheckDefaultStrokeValuesTest() {
             ICssResolver styleResolver = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
-            iText.StyledXmlParser.Jsoup.Nodes.Element svg = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element svg = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
             INode svgNode = new JsoupElementNode(svg);
             IDictionary<String, String> resolvedStyles = styleResolver.ResolveStyles(svgNode, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual("1", resolvedStyles.Get(SvgConstants.Attributes.STROKE_OPACITY));
@@ -58,8 +58,7 @@ namespace iText.Svg.Css {
         [NUnit.Framework.Test]
         public virtual void CheckDefaultFillValuesTest() {
             ICssResolver styleResolver = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
-            iText.StyledXmlParser.Jsoup.Nodes.Element svg = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element svg = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
             INode svgNode = new JsoupElementNode(svg);
             IDictionary<String, String> resolvedStyles = styleResolver.ResolveStyles(svgNode, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual("black", resolvedStyles.Get(SvgConstants.Attributes.FILL));
@@ -71,8 +70,7 @@ namespace iText.Svg.Css {
         [NUnit.Framework.Test]
         public virtual void CheckDefaultFontValuesTest() {
             ICssResolver styleResolver = new SvgStyleResolver(new SvgProcessorContext(new SvgConverterProperties()));
-            iText.StyledXmlParser.Jsoup.Nodes.Element svg = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element svg = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
             INode svgNode = new JsoupElementNode(svg);
             IDictionary<String, String> resolvedStyles = styleResolver.ResolveStyles(svgNode, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual("helvetica", resolvedStyles.Get(SvgConstants.Attributes.FONT_FAMILY));
@@ -83,8 +81,7 @@ namespace iText.Svg.Css {
         public virtual void EmptyStreamTest() {
             ICssResolver styleResolver = new SvgStyleResolver(new MemoryStream(new byte[] {  }), new SvgProcessorContext
                 (new SvgConverterProperties()));
-            iText.StyledXmlParser.Jsoup.Nodes.Element svg = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), "");
+            Org.Jsoup.Nodes.Element svg = new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), "");
             INode svgNode = new JsoupElementNode(svg);
             IDictionary<String, String> resolvedStyles = styleResolver.ResolveStyles(svgNode, new SvgCssContext());
             NUnit.Framework.Assert.AreEqual(1, resolvedStyles.Count);

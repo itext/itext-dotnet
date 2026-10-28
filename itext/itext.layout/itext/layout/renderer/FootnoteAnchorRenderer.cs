@@ -82,7 +82,8 @@ namespace iText.Layout.Renderer {
             if (this.footnoteRenderer == null) {
                 Footnote footnote = ((FootnoteAnchor)this.modelElement).GetFootnote();
                 this.footnoteRenderer = (FootnoteRenderer)footnote.CreateRendererSubTree().SetParent(this);
-                LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+                LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                    ));
                 if (taggingHelper != null) {
                     taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList<IRenderer>(footnoteRenderer));
                     taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList<IRenderer>(footnoteAnchor));
@@ -134,12 +135,13 @@ namespace iText.Layout.Renderer {
 
         /// <summary><inheritDoc/></summary>
         public override void Draw(DrawContext drawContext) {
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             FootnoteTaggingHelper.RepairFootnoteAnchorTagIfNeeded(this, taggingHelper);
             bool isTagged = drawContext.IsTaggingEnabled();
             bool tagCreated = false;
             if (isTagged) {
-                taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+                taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER));
                 if (taggingHelper == null) {
                     isTagged = false;
                 }
@@ -313,8 +315,8 @@ namespace iText.Layout.Renderer {
             }
             IPropertyContainer footnoteAnchorModelElement = footnoteAnchor.GetModelElement();
             FootnoteAnchor modelElement = ((FootnoteAnchor)this.GetModelElement());
-            FootnotesProperties footnotesProperties = this.GetProperty<FootnotesProperties>(Property.FOOTNOTES_PROPERTIES
-                );
+            FootnotesProperties footnotesProperties = ((FootnotesProperties)this.GetProperty<FootnotesProperties>(Property
+                .FOOTNOTES_PROPERTIES));
             Style customStyle = footnotesProperties.GetFootnoteAnchorStyle();
             if (footnoteAnchorModelElement is Text) {
                 HandleFootnoteAnchorStyles(modelElement, (Text)footnoteAnchorModelElement, customStyle);
@@ -338,11 +340,13 @@ namespace iText.Layout.Renderer {
                 Style defaultStyle = FootnotesUtil.CreateDefaultFootnoteAnchorStyle(parentFontSize);
                 if (!footnoteAnchorModelElement.GetOwnProperties().ContainsKey(Property.FONT_SIZE) && !HasStyleWithOwnProperty
                     (footnoteAnchorModelElement, Property.FONT_SIZE)) {
-                    footnoteAnchor.SetProperty(Property.FONT_SIZE, defaultStyle.GetProperty<UnitValue>(Property.FONT_SIZE));
+                    footnoteAnchor.SetProperty(Property.FONT_SIZE, ((UnitValue)defaultStyle.GetProperty<UnitValue>(Property.FONT_SIZE
+                        )));
                 }
                 if (!footnoteAnchorModelElement.GetOwnProperties().ContainsKey(Property.TEXT_RISE) && !HasStyleWithOwnProperty
                     (footnoteAnchorModelElement, Property.TEXT_RISE)) {
-                    footnoteAnchor.SetProperty(Property.TEXT_RISE, defaultStyle.GetProperty<float?>(Property.TEXT_RISE));
+                    footnoteAnchor.SetProperty(Property.TEXT_RISE, ((float?)defaultStyle.GetProperty<float?>(Property.TEXT_RISE
+                        )));
                 }
             }
             SetFootnoteAnchor(((FootnoteAnchor)this.modelElement), footnoteAnchorModelElement);

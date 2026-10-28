@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.IO;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas;
@@ -41,6 +42,7 @@ namespace iText.Svg.Converter {
     /// These tests will make sure that a NullPointerException is never thrown: if a
     /// null check is made, an SVG-specific exception should tell the user where the
     /// null check failed.
+    /// <para />
     /// If the (optional)
     /// <see cref="iText.Svg.Processors.ISvgConverterProperties"/>
     /// parameter is null, this
@@ -320,8 +322,7 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void ProcessPropsNullTest() {
-            INode svg = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("svg"), ""));
+            INode svg = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf("svg"), ""));
             SvgConverter.Process(svg, null);
         }
     }

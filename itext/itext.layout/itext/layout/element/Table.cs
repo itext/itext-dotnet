@@ -909,10 +909,10 @@ namespace iText.Layout.Element {
                     Border border = null;
                     if (cell != null) {
                         if (cell.HasProperty(Property.BORDER_BOTTOM)) {
-                            border = cell.GetProperty<Border>(Property.BORDER_BOTTOM);
+                            border = ((Border)cell.GetProperty<Border>(Property.BORDER_BOTTOM));
                         }
                         else {
-                            border = cell.GetDefaultProperty<Border>(Property.BORDER_BOTTOM);
+                            border = ((Border)cell.GetDefaultProperty<Border>(Property.BORDER_BOTTOM));
                         }
                     }
                     horizontalBorder.Add(border);
@@ -1136,15 +1136,16 @@ namespace iText.Layout.Element {
                 }
                 header.GetAccessibilityProperties().SetRole(StandardRoles.THEAD);
                 if (HasOwnProperty(Property.BORDER_COLLAPSE)) {
-                    header.SetBorderCollapse((BorderCollapsePropertyValue)this.GetProperty<BorderCollapsePropertyValue?>(Property
-                        .BORDER_COLLAPSE));
+                    header.SetBorderCollapse((BorderCollapsePropertyValue)((BorderCollapsePropertyValue)this.GetProperty<BorderCollapsePropertyValue?
+                        >(Property.BORDER_COLLAPSE)));
                 }
                 if (HasOwnProperty(Property.HORIZONTAL_BORDER_SPACING)) {
-                    header.SetHorizontalBorderSpacing((float)(float)this.GetProperty<float?>(Property.HORIZONTAL_BORDER_SPACING
-                        ));
+                    header.SetHorizontalBorderSpacing((float)(float)((float?)this.GetProperty<float?>(Property.HORIZONTAL_BORDER_SPACING
+                        )));
                 }
                 if (HasOwnProperty(Property.VERTICAL_BORDER_SPACING)) {
-                    header.SetVerticalBorderSpacing((float)(float)this.GetProperty<float?>(Property.VERTICAL_BORDER_SPACING));
+                    header.SetVerticalBorderSpacing((float)(float)((float?)this.GetProperty<float?>(Property.VERTICAL_BORDER_SPACING
+                        )));
                 }
             }
         }
@@ -1158,15 +1159,16 @@ namespace iText.Layout.Element {
                 }
                 footer.GetAccessibilityProperties().SetRole(StandardRoles.TFOOT);
                 if (HasOwnProperty(Property.BORDER_COLLAPSE)) {
-                    footer.SetBorderCollapse((BorderCollapsePropertyValue)this.GetProperty<BorderCollapsePropertyValue?>(Property
-                        .BORDER_COLLAPSE));
+                    footer.SetBorderCollapse((BorderCollapsePropertyValue)((BorderCollapsePropertyValue)this.GetProperty<BorderCollapsePropertyValue?
+                        >(Property.BORDER_COLLAPSE)));
                 }
                 if (HasOwnProperty(Property.HORIZONTAL_BORDER_SPACING)) {
-                    footer.SetHorizontalBorderSpacing((float)(float)this.GetProperty<float?>(Property.HORIZONTAL_BORDER_SPACING
-                        ));
+                    footer.SetHorizontalBorderSpacing((float)(float)((float?)this.GetProperty<float?>(Property.HORIZONTAL_BORDER_SPACING
+                        )));
                 }
                 if (HasOwnProperty(Property.VERTICAL_BORDER_SPACING)) {
-                    footer.SetVerticalBorderSpacing((float)(float)this.GetProperty<float?>(Property.VERTICAL_BORDER_SPACING));
+                    footer.SetVerticalBorderSpacing((float)(float)((float?)this.GetProperty<float?>(Property.VERTICAL_BORDER_SPACING
+                        )));
                 }
             }
         }

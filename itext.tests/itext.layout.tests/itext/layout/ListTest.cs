@@ -387,7 +387,7 @@ namespace iText.Layout {
             list.SetListSymbol(ListNumberingType.DECIMAL);
             list.Add(new ListItem("list item 1"));
             list.Add(new ListItem("list item 2"));
-            float? marginLeft = document.GetDefaultProperty<float>(Property.MARGIN_LEFT);
+            float? marginLeft = ((float?)document.GetDefaultProperty<float>(Property.MARGIN_LEFT));
             list.SetFixedPosition((float)(float)marginLeft, 780, 200);
             document.Add(list);
             document.Close();
@@ -407,7 +407,7 @@ namespace iText.Layout {
             list.SetListSymbol(ListNumberingType.DECIMAL);
             list.Add(new ListItem("list item 1"));
             list.Add(new ListItem("list item 2"));
-            float? marginLeft = document.GetDefaultProperty<float>(Property.MARGIN_LEFT);
+            float? marginLeft = ((float?)document.GetDefaultProperty<float>(Property.MARGIN_LEFT));
             list.SetFixedPosition((float)(float)marginLeft, 780, 200);
             document.Add(list);
             document.Close();

@@ -20,7 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
-using iText.StyledXmlParser.Jsoup.Nodes;
+using Org.Jsoup.Nodes;
 using iText.StyledXmlParser.Node;
 
 namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
@@ -28,7 +28,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
     /// Implementation of the
     /// <see cref="iText.StyledXmlParser.Node.IDocumentNode"/>
     /// interface; wrapper for the JSoup
-    /// <see cref="iText.StyledXmlParser.Jsoup.Nodes.Document"/>
+    /// <see cref="Org.Jsoup.Nodes.Document"/>
     /// class.
     /// </summary>
     public class JsoupDocumentNode : JsoupElementNode, IDocumentNode {

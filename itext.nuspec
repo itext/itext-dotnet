@@ -52,6 +52,8 @@
     <file src="itext\itext.sign\bin\Release\net461\itext.sign.xml" target="lib\net461" />
     <file src="itext\itext.styledxmlparser\bin\Release\net461\itext.styledxmlparser.dll" target="lib\net461" />
     <file src="itext\itext.styledxmlparser\bin\Release\net461\itext.styledxmlparser.xml" target="lib\net461" />
+    <file src="itext\itext.jsoup\bin\Release\net461\itext.jsoup.dll" target="lib\net461" />
+    <file src="itext\itext.jsoup\bin\Release\net461\itext.jsoup.xml" target="lib\net461" />
     <file src="itext\itext.svg\bin\Release\net461\itext.svg.dll" target="lib\net461" />
     <file src="itext\itext.svg\bin\Release\net461\itext.svg.xml" target="lib\net461" />
     <file src="itext\itext.io\bin\Release\netstandard2.0\itext.io.dll" target="lib\netstandard2.0" />
@@ -72,6 +74,8 @@
     <file src="itext\itext.sign\bin\Release\netstandard2.0\itext.sign.xml" target="lib\netstandard2.0" />
     <file src="itext\itext.styledxmlparser\bin\Release\netstandard2.0\itext.styledxmlparser.dll" target="lib\netstandard2.0" />
     <file src="itext\itext.styledxmlparser\bin\Release\netstandard2.0\itext.styledxmlparser.xml" target="lib\netstandard2.0" />
+    <file src="itext\itext.jsoup\bin\Release\netstandard2.0\itext.jsoup.dll" target="lib\netstandard2.0" />
+    <file src="itext\itext.jsoup\bin\Release\netstandard2.0\itext.jsoup.xml" target="lib\netstandard2.0" />
     <file src="itext\itext.svg\bin\Release\netstandard2.0\itext.svg.dll" target="lib\netstandard2.0" />
     <file src="itext\itext.svg\bin\Release\netstandard2.0\itext.svg.xml" target="lib\netstandard2.0" />
     <file src="gnu-agpl-v3.0.md" target="" />
@@ -81,6 +85,6 @@
 	<file src="itext\itext.io\NOTICE.txt" target="NOTICE_io.txt" />
 	<file src="itext\itext.kernel\NOTICE.txt" target="NOTICE_kernel.txt" />
 	<file src="itext\itext.layout\NOTICE.txt" target="NOTICE_layout.txt" />
-	<file src="itext\itext.styledxmlparser\NOTICE.txt" target="NOTICE_styledxmlparser.txt" />
+	<file src="itext\itext.jsoup\NOTICE.txt" target="NOTICE_jsoup.txt" />
   </files>
 </package>

@@ -46,8 +46,8 @@ namespace iText.Forms.Fields {
             MetaInfoContainer metaInfoContainer = new MetaInfoContainer(new _IMetaInfo_55());
             FormsMetaInfoStaticContainer.UseMetaInfoDuringTheAction(metaInfoContainer, () => PdfFormAnnotation.SetMetaInfoToCanvas
                 (canvas));
-            NUnit.Framework.Assert.AreSame(metaInfoContainer, canvas.GetProperty<MetaInfoContainer>(Property.META_INFO
-                ));
+            NUnit.Framework.Assert.AreSame(metaInfoContainer, ((MetaInfoContainer)canvas.GetProperty<MetaInfoContainer
+                >(Property.META_INFO)));
         }
 
         private sealed class _IMetaInfo_55 : IMetaInfo {
@@ -59,7 +59,8 @@ namespace iText.Forms.Fields {
         public virtual void SetMetaInfoToCanvasMetaInfoNotUsedTest() {
             Canvas canvas = CreateCanvas();
             PdfFormAnnotation.SetMetaInfoToCanvas(canvas);
-            NUnit.Framework.Assert.IsNull(canvas.GetProperty<MetaInfoContainer>(Property.META_INFO));
+            NUnit.Framework.Assert.IsNull(((MetaInfoContainer)canvas.GetProperty<MetaInfoContainer>(Property.META_INFO
+                )));
         }
 
         private static Canvas CreateCanvas() {

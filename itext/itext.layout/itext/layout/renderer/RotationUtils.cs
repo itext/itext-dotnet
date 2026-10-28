@@ -111,7 +111,7 @@ namespace iText.Layout.Renderer {
             RotationUtils.PropertiesBackup backup = new RotationUtils.PropertiesBackup(renderer);
             float? rotation = backup.StoreFloatProperty(Property.ROTATION_ANGLE);
             try {
-                UnitValue widthProperty = renderer.GetProperty<UnitValue>(Property.WIDTH);
+                UnitValue widthProperty = ((UnitValue)renderer.GetProperty<UnitValue>(Property.WIDTH));
                 float? resolvedWidth = renderer.RetrieveWidth(availableWidth);
                 // Some renderers (like CellRenderer) may have WIDTH property set, but retrieveWidth() still returns null
                 // because width depends on a parent context (table column width). In that case optimization is needed.

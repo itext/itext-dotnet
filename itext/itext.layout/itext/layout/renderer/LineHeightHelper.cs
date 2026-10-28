@@ -91,7 +91,7 @@ namespace iText.Layout.Renderer {
 
 //\cond DO_NOT_DOCUMENT
         internal static float CalculateLineHeight(AbstractRenderer renderer) {
-            LineHeight lineHeight = renderer.GetProperty<LineHeight>(Property.LINE_HEIGHT);
+            LineHeight lineHeight = ((LineHeight)renderer.GetProperty<LineHeight>(Property.LINE_HEIGHT));
             float fontSize = renderer.GetPropertyAsUnitValue(Property.FONT_SIZE).GetValue();
             float lineHeightValue;
             if (lineHeight == null || lineHeight.IsNormalValue() || lineHeight.GetValue() < 0) {

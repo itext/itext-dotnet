@@ -36,8 +36,8 @@ namespace iText.Layout {
             Style myStyle = new Style();
             myStyle.SetFontColor(ColorConstants.RED);
             Style copiedStyle = new Style(myStyle);
-            NUnit.Framework.Assert.AreEqual(ColorConstants.RED, copiedStyle.GetProperty<TransparentColor>(Property.FONT_COLOR
-                ).GetColor());
+            NUnit.Framework.Assert.AreEqual(ColorConstants.RED, ((TransparentColor)copiedStyle.GetProperty<TransparentColor
+                >(Property.FONT_COLOR)).GetColor());
         }
 
         [NUnit.Framework.Test]
@@ -112,7 +112,8 @@ namespace iText.Layout {
             Paragraph p = new Paragraph("text").AddStyle(existingStyle).AddStyleIfAbsent(absentStyle);
             NUnit.Framework.Assert.AreEqual(ColorConstants.RED, p.GetRenderer().GetProperty<TransparentColor>(Property
                 .FONT_COLOR).GetColor());
-            NUnit.Framework.Assert.AreEqual(3f, (float)(float)p.GetProperty<float?>(Property.TEXT_RISE), EPS);
+            NUnit.Framework.Assert.AreEqual(3f, (float)(float)((float?)p.GetProperty<float?>(Property.TEXT_RISE)), EPS
+                );
         }
 
         [NUnit.Framework.Test]
@@ -125,14 +126,14 @@ namespace iText.Layout {
             style.SetMargins(expectedMarginTop, expectedMarginRight, expectedMarginBottom, expectedMarginLeft);
             Paragraph p = new Paragraph("Hello, iText!");
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginTop), p.GetProperty<UnitValue>(Property
-                .MARGIN_TOP));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginRight), p.GetProperty<UnitValue>(
-                Property.MARGIN_RIGHT));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginBottom), p.GetProperty<UnitValue>
-                (Property.MARGIN_BOTTOM));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginLeft), p.GetProperty<UnitValue>(Property
-                .MARGIN_LEFT));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginTop), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MARGIN_TOP)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginRight), ((UnitValue)p.GetProperty
+                <UnitValue>(Property.MARGIN_RIGHT)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginBottom), ((UnitValue)p.GetProperty
+                <UnitValue>(Property.MARGIN_BOTTOM)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginLeft), ((UnitValue)p.GetProperty<
+                UnitValue>(Property.MARGIN_LEFT)));
         }
 
         [NUnit.Framework.Test]
@@ -142,8 +143,8 @@ namespace iText.Layout {
             style.SetMarginTop(expectedMarginTop);
             Paragraph p = new Paragraph("Hello, iText!");
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginTop), p.GetProperty<UnitValue>(Property
-                .MARGIN_TOP));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMarginTop), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MARGIN_TOP)));
         }
 
         [NUnit.Framework.Test]
@@ -153,8 +154,8 @@ namespace iText.Layout {
             style.SetVerticalAlignment(expectedAlignment);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(expectedAlignment, p.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
-                ));
+            NUnit.Framework.Assert.AreEqual(expectedAlignment, ((VerticalAlignment?)p.GetProperty<VerticalAlignment?>(
+                Property.VERTICAL_ALIGNMENT)));
         }
 
         [NUnit.Framework.Test]
@@ -164,8 +165,8 @@ namespace iText.Layout {
             style.SetSpacingRatio(expectedSpacingRatio);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)p.GetProperty<float?>(Property.SPACING_RATIO
-                ), EPS);
+            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)((float?)p.GetProperty<float?>(Property
+                .SPACING_RATIO)), EPS);
         }
 
         [NUnit.Framework.Test]
@@ -193,8 +194,8 @@ namespace iText.Layout {
             style.SetRotationAngle(expectedRotationAngle);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)p.GetProperty<float?>(Property.ROTATION_ANGLE
-                ), EPS);
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)((float?)p.GetProperty<float?>(Property
+                .ROTATION_ANGLE)), EPS);
         }
 
         [NUnit.Framework.Test]
@@ -204,8 +205,8 @@ namespace iText.Layout {
             style.SetWidth(expectedWidth);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedWidth), p.GetProperty<UnitValue>(Property
-                .WIDTH));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedWidth), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.WIDTH)));
         }
 
         [NUnit.Framework.Test]
@@ -215,8 +216,8 @@ namespace iText.Layout {
             style.SetWidth(UnitValue.CreatePointValue(expectedWidth));
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedWidth), p.GetProperty<UnitValue>(Property
-                .WIDTH));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedWidth), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.WIDTH)));
         }
 
         [NUnit.Framework.Test]
@@ -226,8 +227,8 @@ namespace iText.Layout {
             style.SetHeight(expectedHeight);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedHeight), p.GetProperty<UnitValue>(Property
-                .HEIGHT));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedHeight), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.HEIGHT)));
         }
 
         [NUnit.Framework.Test]
@@ -237,8 +238,8 @@ namespace iText.Layout {
             style.SetHeight(UnitValue.CreatePointValue(expectedHeight));
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedHeight), p.GetProperty<UnitValue>(Property
-                .HEIGHT));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedHeight), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.HEIGHT)));
         }
 
         [NUnit.Framework.Test]
@@ -248,8 +249,8 @@ namespace iText.Layout {
             style.SetMaxHeight(UnitValue.CreatePointValue(expectedMaxHeight));
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), p.GetProperty<UnitValue>(Property
-                .MAX_HEIGHT));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MAX_HEIGHT)));
         }
 
         [NUnit.Framework.Test]
@@ -259,8 +260,8 @@ namespace iText.Layout {
             style.SetMinHeight(expectedMinHeight);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), p.GetProperty<UnitValue>(Property
-                .MIN_HEIGHT));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MIN_HEIGHT)));
         }
 
         [NUnit.Framework.Test]
@@ -270,8 +271,8 @@ namespace iText.Layout {
             style.SetMaxWidth(expectedMaxWidth);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), p.GetProperty<UnitValue>(Property
-                .MAX_WIDTH));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MAX_WIDTH)));
         }
 
         [NUnit.Framework.Test]
@@ -281,8 +282,8 @@ namespace iText.Layout {
             style.SetMinWidth(expectedMinWidth);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), p.GetProperty<UnitValue>(Property
-                .MIN_WIDTH));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), ((UnitValue)p.GetProperty<UnitValue
+                >(Property.MIN_WIDTH)));
         }
     }
 }

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
+  <PropertyGroup>
+    <Description>iText port of jsoup, a library for parsing, cleaning and querying HTML with a DOM and CSS selectors</Description>
+  </PropertyGroup>
+  <!-- The .csrpoj file uses ../Directory.Build.props as a source for some configurations -->
+  <PropertyGroup>
+    <AssemblyName>itext.jsoup</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net461' ">
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpenRuntime" Version="$(SharpenVersion)" />
+  </ItemGroup>
+</Project>

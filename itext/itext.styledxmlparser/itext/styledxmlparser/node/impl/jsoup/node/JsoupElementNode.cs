@@ -35,7 +35,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
     /// </summary>
     public class JsoupElementNode : JsoupNode, IElementNode {
         /// <summary>The JSoup element.</summary>
-        private readonly iText.StyledXmlParser.Jsoup.Nodes.Element element;
+        private readonly Org.Jsoup.Nodes.Element element;
 
         /// <summary>The attributes.</summary>
         private readonly IAttributes attributes;
@@ -57,7 +57,7 @@ namespace iText.StyledXmlParser.Node.Impl.Jsoup.Node {
         /// instance.
         /// </summary>
         /// <param name="element">the element</param>
-        public JsoupElementNode(iText.StyledXmlParser.Jsoup.Nodes.Element element)
+        public JsoupElementNode(Org.Jsoup.Nodes.Element element)
             : base(element) {
             this.element = element;
             this.attributes = new JsoupAttributes(element.Attributes());

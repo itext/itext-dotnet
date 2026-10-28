@@ -131,8 +131,8 @@ namespace iText.Forms.Form.Element {
             if (this.GetProperty<Object>(Property.FONT) != null) {
                 paragraph.SetProperty(Property.FONT, this.GetProperty<Object>(Property.FONT));
             }
-            if (this.GetProperty<UnitValue>(Property.FONT_SIZE) != null) {
-                paragraph.SetFontSize(this.GetProperty<UnitValue>(Property.FONT_SIZE).GetValue());
+            if (((UnitValue)this.GetProperty<UnitValue>(Property.FONT_SIZE)) != null) {
+                paragraph.SetFontSize(((UnitValue)this.GetProperty<UnitValue>(Property.FONT_SIZE)).GetValue());
             }
             return Add(paragraph);
         }

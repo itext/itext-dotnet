@@ -265,7 +265,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginLeft() {
-            return this.GetProperty<UnitValue>(Property.MARGIN_LEFT);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_LEFT));
         }
 
         /// <summary>Sets the left margin width of the element.</summary>
@@ -284,7 +284,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginRight() {
-            return this.GetProperty<UnitValue>(Property.MARGIN_RIGHT);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_RIGHT));
         }
 
         /// <summary>Sets the right margin width of the image.</summary>
@@ -303,7 +303,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginTop() {
-            return this.GetProperty<UnitValue>(Property.MARGIN_TOP);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_TOP));
         }
 
         /// <summary>Sets the top margin width of the image.</summary>
@@ -322,7 +322,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginBottom() {
-            return this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM));
         }
 
         /// <summary>Sets the bottom margin width of the image.</summary>
@@ -353,7 +353,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingLeft() {
-            return this.GetProperty<UnitValue>(Property.PADDING_LEFT);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_LEFT));
         }
 
         /// <summary>Sets the left padding width of the image.</summary>
@@ -372,7 +372,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingRight() {
-            return this.GetProperty<UnitValue>(Property.PADDING_RIGHT);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_RIGHT));
         }
 
         /// <summary>Sets the right padding width of the image.</summary>
@@ -391,7 +391,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingTop() {
-            return this.GetProperty<UnitValue>(Property.PADDING_TOP);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_TOP));
         }
 
         /// <summary>Sets the top padding width of the image.</summary>
@@ -410,7 +410,7 @@ namespace iText.Layout.Element {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingBottom() {
-            return this.GetProperty<UnitValue>(Property.PADDING_BOTTOM);
+            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_BOTTOM));
         }
 
         /// <summary>Sets the bottom padding width of the image.</summary>
@@ -487,8 +487,8 @@ namespace iText.Layout.Element {
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScale(bool autoScale) {
             if (HasProperty(Property.AUTO_SCALE_WIDTH) && HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && ((bool
-                )(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH) || (bool)(bool)this.GetProperty<bool?>(Property
-                .AUTO_SCALE_HEIGHT))) {
+                )(bool)((bool?)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH)) || (bool)(bool)((bool?)this.GetProperty
+                <bool?>(Property.AUTO_SCALE_HEIGHT)))) {
                 LOGGER.Warn(() => iText.IO.Logs.IoLogMessageConstant.IMAGE_HAS_AMBIGUOUS_SCALE);
             }
             SetProperty(Property.AUTO_SCALE, autoScale);
@@ -504,8 +504,8 @@ namespace iText.Layout.Element {
         /// <param name="autoScale">whether or not to let the image height resize automatically</param>
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScaleHeight(bool autoScale) {
-            if (HasProperty(Property.AUTO_SCALE_WIDTH) && autoScale && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH
-                )) {
+            if (HasProperty(Property.AUTO_SCALE_WIDTH) && autoScale && (bool)(bool)((bool?)this.GetProperty<bool?>(Property
+                .AUTO_SCALE_WIDTH))) {
                 SetProperty(Property.AUTO_SCALE_WIDTH, false);
                 SetProperty(Property.AUTO_SCALE_HEIGHT, false);
                 SetProperty(Property.AUTO_SCALE, true);
@@ -520,8 +520,8 @@ namespace iText.Layout.Element {
         /// <param name="autoScale">whether or not to let the image width resize automatically</param>
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScaleWidth(bool autoScale) {
-            if (HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_HEIGHT
-                )) {
+            if (HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && (bool)(bool)((bool?)this.GetProperty<bool?>(Property
+                .AUTO_SCALE_HEIGHT))) {
                 SetProperty(Property.AUTO_SCALE_WIDTH, false);
                 SetProperty(Property.AUTO_SCALE_HEIGHT, false);
                 SetProperty(Property.AUTO_SCALE, true);
@@ -715,21 +715,21 @@ namespace iText.Layout.Element {
         /// <returns>the width of the element, with a value and a measurement unit.</returns>
         /// <seealso cref="iText.Layout.Properties.UnitValue"/>
         public virtual UnitValue GetWidth() {
-            return (UnitValue)this.GetProperty<UnitValue>(Property.WIDTH);
+            return (UnitValue)((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH));
         }
 
         /// <summary>Gets scaled width of the image.</summary>
         /// <returns>the current scaled width</returns>
         public virtual float GetImageScaledWidth() {
-            return null == this.GetProperty<float?>(Property.HORIZONTAL_SCALING) ? xObject.GetWidth() : xObject.GetWidth
-                () * (float)(float)this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
+            return null == ((float?)this.GetProperty<float?>(Property.HORIZONTAL_SCALING)) ? xObject.GetWidth() : xObject
+                .GetWidth() * (float)(float)((float?)this.GetProperty<float?>(Property.HORIZONTAL_SCALING));
         }
 
         /// <summary>Gets scaled height of the image.</summary>
         /// <returns>the current scaled height</returns>
         public virtual float GetImageScaledHeight() {
-            return null == this.GetProperty<float?>(Property.VERTICAL_SCALING) ? xObject.GetHeight() : xObject.GetHeight
-                () * (float)(float)this.GetProperty<float?>(Property.VERTICAL_SCALING);
+            return null == ((float?)this.GetProperty<float?>(Property.VERTICAL_SCALING)) ? xObject.GetHeight() : xObject
+                .GetHeight() * (float)(float)((float?)this.GetProperty<float?>(Property.VERTICAL_SCALING));
         }
 
         /// <summary>Sets an object-fit mode for the image.</summary>
@@ -757,7 +757,7 @@ namespace iText.Layout.Element {
         /// </returns>
         public virtual ObjectFit GetObjectFit() {
             if (HasProperty(Property.OBJECT_FIT)) {
-                return (ObjectFit)this.GetProperty<ObjectFit?>(Property.OBJECT_FIT);
+                return (ObjectFit)((ObjectFit)this.GetProperty<ObjectFit?>(Property.OBJECT_FIT));
             }
             else {
                 return ObjectFit.FILL;

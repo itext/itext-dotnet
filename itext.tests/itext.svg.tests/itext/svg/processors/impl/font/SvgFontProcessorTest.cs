@@ -20,10 +20,11 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.Jsoup.Nodes;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.Layout.Font;
 using iText.StyledXmlParser.Css;
-using iText.StyledXmlParser.Jsoup.Nodes;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Svg.Css.Impl;
 using iText.Svg.Processors.Impl;
@@ -34,8 +35,7 @@ namespace iText.Svg.Processors.Impl.Font {
     public class SvgFontProcessorTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void AddFontFaceFontsTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element styleTag = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("style"), "");
+            Org.Jsoup.Nodes.Element styleTag = new Org.Jsoup.Nodes.Element(Tag.ValueOf("style"), "");
             TextNode styleContents = new TextNode("\n" + "\t@font-face{\n" + "\t\tfont-family:Courier;\n" + "\t\tsrc:local(Courier);\n"
                  + "\t}\n" + "  ");
             JsoupElementNode jSoupStyle = new JsoupElementNode(styleTag);

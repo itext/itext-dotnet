@@ -57,7 +57,8 @@ namespace iText.Forms.Form.Renderer {
         public override LayoutResult Layout(LayoutContext layoutContext) {
             childRenderers.Clear();
             IRenderer renderer = CreateFlatRenderer();
-            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
+            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
+                ));
             if (taggingHelper != null) {
                 //Strictly speaking it's not necessary as no custom content can be added at the moment, but
                 // in the future if we would allow it we won't have to add anything else
@@ -261,7 +262,8 @@ namespace iText.Forms.Form.Renderer {
         /// <param name="document">the document</param>
         /// <returns>the conformance or null if the conformance is not set.</returns>
         protected internal virtual PdfConformance GetConformance(PdfDocument document) {
-            PdfConformance conformance = this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL);
+            PdfConformance conformance = ((PdfConformance)this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL
+                ));
             if (conformance != null) {
                 return conformance;
             }

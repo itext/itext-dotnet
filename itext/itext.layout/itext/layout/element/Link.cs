@@ -85,7 +85,7 @@ namespace iText.Layout.Element {
         /// <see cref="iText.Kernel.Pdf.Annot.PdfLinkAnnotation"/>
         /// </returns>
         public virtual PdfLinkAnnotation GetLinkAnnotation() {
-            return this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION);
+            return ((PdfLinkAnnotation)this.GetProperty<PdfLinkAnnotation>(Property.LINK_ANNOTATION));
         }
 
         public override AccessibilityProperties GetAccessibilityProperties() {

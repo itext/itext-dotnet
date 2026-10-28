@@ -1398,7 +1398,6 @@ namespace iText.Kernel.Pdf.Canvas {
             pdfDocument.Close();
         }
 
-        [FunctionalInterfaceAttribute]
         private interface ContentProvider {
             void DrawOnCanvas(PdfCanvas canvas, int pageNumber);
         }

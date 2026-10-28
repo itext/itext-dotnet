@@ -84,8 +84,8 @@ namespace iText.Layout.Renderer {
                 , mainSize, layoutBoxCrossSize);
             DetermineFlexBasisAndHypotheticalMainSizeForFlexItems(flexItemCalculationInfos, layoutBoxCrossSize, isColumnDirection
                 );
-            float? columnGapProp = flexContainerRenderer.GetProperty<float?>(Property.COLUMN_GAP);
-            float? rowGapProp = flexContainerRenderer.GetProperty<float?>(Property.ROW_GAP);
+            float? columnGapProp = ((float?)flexContainerRenderer.GetProperty<float?>(Property.COLUMN_GAP));
+            float? rowGapProp = ((float?)flexContainerRenderer.GetProperty<float?>(Property.ROW_GAP));
             float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
             float rowGap = rowGapProp == null ? 0f : (float)(float)rowGapProp;
             // 9.3. Main Size Determination
@@ -365,8 +365,8 @@ namespace iText.Layout.Renderer {
 
 //\cond DO_NOT_DOCUMENT
         internal static bool IsSingleLine(FlexContainerRenderer flexContainerRenderer) {
-            return !flexContainerRenderer.HasProperty(Property.FLEX_WRAP) || FlexWrapPropertyValue.NOWRAP == flexContainerRenderer
-                .GetProperty<FlexWrapPropertyValue?>(Property.FLEX_WRAP);
+            return !flexContainerRenderer.HasProperty(Property.FLEX_WRAP) || FlexWrapPropertyValue.NOWRAP == ((FlexWrapPropertyValue
+                )flexContainerRenderer.GetProperty<FlexWrapPropertyValue?>(Property.FLEX_WRAP));
         }
 //\endcond
 
@@ -883,8 +883,8 @@ namespace iText.Layout.Renderer {
 
         private static float? RetrieveMinHeightForMainDirection(AbstractRenderer renderer) {
             float? minHeight = renderer.RetrieveMinHeight();
-            return renderer.HasProperty(Property.MIN_HEIGHT) && renderer.GetProperty<UnitValue>(Property.MIN_HEIGHT) !=
-                 null ? minHeight : null;
+            return renderer.HasProperty(Property.MIN_HEIGHT) && ((UnitValue)renderer.GetProperty<UnitValue>(Property.MIN_HEIGHT
+                )) != null ? minHeight : null;
         }
 
         private static void ApplyAlignItemsAndAlignSelf(IList<IList<FlexUtil.FlexItemCalculationInfo>> lines, FlexContainerRenderer
@@ -1506,15 +1506,15 @@ namespace iText.Layout.Renderer {
                 UnitValue minMainSize = null;
                 UnitValue maxMainSize = null;
                 if (isColumnDirection) {
-                    minMainSize = this.renderer.GetProperty<UnitValue>(Property.MIN_HEIGHT);
+                    minMainSize = ((UnitValue)this.renderer.GetProperty<UnitValue>(Property.MIN_HEIGHT));
                     this.renderer.DeleteProperty(Property.MIN_HEIGHT);
-                    maxMainSize = this.renderer.GetProperty<UnitValue>(Property.MAX_HEIGHT);
+                    maxMainSize = ((UnitValue)this.renderer.GetProperty<UnitValue>(Property.MAX_HEIGHT));
                     this.renderer.DeleteProperty(Property.MAX_HEIGHT);
                 }
                 else {
-                    minMainSize = this.renderer.GetProperty<UnitValue>(Property.MIN_WIDTH);
+                    minMainSize = ((UnitValue)this.renderer.GetProperty<UnitValue>(Property.MIN_WIDTH));
                     this.renderer.DeleteProperty(Property.MIN_WIDTH);
-                    maxMainSize = this.renderer.GetProperty<UnitValue>(Property.MAX_WIDTH);
+                    maxMainSize = ((UnitValue)this.renderer.GetProperty<UnitValue>(Property.MAX_WIDTH));
                     this.renderer.DeleteProperty(Property.MAX_WIDTH);
                 }
                 // TODO DEVSIX-5091 improve determining of the flex base size when flex-basis: content
