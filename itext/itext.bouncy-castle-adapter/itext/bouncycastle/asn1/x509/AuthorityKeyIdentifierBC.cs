@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.X509;
 using iText.Bouncycastle.Asn1;
 using iText.Commons.Bouncycastle.Asn1.X509;
@@ -50,6 +51,13 @@ namespace iText.Bouncycastle.Asn1.X509 {
         /// </returns>
         public virtual AuthorityKeyIdentifier GetAuthorityKeyIdentifier() {
             return (AuthorityKeyIdentifier)GetEncodable();
+        }
+
+        /// <summary>Get key identifier bytes.</summary>
+        /// <returns>key identifier bytes.</returns>
+        public virtual byte[] GetKeyIdentifier() {
+            Asn1OctetString keyIdentifierObject = GetAuthorityKeyIdentifier().KeyIdentifier;
+            return keyIdentifierObject == null ? null : keyIdentifierObject.GetOctets();
         }
     }
 }

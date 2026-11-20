@@ -561,6 +561,22 @@ namespace iText.Commons.Bouncycastle {
         /// </summary>
         /// <returns>created extensions wrapper</returns>
         IX509Extensions CreateExtensions(IDictionary objectIdentifier);
+        
+        /// <summary>
+        /// Create authority key identifier wrapper from extensions wrapper.
+        /// </summary>
+        /// <param name="extensions">extensions wrapper to create authority key identifier wrapper from
+        ///     </param>
+        /// <returns>created authority key identifier wrapper</returns>
+        IAuthorityKeyIdentifier CreateAuthorityKeyIdentifier(IX509Extensions extensions);
+        
+        /// <summary>
+        /// Create subject key identifier wrapper from extensions wrapper.
+        /// </summary>
+        /// <param name="extensions">extensions wrapper to create subject key identifier wrapper from
+        ///     </param>
+        /// <returns>created subject key identifier wrapper</returns>
+        ISubjectKeyIdentifier CreateSubjectKeyIdentifier(IX509Extensions extensions);
 
         /// <summary>Create OCSP Req builder wrapper without parameters.</summary>
         /// <returns>created OCSP Req builder wrapper</returns>
@@ -932,6 +948,17 @@ namespace iText.Commons.Bouncycastle {
         /// </param>
         /// <returns>created CMS enveloped data</returns>
         ICmsEnvelopedData CreateCMSEnvelopedData(byte[] valueBytes);
+        
+        /// <summary>
+        /// Create a CMSSignedData object for a detached signature, supplying the previously detached content separately.
+        /// </summary>
+        /// <param name="signedContent">the content that was detached from the signature.</param>
+        /// <param name="sigBlock">the complete encoding of the SignedData structure (a CMS ContentInfo).
+        /// The array must hold the entire encoding and nothing extra - trailing bytes
+        /// beyond the SignedData are not permitted.
+        /// </param>
+        /// <returns>created CmsSignedData object</returns>
+        ICmsSignedData CreateCMSSignedData(byte[] signedContent, byte[] sigBlock);
 
         /// <summary>Create timestamp request generator wrapper without parameters.</summary>
         /// <returns>created timestamp request generator wrapper</returns>
@@ -1807,5 +1834,52 @@ namespace iText.Commons.Bouncycastle {
         /// </summary>
         /// <returns>IRSADigestSigner instance</returns>
         IRSADigestSigner CreateRSADigestSignerWithSha1Digest();
+
+        /// <summary>
+        /// Create X509 Cert selector wrapper without parameters.
+        /// </summary>
+        /// <returns>created X509 Cert selector wrapper</returns>
+        IX509CertSelector CreateX509CertSelector();
+
+        /// <summary>
+        /// Create trust anchor wrapper from a trusted root certificate and optional name constraints.
+        /// </summary>
+        /// <param name="trustedCert">the X509Certificate to trust as a root</param>
+        /// <param name="nameConstraints">encoded NameConstraints extension value, or null</param>
+        /// <returns>created trust anchor wrapper</returns>
+        ITrustAnchor CreateTrustAnchor(IX509Certificate trustedCert, byte[] nameConstraints);
+
+        /// <summary>
+        /// Create collection cert store parameters wrapper from the supplied certificates.
+        /// </summary>
+        /// <param name="certificates">collection of Certificate objects for the parameters</param>
+        /// <returns>created collection cert store parameters wrapper</returns>
+        ICollectionCertStoreParameters CreateCollectionCertStoreParameters(ICollection<IX509Certificate> certificates);
+
+        /// <summary>
+        /// Create cert store wrapper from the type and parameters, using the bouncy-castle provider.
+        /// </summary>
+        /// <param name="type">store type (for example, "Collection")</param>
+        /// <param name="params">the ICollectionCertStoreParameters wrapper describing the store contents</param>
+        /// <returns>created cert store wrapper</returns>
+        /// <exception cref="System.Security.Cryptography.CryptographicException">if the store cannot be created</exception>
+        ICertStore CreateCertStore(String type, ICollectionCertStoreParameters @params);
+
+        /// <summary>
+        /// Create PKIX builder parameters wrapper from trust anchors and a target cert selector.
+        /// </summary>
+        /// <param name="trustAnchors">trust anchors to terminate paths at</param>
+        /// <param name="selector">selector pinning the leaf certificate</param>
+        /// <returns>created PKIX builder parameters wrapper</returns>
+        /// <exception cref="System.Security.Cryptography.CryptographicException">if the parameters cannot be created</exception>
+        IPKIXBuilderParameters CreatePKIXBuilderParameters(ISet<ITrustAnchor> trustAnchors, IX509CertSelector selector);
+
+        /// <summary>
+        /// Create cert path builder wrapper for the given algorithm, using the bouncy-castle provider.
+        /// </summary>
+        /// <param name="algorithm">builder algorithm, for example "PKIX"</param>
+        /// <returns>created cert path builder wrapper</returns>
+        /// <exception cref="System.Security.Cryptography.CryptographicException">if the builder cannot be created</exception>
+        ICertPathBuilder CreateCertPathBuilder(String algorithm);
     }
 }

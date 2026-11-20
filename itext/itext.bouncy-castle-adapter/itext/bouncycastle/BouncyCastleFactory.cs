@@ -100,6 +100,8 @@ using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Pkix;
 using Org.BouncyCastle.Security;
 using Org.BouncyCastle.Security.Certificates;
+using Org.BouncyCastle.Utilities.Collections;
+using Org.BouncyCastle.X509.Store;
 using CertStatus = Org.BouncyCastle.Asn1.Ocsp.CertStatus;
 using ContentInfo = Org.BouncyCastle.Asn1.Cms.ContentInfo;
 using ICipher = iText.Commons.Bouncycastle.Crypto.ICipher;
@@ -525,6 +527,20 @@ namespace iText.Bouncycastle {
         }
 
         /// <summary><inheritDoc/></summary>
+        public IAuthorityKeyIdentifier CreateAuthorityKeyIdentifier(IX509Extensions extensions)
+        {
+            return new AuthorityKeyIdentifierBC(
+                AuthorityKeyIdentifier.FromExtensions(((X509ExtensionsBC) extensions).GetX509Extensions()));
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ISubjectKeyIdentifier CreateSubjectKeyIdentifier(IX509Extensions extensions)
+        {
+            return new SubjectKeyIdentifierBC(
+                SubjectKeyIdentifier.FromExtensions(((X509ExtensionsBC) extensions).GetX509Extensions()));
+        }
+
+        /// <summary><inheritDoc/></summary>
         public virtual IX509Extensions CreateExtensions() {
             return X509ExtensionsBC.GetInstance();
         }
@@ -791,6 +807,16 @@ namespace iText.Bouncycastle {
                 return new CmsEnvelopedDataBC(new CmsEnvelopedData(bytes));
             }
             catch (CmsException e) {
+                throw new CmsExceptionBC(e);
+            }
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ICmsSignedData CreateCMSSignedData(byte[] signedContent, byte[] sigBlock)
+        {
+            try {
+                return new CmsSignedDataBC(new CmsSignedData(new CmsProcessableByteArray(signedContent), sigBlock));
+            } catch (CmsException e) {
                 throw new CmsExceptionBC(e);
             }
         }
@@ -1349,6 +1375,85 @@ namespace iText.Bouncycastle {
             return new RSADigestSignerBC(new RsaDigestSigner(new Sha1Digest()));
         }
 
+        /// <summary><inheritDoc/></summary>
+        public IX509CertSelector CreateX509CertSelector()
+        {
+            return new X509CertSelectorBC(new X509CertStoreSelector());
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ITrustAnchor CreateTrustAnchor(IX509Certificate trustedCert, byte[] nameConstraints)
+        {
+            X509Certificate bcCert = ((X509CertificateBC)trustedCert).GetCertificate();
+            return new TrustAnchorBC(new TrustAnchor(bcCert, nameConstraints));
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ICollectionCertStoreParameters CreateCollectionCertStoreParameters(
+                ICollection<IX509Certificate> certificates)
+        {
+            List<X509Certificate> certList = new List<X509Certificate>();
+            foreach (IX509Certificate cert in certificates)
+            {
+                if (cert is X509CertificateBC bcCert)
+                {
+                    certList.Add(bcCert.GetCertificate());
+                }
+            }
+            return new CollectionCertStoreParametersBC(certList);
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ICertStore CreateCertStore(String type, ICollectionCertStoreParameters @params)
+        {
+            CollectionCertStoreParametersBC paramsBC = (CollectionCertStoreParametersBC)@params;
+            try
+            {
+                IStore<X509Certificate> store = CollectionUtilities.CreateStore(paramsBC.GetParameters());
+                return new CertStoreBC(store);
+            }
+            catch (Exception e)
+            {
+                throw new CryptographicException("Failed to create cert store", e);
+            }
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public IPKIXBuilderParameters CreatePKIXBuilderParameters(ISet<ITrustAnchor> trustAnchors,
+                IX509CertSelector selector)
+        {
+            ISet<TrustAnchor> unwrapped = new HashSet<TrustAnchor>();
+            foreach (ITrustAnchor anchor in trustAnchors)
+            {
+                TrustAnchorBC anchorBC = (TrustAnchorBC)anchor;
+                unwrapped.Add(anchorBC.GetTrustAnchor());
+            }
+
+            X509CertSelectorBC selectorBC = (X509CertSelectorBC)selector;
+            try
+            {
+                PkixBuilderParameters bcParams = new PkixBuilderParameters(unwrapped, selectorBC.GetSelector());
+                return new PKIXBuilderParametersBC(bcParams);
+            }
+            catch (Exception e)
+            {
+                throw new CryptographicException("Failed to create PKIX builder parameters", e);
+            }
+        }
+
+        /// <summary><inheritDoc/></summary>
+        public ICertPathBuilder CreateCertPathBuilder(String algorithm)
+        {
+            try
+            {
+                return new CertPathBuilderBC(new PkixCertPathBuilder());
+            }
+            catch (Exception e)
+            {
+                throw new CryptographicException("Failed to create cert path builder", e);
+            }
+        }
+
         //\cond DO_NOT_DOCUMENT
         internal class BouncyCastlePasswordFinder : IPasswordFinder {
             private readonly char[] password;
@@ -1362,5 +1467,7 @@ namespace iText.Bouncycastle {
             }
         }
         //\endcond
+
+
     }
 }

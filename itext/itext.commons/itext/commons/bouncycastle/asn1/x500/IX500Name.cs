@@ -36,5 +36,10 @@ namespace iText.Commons.Bouncycastle.Asn1.X500 {
         /// <summary>Gets byte array representation of a wrapped X500Name.</summary>
         /// <returns>byte array representation of a wrapped X500Name</returns>
         byte[] GetEncoded();
+
+        /// <summary>Calls equals method for wrapped X500Name objects.</summary>
+        /// <param name="compareTo">to compare</param>
+        /// <returns>the result of comparison</returns>
+        bool IsEqualTo(IX500Name compareTo);
     }
 }

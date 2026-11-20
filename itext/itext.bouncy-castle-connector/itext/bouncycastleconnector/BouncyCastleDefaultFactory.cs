@@ -305,6 +305,14 @@ namespace iText.Bouncycastleconnector {
             throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
         }
 
+        public IAuthorityKeyIdentifier CreateAuthorityKeyIdentifier(IX509Extensions extensions) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ISubjectKeyIdentifier CreateSubjectKeyIdentifier(IX509Extensions extensions) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
         public IOcspReqGenerator CreateOCSPReqBuilder() {
             throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
         }
@@ -469,6 +477,10 @@ namespace iText.Bouncycastleconnector {
         }
 
         public ICmsEnvelopedData CreateCMSEnvelopedData(byte[] valueBytes) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ICmsSignedData CreateCMSSignedData(byte[] signedContent, byte[] sigBlock) {
             throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
         }
 
@@ -802,6 +814,32 @@ namespace iText.Bouncycastleconnector {
         }
 
         public IRSADigestSigner CreateRSADigestSignerWithSha1Digest() {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public IX509CertSelector CreateX509CertSelector() {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ITrustAnchor CreateTrustAnchor(IX509Certificate trustedCert, byte[] nameConstraints) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ICollectionCertStoreParameters CreateCollectionCertStoreParameters(
+                ICollection<IX509Certificate> certificates) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ICertStore CreateCertStore(String type, ICollectionCertStoreParameters @params) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public IPKIXBuilderParameters CreatePKIXBuilderParameters(ISet<ITrustAnchor> trustAnchors,
+                IX509CertSelector selector) {
+            throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
+        }
+
+        public ICertPathBuilder CreateCertPathBuilder(String algorithm) {
             throw new NotSupportedException(BouncyCastleLogMessageConstant.BOUNCY_CASTLE_DEPENDENCY_MUST_PRESENT);
         }
     }

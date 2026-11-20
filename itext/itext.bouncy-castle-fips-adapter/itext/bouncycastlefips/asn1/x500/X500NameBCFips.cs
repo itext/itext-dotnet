@@ -62,6 +62,11 @@ namespace iText.Bouncycastlefips.Asn1.X500 {
             return GetX500Name().GetEncoded();
         }
 
+        public bool IsEqualTo(IX500Name compareTo)
+        {
+            return GetX500Name().Equivalent(((X500NameBCFips)compareTo).GetX500Name());
+        }
+
         public override bool Equals(object o)
         {
             if (this == o)

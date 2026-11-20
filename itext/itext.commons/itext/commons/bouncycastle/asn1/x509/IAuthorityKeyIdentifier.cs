@@ -28,5 +28,8 @@ namespace iText.Commons.Bouncycastle.Asn1.X509 {
     /// to switch between bouncy-castle and bouncy-castle FIPS implementations.
     /// </summary>
     public interface IAuthorityKeyIdentifier : IAsn1Encodable {
+        /// <summary>Get key identifier bytes.</summary>
+        /// <returns>key identifier bytes.</returns>
+        byte[] GetKeyIdentifier();
     }
 }

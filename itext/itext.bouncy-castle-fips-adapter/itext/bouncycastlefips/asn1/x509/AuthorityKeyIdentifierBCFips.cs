@@ -51,5 +51,11 @@ namespace iText.Bouncycastlefips.Asn1.X509 {
         public virtual AuthorityKeyIdentifier GetAuthorityKeyIdentifier() {
             return (AuthorityKeyIdentifier)GetEncodable();
         }
+
+        /// <summary>Get key identifier bytes.</summary>
+        /// <returns>key identifier bytes.</returns>
+        public virtual byte[] GetKeyIdentifier() {
+            return GetAuthorityKeyIdentifier().GetKeyIdentifier();
+        }
     }
 }

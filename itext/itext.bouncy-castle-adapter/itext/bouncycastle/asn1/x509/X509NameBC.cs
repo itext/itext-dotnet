@@ -60,6 +60,11 @@ namespace iText.Bouncycastle.Asn1.X509 {
             return GetX509Name().GetEncoded();
         }
 
+        public bool IsEqualTo(IX500Name compareTo)
+        {
+            return GetX509Name().Equivalent(((X509NameBC)compareTo).GetX509Name());
+        }
+
         public override bool Equals(object o)
         {
             if (this == o)
