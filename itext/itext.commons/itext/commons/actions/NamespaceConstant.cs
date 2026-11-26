@@ -54,6 +54,7 @@ namespace iText.Commons.Actions {
         [Obsolete]
         public const String PDF_OCR_ONNXTR = PDF_OCR + ".Onnxtr";
         public const String PDF_OCR_ONNX = PDF_OCR + ".Onnx";
+        public const String MARKDOWN2PDF = ITEXT + ".Markdown2pdf";
 
         public static readonly IList<String> ITEXT_CORE_NAMESPACES = JavaCollectionsUtil.UnmodifiableList(JavaUtil.ArraysAsList(
             NamespaceConstant.CORE_COMMONS,
