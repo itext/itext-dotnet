@@ -154,6 +154,10 @@ namespace iText.Commons.Actions {
             }
 
             // do nothing
+            public override bool IsFunctionalityAvailable(AbstractProductFunctionalityITextEvent fEvent) {
+                return false;
+            }
+
             public override String GetUsageType() {
                 return "AGPL";
             }

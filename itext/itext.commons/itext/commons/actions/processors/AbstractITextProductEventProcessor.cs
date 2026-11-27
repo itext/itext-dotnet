@@ -40,6 +40,20 @@ namespace iText.Commons.Actions.Processors {
 
         public abstract void OnEvent(AbstractProductProcessITextEvent @event);
 
+        /// <summary>Checks if the functionality is available for the product.</summary>
+        /// <param name="fEvent">the functionality event to check</param>
+        /// <returns>
+        /// 
+        /// <see langword="true"/>
+        /// if the functionality is available,
+        /// <see langword="false"/>
+        /// otherwise
+        /// </returns>
+        public virtual bool IsFunctionalityAvailable(AbstractProductFunctionalityITextEvent fEvent) {
+            // TODO DEVSIX-8808 add isFunctionalityAvailable into ITextProductEventProcessor
+            throw new InvalidOperationException(CommonsExceptionMessageConstant.METHOD_MUST_BE_EXPLICITLY_OVERRIDDEN);
+        }
+
         public abstract String GetUsageType();
 
         public virtual String GetProducer() {

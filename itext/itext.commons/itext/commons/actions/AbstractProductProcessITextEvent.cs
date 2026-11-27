@@ -29,9 +29,7 @@ using iText.Commons.Actions.Sequence;
 namespace iText.Commons.Actions {
     /// <summary>Abstract class which defines product process event.</summary>
     /// <remarks>Abstract class which defines product process event. Only for internal usage.</remarks>
-    public abstract class AbstractProductProcessITextEvent : AbstractContextBasedITextEvent {
-        private readonly WeakReference sequenceId;
-
+    public abstract class AbstractProductProcessITextEvent : AbstractIdentifiedITextEvent {
         private readonly EventConfirmationType confirmationType;
 
         /// <summary>
@@ -52,8 +50,7 @@ namespace iText.Commons.Actions {
         /// </param>
         protected internal AbstractProductProcessITextEvent(SequenceId sequenceId, ProductData productData, IMetaInfo
              metaInfo, EventConfirmationType confirmationType)
-            : base(productData, metaInfo) {
-            this.sequenceId = new WeakReference(sequenceId);
+            : base(sequenceId, productData, metaInfo) {
             this.confirmationType = confirmationType;
         }
 
@@ -68,12 +65,6 @@ namespace iText.Commons.Actions {
         protected internal AbstractProductProcessITextEvent(ProductData productData, IMetaInfo metaInfo, EventConfirmationType
              confirmationType)
             : this(null, productData, metaInfo, confirmationType) {
-        }
-
-        /// <summary>Retrieves an identifier of event source.</summary>
-        /// <returns>an identifier of event source</returns>
-        public virtual SequenceId GetSequenceId() {
-            return (SequenceId)sequenceId.Target;
         }
 
         /// <summary>Returns an event type.</summary>

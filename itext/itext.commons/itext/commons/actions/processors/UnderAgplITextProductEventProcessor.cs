@@ -25,7 +25,7 @@ using iText.Commons.Actions;
 
 namespace iText.Commons.Actions.Processors {
     /// <summary>The class defines an under APGL strategy of product event processing.</summary>
-    public class UnderAgplITextProductEventProcessor : AbstractITextProductEventProcessor {
+    public class UnderAgplITextProductEventProcessor : AbstractAgplITextProductEventProcessor {
         /// <summary>Creates a new instance of under AGPL processor for the provided product.</summary>
         /// <param name="productName">the product which will be handled by this processor</param>
         public UnderAgplITextProductEventProcessor(String productName)
@@ -34,10 +34,6 @@ namespace iText.Commons.Actions.Processors {
 
         public override void OnEvent(AbstractProductProcessITextEvent @event) {
         }
-
         // do nothing
-        public override String GetUsageType() {
-            return "AGPL";
-        }
     }
 }

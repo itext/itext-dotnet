@@ -28,7 +28,7 @@ using iText.Commons.Utils;
 
 namespace iText.Commons.Actions.Processors {
     /// <summary>Defines a default strategy of product event processing.</summary>
-    public class DefaultITextProductEventProcessor : AbstractITextProductEventProcessor {
+    public class DefaultITextProductEventProcessor : AbstractAgplITextProductEventProcessor {
 //\cond DO_NOT_DOCUMENT
         internal static readonly byte[] MESSAGE_FOR_LOGGING = Convert.FromBase64String("WW91IGFyZSB1c2luZyBpVGV4dCB1bmRlciB0aGUgQUdQTC4KCklmIHRoaXMgaXMgeW9"
              + "1ciBpbnRlbnRpb24sIHlvdSBoYXZlIHB1Ymxpc2hlZCB5b3VyIG93biBzb3VyY2UgY2" + "9kZSBhcyBBR1BMIHNvZnR3YXJlIHRvby4KUGxlYXNlIGxldCB1cyBrbm93IHdoZXJlI"
@@ -84,10 +84,6 @@ namespace iText.Commons.Actions.Processors {
                 // System out added with purpose. This is not a debug code
                 System.Console.Out.WriteLine(message);
             }
-        }
-
-        public override String GetUsageType() {
-            return "AGPL";
         }
 
 //\cond DO_NOT_DOCUMENT

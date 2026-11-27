@@ -28,6 +28,18 @@ namespace iText.Commons.Logs {
         /// <summary>Message notifies that base64 encoding or decoding failed.</summary>
         public const String BASE_64_EXCEPTION = "Exception during base64 encoding or decoding.";
 
+        /// <summary>Message notifies that iText functionality is not supported.</summary>
+        /// <remarks>
+        /// Message notifies that iText functionality is not supported.
+        /// <list type="bullet">
+        /// <item><description>0th is a name of unavailable functionality;
+        /// </description></item>
+        /// <item><description>1st is a context about functionality;
+        /// </description></item>
+        /// </list>
+        /// </remarks>
+        public const String FUNCTIONALITY_IS_NOT_SUPPORTED = "{0} isn't supported: {1}";
+
         /// <summary>Message notifies that an invalid statistics name was received, because there is no aggregator for it.
         ///     </summary>
         /// <remarks>

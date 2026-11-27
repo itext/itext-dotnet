@@ -53,6 +53,8 @@ namespace iText.Commons.Exceptions {
 
         public const String JSON_OBJECT_CAN_NOT_BE_NULL = "Passed json object can not be null";
 
+        public const String METHOD_MUST_BE_EXPLICITLY_OVERRIDDEN = "Method must be explicitly overridden.";
+
         public const String NO_EVENTS_WERE_REGISTERED_FOR_THE_DOCUMENT = "No events were registered for the " + "document!";
 
         public const String PATTERN_CONTAINS_OPEN_QUOTATION = "Pattern contains open quotation!";

@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using iText.Commons.Actions;
 using iText.Commons.Actions.Confirmations;
 using iText.Commons.Actions.Data;
 using iText.Commons.Actions.Sequence;
@@ -63,6 +64,19 @@ namespace iText.Commons.Actions.Processors {
                 );
             for (int i = 0; i < iterationsNumber; ++i) {
                 NUnit.Framework.Assert.DoesNotThrow(() => testProcessor.OnEvent(new ConfirmEvent(e)));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void IsFunctionalityAvailableTest() {
+            DefaultITextProductEventProcessor processor = new DefaultITextProductEventProcessor("test product");
+            NUnit.Framework.Assert.IsFalse(processor.IsFunctionalityAvailable(new DefaultITextProductEventProcessorTest.TestFunctionalityEvent
+                ()));
+        }
+
+        private class TestFunctionalityEvent : AbstractProductFunctionalityITextEvent {
+            public TestFunctionalityEvent()
+                : base(new SequenceId(), CommonsProductData.GetInstance(), "test functionality", "test context") {
             }
         }
 

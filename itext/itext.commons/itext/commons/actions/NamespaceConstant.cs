@@ -47,6 +47,7 @@ namespace iText.Commons.Actions {
 
         // Addons
         public const String PDF_HTML = ITEXT + ".Html2pdf";
+        public const String MARKDOWN_TO_PDF = ITEXT + ".Markdown2pdf";
         public const String PDF_SWEEP = ITEXT + ".PdfCleanup";
         public const String PDF_OCR = ITEXT + ".Pdfocr";
         public const String PDF_OCR_TESSERACT4 = PDF_OCR + ".Tesseract4";

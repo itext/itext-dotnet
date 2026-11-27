@@ -36,6 +36,9 @@ namespace iText.Commons.Actions {
         /// <summary>pdfhtml constant.</summary>
         public const String PDF_HTML = "pdfHtml";
 
+        /// <summary>markdown2pdf constant.</summary>
+        public const String MARKDOWN_TO_PDF = "markdown2pdf";
+
         /// <summary>pdfsweep constant.</summary>
         public const String PDF_SWEEP = "pdfSweep";
 
@@ -43,7 +46,7 @@ namespace iText.Commons.Actions {
         public const String PDF_OCR_TESSERACT4 = "pdfOcr-tesseract4";
 
         /// <summary>pdfocr-onnxtr constant.</summary>
-        [System.ObsoleteAttribute(@"in favour of PDF_OCR_ONNX")]
+        [System.ObsoleteAttribute(@"in favor of PDF_OCR_ONNX")]
         public const String PDF_OCR_ONNXTR = "pdfOcr-onnxtr";
 
         /// <summary>pdfocr-onnx constant.</summary>
@@ -53,7 +56,8 @@ namespace iText.Commons.Actions {
         public static readonly ICollection<String> PRODUCT_NAMES = JavaCollectionsUtil.UnmodifiableSet(new HashSet
             <String>(JavaUtil.ArraysAsList(iText.Commons.Actions.ProductNameConstant.ITEXT_CORE, iText.Commons.Actions.ProductNameConstant
             .PDF_HTML, iText.Commons.Actions.ProductNameConstant.PDF_SWEEP, iText.Commons.Actions.ProductNameConstant
-            .PDF_OCR_TESSERACT4, iText.Commons.Actions.ProductNameConstant.PDF_OCR_ONNX)));
+            .PDF_OCR_TESSERACT4, iText.Commons.Actions.ProductNameConstant.PDF_OCR_ONNX, iText.Commons.Actions.ProductNameConstant
+            .MARKDOWN_TO_PDF)));
 
         private ProductNameConstant() {
         }

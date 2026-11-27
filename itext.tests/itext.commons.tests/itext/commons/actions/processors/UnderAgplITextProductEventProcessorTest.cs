@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using System;
 using iText.Commons.Actions;
 using iText.Commons.Actions.Confirmations;
 using iText.Commons.Actions.Data;
@@ -37,6 +38,23 @@ namespace iText.Commons.Actions.Processors {
             ITextTestEvent e = new ITextTestEvent(new SequenceId(), CommonsProductData.GetInstance(), null, "test event"
                 );
             NUnit.Framework.Assert.DoesNotThrow(() => testProcessor.OnEvent(new ConfirmEvent(e)));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void IsFunctionalityAvailableTest() {
+            UnderAgplITextProductEventProcessor processor = new UnderAgplITextProductEventProcessor("test product");
+            NUnit.Framework.Assert.IsFalse(processor.IsFunctionalityAvailable(new UnderAgplITextProductEventProcessorTest.TestFunctionalityEvent
+                ()));
+        }
+
+        private class TestFunctionalityEvent : AbstractProductFunctionalityITextEvent {
+            public TestFunctionalityEvent()
+                : base(new SequenceId(), CommonsProductData.GetInstance(), "test functionality", "test context") {
+            }
+
+            public override String GetFunctionalityName() {
+                return "test functionality";
+            }
         }
     }
 }

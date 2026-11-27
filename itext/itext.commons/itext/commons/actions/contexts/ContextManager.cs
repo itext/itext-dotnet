@@ -41,6 +41,8 @@ namespace iText.Commons.Actions.Contexts {
                 .ITEXT_CORE));
             local.RegisterGenericContext(JavaCollectionsUtil.SingletonList(NamespaceConstant.PDF_HTML), JavaCollectionsUtil
                 .Singleton(ProductNameConstant.PDF_HTML));
+            local.RegisterGenericContext(JavaCollectionsUtil.SingletonList(NamespaceConstant.MARKDOWN_TO_PDF), JavaCollectionsUtil
+                .Singleton(ProductNameConstant.MARKDOWN_TO_PDF));
             local.RegisterGenericContext(JavaCollectionsUtil.SingletonList(NamespaceConstant.PDF_SWEEP), JavaCollectionsUtil
                 .Singleton(ProductNameConstant.PDF_SWEEP));
             local.RegisterGenericContext(JavaCollectionsUtil.SingletonList(NamespaceConstant.PDF_OCR_TESSERACT4), JavaCollectionsUtil
