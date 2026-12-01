@@ -417,6 +417,7 @@ namespace iText.Signatures.Validation {
                 try {
                     RandomAccessFileOrArray raf = document.GetReader().GetSafeFile();
                     long fileLength = raf.Length();
+                    // Revisions are sorted in file order, so the last one ends at the last %%EOF.
                     long lastEofOffset = documentRevisions[documentRevisions.Count - 1].GetEofOffset();
                     if (lastEofOffset < fileLength && HasNonWhitespaceBytesAfter(raf, lastEofOffset, fileLength)) {
                         report.AddReportItem(new ReportItem(DOC_MDP_CHECK, DATA_AFTER_LAST_REVISION, ReportItem.ReportItemStatus.INVALID
@@ -529,24 +530,81 @@ namespace iText.Signatures.Validation {
         private void MergeRevisionsInLinearizedDocument(PdfDocument document, IList<DocumentRevision> documentRevisions
             ) {
             if (documentRevisions.Count > 1) {
-                // We need to check if document is linearized in first revision
-                // We don't need to populate validation report in case of exceptions, it will happen later
-                CreateDocumentAndPerformOperation(documentRevisions[0], document, new ValidationReport(), (firstRevisionDocument
-                    ) => {
-                    if (IsLinearizedPdf(firstRevisionDocument)) {
-                        ICollection<PdfIndirectReference> mergedModifiedReferences = new HashSet<PdfIndirectReference>(documentRevisions
-                            [0].GetModifiedObjects());
-                        mergedModifiedReferences.AddAll(documentRevisions[1].GetModifiedObjects());
-                        DocumentRevision mergedRevision = new DocumentRevision(documentRevisions[0].GetEofOffset(), mergedModifiedReferences
-                            );
-                        documentRevisions.Add(0, mergedRevision);
-                        documentRevisions.JRemoveAt(1);
-                        documentRevisions.JRemoveAt(1);
-                    }
+                // Revisions are sorted in file order. For a linearized document the first page revision (with the
+                // Linearized dictionary) is the first entry and the main revision is the second one.
+                // The first page revision can't be opened as a standalone document, so the check is done against
+                // the objects it introduces.
+                DocumentRevision firstPageRevision = documentRevisions[0];
+                DocumentRevision mainRevision = documentRevisions[1];
+                if (IsLinearizationIntroducedBy(document, firstPageRevision) && !IsSignatureIntroducedBy(document, firstPageRevision
+                    )) {
+                    ICollection<PdfIndirectReference> mergedModifiedReferences = new HashSet<PdfIndirectReference>(firstPageRevision
+                        .GetModifiedObjects());
+                    mergedModifiedReferences.AddAll(mainRevision.GetModifiedObjects());
+                    documentRevisions[0] = new DocumentRevision(mainRevision.GetEofOffset(), mergedModifiedReferences);
+                    documentRevisions.JRemoveAt(1);
+                }
+            }
+        }
+
+        private static bool IsLinearizationIntroducedBy(PdfDocument document, DocumentRevision revision) {
+            foreach (PdfIndirectReference reference in revision.GetModifiedObjects()) {
+                if (reference.GetOffset() >= revision.GetEofOffset()) {
+                    continue;
+                }
+                PdfObject @object = document.GetPdfObject(reference.GetObjNumber());
+                if (@object is PdfDictionary && ((PdfDictionary)@object).ContainsKey(PdfName.Linearized) && IsReferenceIntroducedBy
+                    (@object.GetIndirectReference(), revision)) {
                     return true;
                 }
-                );
             }
+            return false;
+        }
+
+        private static bool IsSignatureIntroducedBy(PdfDocument document, DocumentRevision revision) {
+            SignatureUtil signatureUtil = new SignatureUtil(document);
+            foreach (String signatureName in signatureUtil.GetSignatureNames()) {
+                PdfSignature signature = signatureUtil.GetSignature(signatureName);
+                // A signature belongs to a revision if the bytes it signs end within that revision.
+                if (signature == null || IsSignedWithin(signature, revision.GetEofOffset())) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsSignedWithin(PdfSignature signature, long eofOffset) {
+            PdfArray byteRange = signature.GetByteRange();
+            // A malformed byte range is reported as signed within the revision,
+            // so that the revisions are not merged in broken cases.
+            if (byteRange == null || byteRange.Size() != 4) {
+                return true;
+            }
+            long[] range = new long[4];
+            for (int i = 0; i < range.Length; ++i) {
+                PdfNumber number = byteRange.GetAsNumber(i);
+                if (number == null) {
+                    return true;
+                }
+                range[i] = number.LongValue();
+            }
+            return range[2] + range[3] <= eofOffset;
+        }
+
+        private static bool IsReferenceIntroducedBy(PdfIndirectReference reference, DocumentRevision revision) {
+            if (reference == null) {
+                return false;
+            }
+            // The xref of a linearized first page revision can list objects whose bytes are located after its EOF
+            // (the first page xref index can cover objects of the whole document), so the object also has to be
+            // located before the end of the revision.
+            foreach (PdfIndirectReference modifiedReference in revision.GetModifiedObjects()) {
+                if (modifiedReference.GetObjNumber() == reference.GetObjNumber() && modifiedReference.GetGenNumber() == reference
+                    .GetGenNumber() && modifiedReference.GetOffset() < revision.GetEofOffset()) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private bool ValidateRevision(ValidationReport validationReport, ValidationContext context, PdfDocument documentWithoutRevision
@@ -606,23 +664,6 @@ namespace iText.Signatures.Validation {
             WindowRandomAccessSource source = new WindowRandomAccessSource(raf.CreateSourceView(), 0, revision.GetEofOffset
                 ());
             return new RASInputStream(source);
-        }
-
-        private static bool IsLinearizedPdf(PdfDocument firstRevisionDocument) {
-            // The first revision (0 revision if linearized) must not contain any signatures, not linearized otherwise
-            if (!new SignatureUtil(firstRevisionDocument).GetSignatureNames().IsEmpty()) {
-                return false;
-            }
-            for (int i = 0; i < firstRevisionDocument.GetNumberOfPdfObjects(); ++i) {
-                PdfObject @object = firstRevisionDocument.GetPdfObject(i);
-                if (@object is PdfDictionary) {
-                    PdfDictionary dictionary = (PdfDictionary)@object;
-                    if (dictionary.ContainsKey(PdfName.Linearized)) {
-                        return true;
-                    }
-                }
-            }
-            return false;
         }
 
         private static bool IsStructTreeElement(PdfObject @object) {
