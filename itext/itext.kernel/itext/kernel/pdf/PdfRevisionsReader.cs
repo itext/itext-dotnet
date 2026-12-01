@@ -69,7 +69,7 @@ namespace iText.Kernel.Pdf {
         /// <see cref="System.Collections.IList{E}"/>
         /// of
         /// <see cref="DocumentRevision"/>
-        /// objects
+        /// objects, sorted in ascending order of their EOF offsets
         /// </returns>
         public virtual IList<DocumentRevision> GetAllRevisions() {
             if (documentRevisions == null) {
@@ -88,7 +88,11 @@ namespace iText.Kernel.Pdf {
                         }
                     }
                 }
+                // Revisions are read newest first. Reverse them so that revisions with identical EOF offsets
+                // end up in the opposite order to the reading order.
                 JavaCollectionsUtil.Reverse(documentRevisions);
+                JavaCollectionsUtil.Sort(documentRevisions, (first, second) => JavaUtil.LongCompare(first.GetEofOffset(), 
+                    second.GetEofOffset()));
             }
             return documentRevisions;
         }

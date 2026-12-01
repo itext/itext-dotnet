@@ -1038,13 +1038,47 @@ namespace iText.Signatures.Validation {
         }
 
         [NUnit.Framework.Test]
-        [LogMessage(FormsLogMessageConstants.FORM_FIELD_HAS_CYCLED_PARENT_STRUCTURE, Count = 4)]
+        [LogMessage(FormsLogMessageConstants.FORM_FIELD_HAS_CYCLED_PARENT_STRUCTURE, Count = 3)]
         public virtual void ParentRecursionTest() {
             SetUp(false);
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "parentRecursion.pdf"))) {
                 DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
                 ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
                 AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LinearizedMainRevisionSignedTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "linearizedMainRevisionSigned.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID).HasNumberOfFailures
+                    (0).HasNumberOfLogs(0));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void HiddenSignatureInFakeLinearizedRevisionTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "hiddenSignatureInFakeLinearizedRevision.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                // The idea of this test is to check that the validator does not merge revisions when the signature is
+                // in the first page linearized revision but absent in its xref table. It does not merge.
+                // But later iText is not able to read the first page revision and throws an exception
+                // (REVISIONS_READING_EXCEPTION). So that the validator can't determine the revision of the signature
+                // instead of reporting PAGE_MODIFIED.
+                // If the validator merged revisions, it would report only SIGNATURE_REVISION_NOT_FOUND
+                // and not REVISIONS_READING_EXCEPTION.
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (2).HasNumberOfLogs(2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage
+                    (DocumentRevisionsValidator.REVISIONS_READING_EXCEPTION).WithStatus(ReportItem.ReportItemStatus.INDETERMINATE
+                    )).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                    .SIGNATURE_REVISION_NOT_FOUND).WithStatus(ReportItem.ReportItemStatus.INVALID)));
             }
         }
     }
