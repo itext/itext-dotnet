@@ -352,5 +352,9 @@ namespace iText.Commons.Utils {
         public static bool IsFinite(double d) {
             return !double.IsNaN(d) && !double.IsInfinity(d);
         }
+
+        public static int LongCompare(long x, long y) {
+            return x.CompareTo(y);
+        }
     }
 }
