@@ -26,11 +26,11 @@ using iText.Kernel.Pdf.Canvas.Parser;
 using iText.Test;
 using iText.Test.Attributes;
 
-namespace iText.IO.Font.Cmap {
+namespace iText.Kernel.Font.Cmap {
     [NUnit.Framework.Category("IntegrationTest")]
     public class AbstractCMapIntegrationTest : ExtendedITextTest {
         private static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
-            .CurrentContext.TestDirectory) + "/resources/itext/io/font/cmap/AbstractCMapIntegrationTest/";
+            .CurrentContext.TestDirectory) + "/resources/itext/kernel/font/cmap/AbstractCMapIntegrationTest/";
 
         [NUnit.Framework.Test]
         [LogMessage(iText.IO.Logs.IoLogMessageConstant.CMAP_RANGE_IS_TOO_LARGE)]
