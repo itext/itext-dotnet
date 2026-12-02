@@ -119,9 +119,9 @@ namespace iText.IO.Image {
         internal virtual void LoadData() {
             Stream input = null;
             try {
-                input = UrlUtil.OpenStream(url);
+                input = UrlUtil.Get(url);
                 ByteArrayOutputStream stream = new ByteArrayOutputStream();
-                StreamUtil.TransferBytes(UrlUtil.OpenStream(url), stream);
+                StreamUtil.TransferBytes(input, stream);
                 data = stream.ToArray();
             }
             finally {

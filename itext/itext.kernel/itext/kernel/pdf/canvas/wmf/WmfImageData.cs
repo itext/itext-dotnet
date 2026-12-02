@@ -71,7 +71,7 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
         private static byte[] ReadImageType(Uri source) {
             Stream @is = null;
             try {
-                @is = UrlUtil.OpenStream(source);
+                @is = UrlUtil.Get(source);
                 byte[] bytes = new byte[8];
                 @is.JRead(bytes);
                 return bytes;

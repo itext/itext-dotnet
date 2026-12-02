@@ -144,7 +144,7 @@ namespace iText.Signatures {
                     return null;
                 }
                 LAZY_LOGGER.Info(() => "Getting CRL from " + crlurl[0]);
-                return (IX509Crl)SignUtils.ParseCrlFromStream(UrlUtil.OpenStream(new Uri(crlurl[0])));
+                return (IX509Crl)SignUtils.ParseCrlFromStream(UrlUtil.Get(new Uri(crlurl[0])));
             }
             catch (System.IO.IOException) {
                 return null;

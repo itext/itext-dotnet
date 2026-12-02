@@ -38,7 +38,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 100);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 100);
             // The user can call the reading methods as many times as he want, and if the
             // stream has been read, then should not throw an ReadingByteLimitException exception
             for (int i = 0; i < 101; i++) {
@@ -51,7 +51,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 100);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 100);
             // The user can call the reading methods as many times as he want, and if the
             // stream has been read, then should not throw an ReadingByteLimitException exception
             stream.JRead(new byte[100]);
@@ -63,7 +63,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 100);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 100);
             // The user can call the reading methods as many times as he want, and if the
             // stream has been read, then should not throw an ReadingByteLimitException exception
             stream.JRead(new byte[100], 0, 100);
@@ -75,7 +75,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 88);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 88);
             for (int i = 0; i < 88; i++) {
                 NUnit.Framework.Assert.AreNotEqual(-1, stream.ReadByte());
             }
@@ -87,7 +87,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 88);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 88);
             byte[] bytes = new byte[100];
             int numOfReadBytes = stream.JRead(bytes);
             NUnit.Framework.Assert.AreEqual(88, numOfReadBytes);
@@ -101,7 +101,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 88);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 88);
             byte[] bytes = new byte[100];
             int numOfReadBytes = stream.JRead(bytes, 0, 88);
             NUnit.Framework.Assert.AreEqual(88, numOfReadBytes);
@@ -115,7 +115,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 89);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 89);
             byte[] bytes = new byte[20];
             MemoryStream output = new MemoryStream();
             while (true) {
@@ -134,7 +134,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 89);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 89);
             byte[] bytes = new byte[100];
             NUnit.Framework.Assert.AreEqual(89, stream.JRead(bytes));
             byte[] tempBytes = (byte[])bytes.Clone();
@@ -148,7 +148,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 89);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 89);
             byte[] bytes = new byte[100];
             NUnit.Framework.Assert.AreEqual(89, stream.JRead(bytes, 0, 100));
             byte[] tempBytes = (byte[])bytes.Clone();
@@ -162,7 +162,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver uriResolver = new UriResolver(baseUri);
             Uri url = uriResolver.ResolveAgainstBaseUri("retrieveStyleSheetTest.css.dat");
             // retrieveStyleSheetTest.css.dat size is 89 bytes
-            Stream stream = new LimitedInputStream(UrlUtil.OpenStream(url), 90);
+            Stream stream = new LimitedInputStream(UrlUtil.Get(url), 90);
             byte[] bytes = new byte[100];
             bytes[89] = 13;
             NUnit.Framework.Assert.AreEqual(89, stream.JRead(bytes));

@@ -174,7 +174,7 @@ namespace iText.IO.Image {
 
         private static byte[] ReadImageType(Uri source) {
             try {
-                using (Stream stream = UrlUtil.OpenStream(source)) {
+                using (Stream stream = UrlUtil.Get(source)) {
                     return ReadImageType(stream);
                 }
             }

@@ -24,7 +24,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using iText.Commons.Internal.Runtime;
-using iText.Commons.Logs;
 using iText.Commons.Utils;
 using iText.IO.Exceptions;
 using iText.IO.Util;
@@ -37,38 +36,20 @@ namespace iText.IO.Resolver.Resource {
     /// on the size of retrieved resources using input stream with a limit on the number of bytes read.
     /// </summary>
     public class DefaultResourceRetriever : IAdvancedResourceRetriever {
-        private static readonly LazyLogger LOGGER = new LazyLogger(typeof(iText.IO.Resolver.Resource.DefaultResourceRetriever
-            ));
-
         private const int DEFAULT_CONNECT_TIMEOUT = 300_000;
 
         private const int DEFAULT_READ_TIMEOUT = 300_000;
 
-        private long resourceSizeByteLimit;
-
-        private int connectTimeout;
-
-        private int readTimeout;
-
-        private IDictionary<String, String> requestHeaders;
+        private RequestSettings requestSettings;
 
         /// <summary>
         /// Creates a new
         /// <see cref="DefaultResourceRetriever"/>
         /// instance.
         /// </summary>
-        /// <remarks>
-        /// Creates a new
-        /// <see cref="DefaultResourceRetriever"/>
-        /// instance.
-        /// The limit on the size of retrieved resources is by default equal to
-        /// <see cref="long.MaxValue"/>
-        /// bytes.
-        /// </remarks>
         public DefaultResourceRetriever() {
-            resourceSizeByteLimit = long.MaxValue;
-            connectTimeout = DEFAULT_CONNECT_TIMEOUT;
-            readTimeout = DEFAULT_READ_TIMEOUT;
+            requestSettings = new RequestSettings().WithConnectTimeout(DEFAULT_CONNECT_TIMEOUT).WithReadTimeout(DEFAULT_READ_TIMEOUT
+                ).WithUrlFilter((u) => UrlFilter(u));
         }
 
         /// <summary>Gets the resource size byte limit.</summary>
@@ -78,8 +59,9 @@ namespace iText.IO.Resolver.Resource {
         /// The resourceSizeByteLimit is used to create input stream with a limit on the number of bytes read.
         /// </remarks>
         /// <returns>the resource size byte limit</returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call getResourceSizeByteLimit() instead.")]
         public virtual long GetResourceSizeByteLimit() {
-            return resourceSizeByteLimit;
+            return requestSettings.GetResourceSizeByteLimit();
         }
 
         /// <summary>Sets the resource size byte limit.</summary>
@@ -94,8 +76,9 @@ namespace iText.IO.Resolver.Resource {
         /// <see cref="IResourceRetriever"/>
         /// instance
         /// </returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call withResourceSizeByteLimit() instead.")]
         public virtual IResourceRetriever SetResourceSizeByteLimit(long resourceSizeByteLimit) {
-            this.resourceSizeByteLimit = resourceSizeByteLimit;
+            requestSettings.WithResourceSizeByteLimit(resourceSizeByteLimit);
             return this;
         }
 
@@ -106,8 +89,9 @@ namespace iText.IO.Resolver.Resource {
         /// The connect timeout is used to create input stream with a limited time to establish connection to resource.
         /// </remarks>
         /// <returns>the connect timeout in milliseconds</returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call getConnectTimeout() instead.")]
         public virtual int GetConnectTimeout() {
-            return connectTimeout;
+            return requestSettings.GetConnectTimeout();
         }
 
         /// <summary>Sets the connect timeout.</summary>
@@ -122,21 +106,25 @@ namespace iText.IO.Resolver.Resource {
         /// <see cref="IResourceRetriever"/>
         /// instance
         /// </returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call withConnectTimeout() instead.")]
         public virtual IResourceRetriever SetConnectTimeout(int connectTimeout) {
-            this.connectTimeout = connectTimeout;
+            requestSettings.WithConnectTimeout(connectTimeout);
             return this;
         }
 
         /// <summary>Gets the request headers to use in the request.</summary>
         /// <returns>the request headers to use in the request</returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call getRequestHeaders() instead.")]
         public virtual IDictionary<String, String> GetRequestHeaders() {
-            return requestHeaders;
+            return requestSettings.GetRequestHeaders();
         }
 
         /// <summary>Sets the request headers to use in the request.</summary>
         /// <param name="headers">the request headers to use in the request</param>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call withRequestHeaders() or withRequestHeader() instead."
+            )]
         public virtual void SetRequestHeaders(IDictionary<String, String> headers) {
-            this.requestHeaders = headers;
+            requestSettings.WithRequestHeaders(headers);
         }
 
         /// <summary>Gets the read timeout.</summary>
@@ -146,8 +134,9 @@ namespace iText.IO.Resolver.Resource {
         /// The read timeout is used to create input stream with a limited time to receive data from resource.
         /// </remarks>
         /// <returns>the read timeout in milliseconds</returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call getReadTimeout() instead.")]
         public virtual int GetReadTimeout() {
-            return readTimeout;
+            return requestSettings.GetReadTimeout();
         }
 
         /// <summary>Sets the read timeout.</summary>
@@ -162,20 +151,51 @@ namespace iText.IO.Resolver.Resource {
         /// <see cref="IResourceRetriever"/>
         /// instance
         /// </returns>
+        [System.ObsoleteAttribute(@"Use GetRequestSettings() and then call withReadTimeout() instead.")]
         public virtual IResourceRetriever SetReadTimeout(int readTimeout) {
-            this.readTimeout = readTimeout;
+            requestSettings.WithReadTimeout(readTimeout);
             return this;
+        }
+
+        /// <summary>
+        /// Gets the
+        /// <see cref="RequestSettings"/>
+        /// settings to be used in calls.
+        /// </summary>
+        /// <returns>
+        /// the
+        /// <see cref="RequestSettings"/>
+        /// settings
+        /// </returns>
+        public virtual RequestSettings GetRequestSettings() {
+            return requestSettings;
+        }
+
+        /// <summary>
+        /// Sets the
+        /// <see cref="RequestSettings"/>
+        /// settings to be used in calls.
+        /// </summary>
+        /// <remarks>
+        /// Sets the
+        /// <see cref="RequestSettings"/>
+        /// settings to be used in calls.
+        /// Replaces the current settings with the provided ones.
+        /// </remarks>
+        /// <param name="requestSettings">
+        /// the
+        /// <see cref="RequestSettings"/>
+        /// settings
+        /// </param>
+        public virtual void SetRequestSettings(RequestSettings requestSettings) {
+            Predicate<Uri> requestedUrlFilter = requestSettings.GetUrlFilter();
+            this.requestSettings = new RequestSettings(requestSettings).WithUrlFilter((u) => UrlFilter(u) && requestedUrlFilter
+                (u));
         }
 
         /// <summary><inheritDoc/></summary>
         public virtual Stream GetInputStreamByUrl(Uri url) {
-            if (UrlFilter(url)) {
-                return new LimitedInputStream(UrlUtil.GetInputStreamOfFinalConnection(url, connectTimeout, readTimeout, requestHeaders
-                    ), resourceSizeByteLimit);
-            }
-            LOGGER.Warn(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
-                , url));
-            return null;
+            return UrlUtil.Get(url, requestSettings);
         }
 
         /// <summary><inheritDoc/></summary>
@@ -188,29 +208,19 @@ namespace iText.IO.Resolver.Resource {
                     return null;
                 }
             }
-            catch (ReadingByteLimitException) {
-                LOGGER.Warn(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT
-                    , url, resourceSizeByteLimit));
-                return null;
+            catch (ReadingByteLimitException ex) {
+                throw new System.IO.IOException(MessageFormatUtil.Format(IoExceptionMessageConstant.UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT
+                    , url, requestSettings.GetResourceSizeByteLimit()), ex);
             }
         }
 
         /// <summary><inheritDoc/></summary>
         public virtual Stream Get(Uri url, byte[] request, IDictionary<String, String> headers) {
-            Dictionary<String, String> finalHeaders = new Dictionary<String, String>();
-            if (requestHeaders != null) {
-                finalHeaders.AddAll(requestHeaders);
-            }
+            RequestSettings finalRequestSettings = new RequestSettings(requestSettings).WithRequestContent(request);
             if (headers != null) {
-                finalHeaders.AddAll(headers);
+                finalRequestSettings.GetRequestHeaders().AddAll(headers);
             }
-            if (UrlFilter(url)) {
-                return new LimitedInputStream(UrlUtil.Get(url, request, finalHeaders, connectTimeout, readTimeout), resourceSizeByteLimit
-                    );
-            }
-            LOGGER.Warn(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
-                , url));
-            return null;
+            return UrlUtil.Get(url, finalRequestSettings);
         }
 
         /// <summary>Method for filtering resources by URL.</summary>

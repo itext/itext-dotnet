@@ -83,7 +83,7 @@ namespace iText.IO.Image {
 
         private void TestImageTypeSupport(Uri location, bool expectedResult) {
             NUnit.Framework.Assert.AreEqual(expectedResult, ImageDataFactory.IsSupportedType(location));
-            using (Stream inputStream = UrlUtil.OpenStream(location)) {
+            using (Stream inputStream = UrlUtil.Get(location)) {
                 NUnit.Framework.Assert.AreEqual(expectedResult, ImageDataFactory.IsSupportedType(StreamUtil.InputStreamToArray
                     (inputStream)));
             }

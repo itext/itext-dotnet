@@ -299,5 +299,25 @@ namespace iText.IO.Exceptions {
              + "be less than zero.";
 
         public const String INVALID_HTTP_RESPONSE = "Invalid http response {0}.";
+
+        public const String REDIRECT_ITERATION_LIMIT_REACHED = "Redirection limit {0} reached for url {1}.";
+
+        public const String MISSING_REDIRECT_LOCATION = "A redirect status was received but no location header is available for url {0}";
+
+        public const String PROTOCOL_CHANGE_NOT_ALLOWED_REDIRECTION = "Protocol change from {0} to {1} is not allowed during redirection. "
+             + "The resource will not be retrieved.";
+
+        public const String REDIRECT_FILTER_FAILED = "Redirecting from {0} to {1} is not allowed during redirection. "
+             + "The resource will not be retrieved.";
+
+        public const String THE_MAXIMUM_NUMBER_OF_REDIRECTS_MUST_BE_GREATER_THAN_0 = "The maximum number of redirects must be greater than 0";
+
+        public const String READ_TIMEOUT_MUST_BE_GREATER_THAN_OR_EQUAL_TO_0 = "Read timeout must be greater than or equal to 0";
+
+        public const String CONNECT_TIMEOUT_MUST_BE_GREATER_THAN_OR_EQUAL_TO_0 = "Connect timeout must be greater than or equal to 0";
+
+        public const String UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT = "Unable to retrieve resource with given URL ({0}) and resource size byte limit ({1}).";
+
+        public const String RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT = "Resource with given URL ({0}) was filtered out.";
     }
 }

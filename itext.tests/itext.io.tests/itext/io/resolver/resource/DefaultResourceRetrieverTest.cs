@@ -20,21 +20,94 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using iText.Commons.Internal.Runtime;
+using iText.Commons.Utils;
+using iText.IO.Exceptions;
+using iText.IO.Util;
+using iText.Test;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Net.Sockets;
-using System.Text;
+using System.Net;
 using System.Threading;
-using iText.Test;
-using iText.Test.Attributes;
 
 namespace iText.IO.Resolver.Resource {
-//\cond DO_NOT_DOCUMENT
+    // Android-Conversion-Skip-Line (TestResourceServer is not supported on Android)
     [NUnit.Framework.Category("IntegrationTest")]
     public class DefaultResourceRetrieverTest : ExtendedITextTest {
         private static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/io/resolver/resource/";
+
+        public const String HEADER_NAME_USER_AGENT = "User-agent";
+
+        public const String HEADER_NAME_TEST_HEADER = "Test-header";
+
+        public const String HEADER_VALUE_DEFAULT_USER_AGENT = "DEFAULT User Agent";
+
+        public const String HEADER_VALUE_TEST_USER_AGENT = "TEST User Agent";
+
+        public const String HEADER_VALUE_DEFAULT_TEST_HEADER = "DEFAULT test header";
+
+        public const String COMPLETE_USER_AGENT = HEADER_NAME_USER_AGENT + ": " + HEADER_VALUE_DEFAULT_USER_AGENT;
+
+        public const String COMPLETE_TEST_USER_AGENT = HEADER_NAME_USER_AGENT + ": " + HEADER_VALUE_TEST_USER_AGENT;
+
+        public const String COMPLETE_TEST_HEADER = HEADER_NAME_TEST_HEADER + ": " + HEADER_VALUE_DEFAULT_TEST_HEADER;
+
+        // Android-Conversion-Skip-Block-Start (DEVSIX-6459 Some different random connect exceptions on Android)
+        private TestResourceServer server;
+
+        [NUnit.Framework.TearDown]
+        public virtual void TearDown() {
+            if (server != null) {
+                server.StopServer();
+            }
+        }
+
+        // Android-Conversion-Skip-Block-End (DEVSIX-6459 Some different random connect exceptions on Android)
+        [NUnit.Framework.Test]
+        public virtual void ConnectionSettingsSetterAndGetterTest() {
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            RequestSettings requestSettings = new RequestSettings().WithConnectTimeout(1000).WithReadTimeout(2000).WithUrlFilter
+                ((url) => url.Scheme.Equals("https"));
+            resourceRetriever.SetRequestSettings(requestSettings);
+            NUnit.Framework.Assert.AreEqual(1000, resourceRetriever.GetRequestSettings().GetConnectTimeout());
+            NUnit.Framework.Assert.AreEqual(2000, resourceRetriever.GetRequestSettings().GetReadTimeout());
+            NUnit.Framework.Assert.IsFalse(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("http://example.com"
+                )));
+            NUnit.Framework.Assert.IsTrue(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("https://example.com"
+                )));
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetRequestContent(), resourceRetriever.GetRequestSettings(
+                ).GetRequestContent());
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetRequestHeaders(), resourceRetriever.GetRequestSettings(
+                ).GetRequestHeaders());
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetResourceSizeByteLimit(), resourceRetriever.GetRequestSettings
+                ().GetResourceSizeByteLimit());
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetResourceSizeByteLimit(), resourceRetriever.GetRequestSettings
+                ().GetResourceSizeByteLimit());
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetMaxRedirects(), resourceRetriever.GetRequestSettings().
+                GetMaxRedirects());
+            NUnit.Framework.Assert.AreEqual(requestSettings.GetSslContext(), resourceRetriever.GetRequestSettings().GetSslContext
+                ());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SetRequestSettingsWithUrlFilterHonorsFilterUrlMethodTest() {
+            DefaultResourceRetriever resourceRetriever = new FilteredResourceRetriever((url
+                ) => "https".Equals(url.Scheme));
+            RequestSettings requestSettings = new RequestSettings().WithConnectTimeout(1000).WithReadTimeout(2000).WithUrlFilter
+                ((url) => url.Port == 8443);
+            resourceRetriever.SetRequestSettings(requestSettings);
+            NUnit.Framework.Assert.IsFalse(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("https://example.com"
+                )));
+            NUnit.Framework.Assert.IsFalse(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("http://example.com"
+                )));
+            NUnit.Framework.Assert.IsFalse(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("http://example.com:8443"
+                )));
+            NUnit.Framework.Assert.IsTrue(resourceRetriever.GetRequestSettings().GetUrlFilter()(new Uri("https://example.com:8443"
+                )));
+        }
+
         [NUnit.Framework.Test]
         public virtual void ConnectTimeoutTest() {
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
@@ -57,19 +130,95 @@ namespace iText.IO.Resolver.Resource {
         }
 
         [NUnit.Framework.Test]
-        [LogMessage(iText.IO.Logs.IoLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT)]
         public virtual void FilterOutFilteredResourcesTest() {
-            Uri exampleDomPage = new Uri(new FileInfo(SOURCE_FOLDER + "example-dom-page.html").FullName);
-            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever();
-            NUnit.Framework.Assert.IsFalse(resourceRetriever.UrlFilter(exampleDomPage));
-            NUnit.Framework.Assert.IsNull(resourceRetriever.GetInputStreamByUrl(exampleDomPage
-                ));
+            Uri exampleDomainPage = UrlUtil.ToNormalizedURI(SOURCE_FOLDER + "example-dom-page.html");
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((url
+                ) => false);
+            NUnit.Framework.Assert.IsFalse(resourceRetriever.UrlFilter(exampleDomainPage));
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+                () => resourceRetriever.GetInputStreamByUrl(exampleDomainPage));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
+                , exampleDomainPage.ToString()), ex.Message);
+            ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => resourceRetriever.Get(exampleDomainPage
+                , new byte[0], new Dictionary<String, String>(0)));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
+                , exampleDomainPage.ToString()), ex.Message);
+        }
+
+        // Android-Conversion-Skip-Block-Start (DEVSIX-6459 Some different random connect exceptions on Android)
+        [NUnit.Framework.Test]
+        public virtual void RetrieveResourceReadTimeoutTest() {
+            server = new TestResourceServer((cs, r) => {
+                    //nothing to return here, just sleep to simulate a read timeout
+                    Thread.Sleep(1000);                
+            }
+            );
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            resourceRetriever.SetReadTimeout(500);
+            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(WebException), () => resourceRetriever.GetInputStreamByUrl
+                (url));            
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void RetrieveResourceConnectTimeoutTest() {
+            Uri url = new Uri("http://10.255.255.1/");
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            resourceRetriever.SetConnectTimeout(500);
+            Exception e = NUnit.Framework.Assert.Catch(typeof(WebException), () => UrlUtil.Get(url));
+            System.Console.WriteLine(e.Message);
+#if NETSTANDARD2_0               
+            NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("after a period of time"));
+#else
+#if NETFRAMEWORK
+            NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("unable to connect to the remote server"));
+#else
+       NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("timed out"));
+#endif
+#endif
+
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void RedirectingFilterGetTest() {
+            server = new TestResourceServer(TestResourceServer.CreateCustomResponseHandler(301, "redirected 1", "Location"
+                , "/redirected1.html", "Content-Type", "text/html; charset=UTF-8"), TestResourceServer.CreateCustomResponseHandler
+                (301, "redirected 2", "Location", "/redirected2.html", "Content-Type", "text/html; charset=UTF-8"), TestResourceServer
+                .CreateCustomResponseHandler(301, "redirected 3", "Location", "/redirected3.html", "Content-Type", "text/html; charset=UTF-8"
+                ), TestResourceServer.CreateCustomResponseHandler(301, "redirected 4", "Location", "/redirected4.xhtml"
+                , "Content-Type", "text/html; charset=UTF-8"), TestResourceServer.CreateSimpleResponseHandler());
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((uri
+                ) => !uri.PathAndQuery.EndsWith("xhtml"));
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+                () => resourceRetriever.Get(url, new byte[0], new Dictionary<String, String>(0)));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
+                , url.ToString() + "redirected4.xhtml"), ex.Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void RedirectingFilterGetInputStreamByUrlTest() {
+            server = new TestResourceServer(TestResourceServer.CreateCustomResponseHandler(301, "redirected 1", "Location"
+                , "/redirected1.html", "Content-Type", "text/html; charset=UTF-8"), TestResourceServer.CreateCustomResponseHandler
+                (301, "redirected 2", "Location", "/redirected2.html", "Content-Type", "text/html; charset=UTF-8"), TestResourceServer
+                .CreateCustomResponseHandler(301, "redirected 3", "Location", "/redirected3.html", "Content-Type", "text/html; charset=UTF-8"
+                ), TestResourceServer.CreateCustomResponseHandler(301, "redirected 4", "Location", "/redirected4.xhtml"
+                , "Content-Type", "text/html; charset=UTF-8"), TestResourceServer.CreateSimpleResponseHandler());
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((uri
+                ) => !uri.PathAndQuery.EndsWith("xhtml"));
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+                () => resourceRetriever.GetInputStreamByUrl(url));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
+                , url.ToString() + "redirected4.xhtml"), ex.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void LoadGetByteArrayByUrl() {
-            // Android-Conversion-Ignore-Test DEVSIX-6459 Some different random connect exceptions on Android
-            Uri itextBlogPost = new Uri(new FileInfo(SOURCE_FOLDER + "example-dom-page.html").FullName);
+            Uri itextBlogPost = UrlUtil.ToNormalizedURI(SOURCE_FOLDER + "itext-blog-post.html");
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
             byte[] data = resourceRetriever.GetByteArrayByUrl(itextBlogPost);
             NUnit.Framework.Assert.IsNotNull(data);
@@ -77,18 +226,110 @@ namespace iText.IO.Resolver.Resource {
         }
 
         [NUnit.Framework.Test]
-        public virtual void GetInputStreamByUrlWithHeadersTest() {
-            DefaultResourceRetrieverTest.TestResource testResource = new DefaultResourceRetrieverTest.TestResource();
-            testResource.Start();                   
-            while (!testResource.IsStarted() && !testResource.IsFailed()) {
-                Thread.Sleep(250);
+        public virtual void LoadWithRequestAndMixedHeadersTest() {
+            IDictionary<String, IList<String>> headers = new Dictionary<String, IList<String>>();
+            server = new TestResourceServer((cs, r) => {
+                foreach (var header in r.GetHeaders())
+                {
+                    headers[header.Key] = header.Value;
+                }
+                
+                TestResourceServer.CreateSimpleResponseHandler()(cs, r);
             }
-            NUnit.Framework.Assert.IsNull(testResource.GetException());
-            NUnit.Framework.Assert.IsFalse(testResource.IsFailed());
-            Uri url = new Uri("http://127.0.0.1:" + testResource.GetPort() + "/");
+            );
+            server.Start();
+            Uri url = server.GetBaseUrl();
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
-            IDictionary<String, String> headers = new Dictionary<String, String>();
-            headers.Add("User-Agent", "TEST User Agent");
+            IDictionary<String, String> defaultHeaders = new Dictionary<String, String>(3);
+            defaultHeaders.Put(HEADER_NAME_USER_AGENT, HEADER_VALUE_DEFAULT_USER_AGENT);
+            defaultHeaders.Put(HEADER_NAME_TEST_HEADER, HEADER_VALUE_DEFAULT_TEST_HEADER);
+            resourceRetriever.SetRequestHeaders(defaultHeaders);
+            IDictionary<String, String> getHeaders = JavaCollectionsUtil.SingletonMap(HEADER_NAME_USER_AGENT, HEADER_VALUE_TEST_USER_AGENT
+                );
+            try {
+                resourceRetriever.Get(url, new byte[0], getHeaders);
+            }
+            catch (Exception) {
+            }
+            // exception is expected here, but we do not care
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT)));
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER)));
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_TEST_USER_AGENT, headers.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[0]);
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_DEFAULT_TEST_HEADER, headers.Get(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER))[0]);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LoadWithRequestGetHeadersTest() {
+            IDictionary<String, IList<String>> headers = new Dictionary<String, IList<String>>();
+            server = new TestResourceServer((cs, r) => {
+                foreach (var header in r.GetHeaders())
+                {
+                    headers[header.Key] = header.Value;
+                }
+                TestResourceServer.CreateSimpleResponseHandler()(cs, r);
+            }
+            );
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            IDictionary<String, String> getHeaders = JavaCollectionsUtil.SingletonMap(HEADER_NAME_USER_AGENT, HEADER_VALUE_TEST_USER_AGENT
+                );
+            try {
+                resourceRetriever.Get(url, new byte[0], getHeaders);
+            }
+            catch (Exception) {
+            }
+            // exception is expected here, but we do not care
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT)));
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_TEST_USER_AGENT, headers.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[0]);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LoadWithPresetHeaderTest() {
+            IDictionary<String, IList<String>> headers = new Dictionary<String, IList<String>>();
+            server = new TestResourceServer((cs, r) => {
+                foreach (var header in r.GetHeaders())
+                {
+                    headers[header.Key] = header.Value;
+                }
+                TestResourceServer.CreateSimpleResponseHandler()(cs, r);
+            }
+            );
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            IDictionary<String, String> defaultHeaders = new Dictionary<String, String>(3);
+            defaultHeaders.Put(HEADER_NAME_USER_AGENT, HEADER_VALUE_DEFAULT_USER_AGENT);
+            defaultHeaders.Put(HEADER_NAME_TEST_HEADER, HEADER_VALUE_DEFAULT_TEST_HEADER);
+            resourceRetriever.SetRequestHeaders(defaultHeaders);
+            try {
+                resourceRetriever.Get(url, new byte[0], null);
+            }
+            catch (Exception) {
+            }
+            // exception is expected here, but we do not care
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT)));
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER)));
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_DEFAULT_USER_AGENT, headers.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[0]);
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_DEFAULT_TEST_HEADER, headers.Get(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER))[0]);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void UserAgentTest() {
+            IDictionary<String, IList<String>> capturedHeaders = new Dictionary<String, IList<String>>();
+            server = new TestResourceServer((cs, r) => {
+                foreach (var header in r.GetHeaders())
+                {
+                    capturedHeaders[header.Key] = header.Value;
+                }
+                TestResourceServer.CreateSimpleResponseHandler()(cs, r);
+            }
+            );
+            server.Start();
+            Uri url = server.GetBaseUrl();
+            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
+            IDictionary<String, String> headers = JavaCollectionsUtil.SingletonMap(HEADER_NAME_USER_AGENT, HEADER_VALUE_TEST_USER_AGENT
+                );
             resourceRetriever.SetRequestHeaders(headers);
             try {
                 resourceRetriever.GetInputStreamByUrl(url);
@@ -96,174 +337,26 @@ namespace iText.IO.Resolver.Resource {
             catch (Exception) {
                 // exception is expected here, but we do not care
             }
-            while (testResource.GetException() == null && testResource.GetLastRequest() == null)
-            {
-                Thread.Sleep(100);
-            }
-            NUnit.Framework.Assert.IsNull(testResource.GetException());
-            NUnit.Framework.Assert.IsTrue(testResource.GetLastRequest().Contains("User-Agent: TEST User Agent"));
+            // exception is expected here, but we do not care
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(HEADER_NAME_USER_AGENT));
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_TEST_USER_AGENT, capturedHeaders.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[
+                0]);
         }
 
-        [NUnit.Framework.Test]
-        public virtual void LoadWithRequestAndMixedHeadersTest()
-        {
-            DefaultResourceRetrieverTest.TestResource testResource = new DefaultResourceRetrieverTest.TestResource();
-            testResource.Start();
-            while (!testResource.IsStarted() && !testResource.IsFailed())
-            {
-                Thread.Sleep(250);
-            }
-            NUnit.Framework.Assert.IsNull(testResource.GetException());
-            NUnit.Framework.Assert.IsFalse(testResource.IsFailed());
-            Uri url = new Uri("http://127.0.0.1:" + testResource.GetPort() + "/");
-            DefaultResourceRetriever resourceRetriever = new DefaultResourceRetriever();
-            IDictionary<String, String> headers = new Dictionary<String, String>();
-            headers.Add("User-Agent", "TEST User Agent");
-            headers.Add("TEST-HEADER", "DEFAULT test header");
-            resourceRetriever.SetRequestHeaders(headers);
-
-            var getHeaders = new Dictionary<String, String>();
-            getHeaders.Add("User-Agent", "TEST User Agent");
-            try
-            {
-                resourceRetriever.GetInputStreamByUrl(url);
-            }
-            catch (Exception)
-            {
-                // exception is expected here, but we do not care
-            }
-            while (testResource.GetException() == null && testResource.GetLastRequest() == null)
-            {
-                Thread.Sleep(100);
-            }
-            NUnit.Framework.Assert.IsNull(testResource.GetException());
-            NUnit.Framework.Assert.IsTrue(testResource.GetLastRequest().Contains("User-Agent: TEST User Agent"));
-        }
-
+        // Android-Conversion-Skip-Block-End (DEVSIX-6459 Some different random connect exceptions on Android)
         private class FilteredResourceRetriever : DefaultResourceRetriever {
+            private Func<Uri, bool> filter;
+
+            public FilteredResourceRetriever(Func<Uri, bool> value)
+            {
+                this.filter = value;
+            }
+
             protected internal override bool UrlFilter(Uri url) {
-                return false;
+                return filter(url);
             }
             // Filter all resources
         }
-
-        private class TestResource  {
-            private int port = 8000;
-
-            private bool started = false;
-
-            private bool failed = false;
-
-            private String request;
-            private Exception exception;
-            private int responseWaitTime;
-
-            public TestResource(int responseWaitTime)
-            {
-                this.responseWaitTime = responseWaitTime;
-            }
-
-            public TestResource()
-            {
-                this.responseWaitTime = 0;
-            }
-
-            public virtual int GetPort() {
-                return port;
-            }
-
-            public virtual bool IsStarted() {
-                return started;
-            }
-
-            public virtual bool IsFailed() {
-                return failed;
-            }
-
-            public virtual String GetLastRequest() {
-                return request;
-            }
-
-            public virtual Exception GetException() {
-                return exception;
-            }   
-
-            private void StartServer() {
-                int tryCount = 0;
-                while (!started) {
-                    try {
-                        using (Socket server = new Socket(AddressFamily.InterNetwork,
-                                     SocketType.Stream,
-                                     ProtocolType.Tcp))
-                        {
-                            server.ReceiveTimeout = 20000;
-                            server.Bind(new System.Net.IPEndPoint(address: System.Net.IPAddress.Loopback, port));
-                            server.Listen(10);                            
-                            
-                            started = true;
-                            using (Socket clientSocket = server.Accept())
-                            {
-                                if (responseWaitTime > 0)
-                                {
-                                    Thread.Sleep(responseWaitTime);
-                                }
-                                String response = "HTTP/1.1 OK OK\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n" 
-                                    + "<!DOCTYPE html>\n" 
-                                    + "<html>\n"
-                                    + "<body>\n" 
-                                    + "\n" 
-                                    + "</body>\n" 
-                                    + "</html>\n";                                
-                                clientSocket.Send(Encoding.UTF8.GetBytes(response));
-                                try
-                                {
-                                    int attempt = 0;
-                                    while (attempt < 10 && request == null)
-                                    {
-                                        attempt++;
-                                        if (clientSocket.Available > 0)
-                                        {
-                                            byte[] buff = new byte[clientSocket.Available];
-                                            clientSocket.Receive(buff);
-                                            request = iText.Commons.Utils.JavaUtil.GetStringForBytes(buff, System.Text.Encoding.UTF8);
-                                        }
-                                        else
-                                        {
-                                            Thread.Sleep(100);
-                                        }
-                                    }
-
-                                    if (request == null)
-                                    {
-                                        exception = new InvalidOperationException("No request data available");
-                                    }
-                                }
-                                catch (Exception e)
-                                {
-                                    exception = e;
-                                    request = e.ToString();
-                                }                                
-                            }
-                        }
-                    }
-                    catch (Exception ex) {
-                        if (tryCount > 100) {
-                            failed = true;
-                            exception = ex;
-                            throw;
-                        }
-                        port++;
-                    }
-                }
-            }
-
-            internal void Start()
-            {
-                Thread thread = new Thread(StartServer);
-                thread.IsBackground = false;
-                thread.Start();
-            }
-        }
+      
     }
-//\endcond
 }
