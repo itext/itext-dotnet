@@ -22,11 +22,26 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using iText.Commons.Logs;
+using iText.Commons.Utils;
+using iText.IO.Exceptions;
 using iText.IO.Font;
 
 namespace iText.IO.Font.Cmap {
     /// <summary>Class containing base CMap functionality</summary>
     public abstract class AbstractCMap {
+        private static readonly LazyLogger LOGGER = new LazyLogger(typeof(AbstractCMap));
+
+        /// <summary>
+        /// Maximum number of character codes a single range (
+        /// <c>begincidrange</c>
+        /// /
+        /// <c>beginbfrange</c>
+        /// entry)
+        /// may cover, i.e. the size of the whole 2-byte code space.
+        /// </summary>
+        private const long MAX_RANGE_SIZE = 65536L;
+
         private String cmapName;
 
         private String registry;
@@ -97,24 +112,32 @@ namespace iText.IO.Font.Cmap {
             byte[] a1 = DecodeStringToByte(from);
             byte[] a2 = DecodeStringToByte(to);
             if (a1.Length != a2.Length || a1.Length == 0) {
-                throw new ArgumentException("Invalid map.");
+                throw new ArgumentException(MessageFormatUtil.Format(IoExceptionMessageConstant.CMAP_RANGE_CODE_LENGTH_MISMATCH
+                    , a1.Length, a2.Length));
             }
             byte[] sout = null;
             if (code.IsString()) {
                 sout = DecodeStringToByte(code.ToString());
             }
-            int start = ByteArrayToInt(a1);
-            int end = ByteArrayToInt(a2);
-            for (int k = start; k <= end; ++k) {
-                IntToByteArray(k, a1);
+            // Unsigned values: 4-byte codes with the high bit set must not become negative.
+            long start = ByteArrayToInt(a1) & 0xFFFFFFFFL;
+            long end = ByteArrayToInt(a2) & 0xFFFFFFFFL;
+            long rangeSize = end - start + 1;
+            if (rangeSize > MAX_RANGE_SIZE) {
+                LOGGER.Error(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.CMAP_RANGE_IS_TOO_LARGE, rangeSize
+                    , MAX_RANGE_SIZE));
+                return;
+            }
+            for (long k = start; k <= end; ++k) {
+                IntToByteArray((int)k, a1);
                 String mark = PdfEncodings.ConvertToString(a1, null);
                 if (code.IsArray()) {
                     IList<CMapObject> codes = (List<CMapObject>)code.GetValue();
-                    AddChar(mark, codes[k - start]);
+                    AddChar(mark, codes[(int)(k - start)]);
                 }
                 else {
                     if (code.IsNumber()) {
-                        int nn = (int)code.GetValue() + k - start;
+                        int nn = (int)code.GetValue() + (int)(k - start);
                         AddChar(mark, new CMapObject(CMapObject.NUMBER, nn));
                     }
                     else {

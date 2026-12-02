@@ -70,6 +70,8 @@ namespace iText.IO.Logs {
 
         public const String CLIP_ELEMENT = "Element content was clipped because some height properties are set.";
 
+        public const String CMAP_RANGE_IS_TOO_LARGE = "Invalid CMap range: it covers {0} character codes, " + "but a single range bigger than {1} is not supported.";
+
         public const String COLLECTION_DICTIONARY_ALREADY_EXISTS_IT_WILL_BE_MODIFIED = "Collection dictionary already exists. It will be modified.";
 
         public const String COLORANT_INTENSITIES_INVALID = "Some of colorant intensities are invalid: they are bigger than 1 or less than 0. We will force them to "

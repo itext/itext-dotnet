@@ -355,6 +355,10 @@ namespace iText.Commons.Utils {
         public static String CharToString(char ch) {
             return ch.ToString();
         }
+        
+        public static bool IsFinite(double d) {
+            return !double.IsNaN(d) && !double.IsInfinity(d);
+        }
 
         // CryptographicOperations.FixedTimeEquals exists starting from netstandard2.1, .NET Core 2.1+, .NET 5+
         public static bool FixedTimeEquals(byte[] a, byte[] b)

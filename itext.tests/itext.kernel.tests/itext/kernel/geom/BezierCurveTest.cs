@@ -20,8 +20,10 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using System;
 using System.Collections.Generic;
 using iText.Commons.Utils;
+using iText.Kernel.Exceptions;
 using iText.Test;
 
 namespace iText.Kernel.Geom {
@@ -106,6 +108,86 @@ namespace iText.Kernel.Geom {
             finally {
                 BezierCurve.distanceToleranceManhattan = oldDistanceToleranceManhattan;
             }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void PositiveInfiniteControlPointTest() {
+            IList<Point> controlPoints = JavaUtil.ArraysAsList(new Point(double.PositiveInfinity, 0), new Point(-5, 20
+                ), new Point(7, -15), new Point(20, 5));
+            BezierCurve curve = new BezierCurve(controlPoints);
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                ());
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_CONTROL_POINT_IS_NOT_FINITE, e
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NegativeInfiniteControlPointTest() {
+            IList<Point> controlPoints = JavaUtil.ArraysAsList(new Point(0, 0), new Point(-5, double.NegativeInfinity)
+                , new Point(7, -15), new Point(20, 5));
+            BezierCurve curve = new BezierCurve(controlPoints);
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                ());
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_CONTROL_POINT_IS_NOT_FINITE, e
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NanControlPointTest() {
+            IList<Point> controlPoints = JavaUtil.ArraysAsList(new Point(0, 0), new Point(-5, 20), new Point(double.NaN
+                , -15), new Point(20, 5));
+            BezierCurve curve = new BezierCurve(controlPoints);
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                ());
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_CONTROL_POINT_IS_NOT_FINITE, e
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NanDistanceToleranceManhattanTest() {
+            BezierCurve curve = CreateCurve();
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                (4.0, 0.025, double.NaN));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_TOLERANCE_IS_NOT_VALID, e.Message
+                );
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void InfiniteDistanceToleranceSquareTest() {
+            BezierCurve curve = CreateCurve();
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                (4.0, double.PositiveInfinity, 0.4));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_TOLERANCE_IS_NOT_VALID, e.Message
+                );
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NegativeCurveCollinearityEpsilonTest() {
+            BezierCurve curve = CreateCurve();
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                (-4.0, 0.025, 0.4));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_TOLERANCE_IS_NOT_VALID, e.Message
+                );
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NegativeDistanceToleranceManhattanTest() {
+            BezierCurve curve = CreateCurve();
+            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => curve.GetPiecewiseLinearApproximation
+                (4.0, 0.025, -0.4));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BEZIER_CURVE_TOLERANCE_IS_NOT_VALID, e.Message
+                );
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ZeroCurveCollinearityEpsilonTest() {
+            BezierCurve curve = CreateCurve();
+            NUnit.Framework.Assert.DoesNotThrow(() => curve.GetPiecewiseLinearApproximation(0.0, 0.025, 0.4));
+        }
+
+        private static BezierCurve CreateCurve() {
+            return new BezierCurve(JavaUtil.ArraysAsList(new Point(0, 0), new Point(-5, 20), new Point(7, -15), new Point
+                (20, 5)));
         }
     }
 }
