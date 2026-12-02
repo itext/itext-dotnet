@@ -25,6 +25,7 @@ using System.IO;
 using Microsoft.Extensions.Logging;
 using iText.Commons;
 using iText.Commons.Utils;
+using iText.IO.Resolver.Resource;
 using iText.IO.Util;
 using iText.StyledXmlParser.Exceptions;
 
@@ -158,8 +159,9 @@ namespace iText.StyledXmlParser.Resolver.Resource {
                     , url));
                 return null;
             }
-            return new LimitedInputStream(UrlUtil.GetInputStreamOfFinalConnection(url, connectTimeout, readTimeout), resourceSizeByteLimit
-                );
+            RequestSettings requestSettings = new RequestSettings().WithConnectTimeout(connectTimeout).WithReadTimeout(readTimeout
+                ).WithUrlFilter((u) => UrlFilter(u));
+            return new LimitedInputStream(UrlUtil.Get(url, requestSettings), resourceSizeByteLimit);
         }
 
         /// <summary>Gets the byte array that are retrieved from the source URL.</summary>
