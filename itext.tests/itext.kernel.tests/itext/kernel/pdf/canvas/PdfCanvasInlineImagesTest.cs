@@ -88,37 +88,37 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfDocument document = new PdfDocument(CompareTool.CreateTestPdfWriter(destinationFolder + filename));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            Stream stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "Desert.jpg"));
+            Stream stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "Desert.jpg"));
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 700, 100, 75
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "bulb.gif"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "bulb.gif"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 600, 100, 100
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "smpl.bmp"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "smpl.bmp"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 500, 100, 100
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "itext.png"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "itext.png"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 460, 100, 14.16f
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "0047478.jpg"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "0047478.jpg"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 300, 100, 141.41f
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "bee.jp2"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "bee.jp2"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 200, 60, 76.34f
                 ), true);
-            stream = UrlUtil.OpenStream(UrlUtil.ToURL(sourceFolder + "amb.jb2"));
+            stream = UrlUtil.Get(UrlUtil.ToURL(sourceFolder + "amb.jb2"));
             baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(baos.ToArray()), new Rectangle(36, 30, 100, 150

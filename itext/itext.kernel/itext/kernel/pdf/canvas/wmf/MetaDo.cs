@@ -837,7 +837,7 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
             Stream imgIn;
             byte[] data;
             if (image.GetData() == null) {
-                imgIn = UrlUtil.OpenStream(image.GetUrl());
+                imgIn = UrlUtil.Get(image.GetUrl());
                 MemoryStream @out = new MemoryStream();
                 int b = 0;
                 while ((b = imgIn.ReadByte()) != -1) {

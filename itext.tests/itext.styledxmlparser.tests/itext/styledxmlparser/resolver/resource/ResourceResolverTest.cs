@@ -250,7 +250,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         }
 
         [Test]
-        [LogMessage(StyledXmlParserLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT, LogLevel = LogLevelConstants.WARN)]
+        [LogMessage(StyledXmlParserLogMessageConstant.UNABLE_TO_RETRIEVE_STREAM_WITH_GIVEN_BASE_URI, LogLevel = LogLevelConstants.ERROR)]
         public virtual void AttemptToRetrieveBytesFromResourceStyleSheetWithFilterRetrieverTest() {
             String fileName = "retrieveStyleSheetTest.css";
             ResourceResolver resourceResolver = new ResourceResolver(baseUri);
@@ -370,7 +370,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         }
 
         [Test]
-        [LogMessage(StyledXmlParserLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT, LogLevel = LogLevelConstants.WARN)]
+        [LogMessage(StyledXmlParserLogMessageConstant.UNABLE_TO_RETRIEVE_STREAM_WITH_GIVEN_BASE_URI, LogLevel = LogLevelConstants.ERROR)]
         public virtual void AttemptToRetrieveInputStreamWithFilterRetrieverTest() {
             String fileName = "retrieveStyleSheetTest.css";
             ResourceResolver resourceResolver = new ResourceResolver(baseUri);
@@ -456,7 +456,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
 
             ResourceResolver resourceResolver = new ResourceResolver(baseUri);
             using (Stream stream = resourceResolver.RetrieveResourceAsInputStream(fileUrlString),
-                expected = UrlUtil.OpenStream(url)) {
+                expected = UrlUtil.Get(url)) {
                 Assert.NotNull(stream);
                 Assert.AreEqual(expected.ReadByte(), stream.ReadByte());
             }
@@ -471,7 +471,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
 
             ResourceResolver resourceResolver = new ResourceResolver(baseUri);
             using (Stream stream = resourceResolver.RetrieveResourceAsInputStream(fileUrlString),
-                expected = UrlUtil.OpenStream(url)) {
+                expected = UrlUtil.Get(url)) {
                 Assert.NotNull(stream);
                 Assert.AreEqual(expected.ReadByte(), stream.ReadByte());
             }

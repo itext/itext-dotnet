@@ -298,7 +298,7 @@ namespace iText.Kernel.Pdf.Filespec {
         public static iText.Kernel.Pdf.Filespec.PdfFileSpec CreateEmbeddedFileSpec(PdfDocument doc, String filePath
             , String description, String fileDisplay, PdfName mimeType, PdfDictionary fileParameter, PdfName afRelationshipValue
             ) {
-            using (Stream fileStream = UrlUtil.OpenStream(UrlUtil.ToURL(filePath))) {
+            using (Stream fileStream = UrlUtil.Get(UrlUtil.ToURL(filePath))) {
                 return CreateEmbeddedFileSpec(doc, fileStream, description, fileDisplay, mimeType, fileParameter, afRelationshipValue
                     );
             }

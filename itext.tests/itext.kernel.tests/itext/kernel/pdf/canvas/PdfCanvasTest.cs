@@ -729,7 +729,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            Stream stream = UrlUtil.OpenStream(UrlUtil.ToURL(SOURCE_FOLDER + "example2.wmf"));
+            Stream stream = UrlUtil.Get(UrlUtil.ToURL(SOURCE_FOLDER + "example2.wmf"));
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
             ImageData img = new WmfImageData(baos.ToArray());

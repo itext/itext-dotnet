@@ -67,7 +67,7 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
             try {
                 String errorID;
                 if (wmf.GetData() == null) {
-                    @is = UrlUtil.OpenStream(wmf.GetUrl());
+                    @is = UrlUtil.Get(wmf.GetUrl());
                     errorID = wmf.GetUrl().ToString();
                 }
                 else {
@@ -115,7 +115,7 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
             Stream @is = null;
             try {
                 if (wmf.GetData() == null) {
-                    @is = UrlUtil.OpenStream(wmf.GetUrl());
+                    @is = UrlUtil.Get(wmf.GetUrl());
                 }
                 else {
                     @is = new MemoryStream(wmf.GetData());
