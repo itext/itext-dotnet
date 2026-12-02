@@ -355,5 +355,9 @@ namespace iText.Commons.Utils {
         public static String CharToString(char ch) {
             return ch.ToString();
         }
+
+        public static bool IsFinite(double d) {
+            return !double.IsNaN(d) && !double.IsInfinity(d);
+        }
     }
 }

@@ -22,6 +22,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using iText.Commons.Utils;
+using iText.Kernel.Exceptions;
 
 namespace iText.Kernel.Geom {
     /// <summary>Represents a Bezier curve.</summary>
@@ -94,13 +96,8 @@ namespace iText.Kernel.Geom {
         /// for this bezier curve.
         /// </returns>
         public virtual IList<Point> GetPiecewiseLinearApproximation() {
-            IList<Point> points = new List<Point>();
-            points.Add(controlPoints[0]);
-            RecursiveApproximation(controlPoints[0].GetX(), controlPoints[0].GetY(), controlPoints[1].GetX(), controlPoints
-                [1].GetY(), controlPoints[2].GetX(), controlPoints[2].GetY(), controlPoints[3].GetX(), controlPoints[3
-                ].GetY(), points, curveCollinearityEpsilon, distanceToleranceSquare, distanceToleranceManhattan);
-            points.Add(controlPoints[controlPoints.Count - 1]);
-            return points;
+            return GetPiecewiseLinearApproximation(curveCollinearityEpsilon, distanceToleranceSquare, distanceToleranceManhattan
+                );
         }
 
         /// <summary>
@@ -123,6 +120,10 @@ namespace iText.Kernel.Geom {
         /// </returns>
         public virtual IList<Point> GetPiecewiseLinearApproximation(double curveCollinearityEpsilon, double distanceToleranceSquare
             , double distanceToleranceManhattan) {
+            if (!IsValidTolerance(curveCollinearityEpsilon) || !IsValidTolerance(distanceToleranceSquare) || !IsValidTolerance
+                (distanceToleranceManhattan)) {
+                throw new PdfException(KernelExceptionMessageConstant.BEZIER_CURVE_TOLERANCE_IS_NOT_VALID);
+            }
             IList<Point> points = new List<Point>();
             points.Add(controlPoints[0]);
             RecursiveApproximation(controlPoints[0].GetX(), controlPoints[0].GetY(), controlPoints[1].GetX(), controlPoints
@@ -132,10 +133,19 @@ namespace iText.Kernel.Geom {
             return points;
         }
 
+        private static bool IsValidTolerance(double tolerance) {
+            return JavaUtil.IsFinite(tolerance) && tolerance >= 0;
+        }
+
         // Based on the De Casteljau's algorithm
         private static void RecursiveApproximation(double x1, double y1, double x2, double y2, double x3, double y3
             , double x4, double y4, IList<Point> points, double curveCollinearityEpsilon, double distanceToleranceSquare
             , double distanceToleranceManhattan) {
+            // Infinite or NaN coordinates never satisfy the termination criteria, which leads to a StackOverflowError.
+            if (!JavaUtil.IsFinite(x1) || !JavaUtil.IsFinite(y1) || !JavaUtil.IsFinite(x2) || !JavaUtil.IsFinite(y2) ||
+                 !JavaUtil.IsFinite(x3) || !JavaUtil.IsFinite(y3) || !JavaUtil.IsFinite(x4) || !JavaUtil.IsFinite(y4)) {
+                throw new PdfException(KernelExceptionMessageConstant.BEZIER_CURVE_CONTROL_POINT_IS_NOT_FINITE);
+            }
             // Subdivision using the De Casteljau's algorithm (t = 0.5)
             double x12 = (x1 + x2) / 2;
             double y12 = (y1 + y2) / 2;

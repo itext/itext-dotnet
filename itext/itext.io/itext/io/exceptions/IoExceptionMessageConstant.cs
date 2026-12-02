@@ -76,6 +76,9 @@ namespace iText.IO.Exceptions {
 
         public const String CMAP_TABLE_MERGING_IS_NOT_SUPPORTED = "cmap table merging isn't supported.";
 
+        public const String CMAP_RANGE_CODE_LENGTH_MISMATCH = "Invalid CMap range: the start and end codes must " 
+            + "not be empty and must have the same length in bytes, but they are {0} and {1} bytes long.";
+
         public const String CMAP_WAS_NOT_FOUND = "The CMap {0} was not found.";
 
         [Obsolete]
