@@ -1519,6 +1519,49 @@ namespace iText.Layout.Renderer {
             splitRenderer.otfFeaturesApplied = otfFeaturesApplied;
             splitRenderer.isLastRendererForModelElement = false;
             splitRenderer.AddAllProperties(GetOwnProperties());
+            // Remove right/bottom side properties from split renderer to mimic CSS behavior
+            // of not having margins/paddings/borders on the side of the split text
+            // Don't do it for pure layout yet as it might be a behavior change
+            bool isFragmented = RenderingMode.HTML_MODE == this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) &&
+                 initialOverflowTextPos > text.GetStart() && initialOverflowTextPos < text.GetEnd();
+            if (isFragmented) {
+                if (IsVerticalWriting()) {
+                    UnitValue[] vMargins = GetMargins();
+                    Border[] vBorders = GetBorders();
+                    UnitValue[] vPaddings = GetPaddings();
+                    float bottomSideAdjustment = vMargins[BOTTOM_SIDE].GetValue() + (vBorders[BOTTOM_SIDE] != null ? vBorders[
+                        BOTTOM_SIDE].GetWidth() : 0f) + vPaddings[BOTTOM_SIDE].GetValue();
+                    splitRenderer.SetProperty(Property.MARGIN_BOTTOM, UnitValue.CreatePointValue(0));
+                    splitRenderer.SetProperty(Property.PADDING_BOTTOM, UnitValue.CreatePointValue(0));
+                    splitRenderer.SetProperty(Property.BORDER_BOTTOM, null);
+                    splitRenderer.SetProperty(Property.BORDER_BOTTOM_LEFT_RADIUS, null);
+                    splitRenderer.SetProperty(Property.BORDER_BOTTOM_RIGHT_RADIUS, null);
+                    // Shrink occupiedArea height to not include the removed bottom side
+                    splitRenderer.occupiedArea.GetBBox().SetHeight(splitRenderer.occupiedArea.GetBBox().GetHeight() - bottomSideAdjustment
+                        );
+                    splitRenderer.occupiedArea.GetBBox().MoveUp(bottomSideAdjustment);
+                    this.occupiedArea.GetBBox().SetHeight(splitRenderer.occupiedArea.GetBBox().GetHeight() - bottomSideAdjustment
+                        );
+                    this.occupiedArea.GetBBox().MoveUp(bottomSideAdjustment);
+                }
+                else {
+                    UnitValue[] hMargins = GetMargins();
+                    Border[] hBorders = GetBorders();
+                    UnitValue[] hPaddings = GetPaddings();
+                    float rightSideAdjustment = hMargins[RIGHT_SIDE].GetValue() + (hBorders[RIGHT_SIDE] != null ? hBorders[RIGHT_SIDE
+                        ].GetWidth() : 0f) + hPaddings[RIGHT_SIDE].GetValue();
+                    splitRenderer.SetProperty(Property.MARGIN_RIGHT, UnitValue.CreatePointValue(0));
+                    splitRenderer.SetProperty(Property.PADDING_RIGHT, UnitValue.CreatePointValue(0));
+                    splitRenderer.SetProperty(Property.BORDER_RIGHT, null);
+                    splitRenderer.SetProperty(Property.BORDER_TOP_RIGHT_RADIUS, null);
+                    splitRenderer.SetProperty(Property.BORDER_BOTTOM_RIGHT_RADIUS, null);
+                    // Shrink occupiedArea width to not include the removed right side
+                    splitRenderer.occupiedArea.GetBBox().SetWidth(splitRenderer.occupiedArea.GetBBox().GetWidth() - rightSideAdjustment
+                        );
+                    this.occupiedArea.GetBBox().SetWidth(splitRenderer.occupiedArea.GetBBox().GetWidth() - rightSideAdjustment
+                        );
+                }
+            }
             iText.Layout.Renderer.TextRenderer overflowRenderer = CreateOverflowRenderer();
             newText = new GlyphLine(text);
             newText.SetStart(initialOverflowTextPos);
@@ -1527,6 +1570,25 @@ namespace iText.Layout.Renderer {
             overflowRenderer.otfFeaturesApplied = otfFeaturesApplied;
             overflowRenderer.parent = parent;
             overflowRenderer.AddAllProperties(GetOwnProperties());
+            // Remove left/top side properties from overflow renderer to mimic CSS behavior
+            // of not having margins/paddings/borders on the side of the overflowed text
+            // Don't do it for pure layout yet as it might be a behavior change
+            if (isFragmented) {
+                if (IsVerticalWriting()) {
+                    overflowRenderer.SetProperty(Property.MARGIN_TOP, UnitValue.CreatePointValue(0));
+                    overflowRenderer.SetProperty(Property.PADDING_TOP, UnitValue.CreatePointValue(0));
+                    overflowRenderer.SetProperty(Property.BORDER_TOP, null);
+                    overflowRenderer.SetProperty(Property.BORDER_TOP_LEFT_RADIUS, null);
+                    overflowRenderer.SetProperty(Property.BORDER_TOP_RIGHT_RADIUS, null);
+                }
+                else {
+                    overflowRenderer.SetProperty(Property.MARGIN_LEFT, UnitValue.CreatePointValue(0));
+                    overflowRenderer.SetProperty(Property.PADDING_LEFT, UnitValue.CreatePointValue(0));
+                    overflowRenderer.SetProperty(Property.BORDER_LEFT, null);
+                    overflowRenderer.SetProperty(Property.BORDER_TOP_LEFT_RADIUS, null);
+                    overflowRenderer.SetProperty(Property.BORDER_BOTTOM_LEFT_RADIUS, null);
+                }
+            }
             if (specialScriptsWordBreakPoints != null) {
                 if (specialScriptsWordBreakPoints.IsEmpty()) {
                     splitRenderer.SetSpecialScriptsWordBreakPoints(new List<int>());
@@ -2331,14 +2393,19 @@ namespace iText.Layout.Renderer {
 
         private void UpdateFontAndText() {
             if (strToBeConverted != null) {
+                Object fontProperty = this.GetProperty<Object>(Property.FONT);
                 PdfFont newFont;
-                try {
-                    newFont = GetPropertyAsFont(Property.FONT);
+                if (fontProperty is PdfFont) {
+                    newFont = (PdfFont)fontProperty;
                 }
-                catch (InvalidCastException) {
+                else {
+                    // This is the normal path for the absolutely positioned renderers
                     newFont = ResolveFirstPdfFont();
-                    if (!String.IsNullOrEmpty(strToBeConverted)) {
-                        LOGGER.Error(() => iText.IO.Logs.IoLogMessageConstant.FONT_PROPERTY_MUST_BE_PDF_FONT_OBJECT);
+                    if (newFont == null) {
+                        if (!String.IsNullOrEmpty(strToBeConverted)) {
+                            LOGGER.Error(() => iText.IO.Logs.IoLogMessageConstant.FONT_PROPERTY_MUST_BE_PDF_FONT_OBJECT);
+                        }
+                        return;
                     }
                 }
                 GlyphLine newText = newFont.CreateGlyphLine(strToBeConverted);

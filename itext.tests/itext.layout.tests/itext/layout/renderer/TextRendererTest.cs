@@ -28,12 +28,12 @@ using iText.Kernel.Font;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Layout;
+using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Font;
 using iText.Layout.Layout;
 using iText.Layout.Minmaxwidth;
 using iText.Layout.Properties;
-using iText.Test.Attributes;
 
 namespace iText.Layout.Renderer {
     [NUnit.Framework.Category("UnitTest")]
@@ -62,8 +62,7 @@ namespace iText.Layout.Renderer {
         }
 
         [NUnit.Framework.Test]
-        [LogMessage(iText.IO.Logs.IoLogMessageConstant.FONT_PROPERTY_MUST_BE_PDF_FONT_OBJECT)]
-        public virtual void SetTextException() {
+        public virtual void SetTextStringParamTest() {
             String val = "other text";
             String fontName = "Helvetica";
             TextRenderer rend = (TextRenderer)new Text("basic text").GetRenderer();
@@ -137,7 +136,6 @@ namespace iText.Layout.Renderer {
         /// not supported. Adding this support is the subject of DEVSIX-1393.
         /// </remarks>
         [NUnit.Framework.Test]
-        [LogMessage(iText.IO.Logs.IoLogMessageConstant.FONT_PROPERTY_MUST_BE_PDF_FONT_OBJECT)]
         public virtual void SetFontAsText() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
             pdfDoc.AddNewPage();
@@ -329,6 +327,45 @@ namespace iText.Layout.Renderer {
             MinMaxWidth minMaxWidth = textRenderer.GetMinMaxWidth();
             NUnit.Framework.Assert.AreEqual(expectedMinWidth, minMaxWidth.GetMinWidth(), 0.01f);
             NUnit.Framework.Assert.AreEqual(expectedMaxWidth, minMaxWidth.GetMaxWidth(), 0.01f);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void WholeTextPushedToNextAreaKeepsLeftSideInHtmlModeTest() {
+            TextRenderer renderer = CreateHtmlModeTextRenderer("hello");
+            // Height too small for a line, so the whole text overflows
+            LayoutResult result = renderer.Layout(CreateLayoutContext(100, 1));
+            NUnit.Framework.Assert.AreEqual(LayoutResult.NOTHING, result.GetStatus());
+            IRenderer overflow = result.GetOverflowRenderer();
+            NUnit.Framework.Assert.AreEqual(10F, overflow.GetProperty<UnitValue>(Property.MARGIN_LEFT).GetValue(), EPS
+                );
+            NUnit.Framework.Assert.AreEqual(5F, overflow.GetProperty<UnitValue>(Property.PADDING_LEFT).GetValue(), EPS
+                );
+            NUnit.Framework.Assert.IsNotNull(overflow.GetProperty<Border>(Property.BORDER_LEFT));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LastFragmentKeepsRightSideInHtmlModeTest() {
+            TextRenderer renderer = CreateHtmlModeTextRenderer("hello\n");
+            LayoutResult result = renderer.Layout(CreateLayoutContext(500, 100));
+            NUnit.Framework.Assert.AreEqual(LayoutResult.FULL, result.GetStatus());
+            IRenderer split = result.GetSplitRenderer();
+            NUnit.Framework.Assert.AreEqual(10F, split.GetProperty<UnitValue>(Property.MARGIN_RIGHT).GetValue(), EPS);
+            NUnit.Framework.Assert.AreEqual(5F, split.GetProperty<UnitValue>(Property.PADDING_RIGHT).GetValue(), EPS);
+            NUnit.Framework.Assert.IsNotNull(split.GetProperty<Border>(Property.BORDER_RIGHT));
+        }
+
+        private static TextRenderer CreateHtmlModeTextRenderer(String str) {
+            Document doc = CreateDummyDocument();
+            TextRenderer renderer = new TextRenderer(new Text(str));
+            renderer.SetParent(doc.GetRenderer());
+            renderer.SetProperty(Property.RENDERING_MODE, RenderingMode.HTML_MODE);
+            renderer.SetProperty(Property.MARGIN_LEFT, UnitValue.CreatePointValue(10F));
+            renderer.SetProperty(Property.MARGIN_RIGHT, UnitValue.CreatePointValue(10F));
+            renderer.SetProperty(Property.PADDING_LEFT, UnitValue.CreatePointValue(5F));
+            renderer.SetProperty(Property.PADDING_RIGHT, UnitValue.CreatePointValue(5F));
+            renderer.SetProperty(Property.BORDER_LEFT, new SolidBorder(2F));
+            renderer.SetProperty(Property.BORDER_RIGHT, new SolidBorder(2F));
+            return renderer;
         }
     }
 }

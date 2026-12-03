@@ -112,8 +112,6 @@ namespace iText.Layout {
         }
 
         [NUnit.Framework.Test]
-        [LogMessage(iText.IO.Logs.IoLogMessageConstant.FONT_PROPERTY_MUST_BE_PDF_FONT_OBJECT, LogLevel = LogLevelConstants
-            .ERROR)]
         public virtual void FootnoteWithFontFamilyTest() {
             String fileName = "footnoteWithFontFamily";
             String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
