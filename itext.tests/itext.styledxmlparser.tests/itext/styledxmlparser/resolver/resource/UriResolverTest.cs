@@ -417,7 +417,107 @@ namespace iText.StyledXmlParser.Resolver.Resource {
             UriResolver resolver = new UriResolver(absolutePathRoot + "%homepath%");
             NUnit.Framework.Assert.AreEqual(absolutePathRoot + "%25homepath%25", resolver.GetBaseUri());
         }
-        
+
+        [NUnit.Framework.Test]
+        public virtual void PreservesEncodedSpaceImmediatelyAfterUnicodeCharacter() {
+            // U+2B07 DOWNWARDS BLACK ARROW
+            String input = "https://img.shields.io/badge/⬇%20Apple%20";
+            String expected = "https://img.shields.io/badge/%E2%AC%87%20Apple%20";
+            NUnit.Framework.Assert.AreEqual(expected, UriEncodeUtil.Encode(input));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void PreservesAlreadyEncodedUnicodeAndSpaces() {
+            String input = "https://img.shields.io/badge/%E2%AC%87%20Apple%20";
+            NUnit.Framework.Assert.AreEqual(input, UriEncodeUtil.Encode(input));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithEmptyPathTest() {
+            // In .NET System.Uri normalizes the empty path of http(s) URIs to "/", so for the links with the empty path
+            // .NET returns e.g. https://example.com/?id=123 instead of https://example.com?id=123
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/",
+                resolver.ResolveAgainstBaseUri("https://example.com").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithEmptyPathAndQueryTest() {
+            // In .NET System.Uri normalizes the empty path of http(s) URIs to "/", so for the links with the empty path
+            // .NET returns e.g. https://example.com/?id=123 instead of https://example.com?id=123
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/?id=123&ref=test",
+                resolver.ResolveAgainstBaseUri("https://example.com?id=123&ref=test").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithEmptyPathAndFragmentTest() {
+            // In .NET System.Uri normalizes the empty path of http(s) URIs to "/", so for the links with the empty path
+            // .NET returns e.g. https://example.com/?id=123 instead of https://example.com?id=123
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/#section",
+                resolver.ResolveAgainstBaseUri("https://example.com#section").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithPortEmptyPathAndQueryTest() {
+            // In .NET System.Uri normalizes the empty path of http(s) URIs to "/", so for the links with the empty path
+            // .NET returns e.g. https://example.com/?id=123 instead of https://example.com?id=123
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com:8080/?id=123",
+                resolver.ResolveAgainstBaseUri("https://example.com:8080?id=123").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithRootPathAndQueryTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/?id=123",
+                resolver.ResolveAgainstBaseUri("https://example.com/?id=123").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithPathAndQueryTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/page?id=123",
+                resolver.ResolveAgainstBaseUri("https://example.com/page?id=123").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveRelativeUriWithQueryOnlyTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://base.com/folder/?id=123",
+                resolver.ResolveAgainstBaseUri("?id=123").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveRelativeUriAgainstBaseWithEmptyPathTest() {
+            UriResolver resolver = new UriResolver("https://base.com");
+            NUnit.Framework.Assert.AreEqual("https://base.com/page?id=123",
+                resolver.ResolveAgainstBaseUri("page?id=123").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithEncodedQueryTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/search?q=a%20b",
+                resolver.ResolveAgainstBaseUri("https://example.com/search?q=a%20b").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithSpaceInQueryTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            NUnit.Framework.Assert.AreEqual("https://example.com/search?q=a%20b",
+                resolver.ResolveAgainstBaseUri("https://example.com/search?q=a b").ToExternalForm());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ResolveAbsoluteUriWithSurrogatePairTest() {
+            UriResolver resolver = new UriResolver("https://base.com/folder/");
+            // U+1F310 GLOBE WITH MERIDIANS, encoded in UTF-16 as the surrogate pair D83C DF10
+            NUnit.Framework.Assert.AreEqual("https://example.com/%F0%9F%8C%90.svg",
+                resolver.ResolveAgainstBaseUri("https://example.com/🌐.svg").ToExternalForm());
+        }
+
         private void TestPaths(String absolutePathRoot, UriResolver resolver)
         {
             NUnit.Framework.Assert.AreEqual(absolutePathRoot + "test/folder/index.html", resolver.GetBaseUri());
