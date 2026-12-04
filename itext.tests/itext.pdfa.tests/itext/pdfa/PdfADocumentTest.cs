@@ -53,8 +53,8 @@ namespace iText.Pdfa {
             Stream @is = FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm");
             PdfADocument document = new PdfADocument(writer, PdfAConformance.PDF_A_4, new PdfOutputIntent("Custom", ""
                 , "http://www.color.org", "sRGB IEC61966-2.1", @is));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => document.CheckIsoConformance
-                (new SignTypeValidationContext(false)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => document.CheckIsoConformance(new 
+                SignTypeValidationContext(false)));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.SIGNATURE_SHALL_CONFORM_TO_ONE_OF_THE_PADES_PROFILE
                 , e.Message);
         }
@@ -65,8 +65,8 @@ namespace iText.Pdfa {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(os))) {
                 pdfDocument.AddNewPage();
             }
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => new PdfADocument(new PdfReader
-                (new MemoryStream(os.ToArray())), new PdfWriter(new MemoryStream())));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => new PdfADocument(new PdfReader(
+                new MemoryStream(os.ToArray())), new PdfWriter(new MemoryStream())));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DOCUMENT_TO_READ_FROM_SHALL_BE_A_PDFA_CONFORMANT_FILE_WITH_VALID_XMP_METADATA
                 , e.Message);
         }

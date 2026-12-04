@@ -46,7 +46,7 @@ namespace iText.StyledXmlParser.Jsoup.Helper {
                 return new MemoryStream(data.GetBytes(charset));
             }
             catch (ArgumentException) {
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             return null;
         }
@@ -257,7 +257,7 @@ namespace iText.StyledXmlParser.Jsoup.Helper {
         [NUnit.Framework.Test]
         public virtual void UncheckedIoExceptionDuringFirstParseIsRethrown() {
             iText.StyledXmlParser.Jsoup.Parser.Parser throwingParser = new DataUtilTest.ThrowingParser("boom-first");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(Exception), () => DataUtil.ParseInputStream(Stream("<html></html>"
+            Exception ex = NUnit.Framework.Assert.Catch<Exception>(() => DataUtil.ParseInputStream(Stream("<html></html>"
                 ), null, "http://foo.com/", throwingParser));
             NUnit.Framework.Assert.AreEqual("boom-first", ex.Message);
         }
@@ -265,7 +265,7 @@ namespace iText.StyledXmlParser.Jsoup.Helper {
         [NUnit.Framework.Test]
         public virtual void UncheckedIoExceptionDuringReaderParseIsRethrown() {
             iText.StyledXmlParser.Jsoup.Parser.Parser throwingParser = new DataUtilTest.ThrowingParser("boom-reader");
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(Exception), () => DataUtil.ParseInputStream(Stream("<html></html>"
+            Exception ex = NUnit.Framework.Assert.Catch<Exception>(() => DataUtil.ParseInputStream(Stream("<html></html>"
                 ), "UTF-8", "http://foo.com/", throwingParser));
             NUnit.Framework.Assert.AreEqual("boom-reader", ex.Message);
         }

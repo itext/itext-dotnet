@@ -35,7 +35,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotGetMcidIfDocIsNotTagged() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfPage pdfPage = pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfPage.GetNextMcid());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfPage.GetNextMcid());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.MUST_BE_A_TAGGED_DOCUMENT, exception.Message
                 );
         }
@@ -44,7 +44,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotSetPageLabelIfFirstPageLessThanOneTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfPage pdfPage = pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfPage.SetPageLabel(PageLabelNumberingStyle
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfPage.SetPageLabel(PageLabelNumberingStyle
                 .DECIMAL_ARABIC_NUMERALS, "test_prefix", 0));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.IN_A_PAGE_LABEL_THE_PAGE_NUMBERS_MUST_BE_GREATER_OR_EQUAL_TO_1
                 , exception.Message);
@@ -54,7 +54,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotFlushTagsIfNoTagStructureIsPresentTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfPage pdfPage = pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfPage.TryFlushPageTags());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfPage.TryFlushPageTags());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.TAG_STRUCTURE_FLUSHING_FAILED_IT_MIGHT_BE_CORRUPTED
                 , exception.Message);
         }
@@ -66,7 +66,7 @@ namespace iText.Kernel.Pdf {
             PdfObject mediaBox = pdfDoc.GetPage(1).GetPdfObject().Get(PdfName.MediaBox);
             NUnit.Framework.Assert.IsNull(mediaBox);
             PdfPage page = pdfDoc.GetPage(1);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => page.GetMediaBox());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => page.GetMediaBox());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_RETRIEVE_MEDIA_BOX_ATTRIBUTE, exception
                 .Message);
         }

@@ -127,7 +127,7 @@ namespace iText.IO.Font.Otf {
                     openReader.rf.Seek(locationRule[k]);
                     IDictionary<int, GposLookupType2.PairValueFormat> pairs = new Dictionary<int, GposLookupType2.PairValueFormat
                         >();
-                    gposMap.Put(coverageList[k], pairs);
+                    gposMap.Put((int)coverageList[k], pairs);
                     int pairValueCount = openReader.rf.ReadUnsignedShort();
                     for (int j = 0; j < pairValueCount; ++j) {
                         int glyph2 = openReader.rf.ReadUnsignedShort();

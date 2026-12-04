@@ -65,9 +65,9 @@ namespace iText.Forms.Form.Renderer {
         public virtual int GetCols() {
             int? cols = this.GetPropertyAsInteger(FormProperty.FORM_FIELD_COLS);
             if (cols != null && cols.Value > 0) {
-                return (int)cols;
+                return (int)(int)cols;
             }
-            return (int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_COLS);
+            return (int)(int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_COLS);
         }
 
         /// <summary>Gets the number of rows.</summary>
@@ -75,9 +75,9 @@ namespace iText.Forms.Form.Renderer {
         public virtual int GetRows() {
             int? rows = this.GetPropertyAsInteger(FormProperty.FORM_FIELD_ROWS);
             if (rows != null && rows.Value > 0) {
-                return (int)rows;
+                return (int)(int)rows;
             }
-            return (int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_ROWS);
+            return (int)(int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_ROWS);
         }
 
         protected override float? GetLastYLineRecursively() {
@@ -141,7 +141,7 @@ namespace iText.Forms.Form.Renderer {
                 }
                 CropContentLines(flatLines, flatBBox);
             }
-            flatBBox.SetWidth((float)RetrieveWidth(layoutContext.GetArea().GetBBox().GetWidth()));
+            flatBBox.SetWidth((float)(float)RetrieveWidth(layoutContext.GetArea().GetBBox().GetWidth()));
         }
 
         /// <summary><inheritDoc/></summary>
@@ -224,16 +224,16 @@ namespace iText.Forms.Form.Renderer {
             float? maxHeight = RetrieveMaxHeight();
             int rowsAttribute = GetRows();
             float rowsHeight = GetHeightRowsBased(lines, bBox, rowsAttribute);
-            if (height != null && (float)height > 0) {
-                AdjustNumberOfContentLines(lines, bBox, (float)height);
+            if (height != null && (float)(float)height > 0) {
+                AdjustNumberOfContentLines(lines, bBox, (float)(float)height);
             }
             else {
-                if (minHeight != null && (float)minHeight > rowsHeight) {
-                    AdjustNumberOfContentLines(lines, bBox, (float)minHeight);
+                if (minHeight != null && (float)(float)minHeight > rowsHeight) {
+                    AdjustNumberOfContentLines(lines, bBox, (float)(float)minHeight);
                 }
                 else {
-                    if (maxHeight != null && (float)maxHeight > 0 && (float)maxHeight < rowsHeight) {
-                        AdjustNumberOfContentLines(lines, bBox, (float)maxHeight);
+                    if (maxHeight != null && (float)(float)maxHeight > 0 && (float)(float)maxHeight < rowsHeight) {
+                        AdjustNumberOfContentLines(lines, bBox, (float)(float)maxHeight);
                     }
                     else {
                         AdjustNumberOfContentLines(lines, bBox, rowsAttribute);

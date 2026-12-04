@@ -355,7 +355,7 @@ namespace iText.Pdfa {
                 comboBoxField.AddOption(new SelectFieldItem("item1"));
                 comboBoxField.AddOption(new SelectFieldItem("item2"));
                 comboBoxField.AddOption(new SelectFieldItem("item3"));
-                NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => {
+                NUnit.Framework.Assert.Catch<InvalidOperationException>(() => {
                     document.Add(comboBoxField);
                 }
                 );
@@ -370,7 +370,7 @@ namespace iText.Pdfa {
                 Button button = new Button("button");
                 button.SetValue("Hello there");
                 button.SetInteractive(true);
-                NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => {
+                NUnit.Framework.Assert.Catch<InvalidOperationException>(() => {
                     document.Add(button);
                 }
                 );
@@ -385,7 +385,7 @@ namespace iText.Pdfa {
                 InputField inputField = new InputField("inputfield");
                 inputField.SetValue("Hello there");
                 inputField.SetInteractive(true);
-                NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => {
+                NUnit.Framework.Assert.Catch<InvalidOperationException>(() => {
                     document.Add(inputField);
                 }
                 );

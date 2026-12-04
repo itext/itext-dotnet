@@ -199,7 +199,7 @@ namespace iText.Pdfua.Checkers {
             ShowText(chapter, page1);
             // VeraPDF: Structure type http://www.w3.org/1998/Math/MathML:chapter is role mapped to other structure type
             // in the same namespace
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), "chapter"), e.Message);
         }
@@ -224,7 +224,7 @@ namespace iText.Pdfua.Checkers {
             ShowText(chapter, page1);
             // Structure type http://www.w3.org/1998/Math/MathML:chapter is role mapped to other structure type in the
             // same namespace
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), "chapter"), e.Message);
         }
@@ -248,7 +248,7 @@ namespace iText.Pdfua.Checkers {
             ShowText(chapter, page1);
             // VeraPDF: Structure type http://iso.org/pdf/ssn:chapter is role mapped to other structure type in the same
             // namespace
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), "chapter"), e.Message);
         }
@@ -274,7 +274,7 @@ namespace iText.Pdfua.Checkers {
             ShowText(chapter, page1);
             // VeraPDF: Structure type http://www.w3.org/1998/Math/MathML:Span is role mapped to other structure type in
             // the same namespace
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), StandardRoles.SPAN), e.Message);
         }
@@ -294,7 +294,7 @@ namespace iText.Pdfua.Checkers {
             PdfStructElem chapter = paragraph.AddKid(new PdfStructElem(pdfDoc, new PdfName("chapter"), page1));
             ShowText(chapter, page1);
             // VeraPDF: Non-standard structure type chapter is not mapped to a standard type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter"), e.Message);
         }
@@ -321,7 +321,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetStructTreeRoot().AddNamespace(otherNamespace);
             ShowText(chapter, page1);
             // VeraPDF: Non-standard structure type chapter is not mapped to a standard type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter", @namespace.GetNamespaceName()), e.Message);
         }
@@ -368,7 +368,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetStructTreeRoot().AddNamespace(@namespace);
             ShowText(chapter, page1);
             // VeraPDF: Non-standard structure type chapter is not mapped to a standard type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), "Span"), e.Message);
         }
@@ -396,7 +396,7 @@ namespace iText.Pdfua.Checkers {
             canvas.OpenTag(tagPointer.GetTagReference()).BeginText().SetFontAndSize(font, 12).MoveText(200, 200).ShowText
                 ("Hello World!").EndText().CloseTag();
             // A circular mapping exists for http://iso.org/pdf2/ssn:/P structure type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfUAExceptionMessageConstants.STRUCTURE_TYPE_IS_ROLE_MAPPED_TO_OTHER_STRUCTURE_TYPE_IN_THE_SAME_NAMESPACE
                 , @namespace.GetNamespaceName(), StandardRoles.P), e.Message);
         }
@@ -415,7 +415,7 @@ namespace iText.Pdfua.Checkers {
             root.AddRoleMapping("chapterChild", StandardRoles.SPAN);
             root.AddRoleMapping(StandardRoles.SPAN, "chapter");
             // VeraPDF: A circular mapping exists for chapter structure type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new TagTreePointer(pdfDoc).SetPageForTagging
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new TagTreePointer(pdfDoc).SetPageForTagging
                 (page1).AddTag("chapter"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter", @namespace.GetNamespaceName()), e.Message);
@@ -440,7 +440,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetStructTreeRoot().AddNamespace(@namespace);
             ShowText(chapter, page1);
             // VeraPDF: The standard structure type Span is remapped to a non-standard type
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , StandardRoles.SPAN, @namespace.GetNamespaceName()), e.Message);
         }

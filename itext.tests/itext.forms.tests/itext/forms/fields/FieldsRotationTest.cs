@@ -53,14 +53,14 @@ namespace iText.Forms.Fields {
         }
 
         public static IEnumerable<Object[]> RotationRelatedProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { new int[] { 360, 90, 180, 270 }, new int[] { 
-                0, 0, 0, 0 }, true, "fieldsOnRotatedPagesDefault" }, new Object[] { new int[] { 360, 90, 180, 270 }, new 
-                int[] { 0, 0, 0, 0 }, false, "fieldsOnRotatedPages" }, new Object[] { new int[] { 0, 0, 0, 0 }, new int
-                [] { 360, 90, 180, 270 }, true, "rotatedFieldsDefault" }, new Object[] { new int[] { 90, 90, 90, 90 }, 
-                new int[] { 720, 90, 180, 270 }, true, "rotatedFieldsPage90Default" }, new Object[] { new int[] { 90, 
-                90, 90, 90 }, new int[] { 0, -270, 180, -90 }, false, "rotatedFieldsPage90" }, new Object[] { new int[
-                ] { 0, 90, 180, 270 }, new int[] { 0, 90, 180, 270 }, true, "rotatedFieldsOnRotatedPagesDefault" }, new 
-                Object[] { new int[] { 0, 90, 180, 270 }, new int[] { 0, 90, 180, 270 }, false, "rotatedFieldsOnRotatedPages"
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { new int[] { 360, 90, 180, 270 }, new 
+                int[] { 0, 0, 0, 0 }, true, "fieldsOnRotatedPagesDefault" }, new Object[] { new int[] { 360, 90, 180, 
+                270 }, new int[] { 0, 0, 0, 0 }, false, "fieldsOnRotatedPages" }, new Object[] { new int[] { 0, 0, 0, 
+                0 }, new int[] { 360, 90, 180, 270 }, true, "rotatedFieldsDefault" }, new Object[] { new int[] { 90, 90
+                , 90, 90 }, new int[] { 720, 90, 180, 270 }, true, "rotatedFieldsPage90Default" }, new Object[] { new 
+                int[] { 90, 90, 90, 90 }, new int[] { 0, -270, 180, -90 }, false, "rotatedFieldsPage90" }, new Object[
+                ] { new int[] { 0, 90, 180, 270 }, new int[] { 0, 90, 180, 270 }, true, "rotatedFieldsOnRotatedPagesDefault"
+                 }, new Object[] { new int[] { 0, 90, 180, 270 }, new int[] { 0, 90, 180, 270 }, false, "rotatedFieldsOnRotatedPages"
                  } });
         }
 

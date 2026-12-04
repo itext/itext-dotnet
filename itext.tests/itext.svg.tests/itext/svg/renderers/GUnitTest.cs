@@ -51,7 +51,7 @@ namespace iText.Svg.Renderers {
                 }
             }
             if (assertionErrorsThrown.Count != 0) {
-                NUnit.Framework.Assert.Fail("At least one compare file was not identical with the result");
+                iText.Test.JUnitAssertions.Fail<Object>("At least one compare file was not identical with the result");
             }
         }
 

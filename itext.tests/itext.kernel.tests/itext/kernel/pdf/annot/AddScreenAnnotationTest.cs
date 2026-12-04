@@ -62,7 +62,7 @@ namespace iText.Kernel.Pdf.Annot {
             }
             String errorMessage = new CompareTool().CompareByContent(filename, cmp, destinationFolder);
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -78,7 +78,7 @@ namespace iText.Kernel.Pdf.Annot {
             }
             String errorMessage = new CompareTool().CompareByContent(filename, cmp, destinationFolder);
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -94,7 +94,7 @@ namespace iText.Kernel.Pdf.Annot {
             }
             String errorMessage = new CompareTool().CompareByContent(filename, cmp, destinationFolder);
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -109,7 +109,7 @@ namespace iText.Kernel.Pdf.Annot {
             }
             String errorMessage = new CompareTool().CompareByContent(filename, cmp, destinationFolder);
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

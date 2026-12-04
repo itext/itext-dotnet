@@ -57,7 +57,7 @@ namespace iText.Pdfa {
             PdfPage page = doc.AddNewPage();
             PdfAnnotation annot = new PdfFileAttachmentAnnotation(new Rectangle(100, 100, 100, 100));
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.FileAttachment.GetValue()), e.Message);
         }
@@ -70,7 +70,7 @@ namespace iText.Pdfa {
             PdfPage page = doc.AddNewPage();
             PdfAnnotation annot = new PdfSoundAnnotation(new Rectangle(100, 100, 100, 100), new PdfStream());
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.Sound.GetValue()), e.Message);
         }
@@ -83,7 +83,7 @@ namespace iText.Pdfa {
             PdfPage page = doc.AddNewPage();
             PdfAnnotation annot = new Pdf3DAnnotation(new Rectangle(100, 100, 100, 100), new PdfArray());
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName._3D.GetValue()), e.Message);
         }
@@ -111,7 +111,7 @@ namespace iText.Pdfa {
             PdfPage page = doc.AddNewPage();
             PdfAnnotation annot = new PdfFileAttachmentAnnotation(new Rectangle(100, 100, 100, 100));
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.FileAttachment.GetValue()), e.Message);
         }
@@ -124,7 +124,7 @@ namespace iText.Pdfa {
             PdfPage page = doc.AddNewPage();
             PdfAnnotation annot = new PdfSoundAnnotation(new Rectangle(100, 100, 100, 100), new PdfStream());
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.Sound.GetValue()), e.Message);
         }
@@ -181,7 +181,7 @@ namespace iText.Pdfa {
             AddSimpleEmbeddedFile(doc);
             PdfAnnotation annot = new PdfSoundAnnotation(new Rectangle(100, 100, 100, 100), new PdfStream());
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.Sound.GetValue()), e.Message);
         }
@@ -195,7 +195,7 @@ namespace iText.Pdfa {
             AddSimpleEmbeddedFile(doc);
             PdfAnnotation annot = new Pdf3DAnnotation(new Rectangle(100, 100, 100, 100), new PdfArray());
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName._3D.GetValue()), e.Message);
         }
@@ -209,7 +209,7 @@ namespace iText.Pdfa {
             AddSimpleEmbeddedFile(doc);
             PdfAnnotation annot = new PdfScreenAnnotation(new Rectangle(100, 100, 100, 100));
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.Screen.GetValue()), e.Message);
         }
@@ -224,7 +224,7 @@ namespace iText.Pdfa {
             PdfAnnotation annot = new PdfTextAnnotation(new Rectangle(100, 100, 100, 100));
             annot.GetPdfObject().Put(PdfName.Subtype, PdfName.RichMedia);
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , PdfName.RichMedia.GetValue()), e.Message);
         }
@@ -289,7 +289,7 @@ namespace iText.Pdfa {
             annot.GetPdfObject().Put(PdfName.A, (new PdfAction()).GetPdfObject());
             annot.SetFlag(PdfAnnotation.PRINT);
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.WIDGET_ANNOTATION_DICTIONARY_OR_FIELD_DICTIONARY_SHALL_NOT_INCLUDE_A_ENTRY
                 , e.Message);
         }
@@ -322,7 +322,7 @@ namespace iText.Pdfa {
             annot.SetAppearance(PdfName.N, new PdfStream());
             annot.GetPdfObject().Put(PdfName.FT, PdfName.Btn);
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.APPEARANCE_DICTIONARY_OF_WIDGET_SUBTYPE_AND_BTN_FIELD_TYPE_SHALL_CONTAIN_ONLY_THE_N_KEY_WITH_DICTIONARY_VALUE
                 , e.Message);
         }
@@ -339,7 +339,7 @@ namespace iText.Pdfa {
             annot.SetAppearance(PdfName.N, new PdfDictionary());
             annot.GetPdfObject().Put(PdfName.FT, PdfName.Tx);
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.APPEARANCE_DICTIONARY_SHALL_CONTAIN_ONLY_THE_N_KEY_WITH_STREAM_VALUE
                 , e.Message);
         }
@@ -356,7 +356,7 @@ namespace iText.Pdfa {
             annot.SetAppearance(PdfName.A, new PdfStream());
             annot.GetPdfObject().Put(PdfName.FT, PdfName.Btn);
             page.AddAnnotation(annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.APPEARANCE_DICTIONARY_OF_WIDGET_SUBTYPE_AND_BTN_FIELD_TYPE_SHALL_CONTAIN_ONLY_THE_N_KEY_WITH_DICTIONARY_VALUE
                 , e.Message);
         }
@@ -382,7 +382,7 @@ namespace iText.Pdfa {
             NUnit.Framework.Assert.IsNull(new VeraPdfValidator().Validate(outPdf));
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 

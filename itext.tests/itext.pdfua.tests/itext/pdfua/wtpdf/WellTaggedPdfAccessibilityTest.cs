@@ -48,9 +48,9 @@ namespace iText.Pdfua.Wtpdf {
         [LogMessage(PdfUALogMessageConstants.PDF_TO_WTPDF_CONVERSION_IS_NOT_SUPPORTED, LogLevel = LogLevelConstants
             .WARN)]
         public virtual void OpenNotWellTaggedPdfDocumentTest() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new WellTaggedPdfDocument(new PdfReader(SOURCE_FOLDER + "usualPdf.pdf"
-                ), new PdfWriter(new MemoryStream()), new WellTaggedPdfConfig(WellTaggedPdfConformance.FOR_ACCESSIBILITY
-                , "simple doc", "eng")));
+            iText.Test.JUnitAssertions.DoesNotThrow<WellTaggedPdfDocument>(() => new WellTaggedPdfDocument(new PdfReader
+                (SOURCE_FOLDER + "usualPdf.pdf"), new PdfWriter(new MemoryStream()), new WellTaggedPdfConfig(WellTaggedPdfConformance
+                .FOR_ACCESSIBILITY, "simple doc", "eng")));
         }
 
         [NUnit.Framework.Test]

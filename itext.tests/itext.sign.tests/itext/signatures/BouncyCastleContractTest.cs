@@ -25,6 +25,7 @@ using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle;
 using iText.Commons.Bouncycastle.Asn1;
 using iText.Commons.Bouncycastle.Asn1.Ocsp;
+using iText.Commons.Bouncycastle.Cert.Ocsp;
 using iText.Commons.Utils;
 using iText.Test;
 
@@ -66,7 +67,7 @@ namespace iText.Signatures {
             IAsn1Object asn1Primitive = FACTORY.CreateASN1Primitive(encodedResponse);
             IBasicOcspResponse basicReponse = FACTORY.CreateBasicOCSPResponse(asn1Primitive);
             IBasicOcspResponse ocspResponse = basicReponse;
-            NUnit.Framework.Assert.DoesNotThrow(() => ocspResponse.GetResponses());
+            iText.Test.JUnitAssertions.DoesNotThrow<ISingleResponse[]>(() => ocspResponse.GetResponses());
         }
     }
 }

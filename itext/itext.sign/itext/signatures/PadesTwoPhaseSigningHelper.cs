@@ -332,7 +332,8 @@ namespace iText.Signatures {
         public virtual CMSContainer CreateCMSContainerWithoutSignature(IX509Certificate[] certificates, String digestAlgorithm
             , PdfReader inputDocument, Stream outputStream, SignerProperties signerProperties) {
             IX509Certificate[] fullChain = issuingCertificateRetriever.RetrieveMissingCertificates(certificates);
-            IX509Certificate[] x509FullChain = JavaUtil.ArraysAsList(fullChain).ToArray(new IX509Certificate[0]);
+            IX509Certificate[] x509FullChain = JavaUtil.ArraysAsList<IX509Certificate>(fullChain).ToArray(new IX509Certificate
+                [0]);
             PdfTwoPhaseSigner pdfTwoPhaseSigner = new PdfTwoPhaseSigner(inputDocument, outputStream);
             pdfTwoPhaseSigner.SetStampingProperties(stampingProperties);
             CMSContainer cms = new CMSContainer();

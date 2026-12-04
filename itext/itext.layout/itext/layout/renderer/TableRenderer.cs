@@ -290,10 +290,11 @@ namespace iText.Layout.Renderer {
                 CorrectRowRange();
             }
             float horizontalBorderSpacing = bordersHandler is SeparatedTableBorders && null != this.GetPropertyAsFloat
-                (Property.HORIZONTAL_BORDER_SPACING) ? (float)this.GetPropertyAsFloat(Property.HORIZONTAL_BORDER_SPACING
+                (Property.HORIZONTAL_BORDER_SPACING) ? (float)(float)this.GetPropertyAsFloat(Property.HORIZONTAL_BORDER_SPACING
                 ) : 0f;
             float verticalBorderSpacing = bordersHandler is SeparatedTableBorders && null != this.GetPropertyAsFloat(Property
-                .VERTICAL_BORDER_SPACING) ? (float)this.GetPropertyAsFloat(Property.VERTICAL_BORDER_SPACING) : 0f;
+                .VERTICAL_BORDER_SPACING) ? (float)(float)this.GetPropertyAsFloat(Property.VERTICAL_BORDER_SPACING) : 
+                0f;
             if (!isAndWasComplete && !isFirstOnThePage) {
                 layoutBox.IncreaseHeight(verticalBorderSpacing);
             }
@@ -325,9 +326,10 @@ namespace iText.Layout.Renderer {
             ApplyMargins(layoutBox, false);
             ApplyFixedXOrYPosition(true, layoutBox);
             ApplyPaddings(layoutBox, false);
-            if (null != blockMaxHeight && blockMaxHeight <= layoutBox.GetHeight() && !true.Equals(GetPropertyAsBoolean
+            if (null != blockMaxHeight && (float)blockMaxHeight <= layoutBox.GetHeight() && !true.Equals(GetPropertyAsBoolean
                 (Property.FORCED_PLACEMENT))) {
-                layoutBox.MoveUp(layoutBox.GetHeight() - (float)blockMaxHeight).SetHeight((float)blockMaxHeight);
+                layoutBox.MoveUp(layoutBox.GetHeight() - (float)(float)blockMaxHeight).SetHeight((float)(float)blockMaxHeight
+                    );
                 wasHeightClipped = true;
             }
             InitializeCaptionRenderer(GetTable().GetCaption());
@@ -481,8 +483,8 @@ namespace iText.Layout.Renderer {
                     TableRenderer.CellRendererInfo currentCellInfo = cellProcessingQueue.JRemoveFirst();
                     col = currentCellInfo.GetColumn();
                     CellRenderer cell = currentCellInfo.GetCellRenderer();
-                    int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
-                    int rowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+                    int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                    int rowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
                     if (1 != rowspan) {
                         cellWithBigRowspanAdded = true;
                     }
@@ -694,7 +696,7 @@ namespace iText.Layout.Renderer {
                                         for (int addRow = row + 1; addRow < rows.Count; addRow++) {
                                             if (rows[addRow][addCol] != null) {
                                                 CellRenderer addRenderer = rows[addRow][addCol];
-                                                if (row + (int)addRenderer.GetPropertyAsInteger(Property.ROWSPAN) - 1 >= addRow) {
+                                                if (row + (int)(int)addRenderer.GetPropertyAsInteger(Property.ROWSPAN) - 1 >= addRow) {
                                                     cellProcessingQueue.AddLast(new TableRenderer.CellRendererInfo(addRenderer, addCol, addRow));
                                                 }
                                                 break;
@@ -940,15 +942,15 @@ namespace iText.Layout.Renderer {
                                         );
                                 }
                                 // Notice that we extend the table only on the current page
-                                if (null != blockMinHeight && blockMinHeight > occupiedArea.GetBBox().GetHeight()) {
-                                    float blockBottom = Math.Max(occupiedArea.GetBBox().GetBottom() - ((float)blockMinHeight - occupiedArea.GetBBox
-                                        ().GetHeight()), layoutBox.GetBottom());
+                                if (null != blockMinHeight && (float)blockMinHeight > occupiedArea.GetBBox().GetHeight()) {
+                                    float blockBottom = Math.Max(occupiedArea.GetBBox().GetBottom() - ((float)(float)blockMinHeight - occupiedArea
+                                        .GetBBox().GetHeight()), layoutBox.GetBottom());
                                     if (heights.IsEmpty()) {
-                                        heights.Add(((float)blockMinHeight) - occupiedArea.GetBBox().GetHeight() / 2);
+                                        heights.Add(((float)(float)blockMinHeight) - occupiedArea.GetBBox().GetHeight() / 2);
                                     }
                                     else {
-                                        heights[heights.Count - 1] = heights[heights.Count - 1] + ((float)blockMinHeight) - occupiedArea.GetBBox()
-                                            .GetHeight();
+                                        heights[heights.Count - 1] = heights[heights.Count - 1] + ((float)(float)blockMinHeight) - occupiedArea.GetBBox
+                                            ().GetHeight();
                                     }
                                     occupiedArea.GetBBox().IncreaseHeight(occupiedArea.GetBBox().GetBottom() - blockBottom).SetY(blockBottom);
                                 }
@@ -983,8 +985,8 @@ namespace iText.Layout.Renderer {
                 while (lastInRow >= 0 && null == lastRow[lastInRow]) {
                     lastInRow--;
                 }
-                if (lastInRow < 0 || lastRow.Length != lastInRow + (int)lastRow[lastInRow].GetPropertyAsInteger(Property.COLSPAN
-                    )) {
+                if (lastInRow < 0 || lastRow.Length != lastInRow + (int)(int)lastRow[lastInRow].GetPropertyAsInteger(Property
+                    .COLSPAN)) {
                     LOGGER.Warn(() => iText.IO.Logs.IoLogMessageConstant.LAST_ROW_IS_NOT_COMPLETE);
                 }
             }
@@ -1072,9 +1074,9 @@ namespace iText.Layout.Renderer {
                 }
             }
             else {
-                if (null != blockMinHeight && blockMinHeight > occupiedArea.GetBBox().GetHeight()) {
-                    float blockBottom = Math.Max(occupiedArea.GetBBox().GetBottom() - ((float)blockMinHeight - occupiedArea.GetBBox
-                        ().GetHeight()), layoutBox.GetBottom());
+                if (null != blockMinHeight && (float)blockMinHeight > occupiedArea.GetBBox().GetHeight()) {
+                    float blockBottom = Math.Max(occupiedArea.GetBBox().GetBottom() - ((float)(float)blockMinHeight - occupiedArea
+                        .GetBBox().GetHeight()), layoutBox.GetBottom());
                     if (!heights.IsEmpty()) {
                         heights[heights.Count - 1] = heights[heights.Count - 1] + occupiedArea.GetBBox().GetBottom() - blockBottom;
                     }
@@ -1323,7 +1325,7 @@ namespace iText.Layout.Renderer {
         protected internal override float? RetrieveWidth(float parentBoxWidth) {
             float? tableWidth = base.RetrieveWidth(parentBoxWidth);
             Table tableModel = (Table)GetModelElement();
-            if (tableWidth == null || tableWidth == 0) {
+            if (tableWidth == null || (float)tableWidth == 0) {
                 float totalColumnWidthInPercent = 0;
                 for (int col = 0; col < tableModel.GetNumberOfColumns(); col++) {
                     UnitValue columnWidth = tableModel.GetColumnWidth(col);
@@ -1536,11 +1538,11 @@ namespace iText.Layout.Renderer {
             if (IsPositioned()) {
                 if (IsFixedLayout()) {
                     if (isXPosition) {
-                        float x = (float)this.GetPropertyAsFloat(Property.LEFT);
+                        float x = (float)(float)this.GetPropertyAsFloat(Property.LEFT);
                         layoutBox.SetX(x);
                     }
                     else {
-                        float y = (float)this.GetPropertyAsFloat(Property.BOTTOM);
+                        float y = (float)(float)this.GetPropertyAsFloat(Property.BOTTOM);
                         Move(0, y - occupiedArea.GetBBox().GetY());
                     }
                 }
@@ -1614,8 +1616,8 @@ namespace iText.Layout.Renderer {
                             continue;
                         }
                         float height = 0;
-                        int rowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
-                        int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                        int rowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+                        int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
                         // Sum the heights of the rows included into the rowspan, except for the last one
                         for (int l = heights.Count - 1 - 1; l > targetOverflowRowIndex[col] - rowspan && l >= 0; l--) {
                             height += (float)heights[l];
@@ -1649,8 +1651,9 @@ namespace iText.Layout.Renderer {
             int numOfRowsWithFloatHeight = 0;
             if (isLastRenderer) {
                 float additionalHeight = 0;
-                if (null != blockMinHeight && blockMinHeight > occupiedArea.GetBBox().GetHeight() + realBottomIndent / 2) {
-                    additionalHeight = Math.Min(layoutBox.GetHeight() - realBottomIndent / 2, (float)blockMinHeight - occupiedArea
+                if (null != blockMinHeight && (float)blockMinHeight > occupiedArea.GetBBox().GetHeight() + realBottomIndent
+                     / 2) {
+                    additionalHeight = Math.Min(layoutBox.GetHeight() - realBottomIndent / 2, (float)(float)blockMinHeight - occupiedArea
                         .GetBBox().GetHeight() - realBottomIndent / 2);
                     foreach (bool? aBoolean in rowsHasCellWithSetHeight) {
                         if (false.Equals(aBoolean)) {
@@ -1693,8 +1696,8 @@ namespace iText.Layout.Renderer {
                     continue;
                 }
                 float height = 0;
-                int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
-                int rowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+                int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                int rowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
                 float rowspanOffset = 0;
                 // process rowspan
                 for (int l = (currentRowIndex < row ? currentRowIndex : heights.Count - 1) - 1; l > (currentRowIndex < row
@@ -1880,7 +1883,7 @@ namespace iText.Layout.Renderer {
             if (bordersHandler is SeparatedTableBorders) {
                 sum += bordersHandler.GetRightBorderMaxWidth() + bordersHandler.GetLeftBorderMaxWidth();
                 float? horizontalSpacing = this.GetPropertyAsFloat(Property.HORIZONTAL_BORDER_SPACING);
-                sum += (null == horizontalSpacing) ? 0 : (float)horizontalSpacing;
+                sum += (null == horizontalSpacing) ? 0 : (float)(float)horizontalSpacing;
             }
             else {
                 sum += bordersHandler.GetRightBorderMaxWidth() / 2 + bordersHandler.GetLeftBorderMaxWidth() / 2;

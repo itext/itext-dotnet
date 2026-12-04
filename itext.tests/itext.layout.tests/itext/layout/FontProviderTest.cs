@@ -157,7 +157,7 @@ namespace iText.Layout {
             using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                 Document doc = new Document(pdfDoc);
                 Paragraph paragraph = new Paragraph("Hello world!").SetFontFamily("ABRACADABRA_NO_FONT_PROVIDER_ANYWAY");
-                Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => doc.Add(paragraph));
+                Exception e = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => doc.Add(paragraph));
                 NUnit.Framework.Assert.AreEqual(LayoutExceptionMessageConstant.FONT_PROVIDER_NOT_SET_FONT_FAMILY_NOT_RESOLVED
                     , e.Message);
             }

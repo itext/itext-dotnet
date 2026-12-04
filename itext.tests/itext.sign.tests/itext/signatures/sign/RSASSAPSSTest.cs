@@ -107,7 +107,7 @@ namespace iText.Signatures.Sign {
                 using (PdfDocument pdfDoc = new PdfDocument(r)) {
                     SignatureUtil u = new SignatureUtil(pdfDoc);
                     String provider = FACTORY.GetProviderName();
-                    NUnit.Framework.Assert.Catch(typeof(PdfException), () => u.ReadSignatureData(SIGNATURE_FIELD));
+                    NUnit.Framework.Assert.Catch<PdfException>(() => u.ReadSignatureData(SIGNATURE_FIELD));
                 }
             }
         }

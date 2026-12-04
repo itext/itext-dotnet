@@ -60,16 +60,16 @@ namespace iText.Forms.Form.Renderer {
             float? minHeight = RetrieveMinHeight();
             float? maxHeight = RetrieveMaxHeight();
             float originalHeight = flatRenderer.GetOccupiedArea().GetBBox().GetHeight();
-            if (height != null && (float)height > 0) {
-                SetContentHeight(flatRenderer, (float)height);
+            if (height != null && (float)(float)height > 0) {
+                SetContentHeight(flatRenderer, (float)(float)height);
             }
             else {
-                if (minHeight != null && (float)minHeight > originalHeight) {
-                    SetContentHeight(flatRenderer, (float)minHeight);
+                if (minHeight != null && (float)(float)minHeight > originalHeight) {
+                    SetContentHeight(flatRenderer, (float)(float)minHeight);
                 }
                 else {
-                    if (maxHeight != null && (float)maxHeight > 0 && (float)maxHeight < originalHeight) {
-                        SetContentHeight(flatRenderer, (float)maxHeight);
+                    if (maxHeight != null && (float)(float)maxHeight > 0 && (float)(float)maxHeight < originalHeight) {
+                        SetContentHeight(flatRenderer, (float)(float)maxHeight);
                     }
                 }
             }

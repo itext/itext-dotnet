@@ -39,7 +39,7 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
             // InputStream value shall be start with 0x9AC6CDD7
             Stream inputStream = new MemoryStream(new byte[] {  });
             MetaDo metaDo = new MetaDo(inputStream, pdfCanvas);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => metaDo.ReadAll());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => metaDo.ReadAll());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NOT_A_PLACEABLE_WINDOWS_METAFILE, exception
                 .Message);
         }

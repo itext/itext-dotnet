@@ -69,7 +69,7 @@ namespace iText.Forms.Form.Renderer {
             // If it's inline-block context, relative width is already resolved.
             float? width = RetrieveWidth(layoutContext.GetArea().GetBBox().GetWidth());
             if (width != null) {
-                UpdateWidth(UnitValue.CreatePointValue((float)width));
+                UpdateWidth(UnitValue.CreatePointValue((float)(float)width));
             }
             float childrenMaxWidth = GetMinMaxWidth().GetMaxWidth();
             LayoutArea area = layoutContext.GetArea().Clone();
@@ -185,7 +185,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Checks if form fields need to be flattened.</summary>
         /// <returns>true, if fields need to be flattened.</returns>
         protected internal virtual bool IsFlatten() {
-            return (bool)GetPropertyAsBoolean(FormProperty.FORM_FIELD_FLATTEN);
+            return (bool)(bool)GetPropertyAsBoolean(FormProperty.FORM_FIELD_FLATTEN);
         }
 
         /// <summary>Gets the model id.</summary>

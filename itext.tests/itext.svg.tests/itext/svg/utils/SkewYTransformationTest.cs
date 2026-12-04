@@ -38,16 +38,16 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void NoSkewYValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewY()"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewY()"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }
 
         [NUnit.Framework.Test]
         public virtual void TwoSkewYValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewY(1 2)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewY(1 2)"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }

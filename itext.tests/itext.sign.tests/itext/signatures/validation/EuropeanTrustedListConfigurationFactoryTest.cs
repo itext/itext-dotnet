@@ -36,7 +36,7 @@ namespace iText.Signatures.Validation {
 
         [NUnit.Framework.Test]
         public virtual void SetFactoryNull() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 EuropeanTrustedListConfigurationFactory.SetFactory(null);
             }
             );

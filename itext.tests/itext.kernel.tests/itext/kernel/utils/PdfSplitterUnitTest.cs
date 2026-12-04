@@ -32,8 +32,7 @@ namespace iText.Kernel.Utils {
         [NUnit.Framework.Test]
         public virtual void SplitDocumentThatIsBeingWrittenTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfSplitter(pdfDocument
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfSplitter(pdfDocument));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_SPLIT_DOCUMENT_THAT_IS_BEING_WRITTEN
                 , exception.Message);
         }

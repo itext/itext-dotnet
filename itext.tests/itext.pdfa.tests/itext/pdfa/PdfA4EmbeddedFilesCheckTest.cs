@@ -49,7 +49,7 @@ namespace iText.Pdfa {
             PdfWriter writer = new PdfWriter(outPdf, new WriterProperties().SetPdfVersion(PdfVersion.PDF_2_0));
             PdfADocument doc = new PdfADocument(writer, PdfAConformance.PDF_A_4F, CreateOutputIntent());
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.NAME_DICTIONARY_SHALL_CONTAIN_EMBEDDED_FILES_KEY
                 , e.Message);
         }
@@ -65,7 +65,7 @@ namespace iText.Pdfa {
             PdfDictionary fsDict = (PdfDictionary)fs.GetPdfObject();
             fsDict.Remove(PdfName.F);
             doc.AddFileAttachment("file.txt", fs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_F_KEY_AND_UF_KEY
                 , e.Message);
         }
@@ -81,7 +81,7 @@ namespace iText.Pdfa {
             PdfDictionary fsDict = (PdfDictionary)fs.GetPdfObject();
             fsDict.Remove(PdfName.UF);
             doc.AddFileAttachment("file.txt", fs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_F_KEY_AND_UF_KEY
                 , e.Message);
         }
@@ -97,7 +97,7 @@ namespace iText.Pdfa {
             PdfDictionary fsDict = (PdfDictionary)fs.GetPdfObject();
             fsDict.Remove(PdfName.AFRelationship);
             doc.AddFileAttachment("file.txt", fs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_AFRELATIONSHIP_KEY
                 , e.Message);
         }
@@ -113,7 +113,7 @@ namespace iText.Pdfa {
             PdfDictionary fsDict = (PdfDictionary)fs.GetPdfObject();
             fsDict.Remove(PdfName.F);
             doc.AddFileAttachment("file.txt", fs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_F_KEY_AND_UF_KEY
                 , e.Message);
         }
@@ -129,7 +129,7 @@ namespace iText.Pdfa {
             PdfDictionary fsDict = (PdfDictionary)fs.GetPdfObject();
             fsDict.Remove(PdfName.AFRelationship);
             doc.AddFileAttachment("file.txt", fs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_AFRELATIONSHIP_KEY
                 , e.Message);
         }

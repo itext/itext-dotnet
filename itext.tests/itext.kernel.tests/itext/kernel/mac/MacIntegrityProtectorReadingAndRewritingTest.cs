@@ -177,7 +177,7 @@ namespace iText.Kernel.Mac {
         public virtual void InvalidMacTokenTest() {
             String fileName = "invalidMacTokenTest.pdf";
             String outputFileName = DESTINATION_FOLDER + fileName;
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "invalidMacProtectedDocument.pdf"
                     , new ReaderProperties().SetPassword(PASSWORD)), CompareTool.CreateTestPdfWriter(outputFileName))) {
                     pdfDoc.AddNewPage().AddAnnotation(new PdfTextAnnotation(new Rectangle(100, 100, 100, 100)));
@@ -201,7 +201,7 @@ namespace iText.Kernel.Mac {
             IX509Certificate certificate = CryptoUtil.ReadPublicCertificate(FileUtil.GetInputStreamForFile(CERTS_SRC +
                  "SHA256withRSA.cer"));
             IPrivateKey privateKey = MacIntegrityProtectorCreationTest.GetPrivateKey(CERTS_SRC + "SHA256withRSA.key");
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "invalidPublicKeyMacProtectedDocument.pdf"
                     , new ReaderProperties().SetPublicKeySecurityParams(certificate, privateKey)), CompareTool.CreateTestPdfWriter
                     (outputFileName))) {
@@ -215,7 +215,7 @@ namespace iText.Kernel.Mac {
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void ReadSignedMacProtectedDocumentWithoutAttributeTest() {
-            String message = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument ignored = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signedMacProtectedDocWithoutAttribute.pdf"
                     , new ReaderProperties().SetPassword(PASSWORD)))) {
                 }
@@ -227,7 +227,7 @@ namespace iText.Kernel.Mac {
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void MacProtectionStrippedTest() {
-            String message = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument ignored = new PdfDocument(new PdfReader(SOURCE_FOLDER + "macProtectionStrippedTest.pdf"
                     , new ReaderProperties().SetPassword(PASSWORD)))) {
                 }
@@ -293,7 +293,7 @@ namespace iText.Kernel.Mac {
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void NoSaltTest() {
-            String message = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "noSaltTest.pdf", new ReaderProperties
                     ().SetPassword(PASSWORD)))) {
                 }
@@ -305,7 +305,7 @@ namespace iText.Kernel.Mac {
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void ReadTamperedMacProtectedDocumentTest() {
-            String message = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument ignored = new PdfDocument(new PdfReader(SOURCE_FOLDER + "thirdPartyMacProtectedDocumentTampered.pdf"
                     , new ReaderProperties().SetPassword(PASSWORD)))) {
                 }

@@ -73,15 +73,16 @@ namespace iText.Forms.Form.Renderer {
         /// <returns>the input field size</returns>
         public virtual int GetSize() {
             int? size = this.GetPropertyAsInteger(FormProperty.FORM_FIELD_SIZE);
-            return size == null ? (int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_SIZE) : (int)size;
+            return size == null ? (int)(int)modelElement.GetDefaultProperty<int>(FormProperty.FORM_FIELD_SIZE) : (int)
+                (int)size;
         }
 
         /// <summary>Checks if the input field is a password field.</summary>
         /// <returns>true, if the input field is a password field</returns>
         public virtual bool IsPassword() {
             bool? password = GetPropertyAsBoolean(FormProperty.FORM_FIELD_PASSWORD_FLAG);
-            return password == null ? (bool)modelElement.GetDefaultProperty<bool>(FormProperty.FORM_FIELD_PASSWORD_FLAG
-                ) : (bool)password;
+            return password == null ? (bool)(bool)modelElement.GetDefaultProperty<bool>(FormProperty.FORM_FIELD_PASSWORD_FLAG
+                ) : (bool)(bool)password;
         }
 
 //\cond DO_NOT_DOCUMENT
@@ -160,7 +161,7 @@ namespace iText.Forms.Form.Renderer {
             else {
                 CropContentLines(flatLines, flatBBox);
             }
-            flatBBox.SetWidth((float)RetrieveWidth(layoutContext.GetArea().GetBBox().GetWidth()));
+            flatBBox.SetWidth((float)(float)RetrieveWidth(layoutContext.GetArea().GetBBox().GetWidth()));
         }
 
         /// <summary><inheritDoc/></summary>
@@ -256,7 +257,7 @@ namespace iText.Forms.Form.Renderer {
                 float? width = RetrieveWidth(0);
                 if (width != null) {
                     // the field can be shrunk if necessary so only max width is set here
-                    minMaxWidth.SetChildrenMaxWidth((float)width);
+                    minMaxWidth.SetChildrenMaxWidth((float)(float)width);
                     result = true;
                 }
                 if (restoreWidth) {
@@ -283,13 +284,13 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Checks if the input field is a comb field.</summary>
         /// <returns>true, if the input field is a comb field</returns>
         private bool IsComb() {
-            return (bool)this.GetProperty<bool?>(FormProperty.TEXT_FIELD_COMB_FLAG, false);
+            return (bool)(bool)this.GetProperty<bool?>(FormProperty.TEXT_FIELD_COMB_FLAG, false);
         }
 
         /// <summary>Gets the maximum length of the field's text, in characters.</summary>
         /// <returns>the current maximum text length</returns>
         private int GetMaxLen() {
-            return (int)this.GetProperty<int?>(FormProperty.TEXT_FIELD_MAX_LEN, 0);
+            return (int)(int)this.GetProperty<int?>(FormProperty.TEXT_FIELD_MAX_LEN, 0);
         }
 
         /// <summary>Obfuscates the content of a password input field.</summary>

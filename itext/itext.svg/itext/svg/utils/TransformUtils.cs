@@ -303,7 +303,7 @@ namespace iText.Svg.Utils {
                     , valueStr));
             }
             else {
-                return (float)valueParsed;
+                return (float)(float)valueParsed;
             }
         }
     }

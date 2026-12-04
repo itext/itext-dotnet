@@ -236,12 +236,12 @@ namespace iText.Pdfa.Checker {
                     );
             }
             float? ca = extGState.GetStrokeOpacity();
-            if (ca != null && ca != 1) {
+            if (ca != null && (float)ca != 1) {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.TRANSPARENCY_IS_NOT_ALLOWED_CA_SHALL_BE_EQUAL_TO_1
                     );
             }
             ca = extGState.GetFillOpacity();
-            if (ca != null && ca != 1) {
+            if (ca != null && (float)ca != 1) {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.TRANSPARENCY_IS_NOT_ALLOWED_AND_CA_SHALL_BE_EQUAL_TO_1
                     );
             }
@@ -402,7 +402,7 @@ namespace iText.Pdfa.Checker {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.AN_IMAGE_DICTIONARY_SHALL_NOT_CONTAIN_OPI_KEY
                     );
             }
-            if (image.ContainsKey(PdfName.Interpolate) && (bool)image.GetAsBool(PdfName.Interpolate)) {
+            if (image.ContainsKey(PdfName.Interpolate) && (bool)(bool)image.GetAsBool(PdfName.Interpolate)) {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.THE_VALUE_OF_INTERPOLATE_KEY_SHALL_BE_FALSE
                     );
             }
@@ -611,7 +611,7 @@ namespace iText.Pdfa.Checker {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.AN_ANNOTATION_DICTIONARY_SHALL_CONTAIN_THE_F_KEY
                     );
             }
-            int flags = (int)annotDic.GetAsInt(PdfName.F);
+            int flags = (int)(int)annotDic.GetAsInt(PdfName.F);
             if (IsAnnotationInvisible(flags)) {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.THE_F_KEYS_PRINT_FLAG_BIT_SHALL_BE_SET_TO_1_AND_ITS_HIDDEN_INVISIBLE_AND_NOVIEW_FLAG_BITS_SHALL_BE_SET_TO_0
                     );

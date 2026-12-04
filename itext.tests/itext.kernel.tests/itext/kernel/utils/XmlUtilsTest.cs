@@ -74,8 +74,8 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void SafeXmlDocumentTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => XmlUtils.InitXmlDocument(GetStream(
-                XML_WITH_XXE)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => XmlUtils.InitXmlDocument(GetStream(XML_WITH_XXE
+                )));
             NUnit.Framework.Assert.AreEqual(ExceptionTestUtil.GetDoctypeIsDisallowedExceptionMessage(), e.Message);
         }
 

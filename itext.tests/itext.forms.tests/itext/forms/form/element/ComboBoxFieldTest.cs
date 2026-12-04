@@ -291,19 +291,19 @@ namespace iText.Forms.Form.Element {
             using (Document document = new Document(new PdfDocument(CompareTool.CreateTestPdfWriter(outPdf)))) {
                 foreach (float? fontSize in fontSizes) {
                     ComboBoxField formComboBoxFieldSelected = new ComboBoxField("form combo box field selected" + MathematicUtil.Round
-                        ((float)fontSize));
+                        ((float)(float)fontSize));
                     formComboBoxFieldSelected.SetInteractive(true);
                     formComboBoxFieldSelected.AddOption(new SelectFieldItem("option 1"));
                     formComboBoxFieldSelected.AddOption(new SelectFieldItem("option 2"));
-                    formComboBoxFieldSelected.SetFontSize((float)fontSize);
+                    formComboBoxFieldSelected.SetFontSize((float)(float)fontSize);
                     formComboBoxFieldSelected.SetSelected("option 1");
                     document.Add(formComboBoxFieldSelected);
                     ComboBoxField flattenComboBoxFieldSelected = new ComboBoxField("flatten combo box field selected" + MathematicUtil.Round
-                        ((float)fontSize));
+                        ((float)(float)fontSize));
                     flattenComboBoxFieldSelected.SetInteractive(false);
                     flattenComboBoxFieldSelected.AddOption(new SelectFieldItem("option 1"));
                     flattenComboBoxFieldSelected.AddOption(new SelectFieldItem("option 2"));
-                    flattenComboBoxFieldSelected.SetFontSize((float)fontSize);
+                    flattenComboBoxFieldSelected.SetFontSize((float)(float)fontSize);
                     flattenComboBoxFieldSelected.SetSelected("option 1");
                     document.Add(flattenComboBoxFieldSelected);
                 }
@@ -414,7 +414,7 @@ namespace iText.Forms.Form.Element {
             comboBoxField.AddOption(new SelectFieldItem("option 1"));
             comboBoxField.AddOption(new SelectFieldItem("option 2"));
             comboBoxField.AddOption(new SelectFieldItem("option 3"));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => comboBoxField.SetSelected(3));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => comboBoxField.SetSelected(3));
         }
 
         [NUnit.Framework.Test]
@@ -423,7 +423,7 @@ namespace iText.Forms.Form.Element {
             comboBoxField.AddOption(new SelectFieldItem("option 1"));
             comboBoxField.AddOption(new SelectFieldItem("option 2"));
             comboBoxField.AddOption(new SelectFieldItem("option 3"));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => comboBoxField.SetSelected(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => comboBoxField.SetSelected(-1));
         }
 
         [NUnit.Framework.Test]
@@ -476,8 +476,8 @@ namespace iText.Forms.Form.Element {
         [NUnit.Framework.Test]
         public virtual void AddingOptionWithNullExportValueTest() {
             ComboBoxField comboBoxField = new ComboBoxField("test");
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => comboBoxField.AddOption(new SelectFieldItem(
-                "option 1", (String)null)));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => comboBoxField.AddOption(new SelectFieldItem("option 1"
+                , (String)null)));
         }
 
         [NUnit.Framework.Test]

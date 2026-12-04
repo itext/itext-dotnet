@@ -147,7 +147,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_textMarkupAnnotation04.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

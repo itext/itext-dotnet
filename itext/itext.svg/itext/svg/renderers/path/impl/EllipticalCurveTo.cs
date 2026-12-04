@@ -86,8 +86,9 @@ namespace iText.Svg.Renderers.Path.Impl {
             // rotation argument is given in degrees, but we need radians for easier trigonometric calculations
             rotation = MathUtil.ToRadians(rotation);
             // binary flags (Value correction: any nonzero value for either of the flags fA or fS is taken to mean the value 1.)
-            bool largeArc = !CssUtils.CompareFloats((float)CssDimensionParsingUtils.ParseFloat(coordinates[3]), 0);
-            bool sweep = !CssUtils.CompareFloats((float)CssDimensionParsingUtils.ParseFloat(coordinates[4]), 0);
+            bool largeArc = !CssUtils.CompareFloats((float)(float)CssDimensionParsingUtils.ParseFloat(coordinates[3]), 
+                0);
+            bool sweep = !CssUtils.CompareFloats((float)(float)CssDimensionParsingUtils.ParseFloat(coordinates[4]), 0);
             Point end = new Point(ParseHorizontalLength(coordinates[5]), ParseVerticalLength(coordinates[6]));
             if (CssUtils.CompareFloats(start.GetX(), end.GetX()) && CssUtils.CompareFloats(start.GetY(), end.GetY())) {
                 /* edge case: If the endpoints (x1, y1) and (x2, y2) are identical,
@@ -375,7 +376,7 @@ namespace iText.Svg.Renderers.Path.Impl {
 
         private double GetCoordinate(int index) {
             // casting to double fot porting compatibility
-            return (double)CssDimensionParsingUtils.ParseDouble(coordinates[index]);
+            return (double)(double)CssDimensionParsingUtils.ParseDouble(coordinates[index]);
         }
 
         /// <summary>

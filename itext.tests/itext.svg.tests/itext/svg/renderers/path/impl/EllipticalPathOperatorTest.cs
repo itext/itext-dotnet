@@ -80,16 +80,16 @@ namespace iText.Svg.Renderers.Path.Impl {
         public virtual void TestNotEnoughParameterSet() {
             EllipticalCurveTo absoluteElliptic = new EllipticalCurveTo();
             // String array length = 6
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => absoluteElliptic.SetCoordinates(new String[]
-                 { "40", "0", "0", "0", "20", "20" }, new Point()));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => absoluteElliptic.SetCoordinates(new String[] { "40", 
+                "0", "0", "0", "20", "20" }, new Point()));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestNoParameterSet() {
             EllipticalCurveTo absoluteElliptic = new EllipticalCurveTo();
             // String array length = 0
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => absoluteElliptic.SetCoordinates(new String[]
-                 {  }, new Point()));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => absoluteElliptic.SetCoordinates(new String[] {  }, new 
+                Point()));
         }
 
         // rotate tests

@@ -1018,8 +1018,8 @@ namespace iText.Kernel.Pdf {
                     }
                 }
                 else {
-                    if (PdfVersion.PDF_2_0.CompareTo(destVersion) <= 0 && permissions != null && (permissions & MAC_DISABLED) 
-                        == 0) {
+                    if (PdfVersion.PDF_2_0.CompareTo(destVersion) <= 0 && permissions != null && ((int)permissions & MAC_DISABLED
+                        ) == 0) {
                         // TODO DEVSIX-8635 - Verify MAC permission and embed MAC in stamping mode for public key encryption
                         throw new MacValidationException(KernelExceptionMessageConstant.MAC_PERMS_WITHOUT_MAC);
                     }

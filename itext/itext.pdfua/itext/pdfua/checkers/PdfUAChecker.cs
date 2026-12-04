@@ -340,7 +340,7 @@ namespace iText.Pdfua.Checkers {
             if (properties == null || !properties.ContainsKey(PdfName.MCID)) {
                 return false;
             }
-            PdfMcr mcr = McrExists(document, (int)properties.GetAsInt(PdfName.MCID));
+            PdfMcr mcr = McrExists(document, (int)(int)properties.GetAsInt(PdfName.MCID));
             if (mcr == null) {
                 throw new PdfUAConformanceException(PdfUAExceptionMessageConstants.CONTENT_WITH_MCID_BUT_MCID_NOT_FOUND_IN_STRUCT_TREE_ROOT
                     );

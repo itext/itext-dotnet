@@ -46,8 +46,8 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void GifImageFrameOutOfBoundsTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .CreateGifFrame(UrlUtil.ToURL(sourceFolder + "image-2frames.gif"), 3));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.CreateGifFrame
+                (UrlUtil.ToURL(sourceFolder + "image-2frames.gif"), 3));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_FIND_FRAME, 2), 
                 e.Message);
         }

@@ -133,12 +133,12 @@ namespace iText.Signatures {
                 verificationWithWriter.Merge();
                 verificationWithWriter.AddVerification(SIG_FIELD_NAME, ocsps, crls, certs);
                 verificationWithWriter.Merge();
-                Exception exception1 = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => verificationWithWriter
+                Exception exception1 = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => verificationWithWriter
                     .AddVerification(SIG_FIELD_NAME, ocsps, crls, certs));
                 NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.VERIFICATION_ALREADY_OUTPUT, exception1.Message
                     );
                 verificationWithWriter.Merge();
-                Exception exception2 = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => verificationWithWriter
+                Exception exception2 = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => verificationWithWriter
                     .AddVerification(null, null, null, LtvVerification.CertificateOption.SIGNING_CERTIFICATE, LtvVerification.Level
                     .CRL, LtvVerification.CertificateInclusion.YES));
                 NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.VERIFICATION_ALREADY_OUTPUT, exception2.Message
@@ -156,8 +156,8 @@ namespace iText.Signatures {
         public virtual void ExceptionWhenValidateNonExistentSigNameTest() {
             LtvVerification testVerification = Setup();
             String signatureName = "nonExistentSigName";
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => testVerification.AddVerification
-                (signatureName, null, null, null));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => testVerification.AddVerification(signatureName
+                , null, null, null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.NO_SIGNATURE_WITH_THAT_NAME
                 , signatureName), exception.Message);
         }
@@ -166,9 +166,9 @@ namespace iText.Signatures {
         public virtual void ExceptionWhenValidateParticularNonExistentSigNameTest() {
             LtvVerification testVerification = Setup();
             String signatureName = "nonExistentSigName";
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => testVerification.AddVerification
-                (signatureName, null, null, LtvVerification.CertificateOption.SIGNING_CERTIFICATE, LtvVerification.Level
-                .OCSP_CRL, LtvVerification.CertificateInclusion.YES));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => testVerification.AddVerification(signatureName
+                , null, null, LtvVerification.CertificateOption.SIGNING_CERTIFICATE, LtvVerification.Level.OCSP_CRL, LtvVerification.CertificateInclusion
+                .YES));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.NO_SIGNATURE_WITH_THAT_NAME
                 , signatureName), exception.Message);
         }

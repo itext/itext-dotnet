@@ -62,7 +62,7 @@ namespace iText.Forms.Fields.Merging {
             PdfButtonFormField field1 = new CheckBoxFormFieldBuilder(pdfDocument, "test").CreateCheckBox();
             form.AddField(field1);
             PdfButtonFormField field2 = new CheckBoxFormFieldBuilder(pdfDocument, "test").CreateCheckBox();
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => form.AddField(field2));
+            NUnit.Framework.Assert.Catch<PdfException>(() => form.AddField(field2));
             pdfDocument.Close();
         }
 
@@ -178,7 +178,7 @@ namespace iText.Forms.Fields.Merging {
         public virtual void AddIndexDotOperatorThrowsException() {
             MemoryStream baos = new MemoryStream();
             using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(baos))) {
-                NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+                NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                     PdfAcroForm form = PdfAcroForm.GetAcroForm(pdfDocument, true, new AddIndexStrategy("."));
                 }
                 );
@@ -189,7 +189,7 @@ namespace iText.Forms.Fields.Merging {
         public virtual void AddIndexNullOperatorThrowsException() {
             MemoryStream baos = new MemoryStream();
             using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(baos))) {
-                NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+                NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                     PdfAcroForm form = PdfAcroForm.GetAcroForm(pdfDocument, true, new AddIndexStrategy(null));
                 }
                 );

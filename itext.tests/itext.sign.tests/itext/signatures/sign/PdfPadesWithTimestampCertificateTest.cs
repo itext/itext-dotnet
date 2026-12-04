@@ -72,7 +72,8 @@ namespace iText.Signatures.Sign {
             SignerProperties signerProperties = CreateSignerProperties();
             MemoryStream outputStream = new MemoryStream();
             PdfPadesSigner padesSigner = CreatePdfPadesSigner(srcFileName, outputStream);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             AdvancedTestOcspClient ocspClient = new AdvancedTestOcspClient();
             ocspClient.AddBuilderForCertIssuer((IX509Certificate)tsaChain[0], caCert, caPrivateKey);
             ocspClient.AddBuilderForCertIssuer((IX509Certificate)tsaChain[1], caCert, caPrivateKey);

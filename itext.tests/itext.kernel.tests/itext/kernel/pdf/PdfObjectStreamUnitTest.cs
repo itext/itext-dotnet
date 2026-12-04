@@ -38,8 +38,7 @@ namespace iText.Kernel.Pdf {
             for (int i = 0; i < PdfObjectStream.MAX_OBJ_STREAM_SIZE; i++) {
                 pdfObjectStream.AddObject(number);
             }
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfObjectStream.AddObject(number
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfObjectStream.AddObject(number));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_OBJECT_STREAM_REACH_MAX_SIZE, exception
                 .Message);
         }

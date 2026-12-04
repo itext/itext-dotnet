@@ -64,7 +64,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -87,7 +87,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -102,7 +102,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -126,7 +126,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -142,7 +142,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -159,7 +159,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -176,7 +176,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -285,16 +285,18 @@ namespace iText.Forms {
                 PdfFormAnnotation widget = checkBox.GetFirstFormAnnotation();
                 // Default case
                 widget.SetCheckBoxAppearanceOnStateName("initial");
-                NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysAsList(widget.GetAppearanceStates()).Contains("initial"));
+                NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates()).Contains("initial"
+                    ));
                 NUnit.Framework.Assert.AreEqual("Off", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());
                 // Setting value changes on state name and appearance state for widget
                 checkBox.SetValue("value");
-                NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysAsList(widget.GetAppearanceStates()).Contains("value"));
+                NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates()).Contains("value"
+                    ));
                 NUnit.Framework.Assert.AreEqual("value", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());
                 // Setting value generates normal appearance and changes appearance state for widget
                 widget.GetWidget().SetNormalAppearance(new PdfDictionary());
                 checkBox.SetValue("new_value");
-                IList<String> appearanceStates = JavaUtil.ArraysAsList(widget.GetAppearanceStates());
+                IList<String> appearanceStates = JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates());
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("new_value"));
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("Off"));
                 NUnit.Framework.Assert.AreEqual("new_value", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());
@@ -314,18 +316,18 @@ namespace iText.Forms {
                     (10, 650, 40, 20)).CreateCheckBox();
                 PdfFormAnnotation widget = checkBox.GetFirstFormAnnotation();
                 checkBox.SetValue("value");
-                IList<String> appearanceStates = JavaUtil.ArraysAsList(widget.GetAppearanceStates());
+                IList<String> appearanceStates = JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates());
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("value"));
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("Off"));
                 NUnit.Framework.Assert.AreEqual("value", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());
                 // Setting invalid appearance name for on state does nothing
                 widget.SetCheckBoxAppearanceOnStateName("Off");
-                appearanceStates = JavaUtil.ArraysAsList(widget.GetAppearanceStates());
+                appearanceStates = JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates());
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("value"));
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("Off"));
                 NUnit.Framework.Assert.AreEqual("value", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());
                 widget.SetCheckBoxAppearanceOnStateName("");
-                appearanceStates = JavaUtil.ArraysAsList(widget.GetAppearanceStates());
+                appearanceStates = JavaUtil.ArraysAsList<String>(widget.GetAppearanceStates());
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("value"));
                 NUnit.Framework.Assert.IsTrue(appearanceStates.Contains("Off"));
                 NUnit.Framework.Assert.AreEqual("value", widget.GetPdfObject().GetAsName(PdfName.AS).GetValue());

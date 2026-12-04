@@ -44,8 +44,8 @@ namespace iText.Kernel.Pdf.Statistics {
 
         [NUnit.Framework.Test]
         public virtual void InvalidArgumentEventTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SizeOfPdfStatisticsEvent
-                (-1, ITextCoreProductData.GetInstance()));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SizeOfPdfStatisticsEvent(-
+                1, ITextCoreProductData.GetInstance()));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.AMOUNT_OF_BYTES_LESS_THAN_ZERO, exception.Message
                 );
         }

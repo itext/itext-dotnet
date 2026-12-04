@@ -71,8 +71,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser.Util {
         public virtual void CsInDictAsNameNullTest() {
             PdfName colorSpace = PdfName.ICCBased;
             PdfDictionary dictionary = new PdfDictionary();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(InlineImageParsingUtils.InlineImageParseException
-                ), () => InlineImageParsingUtils.GetComponentsPerPixel(colorSpace, dictionary));
+            Exception exception = NUnit.Framework.Assert.Catch<InlineImageParsingUtils.InlineImageParseException>(() =>
+                 InlineImageParsingUtils.GetComponentsPerPixel(colorSpace, dictionary));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNEXPECTED_COLOR_SPACE
                 , "/ICCBased"), exception.Message);
         }
@@ -122,7 +122,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser.Util {
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI EMC", "inline image data");
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI  S", "inline image data");
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI  EMC", "inline image data");
-            TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI \x0Q", "inline image data");
+            TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI \u0000Q", "inline image data");
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI Q                             ", "inline image data");
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI EMC                           ", "inline image data");
             TestInlineImage("ID\nBl7a$DIjr)D..'g+Cno&@/EI                               ", "inline image data");

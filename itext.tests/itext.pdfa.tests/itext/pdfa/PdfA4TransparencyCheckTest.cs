@@ -96,7 +96,7 @@ namespace iText.Pdfa {
             canvas.SetExtGState(state);
             canvas.BeginText().MoveText(36, 750).SetFontAndSize(font, 16).ShowText("Page with transparency").EndText()
                 .RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_DOCUMENT_AND_THE_PAGE_DO_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 ), e.Message);
         }
@@ -146,8 +146,8 @@ namespace iText.Pdfa {
                 canvas.RestoreState();
                 canvas.SaveState();
                 // Verapdf doesn't assert on PdfName.Compatible apparently but let's be strict here
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetExtGState(new 
-                    PdfExtGState().SetBlendMode(PdfName.Compatible)));
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetExtGState(new PdfExtGState
+                    ().SetBlendMode(PdfName.Compatible)));
                 NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ONLY_STANDARD_BLEND_MODES_SHALL_BE_USED_FOR_THE_VALUE_OF_THE_BM_KEY_IN_AN_EXTENDED_GRAPHIC_STATE_DICTIONARY
                     , e.Message);
             }
@@ -168,7 +168,7 @@ namespace iText.Pdfa {
             annotation.SetFlags(4);
             PdfPage page = doc.AddNewPage();
             page.AddAnnotation(annotation);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_DOCUMENT_AND_THE_PAGE_DO_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 , e.Message);
         }
@@ -205,7 +205,7 @@ namespace iText.Pdfa {
             annotation.SetBlendMode(new PdfName("dummy blend mode"));
             PdfPage page = doc.AddNewPage();
             page.AddAnnotation(annotation);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ONLY_STANDARD_BLEND_MODES_SHALL_BE_USED_FOR_THE_VALUE_OF_THE_BM_KEY_IN_A_GRAPHIC_STATE_AND_ANNOTATION_DICTIONARY
                 , e.Message);
         }
@@ -214,7 +214,7 @@ namespace iText.Pdfa {
             NUnit.Framework.Assert.IsNull(new VeraPdfValidator().Validate(outPdf));
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 

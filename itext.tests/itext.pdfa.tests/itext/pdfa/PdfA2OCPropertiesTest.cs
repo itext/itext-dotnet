@@ -60,7 +60,7 @@ namespace iText.Pdfa {
             ocProperties.Put(PdfName.D, d);
             ocProperties.Put(PdfName.Configs, configs);
             doc.GetCatalog().Put(PdfName.OCProperties, ocProperties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.VALUE_OF_NAME_ENTRY_SHALL_BE_UNIQUE_AMONG_ALL_OPTIONAL_CONTENT_CONFIGURATION_DICTIONARIES
                 , e.Message);
         }
@@ -81,7 +81,7 @@ namespace iText.Pdfa {
             configs.Add(config);
             ocProperties.Put(PdfName.Configs, configs);
             doc.GetCatalog().Put(PdfName.OCProperties, ocProperties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_AS_KEY_SHALL_NOT_APPEAR_IN_ANY_OPTIONAL_CONTENT_CONFIGURATION_DICTIONARY
                 , e.Message);
         }
@@ -107,7 +107,7 @@ namespace iText.Pdfa {
             ocProperties.Put(PdfName.D, d);
             ocProperties.Put(PdfName.Configs, configs);
             doc.GetCatalog().Put(PdfName.OCProperties, ocProperties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.VALUE_OF_NAME_ENTRY_SHALL_BE_UNIQUE_AMONG_ALL_OPTIONAL_CONTENT_CONFIGURATION_DICTIONARIES
                 , e.Message);
         }
@@ -132,7 +132,7 @@ namespace iText.Pdfa {
             ocProperties.Put(PdfName.D, d);
             ocProperties.Put(PdfName.Configs, configs);
             doc.GetCatalog().Put(PdfName.OCProperties, ocProperties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.OPTIONAL_CONTENT_CONFIGURATION_DICTIONARY_SHALL_CONTAIN_NAME_ENTRY
                 , e.Message);
         }
@@ -166,7 +166,7 @@ namespace iText.Pdfa {
             ocProperties.Put(PdfName.D, d);
             ocProperties.Put(PdfName.Configs, configs);
             doc.GetCatalog().Put(PdfName.OCProperties, ocProperties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ORDER_ARRAY_SHALL_CONTAIN_REFERENCES_TO_ALL_OCGS
                 , e.Message);
         }

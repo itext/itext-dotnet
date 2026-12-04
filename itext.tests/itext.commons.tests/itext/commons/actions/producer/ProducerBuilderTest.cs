@@ -38,7 +38,7 @@ namespace iText.Commons.Actions.Producer {
     public class ProducerBuilderTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void EmptyEventsProducerLineTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ProducerBuilder.ModifyProducer
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => ProducerBuilder.ModifyProducer
                 (JavaCollectionsUtil.EmptyList<AbstractProductProcessITextEvent>(), null));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.NO_EVENTS_WERE_REGISTERED_FOR_THE_DOCUMENT
                 , exception.Message);
@@ -46,7 +46,7 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void NullEventsProducerLineTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ProducerBuilder.ModifyProducer
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => ProducerBuilder.ModifyProducer
                 ((IList<AbstractProductProcessITextEvent>)null, null));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.NO_EVENTS_WERE_REGISTERED_FOR_THE_DOCUMENT
                 , exception.Message);
@@ -123,7 +123,7 @@ namespace iText.Commons.Actions.Producer {
         [NUnit.Framework.Test]
         public virtual void CurrentDateNoFormatProducerLineTest() {
             IList<ConfirmedEventWrapper> events = GetEvents("Created at ${currentDate}", 1, 2, 3);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ProducerBuilder.ModifyProducer
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => ProducerBuilder.ModifyProducer
                 (events, null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.INVALID_USAGE_FORMAT_REQUIRED
                 , "currentDate"), exception.Message);
@@ -148,7 +148,7 @@ namespace iText.Commons.Actions.Producer {
         [NUnit.Framework.Test]
         public virtual void UsedProductsEmptyFormatProducerLineTest() {
             IList<ConfirmedEventWrapper> events = GetEvents("Used products: ${usedProducts}", 1, 2, 3);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ProducerBuilder.ModifyProducer
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => ProducerBuilder.ModifyProducer
                 (events, null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.INVALID_USAGE_FORMAT_REQUIRED
                 , "usedProducts"), exception.Message);

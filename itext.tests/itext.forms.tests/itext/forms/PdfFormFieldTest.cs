@@ -101,7 +101,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_formFieldTest02.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -122,7 +122,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_formFieldTest03.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -144,7 +144,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_formFieldTest04.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -184,7 +184,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_textFieldLeadingSpacesAreNotTrimmed.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -241,7 +241,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_choiceFieldTest01.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -273,7 +273,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_buttonFieldTest01.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -416,7 +416,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_buttonFieldTest02.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -433,7 +433,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(destFilename, sourceFolder + "cmp_realFontSizeRegenerateAppearance.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -467,7 +467,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -486,7 +486,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -505,7 +505,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -522,7 +522,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -577,7 +577,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_flushedPagesTest.pdf", destinationFolder
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -599,7 +599,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -621,7 +621,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -750,7 +750,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -787,7 +787,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -809,7 +809,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -829,7 +829,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -848,7 +848,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -883,7 +883,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -913,7 +913,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -938,7 +938,7 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String errorMessage = compareTool.CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -969,7 +969,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_wrapPrecedingContentOnFlattenTest.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -1208,7 +1208,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_choiceFieldAutoSize01Test.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -1230,7 +1230,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_choiceFieldAutoSize02Test.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -1259,7 +1259,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(filename, sourceFolder + "cmp_borderWidthIndentSingleLineTest.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

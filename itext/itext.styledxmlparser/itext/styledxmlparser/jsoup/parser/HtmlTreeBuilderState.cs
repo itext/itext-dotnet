@@ -292,7 +292,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
                             doctype.SetPubSysKey(d.GetPubSysKey());
                             tb.GetDocument().AppendChild(doctype);
                             if (d.IsForceQuirks()) {
-                                tb.GetDocument().QuirksMode(QuirksMode.quirks);
+                                tb.GetDocument().QuirksMode(iText.StyledXmlParser.Jsoup.Nodes.QuirksMode.quirks);
                             }
                             tb.Transition(BeforeHtml);
                         }
@@ -902,7 +902,8 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
                     }
 
                     case "table": {
-                        if (tb.GetDocument().QuirksMode() != QuirksMode.quirks && tb.InButtonScope("p")) {
+                        if (tb.GetDocument().QuirksMode() != iText.StyledXmlParser.Jsoup.Nodes.QuirksMode.quirks && tb.InButtonScope
+                            ("p")) {
                             tb.ProcessEndTag("p");
                         }
                         tb.Insert(startTag);

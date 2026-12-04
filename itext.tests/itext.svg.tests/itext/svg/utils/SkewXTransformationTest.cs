@@ -32,7 +32,7 @@ namespace iText.Svg.Utils {
     public class SkewXTransformationTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NormalSkewXTest() {
-            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)CssDimensionParsingUtils
+            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)(float)CssDimensionParsingUtils
                 .ParseFloat("143"))), 1d, 0d, 0d);
             AffineTransform actual = TransformUtils.ParseTransform("skewX(143)");
             NUnit.Framework.Assert.AreEqual(expected, actual);
@@ -40,23 +40,23 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void NoSkewXValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewX()"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewX()"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }
 
         [NUnit.Framework.Test]
         public virtual void TwoSkewXValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewX(1 2)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewX(1 2)"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }
 
         [NUnit.Framework.Test]
         public virtual void NegativeSkewXTest() {
-            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)CssDimensionParsingUtils
+            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)(float)CssDimensionParsingUtils
                 .ParseFloat("-26"))), 1d, 0d, 0d);
             AffineTransform actual = TransformUtils.ParseTransform("skewX(-26)");
             NUnit.Framework.Assert.AreEqual(expected, actual);
@@ -64,7 +64,7 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void NinetyDegreesTest() {
-            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)CssDimensionParsingUtils
+            AffineTransform expected = new AffineTransform(1d, 0d, Math.Tan(MathUtil.ToRadians((float)(float)CssDimensionParsingUtils
                 .ParseFloat("90"))), 1d, 0d, 0d);
             AffineTransform actual = TransformUtils.ParseTransform("skewX(90)");
             NUnit.Framework.Assert.AreEqual(expected, actual);

@@ -80,7 +80,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest01.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 2, 3), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 2, 3), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -108,7 +108,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest03.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 2), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 2), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -122,7 +122,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest04.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 3), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 3), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -136,7 +136,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest05.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 2, 3, 1), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 2, 3, 1), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -150,7 +150,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest06.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 2, 1), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 2, 1), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -164,7 +164,7 @@ namespace iText.Kernel.Pdf {
             String cmpFile = sourceFolder + "cmp_destCopyingTest07.pdf";
             PdfDocument srcDoc = new PdfDocument(new PdfReader(srcFile));
             PdfDocument destDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile));
-            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 2, 1), destDoc);
+            srcDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 2, 1), destDoc);
             destDoc.Close();
             srcDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFile, destinationFolder, "diff_"
@@ -179,7 +179,7 @@ namespace iText.Kernel.Pdf {
             try {
                 PdfAction.CreateGoToR(new PdfStringFS("Some fake destination"), PdfStructureDestination.CreateFit(imgElement
                     ));
-                NUnit.Framework.Assert.Fail("Exception not thrown");
+                iText.Test.JUnitAssertions.Fail<Object>("Exception not thrown");
             }
             catch (ArgumentException e) {
                 NUnit.Framework.Assert.AreEqual("Structure destinations shall specify structure element ID in remote go-to actions. Structure element that has no ID is specified instead"
@@ -288,7 +288,7 @@ namespace iText.Kernel.Pdf {
             try {
                 PdfAction.CreateGoToR(new PdfStringFS("Some fake destination"), PdfExplicitDestination.CreateFitB(document
                     .GetPage(1)));
-                NUnit.Framework.Assert.Fail("Exception not thrown");
+                iText.Test.JUnitAssertions.Fail<Object>("Exception not thrown");
             }
             catch (ArgumentException e) {
                 NUnit.Framework.Assert.AreEqual("Explicit destinations shall specify page number in remote go-to actions instead of page dictionary"

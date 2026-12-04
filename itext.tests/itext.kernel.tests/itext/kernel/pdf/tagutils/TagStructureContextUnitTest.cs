@@ -32,7 +32,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         [NUnit.Framework.Test]
         public virtual void NoTagStructureInNonTaggedDocumentTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new TagStructureContext(pdfDocument
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new TagStructureContext(pdfDocument
                 ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.MUST_BE_A_TAGGED_DOCUMENT, exception.Message
                 );

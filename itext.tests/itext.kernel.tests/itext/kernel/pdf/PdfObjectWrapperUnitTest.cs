@@ -32,8 +32,7 @@ namespace iText.Kernel.Pdf {
             PdfDictionary pdfDictionary = new PdfDictionary();
             NUnit.Framework.Assert.IsNull(pdfDictionary.GetIndirectReference());
             // PdfCatalog is one of PdfObjectWrapper implementations. The issue could be reproduced on any of them, not only on this one
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCatalog(pdfDictionary
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCatalog(pdfDictionary));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.OBJECT_MUST_BE_INDIRECT_TO_WORK_WITH_THIS_WRAPPER
                 , exception.Message);
         }

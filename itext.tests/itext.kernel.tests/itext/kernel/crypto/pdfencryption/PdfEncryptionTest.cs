@@ -160,7 +160,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void OpenEncryptedDocWithoutPassword() {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithPasswordStandard40.pdf")) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(BadPasswordException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<BadPasswordException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_USER_PASSWORD, e.Message);
             }
         }
@@ -170,7 +170,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
         public virtual void OpenEncryptedDocWithWrongPassword() {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithPasswordStandard40.pdf", new ReaderProperties
                 ().SetPassword("wrong_password".GetBytes(iText.Commons.Utils.EncodingUtil.ISO_8859_1)))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(BadPasswordException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<BadPasswordException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_USER_PASSWORD, e.Message);
             }
         }
@@ -178,7 +178,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
         [NUnit.Framework.Test]
         public virtual void OpenEncryptedDocWithoutCertificate() {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithCertificateAes128.pdf")) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CERTIFICATE_IS_NOT_PROVIDED_DOCUMENT_IS_ENCRYPTED_WITH_PUBLIC_KEY_CERTIFICATE
                     , e.Message);
             }
@@ -189,7 +189,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
         public virtual void OpenEncryptedDocWithoutPrivateKey() {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithCertificateAes128.pdf", new ReaderProperties
                 ().SetPublicKeySecurityParams(GetPublicCertificate(sourceFolder + "wrong.cer"), null))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_CERTIFICATE_AND_KEY, e.Message);
             }
         }
@@ -199,7 +199,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
         public virtual void OpenEncryptedDocWithWrongCertificate() {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithCertificateAes128.pdf", new ReaderProperties
                 ().SetPublicKeySecurityParams(GetPublicCertificate(sourceFolder + "wrong.cer"), GetPrivateKey()))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_CERTIFICATE_AND_KEY, e.Message);
             }
         }
@@ -210,7 +210,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             using (PdfReader reader = new PdfReader(sourceFolder + "encryptedWithCertificateAes128.pdf", new ReaderProperties
                 ().SetPublicKeySecurityParams(GetPublicCertificate(sourceFolder + "wrong.cer"), PemFileHelper.ReadPrivateKeyFromPemFile
                 (FileUtil.GetInputStreamForFile(sourceFolder + "wrong.pem"), PRIVATE_KEY_PASS)))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_CERTIFICATE_AND_KEY, e.Message);
             }
         }
@@ -270,8 +270,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String fileName = "stampedNoPassword.pdf";
             using (PdfReader reader = new PdfReader(sourceFolder + "noUserPassword.pdf")) {
                 using (PdfWriter writer = CompareTool.CreateTestPdfWriter(destinationFolder + fileName)) {
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(BadPasswordException), () => new PdfDocument(reader, writer
-                        ));
+                    Exception e = NUnit.Framework.Assert.Catch<BadPasswordException>(() => new PdfDocument(reader, writer));
                     NUnit.Framework.Assert.AreEqual(BadPasswordException.PdfReaderNotOpenedWithOwnerPassword, e.Message);
                 }
             }
@@ -396,7 +395,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(@out, sourceFolder + "cmp_" + filename, destinationFolder
                 , "diff_", PdfEncryptionTestUtils.USER, PdfEncryptionTestUtils.USER);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 
@@ -496,8 +495,8 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             dictionary.Put(PdfName.O, new PdfString("Ä\u0010\u001D`¶\u0084nË»j{\fßò\u0089JàN*\u0090ø>No\u0099" + "\u0087J \u0013\"V\u008E\fT!\u0082\u0003\u009E£\u008Fc\u0004 ].\u008C\u009C\u009C\u0000"
                  + "\u0000\u0000\u0000\u0013\u0000\u0013\u0013\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000" + "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013"
                 ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new StandardHandlerUsingAes256(dictionary
-                , "owner".GetBytes()));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new StandardHandlerUsingAes256(dictionary, 
+                "owner".GetBytes()));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.BAD_PASSWORD_HASH, e.InnerException.Message
                 );
         }
@@ -608,7 +607,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(outFileName, sourceFolder + "cmp_" + filename, destinationFolder
                 , "diff_", PdfEncryptionTestUtils.USER, PdfEncryptionTestUtils.USER);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 
@@ -627,7 +626,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(outFileName, sourceFolder + "cmp_appended_" + filename
                 , destinationFolder, "diff_", PdfEncryptionTestUtils.USER, PdfEncryptionTestUtils.USER);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 

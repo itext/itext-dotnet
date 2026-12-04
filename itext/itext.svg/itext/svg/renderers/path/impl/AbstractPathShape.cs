@@ -114,8 +114,8 @@ namespace iText.Svg.Renderers.Path.Impl {
         /// instance
         /// </returns>
         protected internal virtual Point CreatePoint(String coordX, String coordY) {
-            return new Point((double)CssDimensionParsingUtils.ParseDouble(coordX), (double)CssDimensionParsingUtils.ParseDouble
-                (coordY));
+            return new Point((double)(double)CssDimensionParsingUtils.ParseDouble(coordX), (double)(double)CssDimensionParsingUtils
+                .ParseDouble(coordY));
         }
 
         public virtual Point GetEndingPoint() {

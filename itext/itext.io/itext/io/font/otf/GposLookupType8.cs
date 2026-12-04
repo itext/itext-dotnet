@@ -141,7 +141,7 @@ namespace iText.IO.Font.Otf {
                     chainPosRuleSet.Add(new PosTableLookup8Format1.PosRuleFormat1(backtrackGlyphIds, inputGlyphIds, lookAheadGlyphIds
                         , posLookupRecords));
                 }
-                posMap.Put(coverageGlyphIds[i], chainPosRuleSet);
+                posMap.Put((int)coverageGlyphIds[i], chainPosRuleSet);
             }
             subTables.Add(new PosTableLookup8Format1(openReader, lookupFlag, posMap));
         }

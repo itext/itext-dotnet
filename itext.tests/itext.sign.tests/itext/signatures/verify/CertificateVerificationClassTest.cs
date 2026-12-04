@@ -231,7 +231,8 @@ namespace iText.Signatures.Verify {
             ) {
             IX509Certificate[] tsaChain = PemFileHelper.ReadFirstChain(tsaClientCertificate);
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaClientCertificate, PASSWORD);
-            TestTsaClient testTsaClient = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsaClient = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             byte[] tsaCertificateBytes = testTsaClient.GetTimeStampToken(testTsaClient.GetMessageDigest().Digest());
             ITimeStampToken timeStampToken = FACTORY.CreateTimeStampToken(FACTORY.CreateContentInfo(FACTORY.CreateASN1Sequence
                 (tsaCertificateBytes)));

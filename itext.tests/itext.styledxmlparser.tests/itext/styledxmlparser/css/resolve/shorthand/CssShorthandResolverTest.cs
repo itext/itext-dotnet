@@ -545,7 +545,7 @@ namespace iText.StyledXmlParser.Css.Resolve.Shorthand {
                 }
             }
             if (areDifferent) {
-                NUnit.Framework.Assert.Fail(sb.ToString());
+                iText.Test.JUnitAssertions.Fail<Object>(sb.ToString());
             }
         }
 //\endcond

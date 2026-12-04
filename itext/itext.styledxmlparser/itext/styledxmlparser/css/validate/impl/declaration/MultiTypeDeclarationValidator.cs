@@ -41,7 +41,7 @@ namespace iText.StyledXmlParser.Css.Validate.Impl.Declaration {
         /// </summary>
         /// <param name="allowedTypes">the allowed types</param>
         public MultiTypeDeclarationValidator(params ICssDataTypeValidator[] allowedTypes) {
-            this.allowedTypes = JavaUtil.ArraysAsList(allowedTypes);
+            this.allowedTypes = JavaUtil.ArraysAsList<ICssDataTypeValidator>(allowedTypes);
         }
 
         /* (non-Javadoc)

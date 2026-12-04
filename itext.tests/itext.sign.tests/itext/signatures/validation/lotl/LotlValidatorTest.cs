@@ -79,7 +79,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService lotlService = new EuropeanLotlService(new LotlFetchingProperties(new ThrowExceptionOnFailingCountryData
                 ()))) {
                 lotlService.WithCustomResourceRetriever(new _IResourceRetriever_99());
-                e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => lotlService.InitializeCache());
+                e = NUnit.Framework.Assert.Catch<PdfException>(() => lotlService.InitializeCache());
             }
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to "), "Expected exception message to contain 'Failed to ', but got: "
                  + e.Message);
@@ -107,7 +107,7 @@ namespace iText.Signatures.Validation.Lotl {
                 validatorChainBuilder.WithLotlService(() => lotlService);
             }
             validatorChainBuilder.TrustEuropeanLotl(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 // This should throw an exception because the cache is not initialized
                 validatorChainBuilder.GetLotlTrustedStore();
             }
@@ -198,7 +198,7 @@ namespace iText.Signatures.Validation.Lotl {
             Exception e;
             using (LotlService lotlService = new EuropeanLotlService(lotlFetchingProperties).WithEuropeanLotlFetcher(new 
                 _EuropeanLotlFetcher_219(null))) {
-                e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => lotlService.InitializeCache());
+                e = NUnit.Framework.Assert.Catch<PdfException>(() => lotlService.InitializeCache());
             }
             NUnit.Framework.Assert.AreEqual(LotlValidator.UNABLE_TO_RETRIEVE_LOTL, e.Message);
         }
@@ -219,7 +219,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService service = new EuropeanLotlService(new LotlFetchingProperties(new RemoveOnFailingCountryData
                 ())).WithEuropeanResourceFetcher(new _EuropeanResourceFetcher_237())) {
                 service.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => service.InitializeCache());
+                e = NUnit.Framework.Assert.Catch<PdfException>(() => service.InitializeCache());
             }
             NUnit.Framework.Assert.AreEqual(LotlValidator.LOTL_VALIDATION_UNSUCCESSFUL, e.Message);
         }
@@ -243,7 +243,7 @@ namespace iText.Signatures.Validation.Lotl {
                 ()))) {
                 service.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_2026_FILES));
                 service.InitializeCache();
-                NUnit.Framework.Assert.DoesNotThrow(() => service.GetLotlValidator().Validate());
+                iText.Test.JUnitAssertions.DoesNotThrow<ValidationReport>(() => service.GetLotlValidator().Validate());
             }
         }
 
@@ -256,7 +256,7 @@ namespace iText.Signatures.Validation.Lotl {
                 //With current transition state we need to simulate not loading latest eu-resources-dependency
                 service.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_2026_FILES));
                 service.InitializeCache();
-                NUnit.Framework.Assert.DoesNotThrow(() => service.GetLotlValidator().Validate());
+                iText.Test.JUnitAssertions.DoesNotThrow<ValidationReport>(() => service.GetLotlValidator().Validate());
             }
         }
 
@@ -278,7 +278,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService service = new EuropeanLotlService(new LotlFetchingProperties(new RemoveOnFailingCountryData
                 ())).WithEuropeanResourceFetcher(new _EuropeanResourceFetcher_286())) {
                 service.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => service.InitializeCache());
+                e = NUnit.Framework.Assert.Catch<PdfException>(() => service.InitializeCache());
             }
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.OFFICIAL_JOURNAL_CERTIFICATES_OUTDATED, e.Message
                 );
@@ -319,10 +319,10 @@ namespace iText.Signatures.Validation.Lotl {
             }
 
             protected internal override IList<String> GetPivotsUrlList(byte[] lotlXml) {
-                return JavaUtil.ArraysAsList(new String[] { "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-341.xml", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.9999.999.99.9999.99.ENG.test"
-                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-335.xml", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml"
-                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-282.xml", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG"
-                     });
+                return JavaUtil.ArraysAsList<String>(new String[] { "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-341.xml"
+                    , "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.9999.999.99.9999.99.ENG.test", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-335.xml"
+                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-282.xml"
+                    , "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG" });
             }
         }
 
@@ -338,7 +338,7 @@ namespace iText.Signatures.Validation.Lotl {
                 lotlService.WithEuropeanResourceFetcher(customEuropeanResourceFetcher);
                 lotlService.WithPivotFetcher(customPivotFetcher);
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     // This should throw an exception because only one pivot was fetched and used for validation.
                     lotlService.InitializeCache();
                 }
@@ -352,11 +352,11 @@ namespace iText.Signatures.Validation.Lotl {
             }
 
             protected internal override IList<String> GetPivotsUrlList(byte[] lotlXml) {
-                return JavaUtil.ArraysAsList(new String[] { "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-378.xml", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.9999.999.99.9999.99.ENG.test"
-                    , "https://eur-lex.europa.eu/eli/C/2026/1944/oj", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-341.xml"
-                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-335.xml", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml"
-                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-282.xml", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG"
-                     });
+                return JavaUtil.ArraysAsList<String>(new String[] { "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-378.xml"
+                    , "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.9999.999.99.9999.99.ENG.test", "https://eur-lex.europa.eu/eli/C/2026/1944/oj"
+                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-341.xml", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-335.xml"
+                    , "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml", "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-282.xml"
+                    , "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG" });
             }
         }
 
@@ -381,7 +381,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService lotlService = new EuropeanLotlService(lotlFetchingProperties).WithCustomResourceRetriever
                 (resourceRetriever).WithEuropeanLotlFetcher(new _EuropeanLotlFetcher_387(null))) {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     // This should throw an exception because the cache is not initialized
                     lotlService.InitializeCache();
                 }
@@ -422,7 +422,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService service = new EuropeanLotlService(lotlFetchingProperties).WithEuropeanResourceFetcher(new 
                 _EuropeanResourceFetcher_410())) {
                 service.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     // This should throw an exception because the cache is not initialized
                     service.InitializeCache();
                 }
@@ -495,7 +495,7 @@ namespace iText.Signatures.Validation.Lotl {
                 service.WithLotlServiceCache(new InMemoryLotlServiceCache(lotlFetchingProperties.GetCacheStalenessInMilliseconds
                     (), lotlFetchingProperties.GetOnCountryFetchFailureStrategy()));
                 validator = service.GetLotlValidator();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                     // This should throw an exception because the cache is stale
                     validator.Validate();
                 }
@@ -659,8 +659,7 @@ namespace iText.Signatures.Validation.Lotl {
                 lotlFetchingProperties.SetCacheStalenessInMilliseconds(10000000);
                 service.WithLotlServiceCache(new InMemoryLotlServiceCache(lotlFetchingProperties.GetCacheStalenessInMilliseconds
                     (), lotlFetchingProperties.GetOnCountryFetchFailureStrategy()));
-                NUnit.Framework.Assert.Catch(typeof(SafeCallingAvoidantException), () => service.GetLotlValidator().Validate
-                    ());
+                NUnit.Framework.Assert.Catch<SafeCallingAvoidantException>(() => service.GetLotlValidator().Validate());
             }
         }
 
@@ -702,7 +701,7 @@ namespace iText.Signatures.Validation.Lotl {
                 service.WithLotlServiceCache(new InMemoryLotlServiceCache(lotlFetchingProperties.GetCacheStalenessInMilliseconds
                     (), lotlFetchingProperties.GetOnCountryFetchFailureStrategy()));
                 service.TryAndRefreshCache();
-                NUnit.Framework.Assert.DoesNotThrow(() => service.GetLotlValidator().Validate());
+                iText.Test.JUnitAssertions.DoesNotThrow<ValidationReport>(() => service.GetLotlValidator().Validate());
             }
         }
 
@@ -871,7 +870,7 @@ namespace iText.Signatures.Validation.Lotl {
                 CountrySpecificLotlFetcher lotlFetcher = new _CountrySpecificLotlFetcher_869(service);
                 service.WithCountrySpecificLotlFetcher(lotlFetcher);
                 service.InitializeCache();
-                NUnit.Framework.Assert.DoesNotThrow(() => service.GetLotlValidator().Validate());
+                iText.Test.JUnitAssertions.DoesNotThrow<ValidationReport>(() => service.GetLotlValidator().Validate());
             }
         }
 
@@ -894,7 +893,7 @@ namespace iText.Signatures.Validation.Lotl {
             using (LotlService service = new EuropeanLotlService(p)) {
                 EuropeanLotlFetcher lotlByteFetcher = new _EuropeanLotlFetcher_888(service);
                 service.WithEuropeanLotlFetcher(lotlByteFetcher);
-                e = NUnit.Framework.Assert.Catch(typeof(Exception), () => service.InitializeCache());
+                e = NUnit.Framework.Assert.Catch<Exception>(() => service.InitializeCache());
             }
             NUnit.Framework.Assert.AreEqual("Test exception", e.Message);
         }

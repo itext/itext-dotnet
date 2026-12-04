@@ -123,7 +123,7 @@ namespace iText.IO.Font.Otf {
                     SubstLookupRecord[] substLookupRecords = openReader.ReadSubstLookupRecords(substCount);
                     subRuleSet.Add(new SubTableLookup5Format1.SubstRuleFormat1(inputGlyphIds, substLookupRecords));
                 }
-                substMap.Put(coverageGlyphIds[i], subRuleSet);
+                substMap.Put((int)coverageGlyphIds[i], subRuleSet);
             }
             subTables.Add(new SubTableLookup5Format1(openReader, lookupFlag, substMap));
         }

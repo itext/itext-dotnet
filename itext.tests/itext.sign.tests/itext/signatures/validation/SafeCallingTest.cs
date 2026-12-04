@@ -30,7 +30,7 @@ namespace iText.Signatures.Validation {
     public class SafeCallingTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void SafeCallingAvoidExceptionThrowsException() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SafeCallingAvoidantException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<SafeCallingAvoidantException>(() => {
                 SafeCalling.OnRuntimeExceptionLog(() => {
                     throw new SafeCallingAvoidantException("Test exception");
                 }
@@ -43,7 +43,7 @@ namespace iText.Signatures.Validation {
 
         [NUnit.Framework.Test]
         public virtual void SafeCallingWithCreatorAvoidExceptionThrowsException() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SafeCallingAvoidantException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<SafeCallingAvoidantException>(() => {
                 SafeCalling.OnExceptionLog(() => {
                     throw new SafeCallingAvoidantException("Test exception");
                 }
@@ -56,7 +56,7 @@ namespace iText.Signatures.Validation {
 
         [NUnit.Framework.Test]
         public virtual void SafeCallingAvoidExceptionDoesNotThrowException() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<Exception>(() => {
                 SafeCalling.OnRuntimeExceptionLog(() => {
                     throw new SafeCallingAvoidantException("Test exception");
                 }
@@ -69,7 +69,7 @@ namespace iText.Signatures.Validation {
 
         [NUnit.Framework.Test]
         public virtual void SafeCallingWithFuncAvoidExceptionDoesNotThrowException() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(Exception), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<Exception>(() => {
                 SafeCalling.OnRuntimeExceptionLog(() => {
                     throw new SafeCallingAvoidantException("Test exception");
                 }

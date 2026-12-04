@@ -90,8 +90,7 @@ namespace iText.Forms.Fields {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
             ChoiceFormFieldBuilder builder = new ChoiceFormFieldBuilder(pdfDoc, DUMMY_NAME);
             String[][] options = new String[][] { new String[] { "option1", "option2", "option3" } };
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => builder.SetOptions(options
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => builder.SetOptions(options));
             NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.INNER_ARRAY_SHALL_HAVE_TWO_ELEMENTS, exception
                 .Message);
         }
@@ -114,8 +113,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateComboBoxWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new ChoiceFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateComboBox());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfChoiceFormField>(() => new ChoiceFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateComboBox());
         }
 
         [NUnit.Framework.Test]
@@ -166,8 +165,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateListWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new ChoiceFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateList());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfChoiceFormField>(() => new ChoiceFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateList());
         }
 
         [NUnit.Framework.Test]

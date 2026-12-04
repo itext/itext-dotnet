@@ -275,7 +275,7 @@ namespace iText.Layout.Hyphenation {
                         paramsToInsertNext = branchParams;
                     }
                     else {
-                        lo[p] = (char)insertNew;
+                        lo[p] = (char)(char)insertNew;
                     }
                 }
                 else {
@@ -288,7 +288,7 @@ namespace iText.Layout.Hyphenation {
                                 paramsToInsertNext = branchParams;
                             }
                             else {
-                                eq[p] = (char)insertNew;
+                                eq[p] = (char)(char)insertNew;
                             }
                         }
                         else {
@@ -303,7 +303,7 @@ namespace iText.Layout.Hyphenation {
                             paramsToInsertNext = branchParams;
                         }
                         else {
-                            hi[p] = (char)insertNew;
+                            hi[p] = (char)(char)insertNew;
                         }
                     }
                 }
@@ -322,7 +322,7 @@ namespace iText.Layout.Hyphenation {
                 return InsertIntoExistingBranch(@params);
             }
             else {
-                return (char)newBranch;
+                return (char)(char)newBranch;
             }
         }
 

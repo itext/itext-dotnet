@@ -66,7 +66,7 @@ namespace iText.Kernel.Contrast {
         [NUnit.Framework.Test]
         public virtual void TestSetMinimalPercentualCoverageNegative() {
             ColorContrastChecker checker = new ColorContrastChecker(false, false);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => checker.SetMinimalPercentualCoverage
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => checker.SetMinimalPercentualCoverage
                 (-0.1));
             NUnit.Framework.Assert.AreEqual("Minimal percentual coverage must be a value between 0.0 and 1.0", exception
                 .Message);
@@ -75,7 +75,7 @@ namespace iText.Kernel.Contrast {
         [NUnit.Framework.Test]
         public virtual void TestSetMinimalPercentualCoverageGreaterThanOne() {
             ColorContrastChecker checker = new ColorContrastChecker(false, false);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => checker.SetMinimalPercentualCoverage
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => checker.SetMinimalPercentualCoverage
                 (1.1));
             NUnit.Framework.Assert.AreEqual("Minimal percentual coverage must be a value between 0.0 and 1.0", exception
                 .Message);
@@ -178,7 +178,7 @@ namespace iText.Kernel.Contrast {
             canvas.EndText();
             ColorContrastChecker checker = new ColorContrastChecker(false, true);
             PdfPageValidationContext context = new PdfPageValidationContext(page);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.Validate(context));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => checker.Validate(context));
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("Color contrast check failed"));
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("Page 1"));
             pdfDoc.Close();
@@ -440,7 +440,7 @@ namespace iText.Kernel.Contrast {
             ColorContrastChecker checker = new ColorContrastChecker(false, true);
             PdfPageValidationContext context = new PdfPageValidationContext(page);
             // Should throw exception for low contrast with small font
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.Validate(context));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => checker.Validate(context));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("It is not WCAG AA compliant. It is not WCAG AAA compliant. "
                 ));
         }
@@ -461,7 +461,7 @@ namespace iText.Kernel.Contrast {
             ColorContrastChecker checker = new ColorContrastChecker(false, true);
             PdfPageValidationContext context = new PdfPageValidationContext(page);
             // Should throw exception for low contrast with small font
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.Validate(context));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => checker.Validate(context));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains(" It is not WCAG AAA compliant. "));
             NUnit.Framework.Assert.IsFalse(e.Message.Contains(" It is not WCAG AA compliant. "));
         }
@@ -522,7 +522,7 @@ namespace iText.Kernel.Contrast {
             canvas.EndText();
             ColorContrastChecker checker = new ColorContrastChecker(true, true);
             PdfPageValidationContext context = new PdfPageValidationContext(page);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.Validate(context));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => checker.Validate(context));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("parent text: 'Test'"));
         }
 
@@ -544,7 +544,7 @@ namespace iText.Kernel.Contrast {
             checker.SetCheckWcagAA(true);
             // Enable AA
             PdfPageValidationContext context = new PdfPageValidationContext(page);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.Validate(context));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => checker.Validate(context));
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("WCAG AA compliant"));
             NUnit.Framework.Assert.IsFalse(exception.Message.Contains("WCAG AAA compliant"));
             pdfDoc.Close();
@@ -571,7 +571,7 @@ namespace iText.Kernel.Contrast {
             canvas.MoveText(100, 80);
             canvas.ShowText("Test");
             canvas.EndText();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.Close());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("WCAG AAA compliant"));
             NUnit.Framework.Assert.IsFalse(exception.Message.Contains("WCAG AA compliant"));
         }
@@ -591,7 +591,7 @@ namespace iText.Kernel.Contrast {
             canvas.MoveText(100, 100);
             canvas.ShowText("Test");
             canvas.EndText();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.Close());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("WCAG AA compliant"));
             NUnit.Framework.Assert.IsTrue(exception.Message.Contains("WCAG AAA compliant"));
         }

@@ -79,8 +79,8 @@ namespace iText.StyledXmlParser.Css.Resolve.Shorthand.Impl {
             String lineHeightValue = null;
             String fontFamilyValue = null;
             String[] props = iText.Commons.Utils.StringUtil.Split(shorthandExpression, ",");
-            String shExprFixed = String.Join(",", JavaUtil.ArraysToEnumerable(props).Select((str) => str.Trim()).ToList
-                ());
+            String shExprFixed = String.Join(",", JavaUtil.ArraysToEnumerable<String>(props).Select((str) => str.Trim(
+                )).ToList());
             IList<String> properties = GetFontProperties(shExprFixed);
             foreach (String value in properties) {
                 int slashSymbolIndex = value.IndexOf('/');

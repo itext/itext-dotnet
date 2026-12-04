@@ -25,7 +25,7 @@ namespace iText.Test {
     public class AvailabilityTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void TestAvailabilityJpeg() {
-            NUnit.Framework.Assert.DoesNotThrow(() => Availability.IsJpegProcessingAvailable());
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => Availability.IsJpegProcessingAvailable());
         }
     }
 }

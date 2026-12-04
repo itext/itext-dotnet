@@ -97,10 +97,11 @@ namespace iText.Signatures.Sign {
             IPrivateKey rootPrivateKey = PemFileHelper.ReadFirstKey(rootCertFileName, PASSWORD);
             IX509Certificate[] tsaChain = PemFileHelper.ReadFirstChain(tsaCertFileName);
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertFileName, PASSWORD);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             AdvancedTestOcspClient testOcspClient = new AdvancedTestOcspClient();
             TestOcspResponseBuilder ocspBuilderMainCert = new TestOcspResponseBuilder(rootCert, rootPrivateKey);
-            if ((bool)isOcspRevoked) {
+            if ((bool)(bool)isOcspRevoked) {
                 ocspBuilderMainCert.SetCertificateStatus(FACTORY.CreateRevokedStatus(TimeTestUtil.TEST_DATE_TIME, FACTORY.
                     CreateCRLReason().GetKeyCompromise()));
             }
@@ -123,10 +124,10 @@ namespace iText.Signatures.Sign {
             padesSigner.SetCrlClient(testCrlClient);
             IExternalSignature pks = new PrivateKeySignature(signRsaPrivateKey, DigestAlgorithms.SHA256);
             IX509Certificate[] signRsaChain = new IX509Certificate[] { signRsaCert, rootCert };
-            if (signCertFileName.Contains("NoOcspNoCrl") || (signCertFileName.Contains("OcspNoCrl") && (bool)isOcspRevoked
+            if (signCertFileName.Contains("NoOcspNoCrl") || (signCertFileName.Contains("OcspNoCrl") && (bool)(bool)isOcspRevoked
                 )) {
                 try {
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => padesSigner.SignWithBaselineLTAProfile
+                    Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => padesSigner.SignWithBaselineLTAProfile
                         (signerProperties, signRsaChain, pks, testTsa));
                     NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.NO_REVOCATION_DATA_FOR_SIGNING_CERTIFICATE, exception
                         .Message);
@@ -147,12 +148,14 @@ namespace iText.Signatures.Sign {
             IX509Certificate tsaCert, IX509Certificate rootTsaCert, int? amountOfCrlsForRoot, int? amountOfCrlsForSign
             , int? amountOfOcspsForRoot, int? amountOfOcspsForSign) {
             IDictionary<String, int?> expectedNumberOfCrls = new Dictionary<String, int?>();
-            if (amountOfCrlsForRoot + amountOfCrlsForSign != 0) {
-                expectedNumberOfCrls.Put(rootCert.GetSubjectDN().ToString(), amountOfCrlsForRoot + amountOfCrlsForSign);
+            if ((int)amountOfCrlsForRoot + (int)amountOfCrlsForSign != 0) {
+                expectedNumberOfCrls.Put(rootCert.GetSubjectDN().ToString(), (int)amountOfCrlsForRoot + (int)amountOfCrlsForSign
+                    );
             }
             IDictionary<String, int?> expectedNumberOfOcsps = new Dictionary<String, int?>();
-            if (amountOfOcspsForRoot + amountOfOcspsForSign != 0) {
-                expectedNumberOfOcsps.Put(rootCert.GetSubjectDN().ToString(), amountOfOcspsForRoot + amountOfOcspsForSign);
+            if ((int)amountOfOcspsForRoot + (int)amountOfOcspsForSign != 0) {
+                expectedNumberOfOcsps.Put(rootCert.GetSubjectDN().ToString(), (int)amountOfOcspsForRoot + (int)amountOfOcspsForSign
+                    );
             }
             IList<String> expectedCerts = JavaUtil.ArraysAsList(GetCertName(rootCert), GetCertName(signRsaCert), GetCertName
                 (tsaCert), GetCertName(rootTsaCert));

@@ -175,7 +175,7 @@ namespace iText.Layout.Splitting {
                     document.SetFont(PdfFontFactory.CreateFont(FONTS_FOLDER + "NotoSansJP-Regular.ttf"));
                     if (startLineChars != null && endLineChars != null) {
                         if (startLineChars.Count != endLineChars.Count) {
-                            NUnit.Framework.Assert.Fail("startLineChars size not equal endLineChars size");
+                            iText.Test.JUnitAssertions.Fail<Object>("startLineChars size not equal endLineChars size");
                         }
                         for (int i = 0; i < startLineChars.Count; i++) {
                             Div div = CreateDiv(startLineChars[i], endLineChars[i]);
@@ -226,7 +226,7 @@ namespace iText.Layout.Splitting {
                         p = new Paragraph("に関連する主要なステークホ" + startLineChar + "以下の項目");
                     }
                     else {
-                        NUnit.Framework.Assert.Fail("Wrong start and/or end line");
+                        iText.Test.JUnitAssertions.Fail<Object>("Wrong start and/or end line");
                     }
                 }
             }

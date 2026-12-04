@@ -181,8 +181,8 @@ namespace iText.Layout.Renderer {
                 }
             }
             float? firstLineIndent = renderer.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
-            if (firstLineIndent != null && firstLineIndent != 0) {
-                attributes.Put(PdfName.TextIndent, new PdfNumber((float)firstLineIndent));
+            if (firstLineIndent != null && (float)firstLineIndent != 0) {
+                attributes.Put(PdfName.TextIndent, new PdfNumber((float)(float)firstLineIndent));
             }
             TextAlignment? textAlignment = renderer.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT);
             if (textAlignment != null && 
@@ -227,8 +227,8 @@ namespace iText.Layout.Renderer {
 
         private static void ApplyInlineLevelLayoutAttributes(AbstractRenderer renderer, PdfDictionary attributes) {
             float? textRise = renderer.GetPropertyAsFloat(Property.TEXT_RISE);
-            if (textRise != null && textRise != 0) {
-                attributes.Put(PdfName.BaselineShift, new PdfNumber((float)textRise));
+            if (textRise != null && (float)textRise != 0) {
+                attributes.Put(PdfName.BaselineShift, new PdfNumber((float)(float)textRise));
             }
             Object underlines = renderer.GetProperty<Object>(Property.UNDERLINE);
             if (underlines != null) {

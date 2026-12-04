@@ -91,8 +91,8 @@ namespace iText.Kernel.Pdf {
             for (int i = 1; i < numberOfReferences; i++) {
                 xrefTable.Add(new PdfIndirectReference(null, i));
             }
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => xrefTable.Add
-                (new PdfIndirectReference(null, numberOfReferences)));
+            Exception exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => xrefTable.Add(new PdfIndirectReference
+                (null, numberOfReferences)));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, exception
                 .Message);
         }
@@ -104,8 +104,8 @@ namespace iText.Kernel.Pdf {
             int newCapacityExceededTheLimit = memoryLimitsAwareHandler.GetMaxNumberOfElementsInXrefStructure() + 2;
             // There we add 2 instead of 1 since xref structures used 1-based indexes, so we decrement the capacity
             // before check.
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => xrefTable.SetCapacity
-                (newCapacityExceededTheLimit));
+            Exception ex = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => xrefTable.SetCapacity(newCapacityExceededTheLimit
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, ex.
                 Message);
         }
@@ -114,8 +114,8 @@ namespace iText.Kernel.Pdf {
         public virtual void PassCapacityGreaterThanLimitInConstructorTest() {
             MemoryLimitsAwareHandler memoryLimitsAwareHandler = new MemoryLimitsAwareHandler();
             memoryLimitsAwareHandler.SetMaxNumberOfElementsInXrefStructure(20);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => new PdfXrefTable(30, 
-                memoryLimitsAwareHandler));
+            Exception ex = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => new PdfXrefTable(30, memoryLimitsAwareHandler
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, ex.
                 Message);
         }
@@ -132,7 +132,7 @@ namespace iText.Kernel.Pdf {
         public virtual void XRefMaxValueLong() {
             PdfDocument document = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             document.xref.Add(new PdfIndirectReferenceProxy(document, 11, long.MaxValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 document.Close();
             }
             );
@@ -145,7 +145,7 @@ namespace iText.Kernel.Pdf {
             long justOver10gbLogical = 10_000_000_001L;
             PdfDocument document = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             document.xref.Add(new PdfIndirectReferenceProxy(document, 11, justOver10gbLogical));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 document.Close();
             }
             );
@@ -158,7 +158,7 @@ namespace iText.Kernel.Pdf {
             long justOver10gbLogical = 10_000_000_000L;
             PdfDocument document = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             document.xref.Add(new PdfIndirectReferenceProxy(document, 11, justOver10gbLogical));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 document.Close();
             }
             );

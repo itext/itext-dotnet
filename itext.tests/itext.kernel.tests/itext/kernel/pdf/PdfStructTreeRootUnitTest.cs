@@ -36,8 +36,8 @@ namespace iText.Kernel.Pdf {
             PdfPage pdfPage = pdfDocument.AddNewPage(1);
             pdfPage.Flush();
             PdfStructTreeRoot pdfStructTreeRoot = new PdfStructTreeRoot(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfStructTreeRoot.Move(pdfPage
-                , -1));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfStructTreeRoot.Move(pdfPage, -1)
+                );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.CANNOT_MOVE_PAGES_IN_PARTLY_FLUSHED_DOCUMENT
                 , 1), exception.Message);
         }

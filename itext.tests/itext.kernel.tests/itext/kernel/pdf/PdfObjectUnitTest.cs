@@ -35,8 +35,8 @@ namespace iText.Kernel.Pdf {
         public virtual void NoWriterForMakingIndirectTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "noWriterForMakingIndirect.pdf"));
             PdfDictionary pdfDictionary = new PdfDictionary();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDictionary.MakeIndirect(
-                pdfDocument));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDictionary.MakeIndirect(pdfDocument
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.THERE_IS_NO_ASSOCIATE_PDF_WRITER_FOR_MAKING_INDIRECTS
                 , exception.Message);
         }
@@ -45,8 +45,8 @@ namespace iText.Kernel.Pdf {
         public virtual void CopyDocInReadingModeTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "copyDocInReadingMode.pdf"));
             PdfDictionary pdfDictionary = new PdfDictionary();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDictionary.ProcessCopying
-                (pdfDocument, true));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDictionary.ProcessCopying(pdfDocument
+                , true));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_COPY_TO_DOCUMENT_OPENED_IN_READING_MODE
                 , exception.Message);
         }
@@ -55,8 +55,8 @@ namespace iText.Kernel.Pdf {
         public virtual void CopyIndirectObjectTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfObject pdfObject = pdfDocument.GetPdfObject(1);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfObject.CopyTo(pdfDocument
-                , true));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfObject.CopyTo(pdfDocument, true)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_COPY_INDIRECT_OBJECT_FROM_THE_DOCUMENT_THAT_IS_BEING_WRITTEN
                 , exception.Message);
         }
@@ -66,8 +66,8 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfObject pdfObject = pdfDocument.GetPdfObject(1);
             pdfObject.Flush();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfObject.CopyContent(pdfObject
-                , pdfDocument));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfObject.CopyContent(pdfObject, pdfDocument
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_COPY_FLUSHED_OBJECT, exception.Message
                 );
         }

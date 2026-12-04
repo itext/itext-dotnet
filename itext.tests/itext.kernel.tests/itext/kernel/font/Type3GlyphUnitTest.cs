@@ -38,8 +38,8 @@ namespace iText.Kernel.Font {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
             Type3Glyph glyph = new Type3Glyph(new PdfStream(), pdfDoc);
             ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "imageTest.png");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => glyph.AddImageWithTransformationMatrix
-                (img, 100, 0, 0, 100, 0, 0, false));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => glyph.AddImageWithTransformationMatrix(img, 
+                100, 0, 0, 100, 0, 0, false));
             NUnit.Framework.Assert.AreEqual("Not colorized type3 fonts accept only mask images.", e.Message);
         }
 
@@ -59,8 +59,8 @@ namespace iText.Kernel.Font {
             Type3Glyph glyph = new Type3Glyph(new PdfStream(), pdfDoc);
             ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "imageTest.png");
             img.MakeMask();
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => glyph.AddImageWithTransformationMatrix(
-                img, 100, 0, 0, 100, 0, 0, false));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => glyph.AddImageWithTransformationMatrix(img, 100
+                , 0, 0, 100, 0, 0, false));
         }
     }
 }

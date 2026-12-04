@@ -318,8 +318,8 @@ namespace iText.Svg.Css {
         }
 
         public static IEnumerable<Object[]> DivVariablesTestProvider() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "a", "30px", "30px" }, new Object[] { "b", "50px"
-                , "30px" }, new Object[] { "c d", "35px", "35px" } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "a", "30px", "30px" }, new Object[]
+                 { "b", "50px", "30px" }, new Object[] { "c d", "35px", "35px" } });
         }
 
         [NUnit.Framework.TestCaseSource("DivVariablesTestProvider")]

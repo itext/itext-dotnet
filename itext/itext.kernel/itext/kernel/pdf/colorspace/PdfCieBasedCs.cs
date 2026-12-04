@@ -190,7 +190,7 @@ namespace iText.Kernel.Pdf.Colorspace {
             }
 
             public override int GetNumberOfComponents() {
-                return (int)((PdfArray)GetPdfObject()).GetAsStream(1).GetAsInt(PdfName.N);
+                return (int)(int)((PdfArray)GetPdfObject()).GetAsStream(1).GetAsInt(PdfName.N);
             }
 
             public static PdfStream GetIccProfileStream(Stream iccStream) {

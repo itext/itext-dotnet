@@ -124,7 +124,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser.ClipperLib {
         public virtual void SmallFloatMultiplierCoefficientTest() {
             Point[] points = new Point[] { new Point(1e-10, 1e+10) };
             NUnit.Framework.Assert.AreEqual(new IntPoint(0, 18014390000000000L), new ClipperBridge(points).ConvertToLongPoints
-                (JavaUtil.ArraysAsList(points))[0]);
+                (JavaUtil.ArraysAsList<Point>(points))[0]);
         }
 
         private bool AreShapesEqual(IShape expected, IShape actual) {

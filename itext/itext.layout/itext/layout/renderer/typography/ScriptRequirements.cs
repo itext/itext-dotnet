@@ -151,7 +151,8 @@ namespace iText.Layout.Renderer.Typography {
         /// <returns>a new set of requirements for rendering a script with the specified OpenType script names</returns>
         internal virtual iText.Layout.Renderer.Typography.ScriptRequirements WithOtfScriptNames(params String[] scriptNames
             ) {
-            return new iText.Layout.Renderer.Typography.ScriptRequirements(this, JavaUtil.ArraysAsList(scriptNames));
+            return new iText.Layout.Renderer.Typography.ScriptRequirements(this, JavaUtil.ArraysAsList<String>(scriptNames
+                ));
         }
 //\endcond
 

@@ -163,9 +163,9 @@ namespace iText.Layout.Renderer {
             bool isPositioned = IsPositioned();
             float? rotation = this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
             float? blockMaxHeight = RetrieveMaxHeight();
-            OverflowPropertyValue? overflowY = (null == blockMaxHeight || blockMaxHeight > parentBBox.GetHeight()) && 
-                !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>(Property
-                .OVERFLOW_Y);
+            OverflowPropertyValue? overflowY = (null == blockMaxHeight || (float)blockMaxHeight > parentBBox.GetHeight
+                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>
+                (Property.OVERFLOW_Y);
             if (rotation != null && !FloatingHelper.IsRendererFloating(this)) {
                 blockWidth = RotationUtils.RetrieveRotatedLayoutWidth(parentBBox.GetWidth(), parentBBox.GetHeight(), this);
             }
@@ -182,7 +182,7 @@ namespace iText.Layout.Renderer {
             ApplyMargins(parentBBox, false);
             ApplyBorderBox(parentBBox, borders, false);
             if (IsFixedLayout()) {
-                parentBBox.SetX((float)this.GetPropertyAsFloat(Property.LEFT));
+                parentBBox.SetX((float)(float)this.GetPropertyAsFloat(Property.LEFT));
             }
             ApplyPaddings(parentBBox, paddings, false);
             float additionalWidth = parentWidth - parentBBox.GetWidth();
@@ -243,8 +243,8 @@ namespace iText.Layout.Renderer {
                     )child).IsVerticalWriting())) {
                     float? parentRecursiveHeight = GetParentHeightRecursively(this);
                     if (parentRecursiveHeight != null) {
-                        float heightDifference = layoutBox.GetHeight() - (float)parentRecursiveHeight;
-                        layoutBox.SetHeight((float)parentRecursiveHeight);
+                        float heightDifference = layoutBox.GetHeight() - (float)(float)parentRecursiveHeight;
+                        layoutBox.SetHeight((float)(float)parentRecursiveHeight);
                         layoutBox.SetY(layoutBox.GetY() + heightDifference);
                         overflowY = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_Y);
                     }
@@ -253,7 +253,7 @@ namespace iText.Layout.Renderer {
             while (currentRenderer != null) {
                 currentRenderer.SetProperty(Property.TAB_DEFAULT, this.GetPropertyAsFloat(Property.TAB_DEFAULT));
                 currentRenderer.SetProperty(Property.TAB_STOPS, this.GetProperty<Object>(Property.TAB_STOPS));
-                float lineIndent = anythingPlaced ? 0 : (float)this.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
+                float lineIndent = anythingPlaced ? 0 : (float)(float)this.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
                 Rectangle childLayoutBox = new Rectangle(layoutBox.GetX(), layoutBox.GetY(), layoutBox.GetWidth(), layoutBox
                     .GetHeight());
                 currentRenderer.SetProperty(Property.OVERFLOW_X, overflowX);
@@ -278,7 +278,7 @@ namespace iText.Layout.Renderer {
                     }
                     float? lineShiftUnderFloats = FloatingHelper.CalculateLineShiftUnderFloats(floatRendererAreas, layoutBox);
                     if (lineShiftUnderFloats != null) {
-                        layoutBox.DecreaseHeight((float)lineShiftUnderFloats);
+                        layoutBox.DecreaseHeight((float)(float)lineShiftUnderFloats);
                         firstLineInBox = true;
                         continue;
                     }
@@ -511,7 +511,7 @@ namespace iText.Layout.Renderer {
                 FloatingHelper.IncludeChildFloatsInOccupiedArea(floatRendererAreas, this, nonChildFloatingRendererAreas);
                 FixOccupiedAreaIfOverflowedX(isVerticalWriting, overflowX, originalLayoutBox);
             }
-            if (blockMaxHeight != null && blockMaxHeight < parentHeight + EPS) {
+            if (blockMaxHeight != null && (float)blockMaxHeight < parentHeight + EPS) {
                 FixOccupiedAreaIfOverflowedY(overflowY, layoutBox);
             }
             if (isVerticalWriting && widthSet) {
@@ -555,7 +555,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            float lineIndent_1 = (float)this.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
+            float lineIndent_1 = (float)(float)this.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
             if (isVerticalWriting) {
                 foreach (KeyValuePair<LineRenderer, LineLayoutResult> lineResult in lineLayoutResults) {
                     ApplyTextAlignment(textAlignment, lineResult.Value, lineResult.Key, GetInnerAreaBBox(), floatRendererAreas
@@ -749,10 +749,10 @@ namespace iText.Layout.Renderer {
                     minMaxWidth = result.GetMinMaxWidth();
                 }
                 if (minWidth != null) {
-                    minMaxWidth.SetChildrenMinWidth((float)minWidth);
+                    minMaxWidth.SetChildrenMinWidth((float)(float)minWidth);
                 }
                 if (maxWidth != null) {
-                    minMaxWidth.SetChildrenMaxWidth((float)maxWidth);
+                    minMaxWidth.SetChildrenMaxWidth((float)(float)maxWidth);
                 }
                 if (minMaxWidth.GetChildrenMinWidth() > minMaxWidth.GetChildrenMaxWidth()) {
                     minMaxWidth.SetChildrenMaxWidth(minMaxWidth.GetChildrenMaxWidth());
@@ -829,7 +829,7 @@ namespace iText.Layout.Renderer {
 
         private void FixOverflowRenderer(iText.Layout.Renderer.ParagraphRenderer overflowRenderer) {
             // Reset first line indent in case of overflow.
-            float firstLineIndent = (float)overflowRenderer.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
+            float firstLineIndent = (float)(float)overflowRenderer.GetPropertyAsFloat(Property.FIRST_LINE_INDENT);
             if (firstLineIndent != 0) {
                 overflowRenderer.SetProperty(Property.FIRST_LINE_INDENT, 0f);
             }

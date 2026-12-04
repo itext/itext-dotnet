@@ -137,8 +137,8 @@ namespace iText.Signatures {
             IExternalSignature pks = new PrivateKeySignature(pk, DigestAlgorithms.SHA256);
             signer.SignDetached(new BouncyCastleDigest(), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => signer.SignDetached(new BouncyCastleDigest
-                (), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => signer.SignDetached(new BouncyCastleDigest(
+                ), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.THIS_INSTANCE_OF_PDF_SIGNER_ALREADY_CLOSED, e
                 .Message);
         }
@@ -150,7 +150,7 @@ namespace iText.Signatures {
             IExternalSignature pks = new PrivateKeySignature(pk, DigestAlgorithms.SHA256);
             signer.SignDetached(new BouncyCastleDigest(), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => signer.SignExternalContainer(new ExternalBlankSignatureContainer
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => signer.SignExternalContainer(new ExternalBlankSignatureContainer
                 (new PdfDictionary()), 0));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.THIS_INSTANCE_OF_PDF_SIGNER_ALREADY_CLOSED, e
                 .Message);
@@ -311,8 +311,8 @@ namespace iText.Signatures {
             PdfSigner signer = new PdfSigner(new PdfReader(new MemoryStream(CreateSimplePdfaDocument())), new ByteArrayOutputStream
                 (), new StampingProperties());
             SignerProperties signerProperties = new SignerProperties().SetFieldName("name.with.dots");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => signer.SetSignerProperties
-                (signerProperties));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => signer.SetSignerProperties(signerProperties
+                ));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.FIELD_NAMES_CANNOT_CONTAIN_A_DOT, exception.Message
                 );
         }
@@ -327,8 +327,8 @@ namespace iText.Signatures {
             signerProperties.SetFieldName("name.with.dots");
             NUnit.Framework.Assert.AreEqual("name.with.dots", signer.GetSignerProperties().GetFieldName());
             IExternalSignature pks = new PrivateKeySignature(pk, DigestAlgorithms.SHA256);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => signer.SignDetached(new 
-                BouncyCastleDigest(), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => signer.SignDetached(new BouncyCastleDigest
+                (), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.FIELD_NAMES_CANNOT_CONTAIN_A_DOT, exception.Message
                 );
         }
@@ -338,7 +338,7 @@ namespace iText.Signatures {
             PdfReader reader = new PdfReader(new MemoryStream(CreateSimplePdfaDocument()));
             PdfSigner signer = new PdfSigner(reader, new ByteArrayOutputStream(), new StampingProperties());
             PdfDocument documentWithoutReader = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => signer.SetDocument(documentWithoutReader
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => signer.SetDocument(documentWithoutReader
                 ));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.DOCUMENT_MUST_HAVE_READER, e.Message);
         }
@@ -405,7 +405,7 @@ namespace iText.Signatures {
             PdfReader reader = new PdfReader(new MemoryStream(CreateDocumentWithEmptyField()));
             PdfSigner signer = new PdfSigner(reader, new ByteArrayOutputStream(), new StampingProperties());
             SignerProperties signerProperties = new SignerProperties().SetFieldName("test_field");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => signer.SetSignerProperties(signerProperties
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => signer.SetSignerProperties(signerProperties
                 ));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.FIELD_TYPE_IS_NOT_A_SIGNATURE_FIELD_TYPE, e.Message
                 );
@@ -420,7 +420,7 @@ namespace iText.Signatures {
                 fieldValue)));
             PdfSigner signer = new PdfSigner(reader, new ByteArrayOutputStream(), new StampingProperties());
             SignerProperties signerProperties = new SignerProperties().SetFieldName(fieldName);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => signer.SetSignerProperties(signerProperties
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => signer.SetSignerProperties(signerProperties
                 ));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.FIELD_ALREADY_SIGNED, e.Message);
             reader.Close();

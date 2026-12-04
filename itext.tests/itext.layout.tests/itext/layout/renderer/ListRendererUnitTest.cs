@@ -149,7 +149,7 @@ namespace iText.Layout.Renderer {
                 ListRenderer listRenderer = new ListRenderer(list);
                 listRenderer.AddChild(new DivRenderer(new Div()));
                 list.SetNextRenderer(listRenderer);
-                String text = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(list)).Message;
+                String text = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(list)).Message;
                 NUnit.Framework.Assert.IsTrue(text.Contains("All children of a ListRenderer are suppose to be ListItemRenderer instances. Instead it was"
                     ));
             }
@@ -162,7 +162,7 @@ namespace iText.Layout.Renderer {
                 ListRenderer listRenderer = new ListRenderer(list);
                 listRenderer.AddChild(new AbsolutelyPositionedRenderer(new DivRenderer(new Div()), false, false));
                 list.SetNextRenderer(listRenderer);
-                String text = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(list)).Message;
+                String text = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(list)).Message;
                 NUnit.Framework.Assert.IsTrue(text.Contains("All children of a ListRenderer are suppose to be ListItemRenderer instances. Instead it was"
                     ));
             }
@@ -176,7 +176,7 @@ namespace iText.Layout.Renderer {
                 listRenderer.AddChild(new AbsolutelyPositionedRenderer(new ListItemRenderer(new ListItem()), false, false)
                     );
                 list.SetNextRenderer(listRenderer);
-                NUnit.Framework.Assert.DoesNotThrow(() => document.Add(list));
+                iText.Test.JUnitAssertions.DoesNotThrow<Document>(() => document.Add(list));
             }
         }
 

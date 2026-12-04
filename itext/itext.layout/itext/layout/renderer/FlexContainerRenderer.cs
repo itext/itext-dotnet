@@ -210,7 +210,7 @@ namespace iText.Layout.Renderer {
                     FindMinMaxWidthIfCorrespondingPropertiesAreNotSet(minMaxWidth, minMaxWidthHandler);
                 }
                 if (minWidth != null) {
-                    minMaxWidth.SetChildrenMinWidth((float)minWidth);
+                    minMaxWidth.SetChildrenMinWidth((float)(float)minWidth);
                 }
                 // if max-width was defined explicitly, it shouldn't be overwritten
                 if (maxWidth == null) {
@@ -219,7 +219,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    minMaxWidth.SetChildrenMaxWidth((float)maxWidth);
+                    minMaxWidth.SetChildrenMaxWidth((float)(float)maxWidth);
                 }
             }
             if (this.GetPropertyAsFloat(Property.ROTATION_ANGLE) != null) {
@@ -389,9 +389,9 @@ namespace iText.Layout.Renderer {
             if (oldBBox.GetTop() < occupiedArea.GetBBox().GetTop()) {
                 occupiedArea.GetBBox().DecreaseHeight(occupiedArea.GetBBox().GetTop() - oldBBox.GetTop());
             }
-            if (null != blockMaxHeight && occupiedArea.GetBBox().GetHeight() > ((float)blockMaxHeight)) {
-                occupiedArea.GetBBox().MoveUp(occupiedArea.GetBBox().GetHeight() - ((float)blockMaxHeight));
-                occupiedArea.GetBBox().SetHeight((float)blockMaxHeight);
+            if (null != blockMaxHeight && occupiedArea.GetBBox().GetHeight() > ((float)(float)blockMaxHeight)) {
+                occupiedArea.GetBBox().MoveUp(occupiedArea.GetBBox().GetHeight() - ((float)(float)blockMaxHeight));
+                occupiedArea.GetBBox().SetHeight((float)(float)blockMaxHeight);
             }
         }
 //\endcond
@@ -566,7 +566,7 @@ namespace iText.Layout.Renderer {
             public int Compare(IRenderer a, IRenderer b) {
                 int? orderA = a.GetProperty<int?>(Property.ORDER, 0);
                 int? orderB = b.GetProperty<int?>(Property.ORDER, 0);
-                return JavaUtil.IntegerCompare((int)orderA, (int)orderB);
+                return JavaUtil.IntegerCompare((int)(int)orderA, (int)(int)orderB);
             }
         }
 
@@ -710,7 +710,7 @@ namespace iText.Layout.Renderer {
             float maxWidth = initialMaxWidth;
             float minWidth = initialMinWidth;
             float? columnGapProp = this.GetProperty<float?>(Property.COLUMN_GAP);
-            float columnGap = columnGapProp == null ? 0f : (float)columnGapProp;
+            float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
             for (int i = 0; i < childRenderers.Count; ++i) {
                 IRenderer childRenderer = childRenderers[i];
                 MinMaxWidth childMinMaxWidth;

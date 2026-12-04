@@ -56,7 +56,7 @@ namespace iText.Signatures {
         public virtual void GetTSAURLAdobeExtensionNotTaggedTest() {
             IX509Certificate tsaCert = (IX509Certificate)PemFileHelper.ReadFirstChain(CERTS_SRC + "adobeExtensionCertWithoutTag.pem"
                 )[0];
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => CertificateUtil.GetTSAURL(tsaCert));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => CertificateUtil.GetTSAURL(tsaCert));
         }
 
         [NUnit.Framework.Test]

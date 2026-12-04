@@ -117,7 +117,7 @@ namespace iText.Kernel.Pdf {
             ((PdfStream)doc.GetPdfObject(5)).GetBytes();
             //Simulating that this flush happened automatically before normal stream flushing in close method
             ((PdfStream)doc.GetPdfObject(5)).Get(PdfName.Filter).Flush();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => doc.Close());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.FLUSHED_STREAM_FILTER_EXCEPTION
                 , "5", "0"), exception.Message);
         }
@@ -136,7 +136,7 @@ namespace iText.Kernel.Pdf {
             PdfDocument doc = new PdfDocument(reader, writer);
             //Simulating that this flush happened automatically before normal stream flushing in close method
             ((PdfStream)doc.GetPdfObject(5)).Get(PdfName.Filter).Flush();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => doc.Close());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.FLUSHED_STREAM_FILTER_EXCEPTION
                 , "5", "0"), exception.Message);
         }
@@ -165,7 +165,7 @@ namespace iText.Kernel.Pdf {
             String compareResult = compareTool.CompareByContent(destFile, cmpFile, destinationFolder, "diff_", user, user
                 );
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 

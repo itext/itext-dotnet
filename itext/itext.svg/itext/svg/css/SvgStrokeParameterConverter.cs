@@ -132,7 +132,7 @@ namespace iText.Svg.Css {
             if (strokeMiterLimit != null) {
                 float? parsed = CssDimensionParsingUtils.ParseFloat(strokeMiterLimit);
                 if (parsed != null) {
-                    return (float)parsed;
+                    return (float)(float)parsed;
                 }
             }
             return SvgConstants.Values.DEFAULT_MITER_LIMIT;

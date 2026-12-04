@@ -100,7 +100,7 @@ namespace iText.Layout.Renderer {
             bool wasHeightDecreased = clearHeightCorrection > 0 && (marginsCollapseHandler == null || FloatingHelper.IsRendererFloating
                 (this));
             float bfcHeightCorrection = FloatingHelper.AdjustBlockFormattingContextLayoutBox(this, floatRendererAreas, 
-                parentBBox, blockWidth == null ? 0 : (float)blockWidth, wasHeightDecreased ? 0 : clearHeightCorrection
+                parentBBox, blockWidth == null ? 0 : (float)(float)blockWidth, wasHeightDecreased ? 0 : clearHeightCorrection
                 );
             bool isCellRenderer = this is CellRenderer;
             if (marginsCollapsingEnabled) {
@@ -112,13 +112,13 @@ namespace iText.Layout.Renderer {
             ApplyMargins(parentBBox, false);
             ApplyBorderBox(parentBBox, borders, false);
             if (IsFixedLayout()) {
-                parentBBox.SetX((float)this.GetPropertyAsFloat(Property.LEFT));
+                parentBBox.SetX((float)(float)this.GetPropertyAsFloat(Property.LEFT));
             }
             ApplyPaddings(parentBBox, paddings, false);
             float? blockMaxHeight = RetrieveMaxHeight();
-            OverflowPropertyValue? overflowY = (null == blockMaxHeight || blockMaxHeight > parentBBox.GetHeight()) && 
-                !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>(Property
-                .OVERFLOW_Y);
+            OverflowPropertyValue? overflowY = (null == blockMaxHeight || (float)blockMaxHeight > parentBBox.GetHeight
+                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>
+                (Property.OVERFLOW_Y);
             ApplyWidth(parentBBox, blockWidth, overflowX);
             wasHeightClipped = ApplyMaxHeight(parentBBox, blockMaxHeight, marginsCollapseHandler, isCellRenderer, overflowY
                 );
@@ -507,8 +507,8 @@ namespace iText.Layout.Renderer {
             float? rotationAngle = this.GetProperty<float?>(Property.ROTATION_ANGLE);
             if (rotationAngle != null) {
                 if (HasOwnProperty(Property.ROTATION_INITIAL_WIDTH) && HasOwnProperty(Property.ROTATION_INITIAL_HEIGHT)) {
-                    float initialWidth = (float)this.GetPropertyAsFloat(Property.ROTATION_INITIAL_WIDTH);
-                    float initialHeight = (float)this.GetPropertyAsFloat(Property.ROTATION_INITIAL_HEIGHT);
+                    float initialWidth = (float)(float)this.GetPropertyAsFloat(Property.ROTATION_INITIAL_WIDTH);
+                    float initialHeight = (float)(float)this.GetPropertyAsFloat(Property.ROTATION_INITIAL_HEIGHT);
                     bBox.SetWidth(initialWidth);
                     bBox.SetHeight(initialHeight);
                     // Keep top edge stable for the pre-rotation box
@@ -639,7 +639,7 @@ namespace iText.Layout.Renderer {
         /// <see cref="iText.Kernel.Geom.Rectangle"/>
         /// </param>
         protected internal virtual void ApplyRotationLayout(Rectangle layoutBox) {
-            float angle = (float)this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
+            float angle = (float)(float)this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
             float x = occupiedArea.GetBBox().GetX();
             float y = occupiedArea.GetBBox().GetY();
             float height = occupiedArea.GetBBox().GetHeight();
@@ -658,11 +658,11 @@ namespace iText.Layout.Renderer {
                 }
                 // transforms apply from bottom to top
                 // move point back at place
-                rotationTransform.Translate((float)rotationPointX, (float)rotationPointY);
+                rotationTransform.Translate((float)(float)rotationPointX, (float)(float)rotationPointY);
                 // rotate
                 rotationTransform.Rotate(angle);
                 // move rotation point to origin
-                rotationTransform.Translate((float)-rotationPointX, (float)-rotationPointY);
+                rotationTransform.Translate((float)-(float)rotationPointX, (float)-(float)rotationPointY);
                 IList<Point> rotatedPoints = TransformPoints(RectangleToPointsList(occupiedArea.GetBBox()), rotationTransform
                     );
                 Rectangle newBBox = CalculateBBox(rotatedPoints);
@@ -709,7 +709,7 @@ namespace iText.Layout.Renderer {
         /// </returns>
         protected internal virtual AffineTransform CreateRotationTransformInsideOccupiedArea() {
             float? angle = this.GetProperty<float?>(Property.ROTATION_ANGLE);
-            AffineTransform rotationTransform = AffineTransform.GetRotateInstance((float)angle);
+            AffineTransform rotationTransform = AffineTransform.GetRotateInstance((float)(float)angle);
             Rectangle contentBox = this.GetOccupiedAreaBBox();
             IList<Point> rotatedContentBoxPoints = TransformPoints(RectangleToPointsList(contentBox), rotationTransform
                 );
@@ -941,7 +941,7 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
         internal virtual void CorrectFixedLayout() {
             if (IsFixedLayout()) {
-                float y = (float)this.GetPropertyAsFloat(Property.BOTTOM);
+                float y = (float)(float)this.GetPropertyAsFloat(Property.BOTTOM);
                 Move(0, y - occupiedArea.GetBBox().GetY());
             }
         }
@@ -953,16 +953,16 @@ namespace iText.Layout.Renderer {
             // maxWidth has already taken in attention in blockWidth,
             // therefore only `parentBBox > minWidth` needs to be checked.
             float? rotation = this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
-            if (blockWidth != null && (blockWidth < parentBBox.GetWidth() || IsPositioned() || rotation != null || (!IsOverflowFit
-                (overflowX)))) {
-                parentBBox.SetWidth((float)blockWidth);
+            if (blockWidth != null && ((float)blockWidth < parentBBox.GetWidth() || IsPositioned() || rotation != null
+                 || (!IsOverflowFit(overflowX)))) {
+                parentBBox.SetWidth((float)(float)blockWidth);
                 return true;
             }
             else {
                 float? minWidth = RetrieveMinWidth(parentBBox.GetWidth());
                 //Shall we check overflow-x here?
-                if (minWidth != null && minWidth > parentBBox.GetWidth()) {
-                    parentBBox.SetWidth((float)minWidth);
+                if (minWidth != null && (float)minWidth > parentBBox.GetWidth()) {
+                    parentBBox.SetWidth((float)(float)minWidth);
                     return true;
                 }
             }
@@ -973,15 +973,16 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
         internal virtual bool ApplyMaxHeight(Rectangle parentBBox, float? blockMaxHeight, MarginsCollapseHandler marginsCollapseHandler
             , bool isCellRenderer, OverflowPropertyValue? overflowY) {
-            if (null == blockMaxHeight || (blockMaxHeight >= parentBBox.GetHeight() && (IsOverflowFit(overflowY)))) {
+            if (null == blockMaxHeight || ((float)blockMaxHeight >= parentBBox.GetHeight() && (IsOverflowFit(overflowY
+                )))) {
                 return false;
             }
-            bool wasHeightClipped = blockMaxHeight <= parentBBox.GetHeight();
-            float heightDelta = parentBBox.GetHeight() - (float)blockMaxHeight;
+            bool wasHeightClipped = (float)blockMaxHeight <= parentBBox.GetHeight();
+            float heightDelta = parentBBox.GetHeight() - (float)(float)blockMaxHeight;
             if (marginsCollapseHandler != null && !isCellRenderer) {
                 marginsCollapseHandler.ProcessFixedHeightAdjustment(heightDelta);
             }
-            parentBBox.MoveUp(heightDelta).SetHeight((float)blockMaxHeight);
+            parentBBox.MoveUp(heightDelta).SetHeight((float)(float)blockMaxHeight);
             return wasHeightClipped;
         }
 //\endcond
@@ -990,12 +991,12 @@ namespace iText.Layout.Renderer {
         internal virtual AbstractRenderer ApplyMinHeight(OverflowPropertyValue? overflowY, Rectangle layoutBox) {
             AbstractRenderer overflowRenderer = null;
             float? blockMinHeight = RetrieveMinHeight();
-            if (!true.Equals(GetPropertyAsBoolean(Property.FORCED_PLACEMENT)) && null != blockMinHeight && blockMinHeight
+            if (!true.Equals(GetPropertyAsBoolean(Property.FORCED_PLACEMENT)) && null != blockMinHeight && (float)blockMinHeight
                  > occupiedArea.GetBBox().GetHeight()) {
-                float blockBottom = occupiedArea.GetBBox().GetBottom() - ((float)blockMinHeight - occupiedArea.GetBBox().GetHeight
-                    ());
+                float blockBottom = occupiedArea.GetBBox().GetBottom() - ((float)(float)blockMinHeight - occupiedArea.GetBBox
+                    ().GetHeight());
                 if (IsFixedLayout()) {
-                    occupiedArea.GetBBox().SetY(blockBottom).SetHeight((float)blockMinHeight);
+                    occupiedArea.GetBBox().SetY(blockBottom).SetHeight((float)(float)blockMinHeight);
                 }
                 else {
                     // Because of float precision inaccuracy, iText can incorrectly calculate that the block of fixed height
@@ -1009,15 +1010,15 @@ namespace iText.Layout.Renderer {
                         }
                         this.isLastRendererForModelElement = false;
                         overflowRenderer = CreateOverflowRenderer(LayoutResult.PARTIAL);
-                        overflowRenderer.UpdateMinHeight(UnitValue.CreatePointValue((float)blockMinHeight - occupiedArea.GetBBox()
-                            .GetHeight()));
+                        overflowRenderer.UpdateMinHeight(UnitValue.CreatePointValue((float)(float)blockMinHeight - occupiedArea.GetBBox
+                            ().GetHeight()));
                         if (HasProperty(Property.HEIGHT)) {
-                            overflowRenderer.UpdateHeight(UnitValue.CreatePointValue((float)RetrieveHeight() - occupiedArea.GetBBox().
-                                GetHeight()));
+                            overflowRenderer.UpdateHeight(UnitValue.CreatePointValue((float)(float)RetrieveHeight() - occupiedArea.GetBBox
+                                ().GetHeight()));
                         }
                     }
                     else {
-                        occupiedArea.GetBBox().SetY(blockBottom).SetHeight((float)blockMinHeight);
+                        occupiedArea.GetBBox().SetY(blockBottom).SetHeight((float)(float)blockMinHeight);
                     }
                 }
             }
@@ -1108,11 +1109,11 @@ namespace iText.Layout.Renderer {
                         .EPS);
                 }
                 if (minWidth != null) {
-                    minMaxWidth.SetChildrenMinWidth((float)minWidth);
+                    minMaxWidth.SetChildrenMinWidth((float)(float)minWidth);
                 }
                 // if max-width was defined explicitly, it shouldn't be overwritten
                 if (maxWidth != null) {
-                    minMaxWidth.SetChildrenMaxWidth((float)maxWidth);
+                    minMaxWidth.SetChildrenMaxWidth((float)(float)maxWidth);
                 }
                 else {
                     if (minMaxWidth.GetChildrenMinWidth() > minMaxWidth.GetChildrenMaxWidth()) {

@@ -184,7 +184,7 @@ namespace iText.Signatures {
                 SignerProperties signerProperties = GetSignerProperties("Timestamp signature.\nCreated by iText.", signatureCreator
                     );
                 signer.SetSignerProperties(signerProperties);
-                ITSAClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+                ITSAClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey);
                 signer.Timestamp(testTsa, SIGNATURE_FIELD);
             }
             AssertSignatureCreator(GetSignatureCreator(new PdfDocument(new PdfReader(outFile)), SIGNATURE_FIELD), signatureCreator
@@ -210,7 +210,8 @@ namespace iText.Signatures {
             PdfPadesSigner padesSigner = new PdfPadesSigner(new PdfReader(FileUtil.GetInputStreamForFile(SOURCE_FILE))
                 , FileUtil.GetFileOutputStream(outFile));
             padesSigner.SetEstimatedSize(0);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             ICrlClient crlClient = new TestCrlClient().AddBuilderForCertIssuer(caCert, caPrivateKey, DigestAlgorithms.
                 SHA256);
             TestOcspClient ocspClient = new TestOcspClient().AddBuilderForCertIssuer(caCert, caPrivateKey, "SHA256withRSA"

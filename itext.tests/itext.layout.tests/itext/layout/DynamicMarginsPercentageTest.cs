@@ -48,8 +48,8 @@ namespace iText.Layout {
         }
 
         public static IEnumerable<Object[]> DataSource() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { 20 }, new Object[] { 50 }, new Object[] { 100
-                 }, new Object[] { 150 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { 20 }, new Object[] { 50 }, new Object
+                [] { 100 }, new Object[] { 150 } });
         }
 
         // The percentage height value is ignored since the parent is a DocumentRenderer with null height.

@@ -65,14 +65,13 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ValueOfChecksNotNull() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf
-                (null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf(null)
+                );
         }
 
         [NUnit.Framework.Test]
         public virtual void ValueOfChecksNotEmpty() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf
-                (" "));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf(" "));
         }
 
         [NUnit.Framework.Test]

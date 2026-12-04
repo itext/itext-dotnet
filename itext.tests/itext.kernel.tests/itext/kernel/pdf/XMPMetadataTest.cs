@@ -224,7 +224,7 @@ namespace iText.Kernel.Pdf {
                  + "               <rdf:li>DC818BB5F9F1421C87DA05C97DEEB2CF</rdf:li>\n" + "            </rdf:Bag>\n" +
                  "         </photoshop:DocumentAncestors>      \n" + "      </rdf:Description>\n" + "   </rdf:RDF>\n" 
                 + "</x:xmpmeta>";
-            NUnit.Framework.Assert.DoesNotThrow(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
+            iText.Test.JUnitAssertions.DoesNotThrow<XMPMeta>(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
                 .UTF8)));
         }
 
@@ -247,7 +247,7 @@ namespace iText.Kernel.Pdf {
                  + "               <rdf:li>DC818BB5F9F1421C87DA05C97DEEB2CF</rdf:li>\n" + "            </rdf:Alt>\n" +
                  "         </photoshop:DocumentAncestors>      \n" + "      </rdf:Description>\n" + "   </rdf:RDF>\n" 
                 + "</x:xmpmeta>";
-            NUnit.Framework.Assert.DoesNotThrow(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
+            iText.Test.JUnitAssertions.DoesNotThrow<XMPMeta>(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
                 .UTF8)));
         }
 
@@ -271,7 +271,7 @@ namespace iText.Kernel.Pdf {
                  + "               <rdf:li>DC818BB5F9F1421C87DA05C97DEEB2CF</rdf:li>\n" + "            </rdf:Seq>\n" +
                  "         </photoshop:DocumentAncestors>      \n" + "      </rdf:Description>\n" + "   </rdf:RDF>\n" 
                 + "</x:xmpmeta>";
-            NUnit.Framework.Assert.DoesNotThrow(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
+            iText.Test.JUnitAssertions.DoesNotThrow<XMPMeta>(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
                 .UTF8)));
         }
 
@@ -287,7 +287,7 @@ namespace iText.Kernel.Pdf {
                  + "         <photoshop:ColorMode>3</photoshop:ColorMode>\n" + "         <photoshop:ICCProfile>sRGB IEC61966-2.1</photoshop:ICCProfile>\n"
                  + "         <photoshop:ICCProfile>sRGB IEC61966-2.2</photoshop:ICCProfile>\n" + "      </rdf:Description>\n"
                  + "   </rdf:RDF>\n" + "</x:xmpmeta>";
-            NUnit.Framework.Assert.Catch(typeof(XMPException), () => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
+            NUnit.Framework.Assert.Catch<XMPException>(() => XMPMetaFactory.ParseFromBuffer(xmp.GetBytes(System.Text.Encoding
                 .UTF8)));
         }
 

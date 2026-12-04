@@ -73,7 +73,7 @@ namespace iText.Pdfa {
                     // when document is closing, ISO conformance check is performed
                     // this document contain a string which is longer than it is allowed
                     // per specification. That is why conformance exception should be thrown
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => document.Close());
+                    Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => document.Close());
                     NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
                 }
             }

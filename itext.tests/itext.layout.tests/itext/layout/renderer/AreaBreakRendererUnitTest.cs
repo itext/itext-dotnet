@@ -62,7 +62,7 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void GetOccupiedAreaTest() {
             AreaBreakRenderer areaBreakRenderer = new AreaBreakRenderer(new AreaBreak());
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => areaBreakRenderer.GetOccupiedArea());
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => areaBreakRenderer.GetOccupiedArea());
         }
 
         [NUnit.Framework.Test]

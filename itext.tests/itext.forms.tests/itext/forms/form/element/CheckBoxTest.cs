@@ -311,7 +311,7 @@ namespace iText.Forms.Form.Element {
                 for (int j = 0; j < 30; j++) {
                     i[0] += .05f;
                     CheckBox checkBox = new CheckBox("test" + j);
-                    checkBox.SetBorder(new SolidBorder(ColorConstants.GREEN, (float)i[0]));
+                    checkBox.SetBorder(new SolidBorder(ColorConstants.GREEN, (float)(float)i[0]));
                     document.Add(checkBox);
                 }
                 float?[] k = new float?[] { .1f };
@@ -320,7 +320,7 @@ namespace iText.Forms.Form.Element {
                     k[0] += .05f;
                     CheckBox checkBox = new CheckBox("test" + j);
                     checkBox.SetInteractive(true);
-                    checkBox.SetBorder(new SolidBorder(ColorConstants.RED, (float)k[0]));
+                    checkBox.SetBorder(new SolidBorder(ColorConstants.RED, (float)(float)k[0]));
                     document.Add(checkBox);
                 }
             }
@@ -551,16 +551,16 @@ namespace iText.Forms.Form.Element {
                     checkBox.SetChecked(true);
                     checkBox.SetSize(20);
                     if (j % 2 == 0) {
-                        checkBox.SetBorderRight(new SolidBorder(ColorConstants.GREEN, (float)i[0]));
+                        checkBox.SetBorderRight(new SolidBorder(ColorConstants.GREEN, (float)(float)i[0]));
                     }
                     if (j % 3 == 0) {
-                        checkBox.SetBorderLeft(new SolidBorder(ColorConstants.PINK, (float)i[1]));
+                        checkBox.SetBorderLeft(new SolidBorder(ColorConstants.PINK, (float)(float)i[1]));
                     }
                     if (j % 5 == 0 || j == 1 || j == 13 || j == 19 || j == 29) {
-                        checkBox.SetBorderTop(new SolidBorder(ColorConstants.CYAN, (float)i[2]));
+                        checkBox.SetBorderTop(new SolidBorder(ColorConstants.CYAN, (float)(float)i[2]));
                     }
                     if (j % 7 == 0 || j == 11 || j == 17 || j == 23) {
-                        checkBox.SetBorderBottom(new SolidBorder(ColorConstants.YELLOW, (float)i[3]));
+                        checkBox.SetBorderBottom(new SolidBorder(ColorConstants.YELLOW, (float)(float)i[3]));
                     }
                     document.Add(checkBox);
                 }

@@ -270,8 +270,7 @@ namespace iText.Forms.Form.Element {
                 inputField270.SetRotation(270);
                 document.Add(inputField270);
                 InputField inputField45 = new InputField("1");
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => inputField45.SetRotation
-                    (45));
+                Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => inputField45.SetRotation(45));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.INVALID_ROTATION_VALUE, exception.Message);
             }
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff"

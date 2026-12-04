@@ -49,20 +49,20 @@ namespace iText.Layout {
         }
 
         public static ICollection<float> WidthValues() {
-            return JavaUtil.ArraysAsList(0F, 400F, 60F);
+            return JavaUtil.ArraysAsList<float>(0F, 400F, 60F);
         }
 
         [NUnit.Framework.TestCaseSource("WidthValues")]
         public virtual void BasicVerticalRtlTest(float? width) {
-            String fileName = "basicVerticalRtl" + (width == 0F ? "" : ("_" + width));
+            String fileName = "basicVerticalRtl" + ((float)width == 0F ? "" : ("_" + width));
             String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
             String cmpFileName = SOURCE_FOLDER + "cmp_" + fileName + ".pdf";
             using (PdfDocument pdfDocument = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                 using (Document document = new Document(pdfDocument)) {
                     VerticalParagraph paragraph = new VerticalParagraph(true);
                     paragraph.SetHeight(300).SetFontSize(16).SetBorder(new SolidBorder(1));
-                    if (width != 0F) {
-                        paragraph.SetWidth((float)width);
+                    if ((float)width != 0F) {
+                        paragraph.SetWidth((float)(float)width);
                     }
                     paragraph.Add(new Text("The quick brown fox jumps over the lazy dog. 1234567890 ABCDEFG abcdefg."));
                     document.Add(paragraph);

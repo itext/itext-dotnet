@@ -136,7 +136,7 @@ namespace iText.Svg.Renderers.Impl {
                 if (transform != null) {
                     Point[] pt = points.ToArray(new Point[0]);
                     transform.Transform(pt, 0, pt, 0, pt.Length);
-                    points = JavaUtil.ArraysAsList(pt);
+                    points = JavaUtil.ArraysAsList<Point>(pt);
                 }
                 Point currentPoint = points[0];
                 canvas.MoveTo(currentPoint.GetX(), currentPoint.GetY());

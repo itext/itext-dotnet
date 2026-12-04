@@ -648,7 +648,7 @@ namespace iText.Signatures.Validation {
             }
 
             public override byte[] GetEncoded(IX509Certificate checkCert, IX509Certificate issuerCert, String url) {
-                NUnit.Framework.Assert.Fail("This method shall not be called");
+                iText.Test.JUnitAssertions.Fail<Object>("This method shall not be called");
                 return null;
             }
         }
@@ -658,7 +658,7 @@ namespace iText.Signatures.Validation {
             }
 
             public override ICollection<byte[]> GetEncoded(IX509Certificate checkCert, String url) {
-                NUnit.Framework.Assert.Fail("This method shall not be called");
+                iText.Test.JUnitAssertions.Fail<Object>("This method shall not be called");
                 return null;
             }
         }
@@ -1005,7 +1005,8 @@ namespace iText.Signatures.Validation {
             validatorChainBuilder.WithOcspClient(() => mockOcspClient);
             mockParameters.AddRevocationOnlineFetchingResponse(SignatureValidationProperties.OnlineFetching.ALWAYS_FETCH
                 );
-            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(caCert, trustedOcspResponderCert));
+            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(caCert, trustedOcspResponderCert
+                ));
             ValidationReport report = new ValidationReport();
             ValidationContext context = new ValidationContext(ValidatorContext.CERTIFICATE_CHAIN_VALIDATOR, CertificateSource
                 .SIGNER_CERT, TimeBasedContext.HISTORICAL);

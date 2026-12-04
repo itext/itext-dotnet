@@ -182,7 +182,7 @@ namespace iText.Pdfa.Checker {
         public override void CheckColorSpace(PdfColorSpace colorSpace, PdfObject pdfObject, PdfDictionary currentColorSpaces
             , bool checkAlternate, bool? fill) {
             if (fill != null) {
-                if ((bool)fill) {
+                if ((bool)(bool)fill) {
                     currentFillCsIsIccBasedCMYK = false;
                 }
                 else {
@@ -264,7 +264,7 @@ namespace iText.Pdfa.Checker {
             if (fill != null && colorSpace is PdfCieBasedCs.IccBased) {
                 byte[] iccBytes = ((PdfArray)colorSpace.GetPdfObject()).GetAsStream(1).GetBytes();
                 if (ICC_COLOR_SPACE_CMYK.Equals(IccProfile.GetIccColorSpaceName(iccBytes))) {
-                    if ((bool)fill) {
+                    if ((bool)(bool)fill) {
                         currentFillCsIsIccBasedCMYK = true;
                     }
                     else {
@@ -301,7 +301,7 @@ namespace iText.Pdfa.Checker {
             if (extGState.GetHalftone() is PdfDictionary) {
                 PdfDictionary halftoneDict = (PdfDictionary)extGState.GetHalftone();
                 int? halftoneType = halftoneDict.GetAsInt(PdfName.HalftoneType);
-                if (halftoneType != 1 && halftoneType != 5) {
+                if ((int)halftoneType != 1 && (int)halftoneType != 5) {
                     throw new PdfAConformanceException(PdfaExceptionMessageConstant.ALL_HALFTONES_SHALL_HAVE_HALFTONETYPE_1_OR_5
                         );
                 }
@@ -817,7 +817,7 @@ namespace iText.Pdfa.Checker {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.AN_IMAGE_DICTIONARY_SHALL_NOT_CONTAIN_OPI_KEY
                     );
             }
-            if (image.ContainsKey(PdfName.Interpolate) && (bool)image.GetAsBool(PdfName.Interpolate)) {
+            if (image.ContainsKey(PdfName.Interpolate) && (bool)(bool)image.GetAsBool(PdfName.Interpolate)) {
                 throw new PdfAConformanceException(PdfaExceptionMessageConstant.THE_VALUE_OF_INTERPOLATE_KEY_SHALL_BE_FALSE
                     );
             }
@@ -825,7 +825,7 @@ namespace iText.Pdfa.Checker {
             if (image.GetAsStream(PdfName.SMask) != null) {
                 transparencyObjects.Add(image);
             }
-            if (image.ContainsKey(PdfName.SMaskInData) && image.GetAsInt(PdfName.SMaskInData) > 0) {
+            if (image.ContainsKey(PdfName.SMaskInData) && (int)image.GetAsInt(PdfName.SMaskInData) > 0) {
                 transparencyObjects.Add(image);
             }
             if (PdfName.JPXDecode.Equals(image.Get(PdfName.Filter))) {

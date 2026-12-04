@@ -92,11 +92,11 @@ namespace iText.Kernel.Font {
         internal static int GetDefaultWithOfFont(PdfDictionary fontDictionary, PdfDictionary fontDescriptor) {
             int defaultWidth;
             if (fontDescriptor != null && fontDescriptor.ContainsKey(PdfName.DW)) {
-                defaultWidth = (int)fontDescriptor.GetAsInt(PdfName.DW);
+                defaultWidth = (int)(int)fontDescriptor.GetAsInt(PdfName.DW);
             }
             else {
                 if (fontDictionary.ContainsKey(PdfName.DW)) {
-                    defaultWidth = (int)fontDictionary.GetAsInt(PdfName.DW);
+                    defaultWidth = (int)(int)fontDictionary.GetAsInt(PdfName.DW);
                 }
                 else {
                     defaultWidth = DEFAULT_WIDTH;

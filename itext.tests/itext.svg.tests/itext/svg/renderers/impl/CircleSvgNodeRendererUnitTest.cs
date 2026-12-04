@@ -39,8 +39,7 @@ namespace iText.Svg.Renderers.Impl {
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put("r", "50%");
             renderer.SetAttributesAndStyles(styles);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => renderer.SetParameters(context
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => renderer.SetParameters(context));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.ILLEGAL_RELATIVE_VALUE_NO_VIEWPORT_IS_SET, e.Message
                 );
         }

@@ -34,7 +34,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidObjWithoutNTest() {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Remove(PdfName.N);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_N, ex.Message);
         }
 
@@ -42,7 +42,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidObjNNotNumberTest() {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Put(PdfName.N, new PdfString("some text"));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_N, ex.Message);
         }
 
@@ -53,7 +53,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfArray domain = type2Func.GetAsArray(PdfName.Domain);
             domain.Add(0, new PdfNumber(-1));
             domain.Remove(2);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_N_NOT_INTEGER, ex.Message
                 );
         }
@@ -62,7 +62,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidObjWithNegativeNTest() {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Put(PdfName.N, new PdfNumber(-2));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_N_NEGATIVE, ex.Message
                 );
         }
@@ -71,7 +71,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidDomainTest() {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Put(PdfName.Domain, new PdfArray(new double[] { 1 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_DOMAIN, ex.Message);
         }
 
@@ -88,7 +88,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Put(PdfName.C0, new PdfArray(new int[] { 1, 2 }));
             type2Func.Put(PdfName.C1, new PdfArray(new int[] { 3 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_OUTPUT_SIZE, ex.Message
                 );
         }
@@ -98,7 +98,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type2Func = PdfFunctionUtil.CreateMinimalPdfType2FunctionDict();
             type2Func.Put(PdfName.C0, new PdfArray(new int[] { 1, 2 }));
             type2Func.Put(PdfName.Range, new PdfArray(new int[] { 1, 3 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType2Function(type2Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType2Function(type2Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_OUTPUT_SIZE, ex.Message
                 );
         }
@@ -136,8 +136,8 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void CalculateInvalid2NumberInputTest() {
             PdfType2Function type2Func = new PdfType2Function(PdfFunctionUtil.CreateMinimalPdfType2FunctionDict());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => type2Func.Calculate(new double[] { 
-                0, 1 }));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => type2Func.Calculate(new double[] { 0, 1 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_INPUT_FOR_TYPE_2_FUNCTION, ex.Message
                 );
         }
@@ -145,7 +145,7 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void CalculateInvalidNullInputTest() {
             PdfType2Function type2Func = new PdfType2Function(PdfFunctionUtil.CreateMinimalPdfType2FunctionDict());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => type2Func.Calculate(null));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => type2Func.Calculate(null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_INPUT_FOR_TYPE_2_FUNCTION, ex.Message
                 );
         }

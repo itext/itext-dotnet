@@ -528,7 +528,7 @@ namespace iText.Svg.Renderers.Impl {
                 .Luminosity));
             currentCanvas.AddXObjectAt(contentForm.GetFirst(), FORM_BBOX.GetX(), FORM_BBOX.GetY());
             currentCanvas.RestoreState();
-            return contentForm.GetSecond();
+            return (float)contentForm.GetSecond();
         }
 
         private static Tuple2<PdfFormXObject, float> CreateTextForm(SvgDrawContext context, Paragraph paragraph, bool

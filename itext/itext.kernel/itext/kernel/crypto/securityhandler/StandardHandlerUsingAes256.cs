@@ -274,7 +274,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
                      | ((decPerms[3] & 0xff) << 24);
                 bool encryptMetadata = decPerms[8] == (byte)'T';
                 bool? encryptMetadataEntry = encryptionDictionary.GetAsBool(PdfName.EncryptMetadata);
-                if (permissionsDecoded != permissions || encryptMetadataEntry != null && encryptMetadata != encryptMetadataEntry
+                if (permissionsDecoded != permissions || encryptMetadataEntry != null && encryptMetadata != (bool)encryptMetadataEntry
                     ) {
                     LOGGER.Error(() => iText.IO.Logs.IoLogMessageConstant.ENCRYPTION_ENTRIES_P_AND_ENCRYPT_METADATA_NOT_CORRESPOND_PERMS_ENTRY
                         );

@@ -102,8 +102,8 @@ namespace iText.Signatures {
         /// <inheritDoc/>
         /// </returns>
         public virtual IX509Certificate[] RetrieveMissingCertificates(IX509Certificate[] chain) {
-            IList<IList<IX509Certificate>> chains = BuildCertificateChainsList(JavaUtil.ArraysToEnumerable(chain).Select
-                ((c) => (IX509Certificate)c).ToArray());
+            IList<IList<IX509Certificate>> chains = BuildCertificateChainsList(JavaUtil.ArraysToEnumerable<IX509Certificate
+                >(chain).Select((c) => (IX509Certificate)c).ToArray());
             IList<IX509Certificate> result = new List<IX509Certificate>();
             chains.ForEach((subChain) => {
                 JavaCollectionsUtil.Reverse(subChain);
@@ -479,7 +479,7 @@ namespace iText.Signatures {
         }
 
         private IList<IList<IX509Certificate>> BuildCertificateChainsList(IX509Certificate[] certificates) {
-            AddKnownCertificates(JavaUtil.ArraysAsList(certificates));
+            AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificates));
             IList<IList<IX509Certificate>> allChains = new List<IList<IX509Certificate>>(BuildCertificateChainsList(certificates
                 [0], new HashSet<IX509Certificate>()));
             foreach (IList<IX509Certificate> issuerChain in allChains) {

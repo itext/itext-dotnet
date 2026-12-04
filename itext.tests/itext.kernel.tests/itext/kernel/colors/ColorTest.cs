@@ -49,8 +49,8 @@ namespace iText.Kernel.Colors {
         public virtual void SetColorValueIncorrectComponentsNumberTest() {
             float[] colorValues = new float[] { 0.0f, 0.5f, 0.1f };
             Color color = Color.MakeColor(PdfColorSpace.MakeColorSpace(PdfName.DeviceRGB), colorValues);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => color.SetColorValue(new float[] { 0.1f
-                , 0.2f }));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => color.SetColorValue(new float[] { 0.1f, 0.2f
+                 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INCORRECT_NUMBER_OF_COMPONENTS, e.Message);
         }
 
@@ -113,7 +113,7 @@ namespace iText.Kernel.Colors {
         [NUnit.Framework.Test]
         public virtual void NullColorSpaceTest() {
             float[] colorValues = new float[] { 0.0f, 0.5f, 0.1f };
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => Color.MakeColor(null, colorValues));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => Color.MakeColor(null, colorValues));
             NUnit.Framework.Assert.AreEqual("Unknown color space.", e.Message);
         }
 
@@ -153,7 +153,7 @@ namespace iText.Kernel.Colors {
 
         [NUnit.Framework.Test]
         public virtual void UnknownDeviceCsTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => Color.MakeColor(new ColorTest.CustomDeviceCs
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => Color.MakeColor(new ColorTest.CustomDeviceCs
                 (null)));
             NUnit.Framework.Assert.AreEqual("Unknown color space.", e.Message);
         }
@@ -241,7 +241,7 @@ namespace iText.Kernel.Colors {
 
         [NUnit.Framework.Test]
         public virtual void UnknownCieBasedCsTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => Color.MakeColor(new ColorTest.CustomPdfCieBasedCs
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => Color.MakeColor(new ColorTest.CustomPdfCieBasedCs
                 (new PdfArray())));
             NUnit.Framework.Assert.AreEqual("Unknown color space.", e.Message);
         }
@@ -302,7 +302,7 @@ namespace iText.Kernel.Colors {
 
         [NUnit.Framework.Test]
         public virtual void UnknownSpecialCsTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => Color.MakeColor(new ColorTest.CustomPdfSpecialCs
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => Color.MakeColor(new ColorTest.CustomPdfSpecialCs
                 (new PdfArray())));
             NUnit.Framework.Assert.AreEqual("Unknown color space.", e.Message);
         }

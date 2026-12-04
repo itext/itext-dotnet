@@ -332,7 +332,7 @@ namespace iText.Forms.Fields {
         /// </returns>
         public virtual int GetRotation() {
             PdfDictionary mk = GetWidget().GetAppearanceCharacteristics();
-            return mk == null || mk.GetAsInt(PdfName.R) == null ? 0 : (int)mk.GetAsInt(PdfName.R);
+            return mk == null || mk.GetAsInt(PdfName.R) == null ? 0 : (int)(int)mk.GetAsInt(PdfName.R);
         }
 
         /// <summary>Basic setter for the <c>degRotation</c> property.</summary>

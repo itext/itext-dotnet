@@ -50,8 +50,8 @@ namespace iText.Kernel.Pdf.Statistics {
         private static readonly IDictionary<int, String> NUMBERS_OF_PAGES;
 
         // This List must be sorted.
-        private static readonly IList<int> SORTED_UPPER_BOUNDS_OF_PAGES = JavaUtil.ArraysAsList(ONE, TEN, HUNDRED, 
-            THOUSAND);
+        private static readonly IList<int> SORTED_UPPER_BOUNDS_OF_PAGES = JavaUtil.ArraysAsList<int>(ONE, TEN, HUNDRED
+            , THOUSAND);
 
         static NumberOfPagesStatisticsAggregator() {
             IDictionary<int, String> temp = new Dictionary<int, String>();

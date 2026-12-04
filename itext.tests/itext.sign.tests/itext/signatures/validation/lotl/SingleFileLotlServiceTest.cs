@@ -115,7 +115,7 @@ namespace iText.Signatures.Validation.Lotl {
             SingleFileLotlService lotlService = new SingleFileLotlService(props, new CountrySpecificLotl(), JavaCollectionsUtil
                 .SingletonList(argentinaCertificate));
             lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER));
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 lotlService.LoadFromCache(null);
             }
             );
@@ -127,7 +127,7 @@ namespace iText.Signatures.Validation.Lotl {
             SingleFileLotlService lotlService = new SingleFileLotlService(props, new CountrySpecificLotl(), JavaCollectionsUtil
                 .SingletonList(argentinaCertificate));
             lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER));
-            NUnit.Framework.Assert.Catch(typeof(ITextException), () => {
+            NUnit.Framework.Assert.Catch<ITextException>(() => {
                 lotlService.LoadFromCache(new MemoryStream("{".GetBytes(System.Text.Encoding.UTF8)));
             }
             );
@@ -225,7 +225,7 @@ namespace iText.Signatures.Validation.Lotl {
                 rec[1] = certificates[i];
                 data[i] = rec;
             }
-            return JavaUtil.ArraysAsList(data);
+            return JavaUtil.ArraysAsList<Object[]>(data);
         }
     }
 }

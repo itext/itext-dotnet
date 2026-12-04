@@ -32,8 +32,8 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void NullTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , null));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, null)
+                );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.INVALID_USAGE_FORMAT_REQUIRED
                 , "currentDate"), exception.Message);
         }
@@ -76,31 +76,32 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void PlainTextEndlessQuotationErrorTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "'plain text"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "'plain text"
+                ));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.PATTERN_CONTAINS_OPEN_QUOTATION, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void PlainTextMultipleQuotationsEndlessQuotationErrorTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "'plain'' ''text"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "'plain'' ''text"
+                ));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.PATTERN_CONTAINS_OPEN_QUOTATION, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void PlainTextEscapedApostropheEndlessQuotationErrorTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "'plain text\\'"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "'plain text\\'"
+                ));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.PATTERN_CONTAINS_OPEN_QUOTATION, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ValidComponentsTest() {
-            NUnit.Framework.Assert.DoesNotThrow(() => populator.Populate(null, "dd MM MMM MMMM yy yyyy HH mm ss"));
+            iText.Test.JUnitAssertions.DoesNotThrow<String>(() => populator.Populate(null, "dd MM MMM MMMM yy yyyy HH mm ss"
+                ));
         }
 
         [NUnit.Framework.Test]
@@ -115,24 +116,24 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void UnexpectedLetterComponentTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "dd MM tyy yyyy HH"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "dd MM tyy yyyy HH"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.PATTERN_CONTAINS_UNEXPECTED_COMPONENT
                 , "t"), exception.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void UnexpectedLongComponentTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "dd MMMMM yy yyyy HH"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "dd MMMMM yy yyyy HH"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.PATTERN_CONTAINS_UNEXPECTED_COMPONENT
                 , "MMMMM"), exception.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void UnexpectedShortComponentTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(null
-                , "dd MM y yyyy HH"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(null, "dd MM y yyyy HH"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.PATTERN_CONTAINS_UNEXPECTED_COMPONENT
                 , "y"), exception.Message);
         }

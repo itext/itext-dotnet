@@ -55,8 +55,8 @@ namespace iText.Svg.Converter {
         public virtual void DrawOnDocumentStringNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument((String)null
-                    , doc, 1));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument((String)null, doc, 
+                    1));
             }
         }
 
@@ -64,28 +64,27 @@ namespace iText.Svg.Converter {
         public virtual void DrawOnDocumentInputStreamNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument((Stream)null
-                    , doc, 1));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument((Stream)null, doc, 
+                    1));
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnDocumentDocNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument(@is, null, 
-                1));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument(@is, null, 1));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnDocumentAllNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument((String)null
-                , null, 1));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument((String)null, null, 
+                1));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnDocumentAllNullTest2() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument((Stream)null
-                , null, 1));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument((Stream)null, null, 
+                1));
         }
 
         [NUnit.Framework.Test]
@@ -110,8 +109,7 @@ namespace iText.Svg.Converter {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
                 PdfPage page = doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnPage((String)null, page
-                    ));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnPage((String)null, page));
             }
         }
 
@@ -119,27 +117,24 @@ namespace iText.Svg.Converter {
         public virtual void DrawOnPageInputStreamNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 PdfPage page = doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnPage((Stream)null, page
-                    ));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnPage((Stream)null, page));
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnPageDocNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnPage(@is, null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnPage(@is, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnPageAllNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnPage((String)null, null
-                ));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnPage((String)null, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnPageAllNullTest2() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnPage((Stream)null, null
-                ));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnPage((Stream)null, null));
         }
 
         [NUnit.Framework.Test]
@@ -166,8 +161,8 @@ namespace iText.Svg.Converter {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
                 PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument((String)null
-                    , doc, 1));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument((String)null, doc, 
+                    1));
             }
         }
 
@@ -176,27 +171,25 @@ namespace iText.Svg.Converter {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
                 PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnCanvas((Stream)null, 
-                    canvas));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnCanvas((Stream)null, canvas)
+                    );
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnCanvasDocNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnCanvas(@is, null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnCanvas(@is, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnCanvasAllNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnCanvas((String)null, 
-                null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnCanvas((String)null, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawOnCanvasAllNullTest2() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnCanvas((Stream)null, 
-                null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnCanvas((Stream)null, null));
         }
 
         [NUnit.Framework.Test]
@@ -222,8 +215,8 @@ namespace iText.Svg.Converter {
         public virtual void ConvertToXObjectStringNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((String)null
-                    , doc));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((String)null, doc
+                    ));
             }
         }
 
@@ -231,8 +224,8 @@ namespace iText.Svg.Converter {
         public virtual void ConvertToXObjectInputStreamNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((Stream)null
-                    , doc));
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((Stream)null, doc
+                    ));
             }
         }
 
@@ -240,7 +233,7 @@ namespace iText.Svg.Converter {
         public virtual void ConvertToXObjectRendererNullTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((ISvgNodeRenderer
+                NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((ISvgNodeRenderer
                     )null, doc));
             }
         }
@@ -248,40 +241,37 @@ namespace iText.Svg.Converter {
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectDocWithStringNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject(@is, null
-                ));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject(@is, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectDocWithStreamNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject(@is, null
-                ));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject(@is, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectDocWithRendererNullTest() {
             Stream @is = new MemoryStream(content.GetBytes(System.Text.Encoding.UTF8));
             ISvgNodeRenderer renderer = SvgConverter.Process(SvgConverter.Parse(@is), null).GetRootRenderer();
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject(renderer, 
-                null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject(renderer, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectAllWithStringNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((String)null
-                , null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((String)null, null
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectAllWithStreamNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((Stream)null
-                , null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((Stream)null, null
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConvertToXObjectAllWithRendererNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ConvertToXObject((ISvgNodeRenderer
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ConvertToXObject((ISvgNodeRenderer
                 )null, null));
         }
 
@@ -304,12 +294,12 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void ParseStringNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.Parse((String)null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.Parse((String)null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParseStreamNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.Parse((Stream)null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.Parse((Stream)null));
         }
 
         [NUnit.Framework.Test]
@@ -320,12 +310,12 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void ParseStringPropsNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.Parse(null, null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.Parse(null, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ProcessAllNullTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.Process(null, null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.Process(null, null));
         }
 
         [NUnit.Framework.Test]

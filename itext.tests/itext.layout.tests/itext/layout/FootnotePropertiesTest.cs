@@ -44,15 +44,17 @@ namespace iText.Layout {
         private static readonly String DESTINATION_FOLDER = TestUtil.GetOutputPath() + "/layout/FootnotePropertiesTest/";
 
         public static IEnumerable<Object[]> NumberingType() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { FootnoteNumberingType.DECIMAL }, new Object[]
-                 { FootnoteNumberingType.ROMAN_LOWER }, new Object[] { FootnoteNumberingType.ROMAN_UPPER }, new Object
-                [] { FootnoteNumberingType.ENGLISH_LOWER }, new Object[] { FootnoteNumberingType.ENGLISH_UPPER }, new 
-                Object[] { FootnoteNumberingType.GREEK_LOWER }, new Object[] { FootnoteNumberingType.GREEK_UPPER } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { FootnoteNumberingType.DECIMAL }, new 
+                Object[] { FootnoteNumberingType.ROMAN_LOWER }, new Object[] { FootnoteNumberingType.ROMAN_UPPER }, new 
+                Object[] { FootnoteNumberingType.ENGLISH_LOWER }, new Object[] { FootnoteNumberingType.ENGLISH_UPPER }
+                , new Object[] { FootnoteNumberingType.GREEK_LOWER }, new Object[] { FootnoteNumberingType.GREEK_UPPER
+                 } });
         }
 
         public static IEnumerable<Object[]> NumberingConfig() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { FootnoteNumberingConfig.PER_PAGE }, new Object
-                [] { FootnoteNumberingConfig.PER_SECTION }, new Object[] { FootnoteNumberingConfig.PER_DOCUMENT } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { FootnoteNumberingConfig.PER_PAGE }, 
+                new Object[] { FootnoteNumberingConfig.PER_SECTION }, new Object[] { FootnoteNumberingConfig.PER_DOCUMENT
+                 } });
         }
 
         [NUnit.Framework.OneTimeSetUp]

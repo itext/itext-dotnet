@@ -312,7 +312,7 @@ namespace iText.Barcodes {
             PdfCanvas canvas = new PdfCanvas(page);
             BarcodePDF417 barcode = new BarcodePDF417();
             barcode.SetOptions(64);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => barcode.PlaceBarcode(canvas, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => barcode.PlaceBarcode(canvas, null));
             NUnit.Framework.Assert.AreEqual("Invalid codeword size.", e.Message);
             NUnit.Framework.Assert.AreEqual(64, barcode.GetOptions());
         }
@@ -321,7 +321,7 @@ namespace iText.Barcodes {
         public virtual void LenCodewordsIsNotEnoughTest() {
             BarcodePDF417 barcodePDF417 = new BarcodePDF417();
             barcodePDF417.SetOptions(BarcodePDF417.PDF417_USE_RAW_CODEWORDS);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => barcodePDF417.PaintCode());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => barcodePDF417.PaintCode());
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.INVALID_CODEWORD_SIZE, exception.Message);
         }
 
@@ -331,7 +331,7 @@ namespace iText.Barcodes {
             barcodePDF417.SetOptions(BarcodePDF417.PDF417_USE_RAW_CODEWORDS);
             // lenCodeWords should be bigger than 1
             barcodePDF417.SetLenCodewords(0);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => barcodePDF417.PaintCode());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => barcodePDF417.PaintCode());
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.INVALID_CODEWORD_SIZE, exception.Message);
         }
 
@@ -341,7 +341,7 @@ namespace iText.Barcodes {
             barcodePDF417.SetOptions(BarcodePDF417.PDF417_USE_RAW_CODEWORDS);
             // lenCodeWords should be smaller than MAX_DATA_CODEWORDS
             barcodePDF417.SetLenCodewords(927);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => barcodePDF417.PaintCode());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => barcodePDF417.PaintCode());
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.INVALID_CODEWORD_SIZE, exception.Message);
         }
 

@@ -388,8 +388,8 @@ namespace iText.Forms.Form.Element {
 
             public virtual void ApplyToElement(IPropertyContainer propertyContainer) {
                 foreach (int? i in this.properties.Keys) {
-                    Object value = this.properties.Get((int)i);
-                    propertyContainer.SetProperty((int)i, value);
+                    Object value = this.properties.Get((int)(int)i);
+                    propertyContainer.SetProperty((int)(int)i, value);
                 }
             }
         }

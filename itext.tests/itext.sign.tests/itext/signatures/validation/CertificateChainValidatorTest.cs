@@ -93,7 +93,7 @@ namespace iText.Signatures.Validation {
             ValidatorChainBuilder validatorChainBuilder = SetUpValidatorChain(certificateRetriever, properties, mockRevocationDataValidator
                 );
             CertificateChainValidator validator = validatorChainBuilder.BuildCertificateChainValidator();
-            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(certificateChain));
+            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             ValidationReport report = validator.ValidateCertificate(baseContext, signingCert, TimeTestUtil.TEST_DATE_TIME
                 );
             NUnit.Framework.Assert.AreEqual(ValidationReport.ValidationResult.VALID, report.GetValidationResult());

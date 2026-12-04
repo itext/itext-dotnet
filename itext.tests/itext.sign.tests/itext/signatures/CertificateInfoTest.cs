@@ -51,7 +51,7 @@ namespace iText.Signatures {
 
         [NUnit.Framework.Test]
         public virtual void X500InvalidDirectoryConstructorTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CertificateInfo.X500Name("some_dir"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CertificateInfo.X500Name("some_dir"));
         }
 
         [NUnit.Framework.Test]
@@ -88,15 +88,15 @@ namespace iText.Signatures {
 
         [NUnit.Framework.Test]
         public virtual void GetIssuerFieldsExceptionTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => CertificateInfo.GetIssuer(new 
-                byte[] { 4, 8, 15, 16, 23, 42 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => CertificateInfo.GetIssuer(new byte[
+                ] { 4, 8, 15, 16, 23, 42 }));
             NUnit.Framework.Assert.AreEqual(EXPECTED_EXCEPTION_MESSAGE, exception.InnerException.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void GetSubjectExceptionTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => CertificateInfo.GetSubject(
-                new byte[] { 4, 8, 15, 16, 23, 42 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => CertificateInfo.GetSubject(new byte
+                [] { 4, 8, 15, 16, 23, 42 }));
             NUnit.Framework.Assert.AreEqual(EXPECTED_EXCEPTION_MESSAGE, exception.InnerException.Message);
         }
 

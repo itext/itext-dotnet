@@ -704,7 +704,7 @@ namespace iText.Forms.Xfdf {
                 if (PdfName.URI.Equals(type)) {
                     actionObject.SetUri(action.GetAsString(PdfName.URI));
                     if (action.Get(PdfName.IsMap) != null) {
-                        actionObject.SetMap((bool)action.GetAsBool(PdfName.IsMap));
+                        actionObject.SetMap((bool)(bool)action.GetAsBool(PdfName.IsMap));
                     }
                 }
                 annot.SetAction(actionObject);

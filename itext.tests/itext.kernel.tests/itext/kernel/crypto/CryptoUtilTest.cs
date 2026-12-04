@@ -51,8 +51,8 @@ namespace iText.Kernel.Crypto {
         [NUnit.Framework.Test]
         public virtual void CreateUnsupportedEncodingStreamTest() {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => CryptoUtil.CreateAsn1OutputStream
-                (baos, "DL"));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => CryptoUtil.CreateAsn1OutputStream(
+                baos, "DL"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNSUPPORTED_ASN1_ENCODING
                 , "DL"), e.Message);
         }

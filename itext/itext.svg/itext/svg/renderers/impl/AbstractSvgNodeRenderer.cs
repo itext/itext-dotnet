@@ -710,7 +710,7 @@ namespace iText.Svg.Renderers.Impl {
                 }
                 else {
                     if (CssTypesValidationUtils.IsNumber(opacityStr)) {
-                        opacityValue = (float)CssDimensionParsingUtils.ParseFloat(opacityStr);
+                        opacityValue = (float)(float)CssDimensionParsingUtils.ParseFloat(opacityStr);
                     }
                     else {
                         opacityValue = 1;

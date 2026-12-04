@@ -37,8 +37,8 @@ namespace iText.Kernel.Pdf {
             NUnit.Framework.Assert.AreEqual(100, stream.GetMaxStreamSize());
             stream.Write(bigArray, 0, bigArray.Length);
             NUnit.Framework.Assert.AreEqual(bigArray.Length, stream.Length);
-            NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => stream.Write(smallArray, 0, smallArray
-                .Length));
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(smallArray, 0, smallArray.Length
+                ));
         }
 
         [NUnit.Framework.Test]
@@ -47,14 +47,14 @@ namespace iText.Kernel.Pdf {
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
             stream.SetMaxStreamSize(-100);
             NUnit.Framework.Assert.AreEqual(-100, stream.GetMaxStreamSize());
-            NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => stream.Write(zeroArray, 0, zeroArray
-                .Length));
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(zeroArray, 0, zeroArray.Length
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestIncorrectLength() {
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => stream.Write(new byte[1], 0, -1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => stream.Write(new byte[1], 0, -1));
         }
     }
 }

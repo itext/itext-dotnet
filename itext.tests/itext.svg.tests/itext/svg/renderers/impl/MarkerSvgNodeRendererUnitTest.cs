@@ -43,7 +43,7 @@ namespace iText.Svg.Renderers.Impl {
             styles.Put("markerwidth", "300pt");
             styles.Put("markerheight", "300pt");
             renderer.SetAttributesAndStyles(styles);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => renderer.ApplyViewBox(new SvgDrawContext
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => renderer.ApplyViewBox(new SvgDrawContext
                 (null, null)));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.CURRENT_VIEWPORT_IS_NULL, e.Message);
         }

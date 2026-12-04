@@ -116,13 +116,13 @@ namespace iText.Pdfua.Checkers.Utils.Tables {
         /// <summary>Gets the zero-based row index of the current table element.</summary>
         /// <returns>the zero-based row index of the current element</returns>
         public virtual int GetRow() {
-            return locationCache.Get(currentValue).GetFirst();
+            return (int)locationCache.Get(currentValue).GetFirst();
         }
 
         /// <summary>Gets the zero-based column index of the current table element.</summary>
         /// <returns>the zero-based column index of the current element</returns>
         public virtual int GetCol() {
-            return locationCache.Get(currentValue).GetSecond();
+            return (int)locationCache.Get(currentValue).GetSecond();
         }
 
         /// <summary>Gets the rowspan attribute value of the current table element.</summary>

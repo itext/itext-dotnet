@@ -57,7 +57,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(destinationFolder + filename, sourceFolder + "cmp_" + 
                 filename, destinationFolder, "diff_", USER, USER);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 

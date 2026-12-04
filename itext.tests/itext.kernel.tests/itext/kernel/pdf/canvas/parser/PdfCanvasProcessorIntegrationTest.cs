@@ -132,8 +132,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
                 for (int i = 1; i <= pdfDocument.GetNumberOfPages(); ++i) {
                     processor.Reset();
                     PdfPage page = pdfDocument.GetPage(i);
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => processor.ProcessPageContent
-                        (page));
+                    Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => processor.ProcessPageContent(page));
                     NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.FORM_XOBJECT_HAS_CIRCULAR_REFERENCES
                         , i == 1 ? 12 : 14, 0), exception.Message);
                     NUnit.Framework.Assert.IsTrue(processor.processingXObjectReferences.IsEmpty(), "The processingXObjectReferences set should be empty after processing a page."
@@ -194,7 +193,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
             byte[] streamBytes = ((PdfStream)document.GetPdfObject(7)).GetBytes();
             PdfResources resources = document.GetPage(1).GetResources();
             //Class cast exception is expected, using generic exception for autoport
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => parser.ProcessContent(streamBytes, resources));
+            NUnit.Framework.Assert.Catch<Exception>(() => parser.ProcessContent(streamBytes, resources));
         }
 
         [NUnit.Framework.Test]

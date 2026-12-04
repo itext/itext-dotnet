@@ -80,14 +80,14 @@ namespace iText.StyledXmlParser.Css.Media {
                 case MediaFeature.COLOR: {
                     int? val = CssDimensionParsingUtils.ParseInteger(value);
                     if (minPrefix) {
-                        return val != null && deviceDescription.GetBitsPerComponent() >= val;
+                        return val != null && deviceDescription.GetBitsPerComponent() >= (int)val;
                     }
                     else {
                         if (maxPrefix) {
-                            return val != null && deviceDescription.GetBitsPerComponent() <= val;
+                            return val != null && deviceDescription.GetBitsPerComponent() <= (int)val;
                         }
                         else {
-                            return val == null ? deviceDescription.GetBitsPerComponent() != 0 : val == deviceDescription.GetBitsPerComponent
+                            return val == null ? deviceDescription.GetBitsPerComponent() != 0 : (int)val == deviceDescription.GetBitsPerComponent
                                 ();
                         }
                     }
@@ -97,14 +97,15 @@ namespace iText.StyledXmlParser.Css.Media {
                 case MediaFeature.COLOR_INDEX: {
                     int? val = CssDimensionParsingUtils.ParseInteger(value);
                     if (minPrefix) {
-                        return val != null && deviceDescription.GetColorIndex() >= val;
+                        return val != null && deviceDescription.GetColorIndex() >= (int)val;
                     }
                     else {
                         if (maxPrefix) {
-                            return val != null && deviceDescription.GetColorIndex() <= val;
+                            return val != null && deviceDescription.GetColorIndex() <= (int)val;
                         }
                         else {
-                            return val == null ? deviceDescription.GetColorIndex() != 0 : val == deviceDescription.GetColorIndex();
+                            return val == null ? deviceDescription.GetColorIndex() != 0 : (int)val == deviceDescription.GetColorIndex(
+                                );
                         }
                     }
                     goto case MediaFeature.ASPECT_RATIO;
@@ -131,7 +132,7 @@ namespace iText.StyledXmlParser.Css.Media {
 
                 case MediaFeature.GRID: {
                     int? val = CssDimensionParsingUtils.ParseInteger(value);
-                    return val != null && val == 0 && !deviceDescription.IsGrid() || deviceDescription.IsGrid();
+                    return val != null && (int)val == 0 && !deviceDescription.IsGrid() || deviceDescription.IsGrid();
                 }
 
                 case MediaFeature.SCAN: {
@@ -145,14 +146,14 @@ namespace iText.StyledXmlParser.Css.Media {
                 case MediaFeature.MONOCHROME: {
                     int? val = CssDimensionParsingUtils.ParseInteger(value);
                     if (minPrefix) {
-                        return val != null && deviceDescription.GetMonochrome() >= val;
+                        return val != null && deviceDescription.GetMonochrome() >= (int)val;
                     }
                     else {
                         if (maxPrefix) {
-                            return val != null && deviceDescription.GetMonochrome() <= val;
+                            return val != null && deviceDescription.GetMonochrome() <= (int)val;
                         }
                         else {
-                            return val == null ? deviceDescription.GetMonochrome() > 0 : val == deviceDescription.GetMonochrome();
+                            return val == null ? deviceDescription.GetMonochrome() > 0 : (int)val == deviceDescription.GetMonochrome();
                         }
                     }
                     goto case MediaFeature.HEIGHT;

@@ -34,7 +34,7 @@ namespace iText.Svg.Renderers.Factories {
         [NUnit.Framework.Test]
         public virtual void CreateSvgNodeRenderer() {
             ISvgNodeRendererFactory nodeRendererFactory = new DefaultSvgNodeRendererFactory();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => nodeRendererFactory.CreateSvgNodeRendererForTag
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => nodeRendererFactory.CreateSvgNodeRendererForTag
                 (null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TAG_PARAMETER_NULL, e.Message);
         }

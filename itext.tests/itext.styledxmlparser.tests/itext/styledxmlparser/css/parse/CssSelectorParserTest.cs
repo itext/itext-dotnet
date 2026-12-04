@@ -37,8 +37,8 @@ namespace iText.StyledXmlParser.Css.Parse {
         public virtual void SelectorBeginsWithSpaceTest() {
             String space = " ";
             String selectorWithSpaceAtTheBeginning = space + ".spaceBefore";
-            Exception expectedException = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => CssSelectorParser
-                .ParseSelectorItems(selectorWithSpaceAtTheBeginning));
+            Exception expectedException = NUnit.Framework.Assert.Catch<ArgumentException>(() => CssSelectorParser.ParseSelectorItems
+                (selectorWithSpaceAtTheBeginning));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXmlParserExceptionMessage.INVALID_SELECTOR_STRING
                 , space), expectedException.Message);
         }
@@ -178,8 +178,7 @@ namespace iText.StyledXmlParser.Css.Parse {
         public virtual void BlankNamespaceSeparatorSelectorTest() {
             //| is unsupported
             String selector = "|h2";
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => CssSelectorParser.ParseSelectorItems(selector
-                ));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => CssSelectorParser.ParseSelectorItems(selector));
         }
 
         [NUnit.Framework.Test]
@@ -198,8 +197,7 @@ namespace iText.StyledXmlParser.Css.Parse {
         [NUnit.Framework.Test]
         public virtual void SeparatorAtStartTest() {
             String selector = "+ test";
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => CssSelectorParser.ParseSelectorItems(selector
-                ));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => CssSelectorParser.ParseSelectorItems(selector));
         }
 
         [NUnit.Framework.Test]

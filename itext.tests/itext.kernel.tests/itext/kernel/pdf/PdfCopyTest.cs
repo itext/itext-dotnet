@@ -194,7 +194,7 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(destinationFolder + "copySamePageWithAnnotationsSeveralTimes.pdf"
                 ));
             sourceDoc.InitializeOutlines();
-            sourceDoc.CopyPagesTo(JavaUtil.ArraysAsList(1, 1, 1), pdfDoc);
+            sourceDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(1, 1, 1), pdfDoc);
             sourceDoc.Close();
             pdfDoc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(destinationFolder + "copySamePageWithAnnotationsSeveralTimes.pdf"

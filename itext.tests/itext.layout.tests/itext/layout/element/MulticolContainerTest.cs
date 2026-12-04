@@ -1050,7 +1050,7 @@ namespace iText.Layout.Element {
                 columnContainer.SetProperty(Property.COLUMN_GAP, -20.0f);
                 Paragraph paragraph = CreateDummyParagraph();
                 columnContainer.Add(paragraph);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => document.Add(columnContainer
+                Exception exception = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => document.Add(columnContainer
                     ));
                 NUnit.Framework.Assert.AreEqual(LayoutExceptionMessageConstant.INVALID_COLUMN_PROPERTIES, exception.Message
                     );

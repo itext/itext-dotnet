@@ -124,16 +124,19 @@ namespace iText.Kernel.Actions.Events {
 
         [NUnit.Framework.Test]
         public virtual void NullValuesAreAcceptableTest() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(null, (SequenceId)null));
-            NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(null, (AbstractIdentifiableElement)null)
-                );
-            NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(null, new SequenceId()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(null, new LinkDocumentIdEventTest.IdentifiableElement
+            iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(null, (SequenceId
+                )null));
+            iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(null, (AbstractIdentifiableElement
+                )null));
+            iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(null, new SequenceId
+                ()));
+            iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(null, new LinkDocumentIdEventTest.IdentifiableElement
                 ()));
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "hello.pdf"))) {
-                NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(document, (SequenceId)null));
-                NUnit.Framework.Assert.DoesNotThrow(() => new LinkDocumentIdEvent(document, (AbstractIdentifiableElement)null
-                    ));
+                iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(document, (SequenceId
+                    )null));
+                iText.Test.JUnitAssertions.DoesNotThrow<LinkDocumentIdEvent>(() => new LinkDocumentIdEvent(document, (AbstractIdentifiableElement
+                    )null));
             }
         }
 

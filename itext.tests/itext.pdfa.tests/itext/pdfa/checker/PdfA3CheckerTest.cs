@@ -39,8 +39,8 @@ namespace iText.Pdfa.Checker {
         public virtual void CheckFileSpecNotContainsAFRelationshipKeyTest() {
             PdfDictionary fileSpec = new PdfDictionary();
             fileSpec.Put(PdfName.EF, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA3Checker.CheckFileSpec
-                (fileSpec));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA3Checker.CheckFileSpec(fileSpec
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_ONE_OF_THE_PREDEFINED_AFRELATIONSHIP_KEYS
                 , e.Message);
         }
@@ -50,8 +50,8 @@ namespace iText.Pdfa.Checker {
             PdfDictionary fileSpec = new PdfDictionary();
             fileSpec.Put(PdfName.EF, PdfName.Identity);
             fileSpec.Put(PdfName.AFRelationship, PdfName.Data);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA3Checker.CheckFileSpec
-                (fileSpec));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA3Checker.CheckFileSpec(fileSpec
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_F_KEY_AND_UF_KEY
                 , e.Message);
         }
@@ -64,8 +64,8 @@ namespace iText.Pdfa.Checker {
             fileSpec.Put(PdfName.UF, PdfName.Identity);
             fileSpec.Put(PdfName.Desc, PdfName.Identity);
             fileSpec.Put(PdfName.AFRelationship, PdfName.Data);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA3Checker.CheckFileSpec
-                (fileSpec));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA3Checker.CheckFileSpec(fileSpec
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.EF_KEY_OF_FILE_SPECIFICATION_DICTIONARY_SHALL_CONTAIN_DICTIONARY_WITH_VALID_F_KEY
                 , e.Message);
         }
@@ -80,8 +80,8 @@ namespace iText.Pdfa.Checker {
             fileSpec.Put(PdfName.UF, PdfName.Identity);
             fileSpec.Put(PdfName.Desc, PdfName.Identity);
             fileSpec.Put(PdfName.AFRelationship, PdfName.Data);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA3Checker.CheckFileSpec
-                (fileSpec));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA3Checker.CheckFileSpec(fileSpec
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MIME_TYPE_SHALL_BE_SPECIFIED_USING_THE_SUBTYPE_KEY_OF_THE_FILE_SPECIFICATION_STREAM_DICTIONARY
                 , e.Message);
         }
@@ -99,8 +99,8 @@ namespace iText.Pdfa.Checker {
             fileSpec.Put(PdfName.UF, PdfName.Identity);
             fileSpec.Put(PdfName.Desc, PdfName.Identity);
             fileSpec.Put(PdfName.AFRelationship, PdfName.Data);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA3Checker.CheckFileSpec
-                (fileSpec));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA3Checker.CheckFileSpec(fileSpec
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.EMBEDDED_FILE_SHALL_CONTAIN_PARAMS_KEY_WITH_DICTIONARY_AS_VALUE
                 , e.Message);
         }

@@ -63,8 +63,7 @@ namespace iText.IO.Font.Cmap {
             // It is U+10437 symbol (Deseret Small Letter Yee)
             String str = "\uD801\uDC37";
             int cp = iText.IO.Util.TextUtil.ConvertToUtf32(str)[0];
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => encoder.EncodeUnicodeCodePoint(cp
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => encoder.EncodeUnicodeCodePoint(cp));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.ONLY_BMP_ENCODING, e.Message);
         }
 
@@ -104,8 +103,8 @@ namespace iText.IO.Font.Cmap {
             CMapCharsetEncoder encoder = StandardCMapCharsets.GetEncoder("UniGB-UCS2-H");
             // It is U+10437 symbol (Deseret Small Letter Yee) outside BMP
             int codePoint = 66615;
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => encoder.EncodeUnicodeCodePoint(codePoint
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => encoder.EncodeUnicodeCodePoint(codePoint)
+                );
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.ONLY_BMP_ENCODING, e.Message);
         }
 

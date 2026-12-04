@@ -74,7 +74,7 @@ namespace iText.IO.Util {
 
         [NUnit.Framework.Test]
         public virtual void ImageMagickEnvVarIsIncorrect() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new ImageMagickHelper("-"));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new ImageMagickHelper("-"));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.COMPARE_COMMAND_SPECIFIED_INCORRECTLY, e.Message
                 );
         }
@@ -146,15 +146,15 @@ namespace iText.IO.Util {
                     ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
                     // In .NET the type of the thrown exception is different, therefore we just check here that
                     // any exception has been thrown.
-                    NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(outImage
-                        , cmpImage, diff));
+                    NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(outImage, cmpImage
+                        , diff));
                     // Previously a lengthy help message was printed
                     System.Console.Out.Flush();
                     NUnit.Framework.Assert.IsTrue(baos.ToArray().Length < SYSTEM_OUT_LENGTH_LIMIT);
                 }
             }
             catch (System.IO.IOException) {
-                NUnit.Framework.Assert.Fail("No exception is excepted here.");
+                iText.Test.JUnitAssertions.Fail<Object>("No exception is excepted here.");
             }
             finally {
                 StandardOutUtil.RestoreStandardOut(storedPrintStream);
@@ -173,15 +173,15 @@ namespace iText.IO.Util {
                     ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
                     // In .NET the type of the thrown exception is different, therefore we just check here that
                     // any exception has been thrown.
-                    NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(outImage
-                        , cmpImage, diff));
+                    NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(outImage, cmpImage
+                        , diff));
                     // Previously a lengthy help message was printed
                     System.Console.Out.Flush();
                     NUnit.Framework.Assert.IsTrue(baos.ToArray().Length < SYSTEM_OUT_LENGTH_LIMIT);
                 }
             }
             catch (System.IO.IOException) {
-                NUnit.Framework.Assert.Fail("No exception is excepted here.");
+                iText.Test.JUnitAssertions.Fail<Object>("No exception is excepted here.");
             }
             finally {
                 StandardOutUtil.RestoreStandardOut(storedPrintStream);
@@ -201,15 +201,15 @@ namespace iText.IO.Util {
                     ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
                     // In .NET the type of the thrown exception is different, therefore we just check here that
                     // any exception has been thrown.
-                    NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(outImage
-                        , cmpImage, diff, fuzziness));
+                    NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(outImage, cmpImage
+                        , diff, fuzziness));
                     // Previously a lengthy help message was printed
                     System.Console.Out.Flush();
                     NUnit.Framework.Assert.IsTrue(baos.ToArray().Length < SYSTEM_OUT_LENGTH_LIMIT);
                 }
             }
             catch (System.IO.IOException) {
-                NUnit.Framework.Assert.Fail("No exception is excepted here.");
+                iText.Test.JUnitAssertions.Fail<Object>("No exception is excepted here.");
             }
             finally {
                 StandardOutUtil.RestoreStandardOut(storedPrintStream);
@@ -224,8 +224,8 @@ namespace iText.IO.Util {
             String differentImage = SOURCE_FOLDER + "Im1_1.jpg";
             String diff = DESTINATION_FOLDER + "passOutAndCmpAndDiffAsOutTest_diff.png";
             ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(image +
-                 "' '" + differentImage + "' '" + diff, image, diff));
+            NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(image + "' '" +
+                 differentImage + "' '" + diff, image, diff));
         }
 
         [NUnit.Framework.Test]
@@ -236,8 +236,8 @@ namespace iText.IO.Util {
             String diff = DESTINATION_FOLDER + "passCmpAndDiffAsDiffTest_diff.png";
             String secondDiff = DESTINATION_FOLDER + "passCmpAndDiffAsDiffTest_diff2.png";
             ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(image, 
-                image + "' '" + secondDiff, diff));
+            NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(image, image + 
+                "' '" + secondDiff, diff));
         }
 
         [NUnit.Framework.Test]
@@ -249,8 +249,8 @@ namespace iText.IO.Util {
             String differentImage = SOURCE_FOLDER + "Im1_1.jpg";
             String diff = DESTINATION_FOLDER + "diff.png";
             ImageMagickHelper imageMagickHelper = new ImageMagickHelper();
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => imageMagickHelper.RunImageMagickImageCompare(image +
-                 "' -metric AE -fuzz 1% '" + differentImage + "' '" + diff, image, diff));
+            NUnit.Framework.Assert.Catch<Exception>(() => imageMagickHelper.RunImageMagickImageCompare(image + "' -metric AE -fuzz 1% '"
+                 + differentImage + "' '" + diff, image, diff));
         }
 
         [NUnit.Framework.Test]
@@ -274,7 +274,7 @@ namespace iText.IO.Util {
                 }
             }
             catch (Exception) {
-                NUnit.Framework.Assert.Fail("No exception is expected here.");
+                iText.Test.JUnitAssertions.Fail<Object>("No exception is expected here.");
             }
             finally {
                 StandardOutUtil.RestoreStandardOut(storedPrintStream);

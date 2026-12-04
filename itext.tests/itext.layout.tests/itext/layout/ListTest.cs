@@ -388,7 +388,7 @@ namespace iText.Layout {
             list.Add(new ListItem("list item 1"));
             list.Add(new ListItem("list item 2"));
             float? marginLeft = document.GetDefaultProperty<float>(Property.MARGIN_LEFT);
-            list.SetFixedPosition((float)marginLeft, 780, 200);
+            list.SetFixedPosition((float)(float)marginLeft, 780, 200);
             document.Add(list);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, destinationFolder
@@ -408,7 +408,7 @@ namespace iText.Layout {
             list.Add(new ListItem("list item 1"));
             list.Add(new ListItem("list item 2"));
             float? marginLeft = document.GetDefaultProperty<float>(Property.MARGIN_LEFT);
-            list.SetFixedPosition((float)marginLeft, 780, 200);
+            list.SetFixedPosition((float)(float)marginLeft, 780, 200);
             document.Add(list);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, destinationFolder

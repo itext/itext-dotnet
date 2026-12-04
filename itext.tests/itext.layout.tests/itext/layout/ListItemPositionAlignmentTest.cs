@@ -151,7 +151,7 @@ namespace iText.Layout {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("Unexpected base direction");
+                    iText.Test.JUnitAssertions.Fail<Object>("Unexpected base direction");
                     return null;
                 }
             }
@@ -168,7 +168,7 @@ namespace iText.Layout {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("Unexpected symbol alignment");
+                    iText.Test.JUnitAssertions.Fail<Object>("Unexpected symbol alignment");
                     return null;
                 }
             }
@@ -185,7 +185,7 @@ namespace iText.Layout {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("Unexpected symbol position");
+                    iText.Test.JUnitAssertions.Fail<Object>("Unexpected symbol position");
                     return null;
                 }
             }

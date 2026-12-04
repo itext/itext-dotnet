@@ -47,8 +47,8 @@ namespace iText.IO.Font {
             usedGlyphs.Add(36);
             usedGlyphs.Add(37);
             usedGlyphs.Add(38);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => parser.GetSubset
-                (usedGlyphs, true));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => parser.GetSubset(usedGlyphs
+                , true));
             String exp = MessageFormatUtil.Format(IoExceptionMessageConstant.TABLE_DOES_NOT_EXISTS_IN, "glyf", null);
             NUnit.Framework.Assert.AreEqual(exp, e.Message);
         }

@@ -75,7 +75,8 @@ namespace iText.Signatures.Sign {
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertFileName, PASSWORD);
             IPrivateKey caPrivateKey = PemFileHelper.ReadFirstKey(rootCertFileName, PASSWORD);
             PadesTwoPhaseSigningHelper twoPhaseSigningHelper = new PadesTwoPhaseSigningHelper();
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             TestCrlClient crlClient = new TestCrlClient().AddBuilderForCertIssuer(rootCert, caPrivateKey);
             crlClient.AddBuilderForCertIssuer(rootCert, caPrivateKey);
             TestOcspClient ocspClient = new TestOcspClient().AddBuilderForCertIssuer(rootCert, caPrivateKey);
@@ -85,7 +86,7 @@ namespace iText.Signatures.Sign {
             using (MemoryStream preparedDoc = new MemoryStream()) {
                 CMSContainer container = twoPhaseSigningHelper.CreateCMSContainerWithoutSignature(certChain, DigestAlgorithms
                     .SHA256, new PdfReader(srcFileName), preparedDoc, CreateSignerProperties());
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => twoPhaseSigningHelper.SignCMSContainerWithBaselineLTAProfile
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => twoPhaseSigningHelper.SignCMSContainerWithBaselineLTAProfile
                     (new PrivateKeySignature(signPrivateKey, DigestAlgorithms.SHA512), new PdfReader(new MemoryStream(preparedDoc
                     .ToArray())), FileUtil.GetFileOutputStream(outFileName), "Signature1", container));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.DIGEST_ALGORITHMS_ARE_NOT_SAME
@@ -115,7 +116,7 @@ namespace iText.Signatures.Sign {
             using (MemoryStream preparedDoc = new MemoryStream()) {
                 CMSContainer container = twoPhaseSigningHelper.CreateCMSContainerWithoutSignature(certChain, DigestAlgorithms
                     .SHA256, new PdfReader(srcFileName), preparedDoc, CreateSignerProperties());
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => twoPhaseSigningHelper.SignCMSContainerWithBaselineLTAProfile
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => twoPhaseSigningHelper.SignCMSContainerWithBaselineLTAProfile
                     (new PrivateKeySignature(signPrivateKey, DigestAlgorithms.SHA256), new PdfReader(new MemoryStream(preparedDoc
                     .ToArray())), FileUtil.GetFileOutputStream(outFileName), "Signature1", container));
                 NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.TSA_CLIENT_IS_MISSING, exception.Message);

@@ -193,7 +193,7 @@ namespace iText.Signatures.Cms {
         [NUnit.Framework.Test]
         public virtual void TestMultipleDigestAlgorithms() {
             byte[] rawData = Convert.FromBase64String(CMSTestHelper.SERIALIZED_B64_2DIGEST_ALGOS);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 CMSContainer sd = new CMSContainer(rawData);
             }
             );
@@ -203,7 +203,7 @@ namespace iText.Signatures.Cms {
         [NUnit.Framework.Test]
         public virtual void TestMultipleSignerInfos() {
             byte[] rawData = Convert.FromBase64String(CMSTestHelper.SERIALIZED_B64_2SIGNERS);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 CMSContainer sd = new CMSContainer(rawData);
             }
             );
@@ -213,7 +213,7 @@ namespace iText.Signatures.Cms {
         [NUnit.Framework.Test]
         public virtual void TestCertificatesMissing() {
             byte[] rawData = Convert.FromBase64String(CMSTestHelper.SERIALIZED_B64_MISSING_CERTIFICATES);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 CMSContainer sd = new CMSContainer(rawData);
             }
             );
@@ -223,7 +223,7 @@ namespace iText.Signatures.Cms {
         [NUnit.Framework.Test]
         public virtual void TestCertificatesEmpty() {
             byte[] rawData = Convert.FromBase64String(CMSTestHelper.SERIALIZED_B64_EMPTY_CERTIFICATES);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 CMSContainer sd = new CMSContainer(rawData);
             }
             );

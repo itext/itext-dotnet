@@ -75,7 +75,7 @@ namespace iText.IO.Font.Otf {
                 GposValueRecord valueRecord = OtfReadCommon.ReadGposValueRecord(openReader, valueFormat);
                 IList<int> coverageGlyphIds = openReader.ReadCoverageFormat(subTableLocation + coverageOffset);
                 foreach (int? glyphId in coverageGlyphIds) {
-                    valueRecordMap.Put((int)glyphId, valueRecord);
+                    valueRecordMap.Put((int)(int)glyphId, valueRecord);
                 }
             }
             else {

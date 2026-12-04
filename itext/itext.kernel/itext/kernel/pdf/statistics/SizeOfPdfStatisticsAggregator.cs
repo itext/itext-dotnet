@@ -52,8 +52,8 @@ namespace iText.Kernel.Pdf.Statistics {
         private static readonly IDictionary<long, String> DOCUMENT_SIZES;
 
         // This List must be sorted.
-        private static readonly IList<long> SORTED_UPPER_BOUNDS_OF_SIZES = JavaUtil.ArraysAsList(SIZE_128KB, SIZE_1MB
-            , SIZE_16MB, SIZE_128MB);
+        private static readonly IList<long> SORTED_UPPER_BOUNDS_OF_SIZES = JavaUtil.ArraysAsList<long>(SIZE_128KB, 
+            SIZE_1MB, SIZE_16MB, SIZE_128MB);
 
         static SizeOfPdfStatisticsAggregator() {
             IDictionary<long, String> temp = new Dictionary<long, String>();

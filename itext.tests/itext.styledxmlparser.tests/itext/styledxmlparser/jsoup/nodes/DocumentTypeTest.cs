@@ -11,17 +11,17 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
     public class DocumentTypeTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ConstructorValidationOkWithBlankName() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new DocumentType("", "", ""));
+            iText.Test.JUnitAssertions.DoesNotThrow<DocumentType>(() => new DocumentType("", "", ""));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConstructorValidationThrowsExceptionOnNulls() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new DocumentType("html", null, null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new DocumentType("html", null, null));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConstructorValidationOkWithBlankPublicAndSystemIds() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new DocumentType("html", "", ""));
+            iText.Test.JUnitAssertions.DoesNotThrow<DocumentType>(() => new DocumentType("html", "", ""));
         }
 
         [NUnit.Framework.Test]

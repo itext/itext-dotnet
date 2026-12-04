@@ -60,7 +60,7 @@ namespace iText.Signatures.Validation.Lotl {
         public virtual void TryAddingBothCountryAndIgnoredCountryThrowsException() {
             LotlFetchingProperties properties = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             properties.SetCountryNames("BE");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 properties.SetCountryNamesToIgnore("NL");
             }
             );
@@ -72,7 +72,7 @@ namespace iText.Signatures.Validation.Lotl {
         public virtual void TryAddingCountryNameToIgnoreAndCountryNameThrowsException() {
             LotlFetchingProperties properties = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             properties.SetCountryNamesToIgnore("BE");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 properties.SetCountryNames("NL");
             }
             );

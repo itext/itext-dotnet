@@ -35,7 +35,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
         [LogMessage(iText.IO.Logs.IoLogMessageConstant.DOCFONT_HAS_ILLEGAL_DIFFERENCES)]
         public virtual void IllegalDifference() {
             using (PdfDocument pdf = new PdfDocument(new PdfReader(sourceFolder + "illegalDifference.pdf"))) {
-                NUnit.Framework.Assert.DoesNotThrow(() => PdfTextExtractor.GetTextFromPage(pdf.GetFirstPage()));
+                iText.Test.JUnitAssertions.DoesNotThrow<String>(() => PdfTextExtractor.GetTextFromPage(pdf.GetFirstPage())
+                    );
             }
         }
 
@@ -43,7 +44,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
         [LogMessage(iText.IO.Logs.IoLogMessageConstant.DOCFONT_HAS_ILLEGAL_DIFFERENCES, Count = 2)]
         public virtual void IllegalDifferenceType3Font() {
             using (PdfDocument pdf = new PdfDocument(new PdfReader(sourceFolder + "illegalDifferenceType3Font.pdf"))) {
-                NUnit.Framework.Assert.DoesNotThrow(() => PdfTextExtractor.GetTextFromPage(pdf.GetFirstPage()));
+                iText.Test.JUnitAssertions.DoesNotThrow<String>(() => PdfTextExtractor.GetTextFromPage(pdf.GetFirstPage())
+                    );
             }
         }
     }

@@ -100,8 +100,8 @@ namespace iText.Layout.Renderer {
                 if (parentRenderer is DocumentRenderer) {
                     DocumentRenderer documentRenderer = (DocumentRenderer)parentRenderer;
                     FootnotesUtil.SetParentForFootnoteRenderer(this.footnoteRenderer, documentRenderer);
-                    float leftMargin = (float)documentRenderer.GetPropertyAsFloat(Property.MARGIN_LEFT);
-                    float rightMargin = (float)documentRenderer.GetPropertyAsFloat(Property.MARGIN_RIGHT);
+                    float leftMargin = (float)(float)documentRenderer.GetPropertyAsFloat(Property.MARGIN_LEFT);
+                    float rightMargin = (float)(float)documentRenderer.GetPropertyAsFloat(Property.MARGIN_RIGHT);
                     pageRectangle.MoveRight(leftMargin).DecreaseWidth(leftMargin + rightMargin);
                     break;
                 }

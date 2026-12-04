@@ -114,9 +114,9 @@ namespace iText.Layout.Renderer {
             Border[] borders = GetBorders();
             ApplyBorderBox(layoutBox, borders, false);
             float? declaredMaxHeight = RetrieveMaxHeight();
-            OverflowPropertyValue? overflowY = null == parent || ((null == declaredMaxHeight || declaredMaxHeight > layoutBox
-                .GetHeight()) && !layoutContext.IsClippedHeight()) ? OverflowPropertyValue.FIT : parent.GetProperty<OverflowPropertyValue?
-                >(Property.OVERFLOW_Y);
+            OverflowPropertyValue? overflowY = null == parent || ((null == declaredMaxHeight || (float)declaredMaxHeight
+                 > layoutBox.GetHeight()) && !layoutContext.IsClippedHeight()) ? OverflowPropertyValue.FIT : parent.GetProperty
+                <OverflowPropertyValue?>(Property.OVERFLOW_Y);
             bool processOverflowX = !IsOverflowFit(overflowX) || nowrap;
             bool processOverflowY = !IsOverflowFit(overflowY);
             if (IsAbsolutePosition()) {
@@ -125,8 +125,8 @@ namespace iText.Layout.Renderer {
             occupiedArea = new LayoutArea(area.GetPageNumber(), new Rectangle(layoutBox.GetX(), layoutBox.GetY() + layoutBox
                 .GetHeight(), 0, 0));
             TargetCounterHandler.AddPageByID(this);
-            float imageContainerWidth = (float)width;
-            float imageContainerHeight = (float)height;
+            float imageContainerWidth = (float)(float)width;
+            float imageContainerHeight = (float)(float)height;
             if (IsFixedLayout()) {
                 fixedXPosition = this.GetPropertyAsFloat(Property.LEFT);
                 fixedYPosition = this.GetPropertyAsFloat(Property.BOTTOM);
@@ -136,9 +136,10 @@ namespace iText.Layout.Renderer {
             if (null == angle) {
                 angle = 0f;
             }
-            t.Rotate((float)angle);
+            t.Rotate((float)(float)angle);
             initialOccupiedAreaBBox = GetOccupiedAreaBBox().Clone();
-            float scaleCoef = AdjustPositionAfterRotation((float)angle, layoutBox.GetWidth(), layoutBox.GetHeight());
+            float scaleCoef = AdjustPositionAfterRotation((float)(float)angle, layoutBox.GetWidth(), layoutBox.GetHeight
+                ());
             imageContainerHeight *= scaleCoef;
             imageContainerWidth *= scaleCoef;
             initialOccupiedAreaBBox.MoveDown(imageContainerHeight);
@@ -161,16 +162,16 @@ namespace iText.Layout.Renderer {
             GetMatrix(t, imageItselfWidth, imageItselfHeight);
             // indicates whether the placement is forced
             bool isPlacingForced = false;
-            if (width > layoutBox.GetWidth() + EPS || height > layoutBox.GetHeight() + EPS) {
+            if ((float)width > layoutBox.GetWidth() + EPS || (float)height > layoutBox.GetHeight() + EPS) {
                 if (true.Equals(GetPropertyAsBoolean(Property.FORCED_PLACEMENT))) {
                     isPlacingForced = true;
                 }
                 else {
                     isPlacingForced = true;
-                    if (width > layoutBox.GetWidth() + EPS) {
+                    if ((float)width > layoutBox.GetWidth() + EPS) {
                         isPlacingForced = processOverflowX;
                     }
-                    if (height > layoutBox.GetHeight() + EPS) {
+                    if ((float)height > layoutBox.GetHeight() + EPS) {
                         isPlacingForced &= processOverflowY;
                     }
                 }
@@ -181,15 +182,15 @@ namespace iText.Layout.Renderer {
                     return new MinMaxWidthLayoutResult(LayoutResult.NOTHING, occupiedArea, null, this, this);
                 }
             }
-            occupiedArea.GetBBox().MoveDown((float)height);
+            occupiedArea.GetBBox().MoveDown((float)(float)height);
             if (borders[3] != null) {
-                float delta = (float)Math.Sin((float)angle) * borders[3].GetWidth();
-                float renderScaling = renderedImageHeight / (float)height;
+                float delta = (float)Math.Sin((float)(float)angle) * borders[3].GetWidth();
+                float renderScaling = renderedImageHeight / (float)(float)height;
                 height += delta;
                 renderedImageHeight += delta * renderScaling;
             }
-            occupiedArea.GetBBox().SetHeight((float)height);
-            occupiedArea.GetBBox().SetWidth((float)width);
+            occupiedArea.GetBBox().SetHeight((float)(float)height);
+            occupiedArea.GetBBox().SetWidth((float)(float)width);
             UnitValue leftMargin = this.GetPropertyAsUnitValue(Property.MARGIN_LEFT);
             if (!leftMargin.IsPointValue()) {
                 LOGGER.Error(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.PROPERTY_IN_PERCENTS_NOT_SUPPORTED
@@ -206,21 +207,22 @@ namespace iText.Layout.Renderer {
             }
             ApplyBorderBox(occupiedArea.GetBBox(), borders, true);
             ApplyMargins(occupiedArea.GetBBox(), true);
-            if (angle != 0) {
-                ApplyRotationLayout((float)angle);
+            if ((float)angle != 0) {
+                ApplyRotationLayout((float)(float)angle);
             }
             float unscaledWidth = occupiedArea.GetBBox().GetWidth() / scaleCoef;
             MinMaxWidth minMaxWidth = new MinMaxWidth(unscaledWidth, unscaledWidth, 0);
             UnitValue rendererWidth = this.GetProperty<UnitValue>(Property.WIDTH);
             if (rendererWidth != null && rendererWidth.IsPercentValue()) {
                 minMaxWidth.SetChildrenMinWidth(0);
-                float coeff = imageWidth / (float)RetrieveWidth(area.GetBBox().GetWidth());
+                float coeff = imageWidth / (float)(float)RetrieveWidth(area.GetBBox().GetWidth());
                 minMaxWidth.SetChildrenMaxWidth(unscaledWidth * coeff);
             }
             else {
-                bool autoScale = HasProperty(Property.AUTO_SCALE) && (bool)this.GetProperty<bool?>(Property.AUTO_SCALE);
-                bool autoScaleWidth = HasProperty(Property.AUTO_SCALE_WIDTH) && (bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH
+                bool autoScale = HasProperty(Property.AUTO_SCALE) && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE
                     );
+                bool autoScaleWidth = HasProperty(Property.AUTO_SCALE_WIDTH) && (bool)(bool)this.GetProperty<bool?>(Property
+                    .AUTO_SCALE_WIDTH);
                 if (autoScale || autoScaleWidth) {
                     minMaxWidth.SetChildrenMinWidth(0);
                 }
@@ -297,10 +299,10 @@ namespace iText.Layout.Renderer {
             BeginObjectFitImageClipping(canvas);
             PdfXObject xObject = ((Image)(GetModelElement())).GetXObject();
             BeginElementOpacityApplying(drawContext);
-            float renderedImageShiftX = ((float)width - renderedImageWidth) / 2;
-            float renderedImageShiftY = ((float)height - renderedImageHeight) / 2;
-            canvas.AddXObjectWithTransformationMatrix(xObject, matrix[0], matrix[1], matrix[2], matrix[3], (float)fixedXPosition
-                 + deltaX + renderedImageShiftX, (float)fixedYPosition + renderedImageShiftY);
+            float renderedImageShiftX = ((float)(float)width - renderedImageWidth) / 2;
+            float renderedImageShiftY = ((float)(float)height - renderedImageHeight) / 2;
+            canvas.AddXObjectWithTransformationMatrix(xObject, matrix[0], matrix[1], matrix[2], matrix[3], (float)(float
+                )fixedXPosition + deltaX + renderedImageShiftX, (float)(float)fixedYPosition + renderedImageShiftY);
             EndElementOpacityApplying(drawContext);
             EndObjectFitImageClipping(canvas);
             EndTransformationIfApplied(drawContext.GetCanvas());
@@ -405,9 +407,9 @@ namespace iText.Layout.Renderer {
             ApplyMargins(area, false);
             ApplyBorderBox(area, false);
             // if rotation was applied, width would be equal to the width of rectangle bounding the rotated image
-            float angleScaleCoef = imageWidth / (float)width;
-            if (width > angleScaleCoef * area.GetWidth()) {
-                UpdateHeight(UnitValue.CreatePointValue(area.GetWidth() / (float)width * imageHeight));
+            float angleScaleCoef = imageWidth / (float)(float)width;
+            if ((float)width > angleScaleCoef * area.GetWidth()) {
+                UpdateHeight(UnitValue.CreatePointValue(area.GetWidth() / (float)(float)width * imageHeight));
                 UpdateWidth(UnitValue.CreatePointValue(angleScaleCoef * area.GetWidth()));
             }
             return this;
@@ -415,7 +417,7 @@ namespace iText.Layout.Renderer {
 
         private void ApplyObjectFit(ObjectFit objectFit, float imageWidth, float imageHeight) {
             ObjectFitApplyingResult result = ObjectFitCalculator.CalculateRenderedImageSize(objectFit, imageWidth, imageHeight
-                , (float)width, (float)height);
+                , (float)(float)width, (float)(float)height);
             renderedImageWidth = (float)result.GetRenderedImageWidth();
             renderedImageHeight = (float)result.GetRenderedImageHeight();
             doesObjectFitRequireCutting = result.IsImageCuttingRequired();
@@ -424,8 +426,8 @@ namespace iText.Layout.Renderer {
         private void BeginObjectFitImageClipping(PdfCanvas canvas) {
             if (doesObjectFitRequireCutting) {
                 canvas.SaveState();
-                Rectangle clippedArea = new Rectangle((float)fixedXPosition, (float)fixedYPosition, (float)width, (float)height
-                    );
+                Rectangle clippedArea = new Rectangle((float)(float)fixedXPosition, (float)(float)fixedYPosition, (float)(
+                    float)width, (float)(float)height);
                 canvas.Rectangle(clippedArea).Clip().EndPath();
             }
         }
@@ -442,71 +444,71 @@ namespace iText.Layout.Renderer {
             height = declaredHeight;
             if (width == null && height == null) {
                 width = imageWidth;
-                height = (float)width / imageWidth * imageHeight;
+                height = (float)(float)width / imageWidth * imageHeight;
             }
             else {
                 if (width == null) {
-                    width = (float)height / imageHeight * imageWidth;
+                    width = (float)(float)height / imageHeight * imageWidth;
                 }
                 else {
                     if (height == null) {
-                        height = (float)width / imageWidth * imageHeight;
+                        height = (float)(float)width / imageWidth * imageHeight;
                     }
                 }
             }
             float? horizontalScaling = this.GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
             float? verticalScaling = this.GetPropertyAsFloat(Property.VERTICAL_SCALING, 1f);
-            if (xObject is PdfFormXObject && (JavaUtil.FloatCompare((float)width, imageWidth) != 0 || JavaUtil.FloatCompare
-                ((float)height, imageHeight) != 0)) {
-                horizontalScaling *= width / imageWidth;
-                verticalScaling *= height / imageHeight;
+            if (xObject is PdfFormXObject && (JavaUtil.FloatCompare((float)(float)width, imageWidth) != 0 || JavaUtil.FloatCompare
+                ((float)(float)height, imageHeight) != 0)) {
+                horizontalScaling *= (float)width / imageWidth;
+                verticalScaling *= (float)height / imageHeight;
             }
-            if (horizontalScaling != 1) {
+            if ((float)horizontalScaling != 1) {
                 if (xObject is PdfFormXObject) {
-                    t.Scale((float)horizontalScaling, 1);
-                    width = imageWidth * (float)horizontalScaling;
+                    t.Scale((float)(float)horizontalScaling, 1);
+                    width = imageWidth * (float)(float)horizontalScaling;
                 }
                 else {
-                    width *= (float)horizontalScaling;
+                    width *= (float)(float)horizontalScaling;
                 }
             }
-            if (verticalScaling != 1) {
+            if ((float)verticalScaling != 1) {
                 if (xObject is PdfFormXObject) {
-                    t.Scale(1, (float)verticalScaling);
-                    height = imageHeight * (float)verticalScaling;
+                    t.Scale(1, (float)(float)verticalScaling);
+                    height = imageHeight * (float)(float)verticalScaling;
                 }
                 else {
-                    height *= (float)verticalScaling;
+                    height *= (float)(float)verticalScaling;
                 }
             }
             // Constrain width and height according to min/max width
             float? minWidth = RetrieveMinWidth(layoutBox.GetWidth());
             float? maxWidth = RetrieveMaxWidth(layoutBox.GetWidth());
-            if (null != minWidth && width < minWidth) {
-                height *= minWidth / width;
+            if (null != minWidth && (float)width < (float)minWidth) {
+                height *= (float)minWidth / (float)width;
                 width = minWidth;
             }
             else {
-                if (null != maxWidth && width > maxWidth) {
-                    height *= maxWidth / width;
+                if (null != maxWidth && (float)width > (float)maxWidth) {
+                    height *= (float)maxWidth / (float)width;
                     width = maxWidth;
                 }
             }
             // Constrain width and height according to min/max height, which has precedence over width settings
             float? minHeight = RetrieveMinHeight();
             float? maxHeight = RetrieveMaxHeight();
-            if (null != minHeight && height < minHeight) {
-                width *= minHeight / height;
+            if (null != minHeight && (float)height < (float)minHeight) {
+                width *= (float)minHeight / (float)height;
                 height = minHeight;
             }
             else {
-                if (null != maxHeight && height > maxHeight) {
-                    width *= maxHeight / height;
+                if (null != maxHeight && (float)height > (float)maxHeight) {
+                    width *= (float)maxHeight / (float)height;
                     this.height = maxHeight;
                 }
                 else {
                     if (null != declaredHeight && !height.Equals(declaredHeight)) {
-                        width *= declaredHeight / height;
+                        width *= (float)declaredHeight / (float)height;
                         height = declaredHeight;
                     }
                 }
@@ -528,9 +530,9 @@ namespace iText.Layout.Renderer {
             if (angle != 0) {
                 AffineTransform t = AffineTransform.GetRotateInstance(angle);
                 Point p00 = t.Transform(new Point(0, 0), new Point());
-                Point p01 = t.Transform(new Point(0, (float)height), new Point());
-                Point p10 = t.Transform(new Point((float)width, 0), new Point());
-                Point p11 = t.Transform(new Point((float)width, (float)height), new Point());
+                Point p01 = t.Transform(new Point(0, (float)(float)height), new Point());
+                Point p10 = t.Transform(new Point((float)(float)width, 0), new Point());
+                Point p11 = t.Transform(new Point((float)(float)width, (float)(float)height), new Point());
                 double[] xValues = new double[] { p01.GetX(), p10.GetX(), p11.GetX() };
                 double[] yValues = new double[] { p01.GetY(), p10.GetY(), p11.GetY() };
                 double minX = p00.GetX();
@@ -554,26 +556,26 @@ namespace iText.Layout.Renderer {
             // So let's find scaling coefficient
             float scaleCoeff = 1;
             if (true.Equals(GetPropertyAsBoolean(Property.AUTO_SCALE))) {
-                if (maxWidth / (float)width < maxHeight / (float)height) {
-                    scaleCoeff = maxWidth / (float)width;
-                    height *= maxWidth / (float)width;
+                if (maxWidth / (float)(float)width < maxHeight / (float)(float)height) {
+                    scaleCoeff = maxWidth / (float)(float)width;
+                    height *= maxWidth / (float)(float)width;
                     width = maxWidth;
                 }
                 else {
-                    scaleCoeff = maxHeight / (float)height;
-                    width *= maxHeight / (float)height;
+                    scaleCoeff = maxHeight / (float)(float)height;
+                    width *= maxHeight / (float)(float)height;
                     height = maxHeight;
                 }
             }
             else {
                 if (true.Equals(GetPropertyAsBoolean(Property.AUTO_SCALE_WIDTH))) {
-                    scaleCoeff = maxWidth / (float)width;
+                    scaleCoeff = maxWidth / (float)(float)width;
                     height *= scaleCoeff;
                     width = maxWidth;
                 }
                 else {
                     if (true.Equals(GetPropertyAsBoolean(Property.AUTO_SCALE_HEIGHT))) {
-                        scaleCoeff = maxHeight / (float)height;
+                        scaleCoeff = maxHeight / (float)(float)height;
                         height = maxHeight;
                         width *= scaleCoeff;
                     }
@@ -596,7 +598,7 @@ namespace iText.Layout.Renderer {
         }
 
         private void ApplyConcatMatrix(DrawContext drawContext, float? angle) {
-            AffineTransform rotationTransform = AffineTransform.GetRotateInstance((float)angle);
+            AffineTransform rotationTransform = AffineTransform.GetRotateInstance((float)(float)angle);
             Rectangle rect = GetBorderAreaBBox();
             IList<Point> rotatedPoints = TransformPoints(RectangleToPointsList(rect), rotationTransform);
             float[] shift = CalculateShiftToPositionBBoxOfPointsAt(rect.GetX(), rect.GetY() + rect.GetHeight(), rotatedPoints

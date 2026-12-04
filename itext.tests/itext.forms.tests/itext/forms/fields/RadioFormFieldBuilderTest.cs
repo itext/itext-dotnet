@@ -70,8 +70,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateRadioButtonWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new RadioFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateRadioGroup());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfButtonFormField>(() => new RadioFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateRadioGroup());
         }
 
         [NUnit.Framework.Test]
@@ -88,11 +88,11 @@ namespace iText.Forms.Fields {
         public virtual void CreateRadioButtonWithEmptyAppearanceNameThrowsExceptionTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
             RadioFormFieldBuilder builder = new RadioFormFieldBuilder(pdfDoc, DUMMY_NAME);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 builder.CreateRadioButton(null, DUMMY_RECTANGLE);
             }
             );
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 builder.CreateRadioButton("", DUMMY_RECTANGLE);
             }
             );
@@ -154,7 +154,7 @@ namespace iText.Forms.Fields {
         public virtual void CreateRadioButtonWithoutWidgetThrowsExceptionTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
             RadioFormFieldBuilder builder = new RadioFormFieldBuilder(pdfDoc, DUMMY_NAME);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 PdfFormAnnotation radioAnnotation = builder.CreateRadioButton(DUMMY_APPEARANCE_NAME, null);
             }
             );

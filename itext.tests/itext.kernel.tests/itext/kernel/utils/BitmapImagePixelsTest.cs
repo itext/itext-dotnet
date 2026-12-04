@@ -48,8 +48,8 @@ namespace iText.Kernel.Utils {
         [NUnit.Framework.Test]
         public virtual void ConstructorWithImageByteArrayParameterInvalidParamsTest() {
             byte[] imageBytes = new byte[] { 1, 2, 3, 4, 5 };
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new BitmapImagePixels(
-                30, 40, 8, 3, imageBytes));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => new BitmapImagePixels(30, 40, 
+                8, 3, imageBytes));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_DATA_LENGTH
                 , 28800, 40), exception.Message);
         }
@@ -94,7 +94,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithPdfXObjectWithoutBpcTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 String sourceImage = SOURCE_FOLDER + "png-example.png";
                 PdfImageXObject image = new PdfImageXObject(ImageDataFactory.Create(sourceImage));
                 image.GetPdfObject().Put(PdfName.BitsPerComponent, new PdfNumber(1));
@@ -344,7 +344,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void XCoordinateCannotBeNegativeGetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 imagePixels.GetPixel(-1, 0);
             }
@@ -355,7 +355,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void XCoordinateCannotBeNegativeSetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 double[] orangePixel = new double[] { 1.0, (double)170 / 255, 0.0 };
                 imagePixels.SetPixel(-1, 0, orangePixel);
@@ -367,7 +367,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void YCoordinateCannotBeNegativeGetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 imagePixels.GetPixel(0, -1);
             }
@@ -378,7 +378,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void YCoordinateCannotBeNegativeSetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 double[] orangePixel = new double[] { 1.0, (double)170 / 255, 0.0 };
                 imagePixels.SetPixel(0, -1, orangePixel);
@@ -390,7 +390,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void XCoordinateOutOfPictureGetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 imagePixels.GetPixel(31, 0);
             }
@@ -401,7 +401,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void XCoordinateOutOfPictureSetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 double[] orangePixel = new double[] { 1.0, (double)170 / 255, 0.0 };
                 imagePixels.SetPixel(31, 0, orangePixel);
@@ -413,7 +413,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void YCoordinateOutOfPictureGetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 imagePixels.GetPixel(0, 41);
             }
@@ -424,7 +424,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void YCoordinateOutOfPictureSetterTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 double[] orangePixel = new double[] { 1.0, (double)170 / 255, 0.0 };
                 imagePixels.SetPixel(0, 41, orangePixel);
@@ -436,7 +436,7 @@ namespace iText.Kernel.Utils {
 
         [NUnit.Framework.Test]
         public virtual void PixelArrayShouldMatchColorSpaceTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 BitmapImagePixels imagePixels = new BitmapImagePixels(30, 40, 8, 3);
                 double[] blackPixel = new double[] { 0.0, 0.0, 0.0, 0.0 };
                 imagePixels.SetPixel(0, 0, blackPixel);

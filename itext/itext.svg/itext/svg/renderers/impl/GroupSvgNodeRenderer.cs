@@ -64,7 +64,7 @@ namespace iText.Svg.Renderers.Impl {
                     AffineTransform transformation = TransformUtils.ParseTransform(transformString);
                     Point[] points = childBoundingBox.ToPointsArray();
                     transformation.Transform(points, 0, points, 0, points.Length);
-                    childBoundingBox = Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+                    childBoundingBox = Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
                 }
                 commonRectangle = Rectangle.GetCommonRectangle(commonRectangle, childBoundingBox);
             }

@@ -152,7 +152,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetViewerPreferences(new PdfViewerPreferences().SetDisplayDocTitle(true));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.CATALOG_SHOULD_CONTAIN_LANG_ENTRY, e.Message
                 );
         }
@@ -169,7 +169,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetViewerPreferences(new PdfViewerPreferences().SetDisplayDocTitle(true));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.CATALOG_SHOULD_CONTAIN_LANG_ENTRY, e.Message
                 );
         }
@@ -187,7 +187,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetViewerPreferences(new PdfViewerPreferences().SetDisplayDocTitle(true));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DOCUMENT_SHALL_CONTAIN_VALID_LANG_ENTRY, e.
                 Message);
         }
@@ -198,7 +198,7 @@ namespace iText.Pdfua.Checkers {
             PdfDocument pdfDoc = new PdfUADocument(new PdfWriter(outPdf, new WriterProperties().AddPdfUaXmpMetadata(PdfUAConformance
                 .PDF_UA_2).SetPdfVersion(PdfVersion.PDF_2_0)), new PdfUAConfig(PdfUAConformance.PDF_UA_2, "English pangram"
                 , ""));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DOCUMENT_SHALL_CONTAIN_VALID_LANG_ENTRY, e.
                 Message);
         }
@@ -232,7 +232,7 @@ namespace iText.Pdfua.Checkers {
             UaValidationTestFramework framework = new UaValidationTestFramework(DESTINATION_FOLDER, conformance);
             PdfDocument pdfDoc = framework.CreatePdfDocument(null, DESTINATION_FOLDER + "invalidLang" + framework.PathSafeConformance
                 () + ".pdf", "English pangram", "inv:alid");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_SHALL_CONTAIN_VALID_LANG_ENTRY, e.
                 Message);
         }
@@ -259,7 +259,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.MISSING_VIEWER_PREFERENCES, e.Message);
         }
 
@@ -275,7 +275,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.MISSING_VIEWER_PREFERENCES, e.Message);
         }
 
@@ -314,7 +314,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.MISSING_VIEWER_PREFERENCES, e.Message);
         }
 
@@ -331,7 +331,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.MISSING_VIEWER_PREFERENCES, e.Message);
         }
 
@@ -348,7 +348,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.VIEWER_PREFERENCES_IS_FALSE, e.Message);
         }
 
@@ -365,7 +365,7 @@ namespace iText.Pdfua.Checkers {
             pdfDoc.GetCatalog().SetLang(new PdfString("en-US"));
             PdfDocumentInfo info = pdfDoc.GetDocumentInfo();
             info.SetTitle("English pangram");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.VIEWER_PREFERENCES_IS_FALSE, e.Message);
         }
 

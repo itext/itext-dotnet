@@ -37,8 +37,8 @@ namespace iText.Kernel.Pdf.Tagging {
         public virtual void NoParentObjectTest() {
             PdfDictionary parent = new PdfDictionary();
             PdfArray kid = new PdfArray();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfStructElem.AddKidObject(
-                parent, 1, kid));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => PdfStructElem.AddKidObject(parent, 
+                1, kid));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.STRUCTURE_ELEMENT_SHALL_CONTAIN_PARENT_OBJECT
                 , exception.Message);
         }
@@ -48,8 +48,8 @@ namespace iText.Kernel.Pdf.Tagging {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfName pdfName = new PdfName("test");
             PdfAnnotation annotation = new Pdf3DAnnotation(new Rectangle(100, 100), pdfName);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfStructElem(pdfDoc, pdfName
-                , annotation));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfStructElem(pdfDoc, pdfName, 
+                annotation));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ANNOTATION_SHALL_HAVE_REFERENCE_TO_PAGE, exception
                 .Message);
         }

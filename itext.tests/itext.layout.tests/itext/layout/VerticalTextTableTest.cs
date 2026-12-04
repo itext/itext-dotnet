@@ -263,12 +263,12 @@ namespace iText.Layout {
             cell.SetProperty(Property.WRITING_MODE, WritingMode.VERTICAL_LR);
             cell.SetProperty(Property.TEXT_ORIENTATION, VerticalTextOrientation.UPRIGHT);
             if (cellHeight != null) {
-                cell.SetHeight((float)cellHeight);
+                cell.SetHeight((float)(float)cellHeight);
             }
             VerticalParagraph paragraph = new VerticalParagraph(text, false).SetMargin(0).SetTextAlignment(textAlignment
                 );
             if (paragraphHeight != null) {
-                paragraph.SetHeight((float)paragraphHeight);
+                paragraph.SetHeight((float)(int)paragraphHeight);
             }
             if (paragraphBackground != null) {
                 paragraph.SetBackgroundColor(paragraphBackground);

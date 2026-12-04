@@ -37,8 +37,8 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void NoScaleValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("scale()"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("scale()"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }
@@ -66,8 +66,8 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void TooManyScaleValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("scale(1 2 3)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("scale(1 2 3)"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }

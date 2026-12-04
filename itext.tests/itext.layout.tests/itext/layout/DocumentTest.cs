@@ -53,8 +53,7 @@ namespace iText.Layout {
             Paragraph paragraph = new Paragraph("test");
             document.Add(paragraph);
             document.Close();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.CheckClosingStatus
-                ());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => document.CheckClosingStatus());
             NUnit.Framework.Assert.AreEqual(LayoutExceptionMessageConstant.DOCUMENT_CLOSED_IT_IS_IMPOSSIBLE_TO_EXECUTE_ACTION
                 , exception.Message);
         }
@@ -111,8 +110,8 @@ namespace iText.Layout {
         [NUnit.Framework.Test]
         public virtual void RelayoutWithImmediateFlushTest() {
             using (Document document = new Document(new PdfDocument(new PdfWriter(new ByteArrayOutputStream())))) {
-                InvalidOperationException exception = (InvalidOperationException)NUnit.Framework.Assert.Catch(typeof(InvalidOperationException
-                    ), () => document.Relayout());
+                InvalidOperationException exception = (InvalidOperationException)NUnit.Framework.Assert.Catch<InvalidOperationException
+                    >(() => document.Relayout());
                 NUnit.Framework.Assert.AreEqual("Operation not supported with immediate flush", exception.Message);
             }
         }

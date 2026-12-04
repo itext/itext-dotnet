@@ -97,7 +97,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
                 TokenQueue tq = new TokenQueue("unbalanced(something(or another)) else");
                 tq.ConsumeTo("(");
                 tq.ChompBalanced('(', '+');
-                NUnit.Framework.Assert.Fail("should have thrown IllegalArgumentException");
+                iText.Test.JUnitAssertions.Fail<Object>("should have thrown IllegalArgumentException");
             }
             catch (ArgumentException expected) {
                 NUnit.Framework.Assert.AreEqual("Did not find balanced marker at 'something(or another)) else'", expected.

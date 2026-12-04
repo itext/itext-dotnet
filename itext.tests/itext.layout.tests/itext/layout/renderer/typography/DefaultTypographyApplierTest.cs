@@ -65,8 +65,8 @@ namespace iText.Layout.Renderer.Typography {
             GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(notoSansRegular.GetGlyph(84), notoSansRegular.GetGlyph
                 (101), notoSansRegular.GetGlyph(115), notoSansRegular.GetGlyph(116)));
             SequenceId id = new SequenceId();
-            NUnit.Framework.Assert.DoesNotThrow(() => sut.ApplyOtfScript(notoSansRegular, glyphLine, UnicodeScript.LATIN
-                , null, id, null));
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => sut.ApplyOtfScript(notoSansRegular, glyphLine, UnicodeScript
+                .LATIN, null, id, null));
         }
 
         [NUnit.Framework.Test]
@@ -108,8 +108,8 @@ namespace iText.Layout.Renderer.Typography {
             GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(freeSansBold.GetGlyph(84), freeSansBold.GetGlyph
                 (101), freeSansBold.GetGlyph(115), freeSansBold.GetGlyph(116)));
             SequenceId id = new SequenceId();
-            NUnit.Framework.Assert.DoesNotThrow(() => sut.ApplyOtfScript(freeSansBold, glyphLine, UnicodeScript.CYRILLIC
-                , null, id, null));
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => sut.ApplyOtfScript(freeSansBold, glyphLine, UnicodeScript
+                .CYRILLIC, null, id, null));
         }
 
         [NUnit.Framework.Test]
@@ -119,8 +119,8 @@ namespace iText.Layout.Renderer.Typography {
             GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(notoSansGujaratiRegular.GetGlyph(84), notoSansGujaratiRegular
                 .GetGlyph(101), notoSansGujaratiRegular.GetGlyph(115), notoSansGujaratiRegular.GetGlyph(116)));
             SequenceId id = new SequenceId();
-            NUnit.Framework.Assert.DoesNotThrow(() => sut.ApplyOtfScript(notoSansGujaratiRegular, glyphLine, UnicodeScript
-                .GUJARATI, null, id, null));
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => sut.ApplyOtfScript(notoSansGujaratiRegular, glyphLine, 
+                UnicodeScript.GUJARATI, null, id, null));
         }
 
         [NUnit.Framework.Test]
@@ -175,7 +175,8 @@ namespace iText.Layout.Renderer.Typography {
         public virtual void ApplyKerningShouldIssueWarningIfFontSupport() {
             GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(helvetica.GetGlyph(84), helvetica.GetGlyph(101), 
                 helvetica.GetGlyph(115), helvetica.GetGlyph(116)));
-            NUnit.Framework.Assert.DoesNotThrow(() => sut.ApplyKerning(helvetica, glyphLine, new SequenceId(), null));
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => sut.ApplyKerning(helvetica, glyphLine, new SequenceId(
+                ), null));
         }
 
         [NUnit.Framework.Test]
@@ -211,8 +212,8 @@ namespace iText.Layout.Renderer.Typography {
         public virtual void ApplyKerningShouldNotIssueWarningIfNoFontSupport() {
             GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(puritanRegular.GetGlyph(84), puritanRegular.GetGlyph
                 (101), puritanRegular.GetGlyph(115), puritanRegular.GetGlyph(116)));
-            NUnit.Framework.Assert.DoesNotThrow(() => sut.ApplyKerning(puritanRegular, glyphLine, new SequenceId(), null
-                ));
+            iText.Test.JUnitAssertions.DoesNotThrow<bool>(() => sut.ApplyKerning(puritanRegular, glyphLine, new SequenceId
+                (), null));
         }
     }
 }

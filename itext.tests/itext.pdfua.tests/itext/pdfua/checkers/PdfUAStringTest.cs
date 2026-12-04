@@ -46,7 +46,7 @@ namespace iText.Pdfua.Checkers {
         public static IList<Object[]> PrivateUseAreaSymbols() {
             IList<Object[]> result = new List<Object[]>();
             foreach (PdfConformance pdfConformance in UaValidationTestFramework.GetConformanceList(false)) {
-                foreach (int? i in JavaUtil.ArraysAsList(0xE004, 0xF0009, 0x10FFFA)) {
+                foreach (int? i in JavaUtil.ArraysAsList<int>(0xE004, 0xF0009, 0x10FFFA)) {
                     result.Add(new Object[] { pdfConformance, i });
                 }
             }
@@ -75,8 +75,8 @@ namespace iText.Pdfua.Checkers {
             UaValidationTestFramework framework = new UaValidationTestFramework(DESTINATION_FOLDER, conformance);
             String filename = "puaValueWithDocEncoding_" + GetPuaValueName(puaSymbol);
             framework.AddBeforeGenerationHook((document) => {
-                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)puaSymbol)), 
-                    PdfEncodings.PDF_DOC_ENCODING);
+                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)(int)puaSymbol
+                    )), PdfEncodings.PDF_DOC_ENCODING);
                 PdfPage page = document.AddNewPage();
                 PdfAnnotation textAnnotation = new PdfTextAnnotation(RECTANGLE).SetContents(pdfString);
                 page.AddAnnotation(textAnnotation);
@@ -97,8 +97,8 @@ namespace iText.Pdfua.Checkers {
             UaValidationTestFramework framework = new UaValidationTestFramework(DESTINATION_FOLDER, conformance);
             String filename = "puaValueWithUTF8_" + GetPuaValueName(puaSymbol);
             framework.AddBeforeGenerationHook((document) => {
-                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)puaSymbol)), 
-                    PdfEncodings.UTF8);
+                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)(int)puaSymbol
+                    )), PdfEncodings.UTF8);
                 PdfPage page = document.AddNewPage();
                 PdfAnnotation textAnnotation = new PdfTextAnnotation(RECTANGLE).SetSubject(pdfString);
                 page.AddAnnotation(textAnnotation);
@@ -114,8 +114,8 @@ namespace iText.Pdfua.Checkers {
             UaValidationTestFramework framework = new UaValidationTestFramework(DESTINATION_FOLDER, conformance);
             String filename = "puaValueWithUTF16_" + GetPuaValueName(puaSymbol);
             framework.AddBeforeGenerationHook((document) => {
-                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)puaSymbol)), 
-                    PdfEncodings.UNICODE_BIG);
+                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)(int)puaSymbol
+                    )), PdfEncodings.UNICODE_BIG);
                 PdfPage page = document.AddNewPage();
                 PdfAnnotation textAnnotation = new PdfTextAnnotation(RECTANGLE).SetSubject(pdfString);
                 page.AddAnnotation(textAnnotation);
@@ -131,8 +131,8 @@ namespace iText.Pdfua.Checkers {
             UaValidationTestFramework framework = new UaValidationTestFramework(DESTINATION_FOLDER, conformance);
             String filename = "puaValueWithUTF16Unmarked_" + GetPuaValueName(puaSymbol);
             framework.AddBeforeGenerationHook((document) => {
-                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)puaSymbol)), 
-                    PdfEncodings.UNICODE_BIG_UNMARKED);
+                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)(int)puaSymbol
+                    )), PdfEncodings.UNICODE_BIG_UNMARKED);
                 PdfPage page = document.AddNewPage();
                 PdfAnnotation textAnnotation = new PdfTextAnnotation(RECTANGLE).SetSubject(pdfString);
                 page.AddAnnotation(textAnnotation);
@@ -147,8 +147,8 @@ namespace iText.Pdfua.Checkers {
                 );
             String filename = "puaValueInLang_" + GetPuaValueName(puaSymbol);
             framework.AddBeforeGenerationHook((document) => {
-                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)puaSymbol)), 
-                    PdfEncodings.UTF8);
+                PdfString pdfString = new PdfString("hello_" + new String(iText.IO.Util.TextUtil.ToChars((int)(int)puaSymbol
+                    )), PdfEncodings.UTF8);
                 document.AddNewPage();
                 document.GetCatalog().SetLang(pdfString);
             }
@@ -174,7 +174,7 @@ namespace iText.Pdfua.Checkers {
         }
 
         private static String GetPuaValueName(int? puaSymbol) {
-            switch (puaSymbol) {
+            switch ((int)puaSymbol) {
                 case 0xE004: {
                     return "PrivateArea";
                 }

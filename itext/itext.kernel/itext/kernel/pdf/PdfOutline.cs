@@ -292,7 +292,7 @@ namespace iText.Kernel.Pdf {
         /// <returns>true if open,false otherwise.</returns>
         public virtual bool IsOpen() {
             int? count = content.GetAsInt(PdfName.Count);
-            return count == null || count >= 0;
+            return count == null || (int)count >= 0;
         }
 
         /// <summary>
@@ -397,7 +397,8 @@ namespace iText.Kernel.Pdf {
                     return;
                 }
             }
-            int count = content.GetAsInt(PdfName.Count) == null ? 0 : Math.Abs((int)content.GetAsInt(PdfName.Count));
+            int count = content.GetAsInt(PdfName.Count) == null ? 0 : Math.Abs((int)(int)content.GetAsInt(PdfName.Count
+                ));
             // Count this outline too
             count += 1;
             UpdateCount(parent, count);
@@ -493,7 +494,7 @@ namespace iText.Kernel.Pdf {
                 return;
             }
             if (outline.content.GetAsInt(PdfName.Count) != null) {
-                int currentCount = (int)outline.content.GetAsInt(PdfName.Count);
+                int currentCount = (int)(int)outline.content.GetAsInt(PdfName.Count);
                 // consider a case when count is 0 as impossible, because in that case there shouldn't be Count at all
                 if (currentCount > 0) {
                     currentCount -= amountOfRemovedOutlines;

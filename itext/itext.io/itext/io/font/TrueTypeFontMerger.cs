@@ -55,7 +55,7 @@ namespace iText.IO.Font {
                 OpenTypeParser parser = entry.Key;
                 IList<int> usedFlatGlyphs = entry.Value;
                 foreach (int? glyphObj in usedFlatGlyphs) {
-                    int glyph = (int)glyphObj;
+                    int glyph = (int)(int)glyphObj;
                     byte[] glyphData = parser.GetGlyphDataForGid((int)glyph);
                     if (glyphDataMap.ContainsKey((int)glyph) && !JavaUtil.ArraysEquals(glyphDataMap.Get((int)glyph), glyphData
                         )) {

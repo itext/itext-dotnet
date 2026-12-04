@@ -34,7 +34,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorNullFunctionsTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Remove(PdfName.Functions);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_FUNCTIONS, ex.
                 Message);
         }
@@ -43,7 +43,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorZeroSizeOfFunctionsTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Put(PdfName.Functions, new PdfArray());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_FUNCTIONS, ex.
                 Message);
         }
@@ -53,7 +53,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.GetAsArray(PdfName.Functions).GetAsDictionary(0).Put(PdfName.Range, new PdfArray(new double[] { 
                 -100, 100, -100, 100 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_FUNCTIONS_OUTPUT, ex
                 .Message);
         }
@@ -62,7 +62,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorDifferentOutputSizeFuncWithRangeTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Put(PdfName.Range, new PdfArray(new double[] { -100, 100, -100, 100 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_FUNCTIONS_OUTPUT, ex
                 .Message);
         }
@@ -72,7 +72,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             IPdfFunctionFactory customFactory = (dict) => new PdfType3FunctionTest.CustomPdfFunction((PdfDictionary)dict
                 , 2, 1);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func, customFactory
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func, customFactory
                 ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_FUNCTIONS_INPUT, ex
                 .Message);
@@ -90,7 +90,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidFunctionTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.GetAsArray(PdfName.Functions).GetAsDictionary(0).Remove(PdfName.N);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_2_FUNCTION_N, ex.Message);
         }
 
@@ -98,7 +98,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorNullBoundsTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Remove(PdfName.Bounds);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_BOUNDS, ex.Message
                 );
         }
@@ -107,7 +107,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidSizeOfBoundsTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Put(PdfName.Bounds, new PdfArray());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_BOUNDS, ex.Message
                 );
         }
@@ -117,7 +117,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.GetAsArray(PdfName.Bounds).Remove(0);
             type3Func.GetAsArray(PdfName.Bounds).Add(new PdfNumber(-1));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_BOUNDS, ex.Message);
         }
 
@@ -126,7 +126,7 @@ namespace iText.Kernel.Pdf.Function {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.GetAsArray(PdfName.Bounds).Remove(0);
             type3Func.GetAsArray(PdfName.Bounds).Add(new PdfNumber(3));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_BOUNDS, ex.Message);
         }
 
@@ -142,7 +142,7 @@ namespace iText.Kernel.Pdf.Function {
             type3Func.Put(PdfName.Functions, functions);
             type3Func.Put(PdfName.Bounds, new PdfArray(new double[] { 1, 0.5 }));
             type3Func.Put(PdfName.Encode, new PdfArray(new double[] { 0, 1, 0, 1, 0, 1 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_BOUNDS, ex.Message);
         }
 
@@ -150,7 +150,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorNullEncodeTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Remove(PdfName.Encode);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_ENCODE, ex.Message
                 );
         }
@@ -159,7 +159,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidSizeOfEncodeTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Put(PdfName.Encode, new PdfArray());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_NULL_ENCODE, ex.Message
                 );
         }
@@ -168,7 +168,7 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void ConstructorInvalidDomainTest() {
             PdfDictionary type3Func = CreateMinimalPdfType3FunctionDict();
             type3Func.Put(PdfName.Domain, new PdfArray(new double[] { 1 }));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Function(type3Func));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Function(type3Func));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_DOMAIN, ex.Message);
         }
 
@@ -200,8 +200,8 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void CalculateInvalid2NumberInputTest() {
             PdfType3Function type3Func = new PdfType3Function(CreateMinimalPdfType3FunctionDict());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => type3Func.Calculate(new double[] { 
-                0, 1 }));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => type3Func.Calculate(new double[] { 0, 1 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_INPUT_FOR_TYPE_3_FUNCTION, ex.Message
                 );
         }
@@ -209,7 +209,7 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void CalculateInvalidNullInputTest() {
             PdfType3Function type3Func = new PdfType3Function(CreateMinimalPdfType3FunctionDict());
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(PdfException), () => type3Func.Calculate(null));
+            Exception ex = NUnit.Framework.Assert.Catch<PdfException>(() => type3Func.Calculate(null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_INPUT_FOR_TYPE_3_FUNCTION, ex.Message
                 );
         }

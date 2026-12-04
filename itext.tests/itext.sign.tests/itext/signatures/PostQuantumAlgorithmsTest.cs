@@ -69,19 +69,20 @@ namespace iText.Signatures {
         }
 
         public static IEnumerable<Object[]> Algorithms() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "ML-DSA-44", DigestAlgorithms.SHA3_256, OID.ML_DSA_44
-                , 2420 }, new Object[] { "ML-DSA-65", DigestAlgorithms.SHA3_384, OID.ML_DSA_65, 3309 }, new Object[] { 
-                "ML-DSA-87", DigestAlgorithms.SHA3_512, OID.ML_DSA_87, 4627 }, new Object[] { "slh-dsa-sha2-128s", DigestAlgorithms
-                .SHA256, OID.SLH_DSA_SHA2_128S, 7856 }, new Object[] { "slh-dsa-sha2-128f", DigestAlgorithms.SHA256, OID
-                .SLH_DSA_SHA2_128F, 17088 }, new Object[] { "slh-dsa-shake-128s", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_128S
-                , 7856 }, new Object[] { "slh-dsa-shake-128f", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_128F, 17088
-                 }, new Object[] { "slh-dsa-sha2-192s", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_192S, 16224 }, new Object
-                [] { "slh-dsa-sha2-192f", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_192F, 35664 }, new Object[] { "slh-dsa-shake-192s"
-                , DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_192S, 16224 }, new Object[] { "slh-dsa-shake-192f", DigestAlgorithms
-                .SHAKE256, OID.SLH_DSA_SHAKE_192F, 35664 }, new Object[] { "slh-dsa-sha2-256s", DigestAlgorithms.SHA512
-                , OID.SLH_DSA_SHA2_256S, 29792 }, new Object[] { "slh-dsa-sha2-256f", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_256F
-                , 49856 }, new Object[] { "slh-dsa-shake-256s", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_256S, 29792
-                 }, new Object[] { "slh-dsa-shake-256f", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_256F, 49856 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "ML-DSA-44", DigestAlgorithms.SHA3_256
+                , OID.ML_DSA_44, 2420 }, new Object[] { "ML-DSA-65", DigestAlgorithms.SHA3_384, OID.ML_DSA_65, 3309 }, 
+                new Object[] { "ML-DSA-87", DigestAlgorithms.SHA3_512, OID.ML_DSA_87, 4627 }, new Object[] { "slh-dsa-sha2-128s"
+                , DigestAlgorithms.SHA256, OID.SLH_DSA_SHA2_128S, 7856 }, new Object[] { "slh-dsa-sha2-128f", DigestAlgorithms
+                .SHA256, OID.SLH_DSA_SHA2_128F, 17088 }, new Object[] { "slh-dsa-shake-128s", DigestAlgorithms.SHAKE256
+                , OID.SLH_DSA_SHAKE_128S, 7856 }, new Object[] { "slh-dsa-shake-128f", DigestAlgorithms.SHAKE256, OID.
+                SLH_DSA_SHAKE_128F, 17088 }, new Object[] { "slh-dsa-sha2-192s", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_192S
+                , 16224 }, new Object[] { "slh-dsa-sha2-192f", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_192F, 35664 }
+                , new Object[] { "slh-dsa-shake-192s", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_192S, 16224 }, new 
+                Object[] { "slh-dsa-shake-192f", DigestAlgorithms.SHAKE256, OID.SLH_DSA_SHAKE_192F, 35664 }, new Object
+                [] { "slh-dsa-sha2-256s", DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_256S, 29792 }, new Object[] { "slh-dsa-sha2-256f"
+                , DigestAlgorithms.SHA512, OID.SLH_DSA_SHA2_256F, 49856 }, new Object[] { "slh-dsa-shake-256s", DigestAlgorithms
+                .SHAKE256, OID.SLH_DSA_SHAKE_256S, 29792 }, new Object[] { "slh-dsa-shake-256f", DigestAlgorithms.SHAKE256
+                , OID.SLH_DSA_SHAKE_256F, 49856 } });
         }
 
         [NUnit.Framework.TestCaseSource("Algorithms")]
@@ -92,8 +93,8 @@ namespace iText.Signatures {
             String certPath = SOURCE_FOLDER + "cert_" + signatureAlgo + ".pem";
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => DoSign(signatureAlgo, digestAlgo, certPath
-                    , outFile, signatureBytesSize));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => DoSign(signatureAlgo, digestAlgo, certPath, outFile
+                    , signatureBytesSize));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -112,8 +113,8 @@ namespace iText.Signatures {
             String certPath = SOURCE_FOLDER + "cert_" + signatureAlgo + ".pem";
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => DoSignExternalContainer(digestAlgo, certPath
-                    , outFile, signatureBytesSize));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => DoSignExternalContainer(digestAlgo, certPath, 
+                    outFile, signatureBytesSize));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -135,8 +136,8 @@ namespace iText.Signatures {
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             PrepareDocForSignDeferred(preparedFile, signatureBytesSize);
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => DoSignDeferred(preparedFile, outFile, 
-                    digestAlgo, certPath));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => DoSignDeferred(preparedFile, outFile, digestAlgo
+                    , certPath));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -155,8 +156,8 @@ namespace iText.Signatures {
             String certPath = SOURCE_FOLDER + "cert_" + signatureAlgo + ".pem";
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => DoTwoPhaseSigning(digestAlgo, certPath
-                    , outFile, signatureBytesSize));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => DoTwoPhaseSigning(digestAlgo, certPath, outFile
+                    , signatureBytesSize));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -175,8 +176,8 @@ namespace iText.Signatures {
             String certPath = SOURCE_FOLDER + "timestamp/ts_cert_" + signatureAlgo + ".pem";
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => DoTimestamp(signatureAlgo, digestAlgo, 
-                    certPath, outFile, signatureBytesSize));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => DoTimestamp(signatureAlgo, digestAlgo, certPath
+                    , outFile, signatureBytesSize));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -197,8 +198,8 @@ namespace iText.Signatures {
             String caCertFileName = SOURCE_FOLDER + "cert_" + signatureAlgo + ".pem";
             System.Console.Out.WriteLine("Out pdf: " + UrlUtil.GetNormalizedFileUriString(outFile));
             if (FIPS_MODE) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => SignWithBaselineLTAProfile(signatureAlgo
-                    , digestAlgo, signatureBytesSize, signCertFileName, tsaCertFileName, caCertFileName, outFile));
+                Exception e = NUnit.Framework.Assert.Catch<Exception>(() => SignWithBaselineLTAProfile(signatureAlgo, digestAlgo
+                    , signatureBytesSize, signCertFileName, tsaCertFileName, caCertFileName, outFile));
                 NUnit.Framework.Assert.IsTrue(e.Message.Contains(MessageFormatUtil.Format(KernelExceptionMessageConstant.NO_SUCH_ALGORITHM_FOR_PROVIDER_BCFIPS
                     , expectedSigAlgoIdentifier)) || KernelExceptionMessageConstant.NO_SUCH_ALGORITHM.Equals(e.Message));
             }
@@ -298,8 +299,8 @@ namespace iText.Signatures {
                 PdfSigner signer = new PdfSigner(new PdfReader(SOURCE_FILE), @out, new StampingProperties());
                 SignerProperties signerProperties = GetSignerProperties("Timestamp signature.\nCreated by iText.");
                 signer.SetSignerProperties(signerProperties);
-                ITSAClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey, 3 * signatureBytesSize
-                    , signatureAlgo, digestAlgo);
+                ITSAClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey, 3
+                     * signatureBytesSize, signatureAlgo, digestAlgo);
                 signer.Timestamp(testTsa, SIGNATURE_FIELD);
             }
         }
@@ -317,8 +318,8 @@ namespace iText.Signatures {
             PdfPadesSigner padesSigner = new PdfPadesSigner(new PdfReader(FileUtil.GetInputStreamForFile(SOURCE_FILE))
                 , FileUtil.GetFileOutputStream(outFile));
             padesSigner.SetEstimatedSize(10 * signatureBytesSize);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey, 3 * signatureBytesSize
-                , signatureAlgo, digestAlgo);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                , 3 * signatureBytesSize, signatureAlgo, digestAlgo);
             ICrlClient crlClient = new TestCrlClient().AddBuilderForCertIssuer(caCert, caPrivateKey, signatureAlgo);
             TestOcspClient ocspClient = new TestOcspClient().AddBuilderForCertIssuer(caCert, caPrivateKey, signatureAlgo
                 ).AddBuilderForCertIssuer((IX509Certificate)tsaChain[0], tsaPrivateKey, signatureAlgo);
@@ -351,7 +352,7 @@ namespace iText.Signatures {
             IX509Certificate caCert = (IX509Certificate)PemFileHelper.ReadFirstChain(rootCert)[0];
             IX509Certificate caTsaCert = (IX509Certificate)PemFileHelper.ReadFirstChain(tsaCert)[0];
             IssuingCertificateRetriever certificateRetriever = new IssuingCertificateRetriever();
-            certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList(caCert, caTsaCert));
+            certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(caCert, caTsaCert));
             ValidatorChainBuilder validatorChainBuilder = new ValidatorChainBuilder().WithIssuingCertificateRetrieverFactory
                 (() => certificateRetriever).WithRevocationDataValidatorFactory(() => new MockRevocationDataValidator(
                 )).WithSignatureValidationProperties(properties);

@@ -99,7 +99,7 @@ namespace iText.Pdfa {
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
             doc.GetCatalog().Put(PdfName.Version, new PdfString("1.7"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_CATALOG_VERSION_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -117,7 +117,7 @@ namespace iText.Pdfa {
             PdfADocument doc = new PdfADocument(writer, PdfAConformance.PDF_A_4, new PdfOutputIntent("Custom", "", "http://www.color.org"
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.KEYWORD_ENCRYPT_SHALL_NOT_BE_USED_IN_THE_TRAILER_DICTIONARY
                 , e.Message);
         }
@@ -135,7 +135,7 @@ namespace iText.Pdfa {
             PdfADocument doc = new PdfADocument(writer, PdfAConformance.PDF_A_4, new PdfOutputIntent("Custom", "", "http://www.color.org"
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.KEYWORD_ENCRYPT_SHALL_NOT_BE_USED_IN_THE_TRAILER_DICTIONARY
                 , e.Message);
         }
@@ -152,7 +152,7 @@ namespace iText.Pdfa {
             String timeValue = "D:19860426012347+04'00'";
             info.Put(PdfName.ModDate, new PdfDate(PdfDate.Decode(timeValue)).GetPdfObject());
             doc.GetTrailer().Put(PdfName.Info, info);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DOCUMENT_SHALL_NOT_CONTAIN_INFO_UNLESS_THERE_IS_PIECE_INFO
                 , e.Message);
         }
@@ -183,7 +183,7 @@ namespace iText.Pdfa {
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
             doc.GetTrailer().Put(PdfName.Info, new PdfDictionary());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DOCUMENT_INFO_DICTIONARY_SHALL_ONLY_CONTAIN_MOD_DATE
                 , e.Message);
         }
@@ -220,7 +220,7 @@ namespace iText.Pdfa {
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
             doc.GetCatalog().Put(PdfName.Version, new PdfString("1.7"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_CATALOG_VERSION_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , 2), e.Message);
         }
@@ -234,7 +234,7 @@ namespace iText.Pdfa {
                 , "sRGB IEC61966-2.1", @is));
             doc.AddNewPage();
             doc.GetCatalog().Put(PdfName.Version, new PdfString("2ae"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_CATALOG_VERSION_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , 2), e.Message);
         }
@@ -244,7 +244,7 @@ namespace iText.Pdfa {
             PdfWriter writer = new PdfWriter(DESTINATION_FOLDER + "simplePdfA4_output02.pdf");
             PdfReader reader = new PdfReader(SOURCE_FOLDER + "pdfs/pdfA4WithInvalidVersion.pdf");
             PdfDocument document = new PdfADocument(reader, writer);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => document.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => document.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , 2), e.Message);
         }
@@ -264,7 +264,7 @@ namespace iText.Pdfa {
             PdfCanvas xObjCanvas = new PdfCanvas(xObject, doc);
             xObjCanvas.Rectangle(30, 30, 10, 10).Fill();
             canvas.AddXObjectFittedIntoRectangle(xObject, new Rectangle(300, 300));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_FORM_XOBJECT_DICTIONARY_SHALL_NOT_CONTAIN_REF_KEY
                 , e.Message);
         }
@@ -284,7 +284,7 @@ namespace iText.Pdfa {
             PdfCanvas xObjCanvas = new PdfCanvas(xObject, doc);
             xObjCanvas.Rectangle(30, 30, 10, 10).Fill();
             canvas.AddXObjectFittedIntoRectangle(xObject, new Rectangle(300, 300));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_FORM_XOBJECT_DICTIONARY_SHALL_NOT_CONTAIN_OPI_KEY
                 , e.Message);
         }
@@ -319,7 +319,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_7);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -332,7 +332,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_7);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -345,7 +345,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_7);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -358,7 +358,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_6);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -371,7 +371,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_3);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -384,7 +384,7 @@ namespace iText.Pdfa {
                 , FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sRGB Color Space Profile.icm")));
             doc.SetPdfVersion(PdfVersion.PDF_1_7);
             doc.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_FILE_HEADER_SHALL_CONTAIN_RIGHT_PDF_VERSION
                 , "2"), e.Message);
         }
@@ -413,7 +413,7 @@ namespace iText.Pdfa {
             doc.GetCatalog().SetLang(new PdfString("abc:def"));
             // Note, that specified non-empty lang is not valid according to pdf 2.0,
             // but veraPDF A-4 validation result is valid
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_SHALL_CONTAIN_VALID_LANG_ENTRY, e.
                 Message);
         }

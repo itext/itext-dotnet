@@ -49,27 +49,27 @@ namespace iText.Layout.Element {
         }
 
         public static IEnumerable<Object[]> AlignItemsAndJustifyContentProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { AlignmentPropertyValue.FLEX_START, JustifyContent
-                .FLEX_START, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.ROW, 1 }, new Object[] { AlignmentPropertyValue
-                .FLEX_END, JustifyContent.FLEX_END, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.ROW, 2 }, 
-                new Object[] { AlignmentPropertyValue.CENTER, JustifyContent.CENTER, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue
-                .ROW, 3 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent.CENTER, FlexWrapPropertyValue
-                .NOWRAP, FlexDirectionPropertyValue.ROW, 4 }, new Object[] { AlignmentPropertyValue.FLEX_START, JustifyContent
-                .FLEX_START, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW, 5 }, new Object[] { AlignmentPropertyValue
-                .FLEX_END, JustifyContent.FLEX_END, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW_REVERSE
-                , 6 }, new Object[] { AlignmentPropertyValue.CENTER, JustifyContent.CENTER, FlexWrapPropertyValue.WRAP
-                , FlexDirectionPropertyValue.ROW, 7 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent.CENTER
-                , FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW_REVERSE, 8 }, new Object[] { AlignmentPropertyValue
-                .FLEX_START, JustifyContent.FLEX_START, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue
-                .ROW_REVERSE, 9 }, new Object[] { AlignmentPropertyValue.FLEX_END, JustifyContent.FLEX_END, FlexWrapPropertyValue
-                .WRAP_REVERSE, FlexDirectionPropertyValue.ROW, 10 }, new Object[] { AlignmentPropertyValue.CENTER, JustifyContent
-                .CENTER, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue.ROW_REVERSE, 11 }, new Object[
-                ] { AlignmentPropertyValue.STRETCH, JustifyContent.CENTER, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue
-                .ROW, 12 }, new Object[] { AlignmentPropertyValue.FLEX_START, JustifyContent.SPACE_BETWEEN, FlexWrapPropertyValue
-                .NOWRAP, FlexDirectionPropertyValue.ROW, 13 }, new Object[] { AlignmentPropertyValue.CENTER, JustifyContent
-                .SPACE_AROUND, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW_REVERSE, 14 }, new Object[] 
-                { AlignmentPropertyValue.STRETCH, JustifyContent.SPACE_EVENLY, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue
-                .ROW, 15 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { AlignmentPropertyValue.FLEX_START, 
+                JustifyContent.FLEX_START, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.ROW, 1 }, new Object
+                [] { AlignmentPropertyValue.FLEX_END, JustifyContent.FLEX_END, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue
+                .ROW, 2 }, new Object[] { AlignmentPropertyValue.CENTER, JustifyContent.CENTER, FlexWrapPropertyValue.
+                NOWRAP, FlexDirectionPropertyValue.ROW, 3 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent
+                .CENTER, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.ROW, 4 }, new Object[] { AlignmentPropertyValue
+                .FLEX_START, JustifyContent.FLEX_START, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW, 5 }
+                , new Object[] { AlignmentPropertyValue.FLEX_END, JustifyContent.FLEX_END, FlexWrapPropertyValue.WRAP, 
+                FlexDirectionPropertyValue.ROW_REVERSE, 6 }, new Object[] { AlignmentPropertyValue.CENTER, JustifyContent
+                .CENTER, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW, 7 }, new Object[] { AlignmentPropertyValue
+                .STRETCH, JustifyContent.CENTER, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue.ROW_REVERSE, 8
+                 }, new Object[] { AlignmentPropertyValue.FLEX_START, JustifyContent.FLEX_START, FlexWrapPropertyValue
+                .WRAP_REVERSE, FlexDirectionPropertyValue.ROW_REVERSE, 9 }, new Object[] { AlignmentPropertyValue.FLEX_END
+                , JustifyContent.FLEX_END, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue.ROW, 10 }, new 
+                Object[] { AlignmentPropertyValue.CENTER, JustifyContent.CENTER, FlexWrapPropertyValue.WRAP_REVERSE, FlexDirectionPropertyValue
+                .ROW_REVERSE, 11 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent.CENTER, FlexWrapPropertyValue
+                .WRAP_REVERSE, FlexDirectionPropertyValue.ROW, 12 }, new Object[] { AlignmentPropertyValue.FLEX_START, 
+                JustifyContent.SPACE_BETWEEN, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.ROW, 13 }, new 
+                Object[] { AlignmentPropertyValue.CENTER, JustifyContent.SPACE_AROUND, FlexWrapPropertyValue.WRAP, FlexDirectionPropertyValue
+                .ROW_REVERSE, 14 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent.SPACE_EVENLY, FlexWrapPropertyValue
+                .WRAP_REVERSE, FlexDirectionPropertyValue.ROW, 15 } });
         }
 
         [NUnit.Framework.OneTimeTearDown]

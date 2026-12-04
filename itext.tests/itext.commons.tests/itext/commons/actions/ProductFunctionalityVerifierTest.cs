@@ -50,7 +50,7 @@ namespace iText.Commons.Actions {
             ProductFunctionalityVerifierTest.TestFunctionalityEvent @event = new ProductFunctionalityVerifierTest.TestFunctionalityEvent
                 (sequenceId);
             verifier.OnEvent(@event);
-            NUnit.Framework.Assert.IsFalse(verifier.IsVerified(sequenceId));
+            NUnit.Framework.Assert.IsFalse((bool)verifier.IsVerified(sequenceId));
         }
 
         [NUnit.Framework.Test]
@@ -65,7 +65,7 @@ namespace iText.Commons.Actions {
                 (sequenceId);
             NUnit.Framework.Assert.IsNotNull(ProductEventHandler.INSTANCE.GetActiveProcessor(@event.GetProductName()));
             verifier.OnEvent(@event);
-            NUnit.Framework.Assert.IsFalse(verifier.IsVerified(sequenceId));
+            NUnit.Framework.Assert.IsFalse((bool)verifier.IsVerified(sequenceId));
         }
 
         [NUnit.Framework.Test]
@@ -79,7 +79,7 @@ namespace iText.Commons.Actions {
                 (sequenceId);
             NUnit.Framework.Assert.IsNotNull(ProductEventHandler.INSTANCE.GetActiveProcessor(@event.GetProductName()));
             verifier.OnEvent(@event);
-            NUnit.Framework.Assert.IsTrue(verifier.IsVerified(sequenceId));
+            NUnit.Framework.Assert.IsTrue((bool)verifier.IsVerified(sequenceId));
         }
 
         private class TestFunctionalityEvent : AbstractProductFunctionalityITextEvent {

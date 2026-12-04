@@ -250,7 +250,7 @@ namespace iText.Svg.Renderers.Impl {
             }
             Point[] points = context.GetRootViewPort().ToPointsArray();
             transform.Transform(points, 0, points, 0, points.Length);
-            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
         }
     }
 }

@@ -1531,7 +1531,7 @@ namespace iText.Kernel.Pdf {
             if (trailerIndex == null) {
                 throw new PdfException(KernelExceptionMessageConstant.TRAILER_NOT_FOUND);
             }
-            tokens.Seek((long)trailerIndex);
+            tokens.Seek((long)(long)trailerIndex);
             PdfDictionary dic = (PdfDictionary)ReadObject(false);
             if (dic.Get(PdfName.Root, false) != null) {
                 trailer = dic;

@@ -101,7 +101,7 @@ namespace iText.Forms.Form.Element {
         public virtual void EmptyNameTest() {
             using (Document document = new Document(new PdfDocument(new PdfWriter(new MemoryStream())))) {
                 Radio formRadio = CreateRadioButton("radio button 1", null, null, null, true, false);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(formRadio));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(formRadio));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.EMPTY_RADIO_GROUP_NAME, e.Message);
             }
         }
@@ -110,7 +110,7 @@ namespace iText.Forms.Form.Element {
         public virtual void EmptyValueTest() {
             using (Document document = new Document(new PdfDocument(new PdfWriter(new MemoryStream())))) {
                 Radio formRadio = CreateRadioButton("", "radioGroup", null, null, true, false);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(formRadio));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(formRadio));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.APEARANCE_NAME_MUST_BE_PROVIDED, e.Message);
             }
         }

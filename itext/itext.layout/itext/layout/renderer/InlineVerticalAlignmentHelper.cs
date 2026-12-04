@@ -86,7 +86,7 @@ namespace iText.Layout.Renderer {
                 if (textRise == null) {
                     textRise = 0F;
                 }
-                offset += (float)textRise;
+                offset += (float)(float)textRise;
                 if (Math.Abs(offset) > ADJUSTMENT_THRESHOLD) {
                     renderer.Move(offset, 0);
                 }
@@ -317,7 +317,8 @@ namespace iText.Layout.Renderer {
             else {
                 float? yLine = LineRenderer.IsInlineBlockChild(renderer) && renderer is AbstractRenderer ? ((AbstractRenderer
                     )renderer).GetLastYLineRecursively() : null;
-                return (yLine == null ? renderer.GetOccupiedArea().GetBBox().GetBottom() : (float)yLine - (leading / 2));
+                return (yLine == null ? renderer.GetOccupiedArea().GetBBox().GetBottom() : (float)(float)yLine - (leading 
+                    / 2));
             }
         }
     }

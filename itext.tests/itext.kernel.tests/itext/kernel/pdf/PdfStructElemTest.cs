@@ -563,7 +563,7 @@ namespace iText.Kernel.Pdf {
             resultDoc.FlushCopiedObjects(document1);
             document1.Close();
             PdfDocument document2 = new PdfDocument(new PdfReader(sourceFolder + "quick-brown-fox.pdf"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 document2.CopyPagesTo(1, 1, resultDoc);
             }
             );
@@ -669,7 +669,7 @@ namespace iText.Kernel.Pdf {
             errorMessage += taggedStructureDifferences == null ? "" : taggedStructureDifferences + "\n";
             errorMessage += contentDifferences == null ? "" : contentDifferences;
             if (errorMessage.Length > 0) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

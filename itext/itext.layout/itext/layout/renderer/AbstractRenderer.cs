@@ -176,11 +176,12 @@ namespace iText.Layout.Renderer {
                 (renderer);
             bool horizontalCoordinateMissing = iText.Layout.Renderer.AbstractRenderer.HorizontalCoordinateMissingForAbsolutePosition
                 (renderer);
-            if (positioning == null || positioning == LayoutPosition.RELATIVE || positioning == LayoutPosition.STATIC) {
+            if (positioning == null || (int)positioning == LayoutPosition.RELATIVE || (int)positioning == LayoutPosition
+                .STATIC) {
                 childRenderers.Add(renderer);
             }
             else {
-                if (positioning == LayoutPosition.FIXED) {
+                if ((int)positioning == LayoutPosition.FIXED) {
                     iText.Layout.Renderer.AbstractRenderer root = this;
                     while (root.parent is iText.Layout.Renderer.AbstractRenderer) {
                         root = (iText.Layout.Renderer.AbstractRenderer)root.parent;
@@ -193,7 +194,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    if (positioning == LayoutPosition.ABSOLUTE) {
+                    if ((int)positioning == LayoutPosition.ABSOLUTE) {
                         iText.Layout.Renderer.AbstractRenderer positionedParent = this;
                         while (!positionedParent.IsPositioned() && !(verticalCoordinateMissing && horizontalCoordinateMissing)) {
                             IRenderer parent = positionedParent.parent;
@@ -213,7 +214,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            if (positioning != null && positioning == LayoutPosition.ABSOLUTE) {
+            if (positioning != null && (int)positioning == LayoutPosition.ABSOLUTE) {
                 // For position=absolute, if properties for certain coordinates are not provided
                 // (there is no strict coordinates where to place the element),
                 // the content should be displayed as if it's in the flow of the current content.
@@ -604,9 +605,9 @@ namespace iText.Layout.Renderer {
         /// <param name="drawContext">the context (canvas, document, etc.) of this drawing operation.</param>
         protected internal virtual void BeginElementOpacityApplying(DrawContext drawContext) {
             float? opacity = this.GetPropertyAsFloat(Property.OPACITY);
-            if (opacity != null && opacity < 1f) {
+            if (opacity != null && (float)opacity < 1f) {
                 PdfExtGState extGState = new PdfExtGState();
-                extGState.SetStrokeOpacity((float)opacity).SetFillOpacity((float)opacity);
+                extGState.SetStrokeOpacity((float)(float)opacity).SetFillOpacity((float)(float)opacity);
                 drawContext.GetCanvas().SaveState().SetExtGState(extGState);
             }
         }
@@ -617,7 +618,7 @@ namespace iText.Layout.Renderer {
         /// <param name="drawContext">the context (canvas, document, etc.) of this drawing operation.</param>
         protected internal virtual void EndElementOpacityApplying(DrawContext drawContext) {
             float? opacity = this.GetPropertyAsFloat(Property.OPACITY);
-            if (opacity != null && opacity < 1f) {
+            if (opacity != null && (float)opacity < 1f) {
                 drawContext.GetCanvas().RestoreState();
             }
         }
@@ -1375,7 +1376,7 @@ namespace iText.Layout.Renderer {
                 outlines.SetBorder(outlineProp);
                 float offset = outlineProp.GetWidth();
                 if (abstractChild.GetPropertyAsFloat(Property.OUTLINE_OFFSET) != null) {
-                    offset += (float)abstractChild.GetPropertyAsFloat(Property.OUTLINE_OFFSET);
+                    offset += (float)(float)abstractChild.GetPropertyAsFloat(Property.OUTLINE_OFFSET);
                 }
                 DivRenderer div = new DivRenderer(outlines);
                 div.SetParent(abstractChild.GetParent());
@@ -1421,27 +1422,27 @@ namespace iText.Layout.Renderer {
         protected internal virtual float? RetrieveWidth(float parentBoxWidth) {
             float? minWidth = RetrieveUnitValue(parentBoxWidth, Property.MIN_WIDTH);
             float? maxWidth = RetrieveUnitValue(parentBoxWidth, Property.MAX_WIDTH);
-            if (maxWidth != null && minWidth != null && minWidth > maxWidth) {
+            if (maxWidth != null && minWidth != null && (float)minWidth > (float)maxWidth) {
                 maxWidth = minWidth;
             }
             float? width = RetrieveUnitValue(parentBoxWidth, Property.WIDTH);
             if (width != null) {
                 if (maxWidth != null) {
-                    width = width > maxWidth ? maxWidth : width;
+                    width = (float)width > (float)maxWidth ? maxWidth : width;
                 }
                 if (minWidth != null) {
-                    width = width < minWidth ? minWidth : width;
+                    width = (float)width < (float)minWidth ? minWidth : width;
                 }
             }
             else {
                 if (maxWidth != null) {
-                    width = maxWidth < parentBoxWidth ? maxWidth : null;
+                    width = (float)maxWidth < parentBoxWidth ? maxWidth : null;
                 }
             }
             if (width != null && IsBorderBoxSizing(this)) {
                 width -= CalculatePaddingBorderWidth(this);
             }
-            return width != null ? (float?)Math.Max(0, (float)width) : null;
+            return width != null ? (float?)Math.Max(0, (float)(float)width) : null;
         }
 
         /// <summary>Retrieves element's fixed content box max width, if it's set.</summary>
@@ -1464,13 +1465,13 @@ namespace iText.Layout.Renderer {
             float? maxWidth = RetrieveUnitValue(parentBoxWidth, Property.MAX_WIDTH);
             if (maxWidth != null) {
                 float? minWidth = RetrieveUnitValue(parentBoxWidth, Property.MIN_WIDTH);
-                if (minWidth != null && minWidth > maxWidth) {
+                if (minWidth != null && (float)minWidth > (float)maxWidth) {
                     maxWidth = minWidth;
                 }
                 if (IsBorderBoxSizing(this)) {
                     maxWidth -= CalculatePaddingBorderWidth(this);
                 }
-                return maxWidth > 0 ? maxWidth : 0;
+                return (float)maxWidth > 0 ? (float)maxWidth : 0;
             }
             else {
                 return null;
@@ -1497,7 +1498,7 @@ namespace iText.Layout.Renderer {
                 if (IsBorderBoxSizing(this)) {
                     minWidth -= CalculatePaddingBorderWidth(this);
                 }
-                return minWidth > 0 ? minWidth : 0;
+                return (float)minWidth > 0 ? (float)minWidth : 0;
             }
             else {
                 return null;
@@ -1560,26 +1561,26 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    minHeight = RetrieveUnitValue((float)parentResolvedHeight, Property.MIN_HEIGHT);
-                    maxHeight = RetrieveUnitValue((float)parentResolvedHeight, Property.MAX_HEIGHT);
-                    height = RetrieveUnitValue((float)parentResolvedHeight, Property.HEIGHT);
+                    minHeight = RetrieveUnitValue((float)(float)parentResolvedHeight, Property.MIN_HEIGHT);
+                    maxHeight = RetrieveUnitValue((float)(float)parentResolvedHeight, Property.MAX_HEIGHT);
+                    height = RetrieveUnitValue((float)(float)parentResolvedHeight, Property.HEIGHT);
                 }
-                if (maxHeight != null && minHeight != null && minHeight > maxHeight) {
+                if (maxHeight != null && minHeight != null && (float)minHeight > (float)maxHeight) {
                     maxHeight = minHeight;
                 }
                 if (height != null) {
                     if (maxHeight != null) {
-                        height = height > maxHeight ? maxHeight : height;
+                        height = (float)height > (float)maxHeight ? maxHeight : height;
                     }
                     if (minHeight != null) {
-                        height = height < minHeight ? minHeight : height;
+                        height = (float)height < (float)minHeight ? minHeight : height;
                     }
                 }
                 if (height != null && IsBorderBoxSizing(this)) {
                     height -= CalculatePaddingBorderHeight(this);
                 }
             }
-            return height != null ? (float?)Math.Max(0, (float)height) : null;
+            return height != null ? (float?)Math.Max(0, (float)(float)height) : null;
         }
 
         /// <summary>Calculates the element corner's border radii.</summary>
@@ -1658,16 +1659,16 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    maxHeight = RetrieveUnitValue((float)directParentDeclaredHeight, Property.MAX_HEIGHT);
+                    maxHeight = RetrieveUnitValue((float)(float)directParentDeclaredHeight, Property.MAX_HEIGHT);
                 }
                 if (maxHeight != null) {
-                    if (minHeight != null && minHeight > maxHeight) {
+                    if (minHeight != null && (float)minHeight > (float)maxHeight) {
                         maxHeight = minHeight;
                     }
                     if (IsBorderBoxSizing(this)) {
                         maxHeight -= CalculatePaddingBorderHeight(this);
                     }
-                    return maxHeight > 0 ? maxHeight : 0;
+                    return (float)maxHeight > 0 ? (float)maxHeight : 0;
                 }
             }
             //Max height is not set, but height might be set
@@ -1713,13 +1714,13 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    minHeight = RetrieveUnitValue((float)directParentDeclaredHeight, Property.MIN_HEIGHT);
+                    minHeight = RetrieveUnitValue((float)(float)directParentDeclaredHeight, Property.MIN_HEIGHT);
                 }
                 if (minHeight != null) {
                     if (IsBorderBoxSizing(this)) {
                         minHeight -= CalculatePaddingBorderHeight(this);
                     }
-                    return minHeight > 0 ? minHeight : 0;
+                    return (float)minHeight > 0 ? (float)minHeight : 0;
                 }
             }
             //min-height might be zero, but height might be set
@@ -1913,16 +1914,16 @@ namespace iText.Layout.Renderer {
             }
             try {
                 if (right != null) {
-                    Move(parentRect.GetRight() - (float)right - occupiedArea.GetBBox().GetRight(), 0);
+                    Move(parentRect.GetRight() - (float)(float)right - occupiedArea.GetBBox().GetRight(), 0);
                 }
                 if (left != null) {
-                    Move(parentRect.GetLeft() + (float)left - occupiedArea.GetBBox().GetLeft(), 0);
+                    Move(parentRect.GetLeft() + (float)(float)left - occupiedArea.GetBBox().GetLeft(), 0);
                 }
                 if (top != null) {
-                    Move(0, parentRect.GetTop() - (float)top - occupiedArea.GetBBox().GetTop());
+                    Move(0, parentRect.GetTop() - (float)(float)top - occupiedArea.GetBBox().GetTop());
                 }
                 if (bottom != null) {
-                    Move(0, parentRect.GetBottom() + (float)bottom - occupiedArea.GetBBox().GetBottom());
+                    Move(0, parentRect.GetBottom() + (float)(float)bottom - occupiedArea.GetBBox().GetBottom());
                 }
                 if (left == null && right == null) {
                     float? leftCalculated = this.GetPropertyAsFloat(Property.LEFT_CALCULATED);
@@ -1930,7 +1931,7 @@ namespace iText.Layout.Renderer {
                         Move(parentRect.GetLeft() - occupiedArea.GetBBox().GetLeft(), 0);
                     }
                     else {
-                        Move((float)leftCalculated - occupiedArea.GetBBox().GetX(), 0);
+                        Move((float)(float)leftCalculated - occupiedArea.GetBBox().GetX(), 0);
                     }
                 }
                 if (top == null && bottom == null) {
@@ -1939,7 +1940,7 @@ namespace iText.Layout.Renderer {
                         Move(0, parentRect.GetTop() - occupiedArea.GetBBox().GetTop());
                     }
                     else {
-                        Move(0, (float)topCalculated - occupiedArea.GetBBox().GetHeight() - occupiedArea.GetBBox().GetY());
+                        Move(0, (float)(float)topCalculated - occupiedArea.GetBBox().GetHeight() - occupiedArea.GetBBox().GetY());
                     }
                 }
             }
@@ -1986,10 +1987,10 @@ namespace iText.Layout.Renderer {
                     return;
                 }
             }
-            float top = (float)this.GetPropertyAsFloat(Property.TOP, 0f);
-            float bottom = (float)this.GetPropertyAsFloat(Property.BOTTOM, 0f);
-            float left = (float)this.GetPropertyAsFloat(Property.LEFT, 0f);
-            float right = (float)this.GetPropertyAsFloat(Property.RIGHT, 0f);
+            float top = (float)(float)this.GetPropertyAsFloat(Property.TOP, 0f);
+            float bottom = (float)(float)this.GetPropertyAsFloat(Property.BOTTOM, 0f);
+            float left = (float)(float)this.GetPropertyAsFloat(Property.LEFT, 0f);
+            float right = (float)(float)this.GetPropertyAsFloat(Property.RIGHT, 0f);
             int reverseMultiplier = reverse ? -1 : 1;
             float dxRight = left != 0 ? left * reverseMultiplier : -right * reverseMultiplier;
             float dyUp = top != 0 ? -top * reverseMultiplier : bottom * reverseMultiplier;
@@ -2151,8 +2152,9 @@ namespace iText.Layout.Renderer {
                 LOGGER.Warn(() => iText.IO.Logs.IoLogMessageConstant.CLIP_ELEMENT);
                 if (enlargeOccupiedAreaOnHeightWasClipped) {
                     float? maxHeight = RetrieveMaxHeight();
-                    splitRenderer.occupiedArea.GetBBox().MoveDown((float)maxHeight - usedHeight).SetHeight((float)maxHeight);
-                    usedHeight = (float)maxHeight;
+                    splitRenderer.occupiedArea.GetBBox().MoveDown((float)(float)maxHeight - usedHeight).SetHeight((float)(float
+                        )maxHeight);
+                    usedHeight = (float)(float)maxHeight;
                 }
             }
             if (overflowRenderer == null || IsKeepTogether()) {
@@ -2166,13 +2168,13 @@ namespace iText.Layout.Renderer {
             if (maxHeightUV != null) {
                 if (maxHeightUV.IsPointValue()) {
                     float? maxHeight = RetrieveMaxHeight();
-                    UnitValue updateMaxHeight = UnitValue.CreatePointValue((float)(maxHeight - usedHeight));
+                    UnitValue updateMaxHeight = UnitValue.CreatePointValue((float)((float)maxHeight - usedHeight));
                     overflowRenderer.UpdateMaxHeight(updateMaxHeight);
                 }
                 else {
                     if (parentResolvedHeightPropertyValue != null) {
                         // Calculate occupied fraction and update overflow renderer
-                        float currentOccupiedFraction = usedHeight / (float)parentResolvedHeightPropertyValue * 100;
+                        float currentOccupiedFraction = usedHeight / (float)(float)parentResolvedHeightPropertyValue * 100;
                         // Fraction
                         float newFraction = maxHeightUV.GetValue() - currentOccupiedFraction;
                         // Update
@@ -2185,13 +2187,13 @@ namespace iText.Layout.Renderer {
             if (minHeightUV != null) {
                 if (minHeightUV.IsPointValue()) {
                     float? minHeight = RetrieveMinHeight();
-                    UnitValue updateMinHeight = UnitValue.CreatePointValue((float)(minHeight - usedHeight));
+                    UnitValue updateMinHeight = UnitValue.CreatePointValue((float)((float)minHeight - usedHeight));
                     overflowRenderer.UpdateMinHeight(updateMinHeight);
                 }
                 else {
                     if (parentResolvedHeightPropertyValue != null) {
                         // Calculate occupied fraction and update overflow renderer
-                        float currentOccupiedFraction = usedHeight / (float)parentResolvedHeightPropertyValue * 100;
+                        float currentOccupiedFraction = usedHeight / (float)(float)parentResolvedHeightPropertyValue * 100;
                         // Fraction
                         float newFraction = minHeightUV.GetValue() - currentOccupiedFraction;
                         // Update
@@ -2204,13 +2206,13 @@ namespace iText.Layout.Renderer {
             if (heightUV != null) {
                 if (heightUV.IsPointValue()) {
                     float? height = RetrieveHeight();
-                    UnitValue updateHeight = UnitValue.CreatePointValue((float)(height - usedHeight));
+                    UnitValue updateHeight = UnitValue.CreatePointValue((float)((float)height - usedHeight));
                     overflowRenderer.UpdateHeight(updateHeight);
                 }
                 else {
                     if (parentResolvedHeightPropertyValue != null) {
                         // Calculate occupied fraction and update overflow renderer
-                        float currentOccupiedFraction = usedHeight / (float)parentResolvedHeightPropertyValue * 100;
+                        float currentOccupiedFraction = usedHeight / (float)(float)parentResolvedHeightPropertyValue * 100;
                         // Fraction
                         float newFraction = heightUV.GetValue() - currentOccupiedFraction;
                         // Update
@@ -2248,8 +2250,8 @@ namespace iText.Layout.Renderer {
                 //Renderer may override retrieveWidth, double check is required.
                 float? width = RetrieveWidth(0);
                 if (width != null) {
-                    minMaxWidth.SetChildrenMaxWidth((float)width);
-                    minMaxWidth.SetChildrenMinWidth((float)width);
+                    minMaxWidth.SetChildrenMaxWidth((float)(float)width);
+                    minMaxWidth.SetChildrenMinWidth((float)(float)width);
                     return true;
                 }
             }
@@ -2439,7 +2441,7 @@ namespace iText.Layout.Renderer {
         }
 
         protected internal virtual IList<Point> RectangleToPointsList(Rectangle rect) {
-            return JavaUtil.ArraysAsList(rect.ToPointsArray());
+            return JavaUtil.ArraysAsList<Point>(rect.ToPointsArray());
         }
 
         protected internal virtual IList<Point> TransformPoints(IList<Point> points, AffineTransform transform) {
@@ -2720,7 +2722,8 @@ namespace iText.Layout.Renderer {
         /// </returns>
         internal virtual PdfFont ResolveFirstPdfFont(String[] font, FontProvider provider, FontCharacteristics fc, 
             FontSet additionalFonts) {
-            FontSelector fontSelector = provider.GetFontSelector(JavaUtil.ArraysAsList(font), fc, additionalFonts);
+            FontSelector fontSelector = provider.GetFontSelector(JavaUtil.ArraysAsList<String>(font), fc, additionalFonts
+                );
             return provider.GetPdfFont(fontSelector.BestMatch(), additionalFonts);
         }
 //\endcond
@@ -2765,8 +2768,8 @@ namespace iText.Layout.Renderer {
             if (top != null && bottom != null && !renderer.HasProperty(Property.HEIGHT)) {
                 UnitValue currentMaxHeight = GetPropertyAsUnitValue(renderer, Property.MAX_HEIGHT);
                 UnitValue currentMinHeight = GetPropertyAsUnitValue(renderer, Property.MIN_HEIGHT);
-                float resolvedMinHeight = Math.Max(0, parentRendererBox.GetTop() - (float)top - parentRendererBox.GetBottom
-                    () - (float)bottom);
+                float resolvedMinHeight = Math.Max(0, parentRendererBox.GetTop() - (float)(float)top - parentRendererBox.GetBottom
+                    () - (float)(float)bottom);
                 Rectangle dummy = new Rectangle(0, 0);
                 if (!IsBorderBoxSizing(renderer)) {
                     ApplyPaddings(dummy, GetPaddings(renderer), true);
@@ -2788,10 +2791,10 @@ namespace iText.Layout.Renderer {
         private void AdjustPositionedRendererLayoutBoxWidth(IRenderer renderer, Rectangle fullBbox, float? left, float?
              right) {
             if (left != null) {
-                fullBbox.SetWidth(fullBbox.GetWidth() - (float)left).SetX(fullBbox.GetX() + (float)left);
+                fullBbox.SetWidth(fullBbox.GetWidth() - (float)(float)left).SetX(fullBbox.GetX() + (float)(float)left);
             }
             if (right != null) {
-                fullBbox.SetWidth(fullBbox.GetWidth() - (float)right);
+                fullBbox.SetWidth(fullBbox.GetWidth() - (float)(float)right);
             }
             if (left == null && right == null && !renderer.HasProperty(Property.WIDTH)) {
                 // Other, non-block renderers won't occupy full width anyway

@@ -553,9 +553,9 @@ namespace iText.Layout.Renderer {
             /// </returns>
             private static int[] InitAxisPlacement(int? startProperty, int? endProperty, int? spanProperty, int templateSize
                 ) {
-                int start = startProperty == null ? 0 : (int)startProperty;
-                int end = endProperty == null ? 0 : (int)endProperty;
-                int span = spanProperty == null ? 1 : (int)spanProperty;
+                int start = startProperty == null ? 0 : (int)(int)startProperty;
+                int end = endProperty == null ? 0 : (int)(int)endProperty;
+                int span = spanProperty == null ? 1 : (int)(int)spanProperty;
                 //result[0] - start
                 //result[1] - span
                 //result[2] - offset in the opposite direction from the start of the grid where this cell should be placed

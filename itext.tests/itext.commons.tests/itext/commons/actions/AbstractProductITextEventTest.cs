@@ -29,7 +29,7 @@ namespace iText.Commons.Actions {
     public class AbstractProductITextEventTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NullProductDataTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => new _AbstractProductITextEvent_35
+            Exception exception = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => new _AbstractProductITextEvent_35
                 (null));
             NUnit.Framework.Assert.AreEqual("ProductData shouldn't be null.", exception.Message);
         }

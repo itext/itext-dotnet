@@ -73,7 +73,7 @@ namespace iText.Pdfua.Checkers {
                 return note;
             }
             );
-            String message = NUnit.Framework.Assert.Catch(typeof(PdfException), () => 
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => 
                         // It doesn't matter what we call here.
                         
                         // Test fails on document creation and verapdf validation isn't triggered anyway.

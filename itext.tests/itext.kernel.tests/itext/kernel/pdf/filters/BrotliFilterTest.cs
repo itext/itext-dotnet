@@ -128,7 +128,7 @@ namespace iText.Kernel.Pdf.Filters {
                 IDictionary<PdfName, IFilterHandler> handlers = new Dictionary<PdfName, IFilterHandler>();
                 BrotliFilter filter = new BrotliFilter();
                 handlers.Put(PdfName.BrotliDecode, filter);
-                NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => {
+                NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => {
                     PdfReader.DecodeBytes(bytes, stream, handlers);
                 }
                 );

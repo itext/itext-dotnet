@@ -127,7 +127,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => TestFile("separationCSWithICCBasedAsAlternative.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => TestFile("separationCSWithICCBasedAsAlternative.pdf"
                 , "Im1", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.GET_IMAGEBYTES_FOR_SEPARATION_COLOR_ONLY_SUPPORTS_RGB
                 , e.Message);
@@ -145,7 +145,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => {
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => {
                 TestFile("separationCSWithDeviceCMYKAsAlternative.pdf", "Im1", "png", ".ColorTrans", properties);
             }
             );
@@ -284,7 +284,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(inFileName));
             GetImageBytesTest.ImageAndTypeExtractor listener = new GetImageBytesTest.ImageAndTypeExtractor();
             PdfCanvasProcessor processor = new PdfCanvasProcessor(listener);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => processor.ProcessPageContent
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => processor.ProcessPageContent
                 (pdfDocument.GetPage(1)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.EXPECTED_TRAILING_ZERO_BITS_FOR_BYTE_ALIGNED_LINES
                 ), e.Message);
@@ -396,7 +396,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgb1BitDecodeInvertTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb1BitDecodeInvert.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb1BitDecodeInvert.pdf"
                 , "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 1, PdfName.DeviceRGB), e.Message);
@@ -404,7 +404,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgb1BitDecodeTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb1BitDecode.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb1BitDecode.pdf"
                 , "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 1, PdfName.DeviceRGB), e.Message);
@@ -412,15 +412,15 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgb1BitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb1Bit.pdf"
-                , "Im1", "png"));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb1Bit.pdf", 
+                "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 1, PdfName.DeviceRGB), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void DRgb4BitDecodeInvertTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb4BitDecodeInvert.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb4BitDecodeInvert.pdf"
                 , "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 4, PdfName.DeviceRGB), e.Message);
@@ -428,7 +428,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgb4BitDecodeTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb4BitDecode.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb4BitDecode.pdf"
                 , "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 4, PdfName.DeviceRGB), e.Message);
@@ -436,8 +436,8 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgb4BitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgb4Bit.pdf"
-                , "Im1", "png"));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgb4Bit.pdf", 
+                "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 4, PdfName.DeviceRGB), e.Message);
         }
@@ -595,7 +595,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgbFlate1bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgbFlate1bit.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgbFlate1bit.pdf"
                 , "Im0", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 1, PdfName.DeviceRGB), e.Message);
@@ -603,7 +603,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DRgbFlate4bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("dRgbFlate4bit.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("dRgbFlate4bit.pdf"
                 , "Im0", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , 4, PdfName.DeviceRGB), e.Message);
@@ -764,7 +764,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void CalRGB4bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("calRGB4bit.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("calRGB4bit.pdf"
                 , "Im1", "png"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , "4", PdfName.CalRGB), e.Message);
@@ -801,7 +801,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void CalRGB1bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("calRGB1bit.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("calRGB1bit.pdf"
                 , "Im1", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , "1", PdfName.CalRGB), e.Message);
@@ -809,7 +809,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void CalRGB2bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("calRGB2bit.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("calRGB2bit.pdf"
                 , "Im1", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_COLORSPACE
                 , "2", PdfName.CalRGB), e.Message);
@@ -817,8 +817,8 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void Lab8bitTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("lab8bit.pdf"
-                , "Im1", "tif"));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("lab8bit.pdf", 
+                "Im1", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , PdfName.Lab), e.Message);
         }
@@ -908,7 +908,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => TestFile("separation1bitDeviceCMYK.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => TestFile("separation1bitDeviceCMYK.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.GET_IMAGEBYTES_FOR_SEPARATION_COLOR_ONLY_SUPPORTS_RGB
                 , e.Message);
@@ -919,7 +919,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => TestFile("separation8bitDeviceCMYK.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => TestFile("separation8bitDeviceCMYK.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.GET_IMAGEBYTES_FOR_SEPARATION_COLOR_ONLY_SUPPORTS_RGB
                 , e.Message);
@@ -948,8 +948,8 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => TestFile("separation8bitLab.pdf"
-                , "Im0", "png", ".ColorTrans", properties));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => TestFile("separation8bitLab.pdf", 
+                "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.GET_IMAGEBYTES_FOR_SEPARATION_COLOR_ONLY_SUPPORTS_RGB
                 , e.Message);
         }
@@ -964,7 +964,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => TestFile("separation8bitDeviceCMYKExtGState.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => TestFile("separation8bitDeviceCMYKExtGState.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.GET_IMAGEBYTES_FOR_SEPARATION_COLOR_ONLY_SUPPORTS_RGB
                 , e.Message);
@@ -1026,7 +1026,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("separation1bitDeviceRGB.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("separation1bitDeviceRGB.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_SEPARATION_ALTERNATE_COLORSPACE
                 , "1", PdfName.DeviceRGB), e.Message);
@@ -1042,7 +1042,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("separation2bitDeviceRGB.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("separation2bitDeviceRGB.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_SEPARATION_ALTERNATE_COLORSPACE
                 , "2", PdfName.DeviceRGB), e.Message);
@@ -1058,7 +1058,7 @@ namespace iText.Kernel.Pdf.Xobject {
             PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
                 ();
             properties.SetApplyTintTransformations(true);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("separation4bitDeviceRGB.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("separation4bitDeviceRGB.pdf"
                 , "Im0", "png", ".ColorTrans", properties));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_DEPTH_IS_NOT_SUPPORTED_FOR_SEPARATION_ALTERNATE_COLORSPACE
                 , "4", PdfName.DeviceRGB), e.Message);
@@ -1071,7 +1071,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceCMYKTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceCMYK.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceCMYK.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1079,7 +1079,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceRGBTransparencyTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceRGBTransparency.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceRGBTransparency.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1087,7 +1087,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceRGBSpotASpotBTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceRGBSpotASpotB.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceRGBSpotASpotB.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1095,7 +1095,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN4bitDeviceCMYKTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN4bitDeviceCMYKTest.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN4bitDeviceCMYKTest.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1108,7 +1108,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bit5ChannelsTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bit5Channels.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bit5Channels.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1116,7 +1116,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceRGBCustomDecodeTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceRGBCustomDecode.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceRGBCustomDecode.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1124,7 +1124,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceCMYKFunctionType0Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceCMYKFunctionType0.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceCMYKFunctionType0.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);
@@ -1132,7 +1132,7 @@ namespace iText.Kernel.Pdf.Xobject {
 
         [NUnit.Framework.Test]
         public virtual void DeviceN8bitDeviceRGBRotatedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TestFile("deviceN8bitDeviceRGBRotated.pdf"
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TestFile("deviceN8bitDeviceRGBRotated.pdf"
                 , "Im0", "tif"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.COLOR_SPACE_IS_NOT_SUPPORTED
                 , "/DeviceN"), e.Message);

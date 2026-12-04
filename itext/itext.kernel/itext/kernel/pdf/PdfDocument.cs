@@ -1383,11 +1383,11 @@ namespace iText.Kernel.Pdf {
             int pageInsertIndex = insertBeforePage;
             bool insertInBetween = insertBeforePage < toDocument.GetNumberOfPages() + 1;
             foreach (int? pageNum in pagesToCopy) {
-                PdfPage page = GetPage((int)pageNum);
+                PdfPage page = GetPage((int)(int)pageNum);
                 PdfPage newPage = page.CopyTo(toDocument, copier, true, insertInBetween ? pageInsertIndex : -1);
                 copiedPages.Add(newPage);
                 page2page.Put(page, newPage);
-                if (lastCopiedPageNum >= pageNum) {
+                if (lastCopiedPageNum >= (int)pageNum) {
                     rangesOfPagesWithIncreasingNumbers.Add(new Dictionary<PdfPage, PdfPage>());
                 }
                 int lastRangeInd = rangesOfPagesWithIncreasingNumbers.Count - 1;
@@ -1399,7 +1399,7 @@ namespace iText.Kernel.Pdf {
                         outlinesToCopy.AddAll(pageOutlines);
                     }
                 }
-                lastCopiedPageNum = (int)pageNum;
+                lastCopiedPageNum = (int)(int)pageNum;
             }
             ResolveDestinations(toDocument, page2page);
             // Copying OCGs should go after copying LinkAnnotations

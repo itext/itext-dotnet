@@ -58,7 +58,7 @@ namespace iText.Layout.Testutil {
                         counts.Put(c, 1);
                     }
                     else {
-                        counts.Put(c, currentCount + 1);
+                        counts.Put(c, (int)currentCount + 1);
                     }
                 }
             }

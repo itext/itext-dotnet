@@ -94,7 +94,7 @@ namespace iText.Signatures.Validation.Lotl {
             if (!ignoredSchemaNames.IsEmpty()) {
                 throw new ArgumentException(SignExceptionMessageConstant.EITHER_USE_SCHEMA_NAME_OR_IGNORE_SCHEMA_NAME);
             }
-            this.schemaNames = new HashSet<String>(JavaUtil.ArraysAsList(countryNames));
+            this.schemaNames = new HashSet<String>(JavaUtil.ArraysAsList<String>(countryNames));
             return this;
         }
 
@@ -122,7 +122,7 @@ namespace iText.Signatures.Validation.Lotl {
             if (!schemaNames.IsEmpty()) {
                 throw new ArgumentException(SignExceptionMessageConstant.EITHER_USE_SCHEMA_NAME_OR_IGNORE_SCHEMA_NAME);
             }
-            this.ignoredSchemaNames = new HashSet<String>(JavaUtil.ArraysAsList(countryNamesToIgnore));
+            this.ignoredSchemaNames = new HashSet<String>(JavaUtil.ArraysAsList<String>(countryNamesToIgnore));
             return this;
         }
 
@@ -241,7 +241,7 @@ namespace iText.Signatures.Validation.Lotl {
         /// </returns>
         public virtual iText.Signatures.Validation.Lotl.LotlFetchingProperties SetServiceTypes(params String[] serviceType
             ) {
-            this.serviceTypes = new HashSet<String>(JavaUtil.ArraysAsList(serviceType));
+            this.serviceTypes = new HashSet<String>(JavaUtil.ArraysAsList<String>(serviceType));
             return this;
         }
 
@@ -275,7 +275,8 @@ namespace iText.Signatures.Validation.Lotl {
 
 //\cond DO_NOT_DOCUMENT
         internal virtual IList<String> GetSchemaNames() {
-            return JavaCollectionsUtil.UnmodifiableList(JavaUtil.ArraysAsList(schemaNames.ToArray(new String[0])));
+            return JavaCollectionsUtil.UnmodifiableList(JavaUtil.ArraysAsList<String>(schemaNames.ToArray(new String[0
+                ])));
         }
 //\endcond
     }

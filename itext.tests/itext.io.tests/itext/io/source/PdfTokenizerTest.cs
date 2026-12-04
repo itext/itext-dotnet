@@ -292,7 +292,7 @@ namespace iText.IO.Source {
             RandomAccessSourceFactory factory = new RandomAccessSourceFactory();
             using (PdfTokenizer tok = new PdfTokenizer(new RandomAccessFileOrArray(factory.CreateSource(data.GetBytes(
                 iText.Commons.Utils.EncodingUtil.ISO_8859_1))))) {
-                NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => tok.GetNextEof());
+                NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => tok.GetNextEof());
             }
         }
 
@@ -330,7 +330,7 @@ namespace iText.IO.Source {
             RandomAccessSourceFactory factory = new RandomAccessSourceFactory();
             PdfTokenizer tok = new PdfTokenizer(new RandomAccessFileOrArray(factory.CreateSource("/Name1".GetBytes(iText.Commons.Utils.EncodingUtil.ISO_8859_1
                 ))));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => tok.ThrowError(IoExceptionMessageConstant
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => tok.ThrowError(IoExceptionMessageConstant
                 .ERROR_AT_FILE_POINTER, 0));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.ERROR_AT_FILE_POINTER, 
                 0), e.Message);

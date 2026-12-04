@@ -63,8 +63,8 @@ namespace iText.Kernel.Pdf.Canvas {
         private const String TITLE = "Empty iText Document";
 
         private static IEnumerable<Object[]> Rotations() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { 0 }, new Object[] { 90 }, new Object[] { 180 }
-                , new Object[] { 270 }, new Object[] { 360 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { 0 }, new Object[] { 90 }, new Object
+                [] { 180 }, new Object[] { 270 }, new Object[] { 360 } });
         }
 
         private sealed class _ContentProvider_111 : PdfCanvasTest.ContentProvider {
@@ -807,7 +807,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfCanvas canvas = new PdfCanvas(page);
             try {
                 ImageDataFactory.CreateGifFrame(baos.ToArray(), 3);
-                NUnit.Framework.Assert.Fail("IOException expected");
+                iText.Test.JUnitAssertions.Fail<Object>("IOException expected");
             }
             catch (iText.IO.Exceptions.IOException) {
             }
@@ -905,7 +905,7 @@ namespace iText.Kernel.Pdf.Canvas {
             properties.SetMemoryLimitsAwareHandler(handler);
             PdfDocument document = new PdfDocument(new PdfReader(srcFile, properties));
             PdfPage page = document.GetPage(1);
-            NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => {
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => {
                 new PdfCanvas(page.GetLastContentStream(), page.GetResources(), page.GetDocument());
             }
             );
@@ -1018,7 +1018,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 PdfCanvas canvas = new PdfCanvas(documentPage);
                 PdfArray wrongNumberOfTransMatrix = new PdfArray(new int[] { 1, 0, 0, 1, 100 });
                 canvas.SaveState().BeginText();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => canvas.ConcatMatrix(wrongNumberOfTransMatrix
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => canvas.ConcatMatrix(wrongNumberOfTransMatrix
                     ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.TRANSFORMATION_MATRIX_ARRAY_SIZE_SHOULD_BE_EQUAL_TO_6
                     , e.Message);
@@ -1314,7 +1314,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 GlyphLine glyphLine = new GlyphLine();
                 canvas.GetGraphicsState().SetFont(null);
                 ActualTextIterator actualTextIterator = new ActualTextIterator(glyphLine);
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => canvas.ShowText(glyphLine, actualTextIterator));
+                NUnit.Framework.Assert.Catch<PdfException>(() => canvas.ShowText(glyphLine, actualTextIterator));
             }
         }
 

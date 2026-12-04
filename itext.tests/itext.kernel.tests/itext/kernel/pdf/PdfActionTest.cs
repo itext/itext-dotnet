@@ -128,7 +128,7 @@ namespace iText.Kernel.Pdf {
             try {
                 document.GetPage(2).SetAdditionalAction(PdfName.O, PdfAction.CreateSound(sound1, 1.1f, false, false, false
                     ));
-                NUnit.Framework.Assert.Fail("Exception not thrown");
+                iText.Test.JUnitAssertions.Fail<Object>("Exception not thrown");
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.AreEqual("volume", e.Message);
@@ -148,7 +148,7 @@ namespace iText.Kernel.Pdf {
             try {
                 document.GetPage(2).SetAdditionalAction(PdfName.O, PdfAction.CreateSound(sound1, -1.1f, false, false, false
                     ));
-                NUnit.Framework.Assert.Fail("Exception not thrown");
+                iText.Test.JUnitAssertions.Fail<Object>("Exception not thrown");
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.AreEqual("volume", e.Message);

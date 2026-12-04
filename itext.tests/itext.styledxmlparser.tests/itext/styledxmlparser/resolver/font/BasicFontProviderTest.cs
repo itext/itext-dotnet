@@ -53,7 +53,7 @@ namespace iText.StyledXmlParser.Resolver.Font {
             FontProvider fontProvider = new BasicFontProvider(new FontSet(), StandardFontFamilies.TIMES);
             FontSelector fontSelector = fontProvider.GetFontSelector(JavaCollectionsUtil.SingletonList("Times"), new FontCharacteristics
                 (), null);
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => fontSelector.BestMatch());
+            NUnit.Framework.Assert.Catch<Exception>(() => fontSelector.BestMatch());
         }
 
         [NUnit.Framework.Test]

@@ -288,7 +288,7 @@ namespace iText.Kernel.Pdf {
                 xrefStream.Put(PdfName.Root, document.GetCatalog().GetPdfObject());
                 PdfArray index = new PdfArray();
                 foreach (int? section in sections) {
-                    index.Add(new PdfNumber((int)section));
+                    index.Add(new PdfNumber((int)(int)section));
                 }
                 if (document.properties.appendMode && !document.reader.hybridXref) {
                     // "not meaningful in hybrid-reference files"
@@ -433,7 +433,7 @@ namespace iText.Kernel.Pdf {
                 }
             }
             PdfIndirectReference prevFreeRef = xref[0];
-            while (!freeReferences.IsEmpty<int>()) {
+            while (!freeReferences.IsEmpty()) {
                 int currFreeRefObjNr = -1;
                 if (prevFreeRef.GetOffset() <= int.MaxValue) {
                     currFreeRefObjNr = (int)prevFreeRef.GetOffset();
@@ -445,8 +445,8 @@ namespace iText.Kernel.Pdf {
                 prevFreeRef = xref[currFreeRefObjNr];
                 freeReferences.Remove(currFreeRefObjNr);
             }
-            while (!freeReferences.IsEmpty<int>()) {
-                int next = freeReferences.PollFirst();
+            while (!freeReferences.IsEmpty()) {
+                int next = (int)freeReferences.PollFirst();
                 if (xref[next] == null) {
                     if (pdfDocument.properties.appendMode) {
                         continue;
@@ -562,7 +562,7 @@ namespace iText.Kernel.Pdf {
 
         private void AppendNewRefToFreeList(PdfIndirectReference reference) {
             reference.SetOffset(0);
-            if (freeReferencesLinkedList.IsEmpty<int, PdfIndirectReference>()) {
+            if (freeReferencesLinkedList.IsEmpty()) {
                 System.Diagnostics.Debug.Assert(false);
                 // free references list is not initialized yet
                 return;
@@ -592,7 +592,7 @@ namespace iText.Kernel.Pdf {
         /// - if given object number doesn't correspond to free reference or equals to zero.
         /// </returns>
         private PdfIndirectReference RemoveFreeRefFromList(int freeRefObjNr) {
-            if (freeReferencesLinkedList.IsEmpty<int, PdfIndirectReference>()) {
+            if (freeReferencesLinkedList.IsEmpty()) {
                 System.Diagnostics.Debug.Assert(false);
                 // free references list is not initialized yet
                 return null;
@@ -612,7 +612,7 @@ namespace iText.Kernel.Pdf {
                 if (leastFreeRefObjNum == null) {
                     return null;
                 }
-                freeRefObjNr = (int)leastFreeRefObjNum;
+                freeRefObjNr = (int)(int)leastFreeRefObjNum;
             }
             PdfIndirectReference freeRef = xref[freeRefObjNr];
             if (!freeRef.IsFree()) {

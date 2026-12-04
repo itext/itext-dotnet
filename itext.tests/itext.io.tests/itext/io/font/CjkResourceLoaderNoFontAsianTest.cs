@@ -72,31 +72,31 @@ namespace iText.IO.Font {
         public virtual void GetCid2UniCMapNoFontAsian() {
             // Without font-asian module in the class path
             // no CMap can be found.
-            NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => CjkResourceLoader.GetCid2UniCmap
-                ("UniJIS-UTF16-H"));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => CjkResourceLoader.GetCid2UniCmap("UniJIS-UTF16-H"
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetUni2CidCMapNoFontAsian() {
             // Without font-asian module in the class path
             // no CMap can be found.
-            NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => CjkResourceLoader.GetUni2CidCmap
-                ("UniJIS-UTF16-H"));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => CjkResourceLoader.GetUni2CidCmap("UniJIS-UTF16-H"
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetByte2CidCMapNoFontAsian() {
             // Without font-asian module in the class path
             // no CMap can be found.
-            NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => CjkResourceLoader.GetByte2CidCmap
-                ("78ms-RKSJ-H"));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => CjkResourceLoader.GetByte2CidCmap("78ms-RKSJ-H"
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetCid2ByteCMapNoFontAsian() {
             // Without font-asian module in the class path
             // no CMap can be found.
-            NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => CjkResourceLoader.GetCidToCodepointCmap
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => CjkResourceLoader.GetCidToCodepointCmap
                 ("78ms-RKSJ-H"));
         }
 

@@ -111,8 +111,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfXObject pdfXObject = new PdfCanvasXObjectTest.CustomPdfXObject(new PdfStream());
             PdfDocument document = new PdfDocument(new PdfWriter(new MemoryStream()));
             PdfCanvas canvas = new PdfCanvas(document.AddNewPage());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => canvas.AddXObjectAt(pdfXObject
-                , 0, 0));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => canvas.AddXObjectAt(pdfXObject, 0, 0));
             NUnit.Framework.Assert.AreEqual("PdfFormXObject or PdfImageXObject expected.", e.Message);
         }
 
@@ -367,7 +366,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfXObject pdfXObject = new PdfCanvasXObjectTest.CustomPdfXObject(new PdfStream());
             PdfDocument document = new PdfDocument(new PdfWriter(new MemoryStream()));
             PdfCanvas pdfCanvas = new PdfCanvas(document.AddNewPage());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => pdfCanvas.AddXObjectFittedIntoRectangle
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => pdfCanvas.AddXObjectFittedIntoRectangle
                 (pdfXObject, new Rectangle(0, 0, 0, 0)));
             NUnit.Framework.Assert.AreEqual("PdfFormXObject or PdfImageXObject expected.", e.Message);
         }
@@ -474,7 +473,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfXObject pdfXObject = new PdfCanvasXObjectTest.CustomPdfXObject(new PdfStream());
             PdfDocument document = new PdfDocument(new PdfWriter(new MemoryStream()));
             PdfCanvas canvas = new PdfCanvas(document.AddNewPage());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => canvas.AddXObject(pdfXObject));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => canvas.AddXObject(pdfXObject));
             NUnit.Framework.Assert.AreEqual("PdfFormXObject or PdfImageXObject expected.", e.Message);
         }
 

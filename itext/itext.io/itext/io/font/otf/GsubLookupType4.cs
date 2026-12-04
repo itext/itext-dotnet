@@ -111,7 +111,7 @@ namespace iText.IO.Font.Otf {
                     }
                     components.Add(component);
                 }
-                ligatures.Put(coverageGlyphIds[k], components);
+                ligatures.Put((int)coverageGlyphIds[k], components);
             }
         }
     }

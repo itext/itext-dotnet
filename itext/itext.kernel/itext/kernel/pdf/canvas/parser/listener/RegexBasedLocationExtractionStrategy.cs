@@ -80,7 +80,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser.Listener {
             while (mat.Find()) {
                 int? startIndex = GetStartIndex(txt.indexMap, mat.Start(), txt.text);
                 int? endIndex = GetEndIndex(txt.indexMap, mat.End() - 1);
-                if (startIndex != null && endIndex != null && startIndex <= endIndex) {
+                if (startIndex != null && endIndex != null && (int)startIndex <= (int)endIndex) {
                     foreach (Rectangle r in ToRectangles(parseResult.SubList(startIndex.Value, endIndex.Value + 1))) {
                         retval.Add(new DefaultPdfTextLocation(r, mat.Group(0)));
                     }

@@ -270,11 +270,11 @@ namespace iText.Forms {
                 PdfDictionary fieldDict = new PdfDictionary();
                 fieldDict.Put(PdfName.FT, PdfName.Tx);
                 PdfFormField field = PdfFormField.MakeFormField(fieldDict.MakeIndirect(outputDoc), outputDoc);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => acroForm.AddField(field));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => acroForm.AddField(field));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.FORM_FIELD_MUST_HAVE_A_NAME, e.Message);
                 outputDoc.AddNewPage();
                 PdfPage page = outputDoc.GetLastPage();
-                e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => acroForm.AddField(field, page));
+                e = NUnit.Framework.Assert.Catch<PdfException>(() => acroForm.AddField(field, page));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.FORM_FIELD_MUST_HAVE_A_NAME, e.Message);
                 acroForm.AddField(field, page, false);
                 NUnit.Framework.Assert.AreEqual(0, acroForm.GetRootFormFields().Count);
@@ -326,7 +326,7 @@ namespace iText.Forms {
                 PdfFormField firstField = new TextFormFieldBuilder(outputDoc, "root").CreateText().SetValue("first");
                 PdfFormField secondField = new TextFormFieldBuilder(outputDoc, "root").CreateText().SetValue("second");
                 acroForm.AddField(firstField);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => acroForm.AddField(secondField));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => acroForm.AddField(secondField));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(FormsExceptionMessageConstant.CANNOT_MERGE_FORMFIELDS
                     , "root"), e.Message);
             }

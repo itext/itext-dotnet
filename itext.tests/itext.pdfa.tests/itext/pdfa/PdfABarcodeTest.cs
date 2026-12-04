@@ -184,7 +184,7 @@ namespace iText.Pdfa {
         private void CompareResult(String outFile, String cmpFile) {
             String differences = new CompareTool().CompareByContent(outFile, cmpFile, DESTINATION_FOLDER, "diff_");
             if (differences != null) {
-                NUnit.Framework.Assert.Fail(differences);
+                iText.Test.JUnitAssertions.Fail<Object>(differences);
             }
         }
     }

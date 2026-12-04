@@ -84,8 +84,8 @@ namespace iText.Signatures {
             , String signatureName) {
             using (PdfDocument outDocument = new PdfDocument(new PdfReader(inputStream))) {
                 SignatureUtil sigUtil = new SignatureUtil(outDocument);
-                IList<IX509Certificate> actualCertificates = JavaUtil.ArraysAsList(sigUtil.ReadSignatureData(signatureName
-                    ).GetCertificates());
+                IList<IX509Certificate> actualCertificates = JavaUtil.ArraysAsList<IX509Certificate>(sigUtil.ReadSignatureData
+                    (signatureName).GetCertificates());
                 // Searching for every certificate we expect should be in the resulting document.
                 NUnit.Framework.Assert.AreEqual(expectedCertificates.Count, actualCertificates.Count);
                 foreach (IX509Certificate expectedCert in expectedCertificates) {
@@ -115,7 +115,7 @@ namespace iText.Signatures {
                 IX509Crl crlObj = (IX509Crl)SignUtils.ParseCrlFromStream(new MemoryStream(crlBytes));
                 String x500Principal = crlObj.GetIssuerDN().ToString();
                 int? currentAmount = realNumberOfCrls.Get(x500Principal) == null ? 0 : realNumberOfCrls.Get(x500Principal);
-                realNumberOfCrls.Put(x500Principal, currentAmount + 1);
+                realNumberOfCrls.Put(x500Principal, (int)currentAmount + 1);
             }
             return realNumberOfCrls;
         }
@@ -131,7 +131,7 @@ namespace iText.Signatures {
                 foreach (IX509Certificate cert in certs) {
                     String x500Principal = cert.GetSubjectDN().ToString();
                     int? currentAmount = realNumberOfOcsp.Get(x500Principal) == null ? 0 : realNumberOfOcsp.Get(x500Principal);
-                    realNumberOfOcsp.Put(x500Principal, currentAmount + 1);
+                    realNumberOfOcsp.Put(x500Principal, (int)currentAmount + 1);
                 }
             }
             return realNumberOfOcsp;

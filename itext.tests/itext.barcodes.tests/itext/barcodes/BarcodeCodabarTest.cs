@@ -66,8 +66,8 @@ namespace iText.Barcodes {
         public virtual void BarcodeHasNoAbcdAsStartCharacterTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             BarcodeCodabar codabar = new BarcodeCodabar(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BarcodeCodabar.GetBarsCodabar
-                ("qbcd"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => BarcodeCodabar.GetBarsCodabar(
+                "qbcd"));
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.CODABAR_MUST_HAVE_ONE_ABCD_AS_START_STOP_CHARACTER
                 , exception.Message);
         }
@@ -76,8 +76,8 @@ namespace iText.Barcodes {
         public virtual void BarcodeHasNoAbcdAsStopCharacterTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             BarcodeCodabar codabar = new BarcodeCodabar(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BarcodeCodabar.GetBarsCodabar
-                ("abcf"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => BarcodeCodabar.GetBarsCodabar(
+                "abcf"));
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.CODABAR_MUST_HAVE_ONE_ABCD_AS_START_STOP_CHARACTER
                 , exception.Message);
         }
@@ -86,8 +86,8 @@ namespace iText.Barcodes {
         public virtual void BarcodeHasNoAbcdAsStartAndStopCharacterTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             BarcodeCodabar codabar = new BarcodeCodabar(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BarcodeCodabar.GetBarsCodabar
-                ("qbcq"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => BarcodeCodabar.GetBarsCodabar(
+                "qbcq"));
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.CODABAR_MUST_HAVE_ONE_ABCD_AS_START_STOP_CHARACTER
                 , exception.Message);
         }
@@ -96,8 +96,8 @@ namespace iText.Barcodes {
         public virtual void BarcodeHasNoStartAndStopCharacterTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             BarcodeCodabar codabar = new BarcodeCodabar(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => BarcodeCodabar.GetBarsCodabar
-                (""));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => BarcodeCodabar.GetBarsCodabar(
+                ""));
             NUnit.Framework.Assert.AreEqual(BarcodesExceptionMessageConstant.CODABAR_MUST_HAVE_AT_LEAST_START_AND_STOP_CHARACTER
                 , exception.Message);
         }

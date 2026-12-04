@@ -135,7 +135,7 @@ namespace iText.Layout {
                     .FORCE_EMBEDDED);
                 Paragraph paragraph = new Paragraph("Hello PdfUA2").SetFont(font);
                 paragraph.GetAccessibilityProperties().SetRole("Custom Role");
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(paragraph));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(paragraph));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "Custom Role", "http://iso.org/pdf2/ssn"), e.Message);
             }
@@ -913,7 +913,7 @@ namespace iText.Layout {
             NUnit.Framework.Assert.IsNull(new VeraPdfValidator().Validate(outPdf));
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
     }

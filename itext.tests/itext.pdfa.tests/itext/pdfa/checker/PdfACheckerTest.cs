@@ -83,7 +83,7 @@ namespace iText.Pdfa.Checker {
                 new PdfWriter(new MemoryStream()).SetSmartMode(true));
             PdfStream firstContentStream = pdfa.GetPage(1).GetFirstContentStream();
             testChecker.SetFullCheckMode(true);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => testChecker.CheckContentStream(firstContentStream
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => testChecker.CheckContentStream(firstContentStream
                 ), "NullPointer was not thrown on inline image.");
         }
 
@@ -97,7 +97,7 @@ namespace iText.Pdfa.Checker {
                         PdfAChecker checker = new PdfACheckerTest.PageContentOnlyPdfAChecker();
                         checker.SetFullCheckMode(false);
                         PdfCatalog catalog = document.GetCatalog();
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => checker.CheckDocument(catalog));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => checker.CheckDocument(catalog));
                         NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNEXPECTED_END_OF_FILE, e.Message);
                     }
                 }

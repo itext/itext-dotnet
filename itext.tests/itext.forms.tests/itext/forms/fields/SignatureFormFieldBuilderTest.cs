@@ -63,8 +63,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateSignatureWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new SignatureFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateSignature());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfSignatureFormField>(() => new SignatureFormFieldBuilder(pdfDoc, 
+                "incorrect.name").SetWidgetRectangle(DUMMY_RECTANGLE).CreateSignature());
         }
 
         [NUnit.Framework.Test]

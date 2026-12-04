@@ -117,7 +117,7 @@ namespace iText.Commons.Datastructures {
         public virtual void RemoveAllTest() {
             ConcurrentHashSet<String> set = new ConcurrentHashSet<String>();
             HashSet<String> anotherSet = new HashSet<String>();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => set.RemoveAll(anotherSet));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => set.RemoveAll(anotherSet));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.UNSUPPORTED_OPERATION, e.Message);
         }
 
@@ -125,7 +125,7 @@ namespace iText.Commons.Datastructures {
         public virtual void RetainAllTest() {
             ConcurrentHashSet<String> set = new ConcurrentHashSet<String>();
             HashSet<String> anotherSet = new HashSet<String>();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => set.RetainAll(anotherSet));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => set.RetainAll(anotherSet));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.UNSUPPORTED_OPERATION, e.Message);
         }
 
@@ -133,8 +133,7 @@ namespace iText.Commons.Datastructures {
         public virtual void ContainsAllTest() {
             ConcurrentHashSet<String> set = new ConcurrentHashSet<String>();
             HashSet<String> anotherSet = new HashSet<String>();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => set.ContainsAll(anotherSet
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => set.ContainsAll(anotherSet));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.UNSUPPORTED_OPERATION, e.Message);
         }
 

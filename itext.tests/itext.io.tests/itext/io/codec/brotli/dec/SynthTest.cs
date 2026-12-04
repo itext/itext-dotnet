@@ -38,7 +38,7 @@ namespace iText.IO.Codec.Brotli.Dec {
             try {
                 byte[] actual = Decompress(compressed);
                 if (!expectSuccess) {
-                    NUnit.Framework.Assert.Fail("expected to fail decoding, but succeeded");
+                    iText.Test.JUnitAssertions.Fail<Object>("expected to fail decoding, but succeeded");
                 }
                 NUnit.Framework.Assert.AreEqual(expected, actual);
             }

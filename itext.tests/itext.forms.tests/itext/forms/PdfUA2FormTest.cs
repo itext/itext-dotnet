@@ -185,7 +185,7 @@ namespace iText.Forms {
             NUnit.Framework.Assert.IsNull(new VeraPdfValidator().Validate(outPdf));
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
     }

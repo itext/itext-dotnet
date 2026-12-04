@@ -28,8 +28,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
     public class EncryptionUtilsTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void FetchEnvelopedDataThrows() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => EncryptionUtils.FetchEnvelopedData(null, null, null)
-                );
+            NUnit.Framework.Assert.Catch<Exception>(() => EncryptionUtils.FetchEnvelopedData(null, null, null));
         }
     }
 }

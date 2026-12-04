@@ -540,7 +540,7 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
                 if (sameList) {
                     // moving, so OK to empty firstParent and short-circuit
                     firstParent.Empty();
-                    nodes.AddAll(index, JavaUtil.ArraysAsList(children));
+                    nodes.AddAll(index, JavaUtil.ArraysAsList<iText.StyledXmlParser.Jsoup.Nodes.Node>(children));
                     i = children.Length;
                     while (i-- > 0) {
                         children[i].parentNode = this;
@@ -553,7 +553,7 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
             foreach (iText.StyledXmlParser.Jsoup.Nodes.Node child in children) {
                 ReparentChild(child);
             }
-            nodes.AddAll(index, JavaUtil.ArraysAsList(children));
+            nodes.AddAll(index, JavaUtil.ArraysAsList<iText.StyledXmlParser.Jsoup.Nodes.Node>(children));
             ReindexChildren(index);
         }
 

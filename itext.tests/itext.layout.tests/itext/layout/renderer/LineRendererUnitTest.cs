@@ -387,10 +387,9 @@ namespace iText.Layout.Renderer {
         public virtual void LeadingTypeUnsupportedTest() {
             LineRenderer lineRenderer = new LineRenderer();
             Leading leading = new Leading(new Leading(3, 3).GetLeadingType(), 1);
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => lineRenderer.GetTopLeadingIndent(leading
-                ));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => lineRenderer.GetBottomLeadingIndent(
-                leading));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => lineRenderer.GetTopLeadingIndent(leading));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => lineRenderer.GetBottomLeadingIndent(leading)
+                );
         }
 
         [NUnit.Framework.Test]

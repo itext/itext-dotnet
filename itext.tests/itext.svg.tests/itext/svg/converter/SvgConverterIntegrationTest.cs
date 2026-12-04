@@ -525,7 +525,7 @@ namespace iText.Svg.Converter {
         [NUnit.Framework.Test]
         public virtual void ParseAndProcessIOExceptionTest() {
             Stream fis = new ExceptionInputStream();
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.ParseAndProcess(fis));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.ParseAndProcess(fis));
         }
 
         [NUnit.Framework.Test]

@@ -48,21 +48,21 @@ namespace iText.Kernel.Validation {
                 PdfStream metadata = new PdfStream(bytes);
                 catalog.Put(PdfName.Metadata, metadata);
                 Pdf20Checker checker = new Pdf20Checker(pdfDocument);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_STREAM_REQUIRES_METADATA_TYPE_AND_XML_SUBTYPE
                     , e.Message);
                 metadata.Put(PdfName.Type, PdfName.XML);
-                e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckMetadata(catalog));
+                e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckMetadata(catalog));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_STREAM_REQUIRES_METADATA_TYPE_AND_XML_SUBTYPE
                     , e.Message);
                 metadata.Put(PdfName.Type, PdfName.Metadata);
-                e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckMetadata(catalog));
+                e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckMetadata(catalog));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_STREAM_REQUIRES_METADATA_TYPE_AND_XML_SUBTYPE
                     , e.Message);
                 metadata.Put(PdfName.Type, PdfName.Metadata);
                 metadata.Put(PdfName.Subtype, PdfName.Metadata);
-                e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckMetadata(catalog));
+                e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckMetadata(catalog));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_STREAM_REQUIRES_METADATA_TYPE_AND_XML_SUBTYPE
                     , e.Message);
             }
@@ -74,8 +74,8 @@ namespace iText.Kernel.Validation {
                 SetPdfVersion(PdfVersion.PDF_2_0)))) {
                 pdfDocument.AddNewPage();
                 PdfCatalog catalog = pdfDocument.GetCatalog();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_SHALL_BE_PRESENT_IN_THE_CATALOG_DICTIONARY
                     , e.Message);
             }
@@ -88,8 +88,8 @@ namespace iText.Kernel.Validation {
                 pdfDocument.AddNewPage();
                 PdfCatalog catalog = pdfDocument.GetCatalog();
                 catalog.Put(PdfName.Metadata, PdfName.Metadata);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_METADATA_VALUE, e.Message);
             }
         }
@@ -102,8 +102,8 @@ namespace iText.Kernel.Validation {
                 pdfDocument.AddNewPage();
                 PdfCatalog catalog = pdfDocument.GetCatalog();
                 catalog.Put(PdfName.Metadata, new PdfStream(new byte[] { 1, 2, 3 }));
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_METADATA_VALUE, e.Message);
             }
         }
@@ -119,8 +119,8 @@ namespace iText.Kernel.Validation {
                 catalog.Put(PdfName.Metadata, metadata);
                 catalog.Put(PdfName.Type, PdfName.Metadata);
                 catalog.Put(PdfName.Subtype, PdfName.XML);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_PART
                     , 2, null), e.Message);
             }
@@ -137,8 +137,8 @@ namespace iText.Kernel.Validation {
                 catalog.Put(PdfName.Metadata, metadata);
                 catalog.Put(PdfName.Type, PdfName.Metadata);
                 catalog.Put(PdfName.Subtype, PdfName.XML);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.PDF_UA_2, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_REV
                     , e.Message);
             }
@@ -155,8 +155,8 @@ namespace iText.Kernel.Validation {
                 catalog.Put(PdfName.Metadata, metadata);
                 catalog.Put(PdfName.Type, PdfName.Metadata);
                 catalog.Put(PdfName.Subtype, PdfName.XML);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.WELL_TAGGED_PDF_FOR_ACCESSIBILITY, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.WELL_TAGGED_PDF_FOR_ACCESSIBILITY, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_WTPDF_ACCESSIBILITY_METADATA
                     , e.Message);
             }
@@ -173,8 +173,8 @@ namespace iText.Kernel.Validation {
                 catalog.Put(PdfName.Metadata, metadata);
                 catalog.Put(PdfName.Type, PdfName.Metadata);
                 catalog.Put(PdfName.Subtype, PdfName.XML);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCheckersUtil.CheckMetadata(catalog
-                    .GetPdfObject(), PdfConformance.WELL_TAGGED_PDF_FOR_REUSE, EXCEPTION_SUPPLIER));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCheckersUtil.CheckMetadata(catalog.GetPdfObject
+                    (), PdfConformance.WELL_TAGGED_PDF_FOR_REUSE, EXCEPTION_SUPPLIER));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_WTPDF_REUSE_METADATA
                     , e.Message);
             }
@@ -244,8 +244,7 @@ namespace iText.Kernel.Validation {
                 PdfCatalog catalog = pdfDocument.GetCatalog();
                 catalog.SetLang(new PdfString("inva:lid"));
                 Pdf20Checker checker = new Pdf20Checker(pdfDocument);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckLang(catalog
-                    ));
+                Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckLang(catalog));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_SHALL_CONTAIN_VALID_LANG_ENTRY, e.
                     Message);
             }
@@ -265,7 +264,7 @@ namespace iText.Kernel.Validation {
                 PdfStructElem paragraph = doc.AddKid(new PdfStructElem(pdfDocument, PdfName.P));
                 paragraph.AddKid(new PdfStructElem(pdfDocument, new PdfName("chapter"), page));
                 Pdf20Checker checker = new Pdf20Checker(pdfDocument);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckStructureTreeRoot
+                Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckStructureTreeRoot
                     (pdfDocument.GetStructTreeRoot()));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "chapter"), e.Message);
@@ -293,7 +292,7 @@ namespace iText.Kernel.Validation {
                 pdfDocument.GetStructTreeRoot().AddNamespace(@namespace);
                 pdfDocument.GetStructTreeRoot().AddNamespace(otherNamespace);
                 Pdf20Checker checker = new Pdf20Checker(pdfDocument);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => checker.CheckStructureTreeRoot
+                Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => checker.CheckStructureTreeRoot
                     (pdfDocument.GetStructTreeRoot()));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "chapter", @namespace.GetNamespaceName()), e.Message);

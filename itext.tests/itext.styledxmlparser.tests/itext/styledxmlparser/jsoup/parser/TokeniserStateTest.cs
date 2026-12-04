@@ -239,13 +239,13 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void RcData() {
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<title>One \x0Two</title>");
+            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<title>One \u0000Two</title>");
             NUnit.Framework.Assert.AreEqual("One �Two", doc.Title());
         }
 
         [NUnit.Framework.Test]
         public virtual void Plaintext() {
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<div>One<plaintext><div>Two</plaintext>\x0no < Return"
+            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<div>One<plaintext><div>Two</plaintext>\u0000no < Return"
                 );
             NUnit.Framework.Assert.AreEqual("<html><head></head><body><div>One<plaintext>&lt;div&gt;Two&lt;/plaintext&gt;�no &lt; Return</plaintext></div></body></html>"
                 , TextUtil.StripNewlines(doc.Html()));
@@ -253,7 +253,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void NullInTag() {
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<di\x0v>One</di\x0v>Two");
+            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<di\u0000v>One</di\u0000v>Two");
             NUnit.Framework.Assert.AreEqual("<di�v>\n One\n</di�v>Two", doc.Body().Html());
         }
 
@@ -328,7 +328,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataEscapedNullChar() {
-            String body = "<script><!--a\x0";
+            String body = "<script><!--a\u0000";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -355,7 +355,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataEscapedDashNullChar() {
-            String body = "<script><!-- -\x0";
+            String body = "<script><!-- -\u0000";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -382,7 +382,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataEscapedDashDashNullChar() {
-            String body = "<script><!-- --\x0";
+            String body = "<script><!-- --\u0000";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -399,7 +399,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataDoubleEscapedNullChar() {
-            String body = "<script><!--<script><\x0!-";
+            String body = "<script><!--<script><\u0000!-";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -434,7 +434,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataDoubleEscapedDashNull() {
-            String body = "<script><!--<script><!-\x0 --></script>";
+            String body = "<script><!--<script><!-\u0000 --></script>";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -477,7 +477,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void ScriptDataDoubleEscapedDashDashNull() {
-            String body = "<script><!--<script><!--\x0 --></script>";
+            String body = "<script><!--<script><!--\u0000 --></script>";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -521,7 +521,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void AfterAttributeNameNull() {
-            String body = "<p name \x0 />";
+            String body = "<p name \u0000 />";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -567,7 +567,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void AttributeValueDoubleQuotedNull() {
-            String body = "<p name=\"\x0\"></p>";
+            String body = "<p name=\"\u0000\"></p>";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -576,7 +576,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void AttributeValueSingleQuotedNull() {
-            String body = "<p name='\x0'></p>";
+            String body = "<p name='\u0000'></p>";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);
@@ -593,7 +593,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void AttributeValueSingleUnquotedNull() {
-            String body = "<p name=a\x0></p>";
+            String body = "<p name=a\u0000></p>";
             ParseErrorList errorList = ParseErrorList.Tracking(1);
             iText.StyledXmlParser.Jsoup.Parser.Parser.ParseFragment(body, null, "", errorList);
             NUnit.Framework.Assert.AreEqual(1, errorList.Count);

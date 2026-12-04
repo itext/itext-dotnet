@@ -51,22 +51,22 @@ namespace iText.Signatures.Validation.Lotl {
         }
 
         public static IEnumerable<Object[]> AllCountries() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { LotlCountryCodeConstants.AUSTRIA }, new Object
-                [] { LotlCountryCodeConstants.BELGIUM }, new Object[] { LotlCountryCodeConstants.BULGARIA }, new Object
-                [] { LotlCountryCodeConstants.CYPRUS }, new Object[] { LotlCountryCodeConstants.CZECHIA }, new Object[
-                ] { LotlCountryCodeConstants.GERMANY }, new Object[] { LotlCountryCodeConstants.DENMARK }, new Object[
-                ] { LotlCountryCodeConstants.ESTONIA }, new Object[] { LotlCountryCodeConstants.GREECE }, new Object[]
-                 { LotlCountryCodeConstants.SPAIN }, new Object[] { LotlCountryCodeConstants.FINLAND }, new Object[] { 
-                LotlCountryCodeConstants.FRANCE }, new Object[] { LotlCountryCodeConstants.CROATIA }, new Object[] { LotlCountryCodeConstants
-                .HUNGARY }, new Object[] { LotlCountryCodeConstants.IRELAND }, new Object[] { LotlCountryCodeConstants
-                .ICELAND }, new Object[] { LotlCountryCodeConstants.ITALY }, new Object[] { LotlCountryCodeConstants.LIECHTENSTEIN
-                 }, new Object[] { LotlCountryCodeConstants.LITHUANIA }, new Object[] { LotlCountryCodeConstants.LUXEMBOURG
-                 }, new Object[] { LotlCountryCodeConstants.LATVIA }, new Object[] { LotlCountryCodeConstants.MALTA }, 
-                new Object[] { LotlCountryCodeConstants.NETHERLANDS }, new Object[] { LotlCountryCodeConstants.NORWAY }
-                , new Object[] { LotlCountryCodeConstants.POLAND }, new Object[] { LotlCountryCodeConstants.PORTUGAL }
-                , new Object[] { LotlCountryCodeConstants.ROMANIA }, new Object[] { LotlCountryCodeConstants.SWEDEN }, 
-                new Object[] { LotlCountryCodeConstants.SLOVENIA }, new Object[] { LotlCountryCodeConstants.SLOVAKIA }
-                , new Object[] { LotlCountryCodeConstants.UNITED_KINGDOM } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { LotlCountryCodeConstants.AUSTRIA }, 
+                new Object[] { LotlCountryCodeConstants.BELGIUM }, new Object[] { LotlCountryCodeConstants.BULGARIA }, 
+                new Object[] { LotlCountryCodeConstants.CYPRUS }, new Object[] { LotlCountryCodeConstants.CZECHIA }, new 
+                Object[] { LotlCountryCodeConstants.GERMANY }, new Object[] { LotlCountryCodeConstants.DENMARK }, new 
+                Object[] { LotlCountryCodeConstants.ESTONIA }, new Object[] { LotlCountryCodeConstants.GREECE }, new Object
+                [] { LotlCountryCodeConstants.SPAIN }, new Object[] { LotlCountryCodeConstants.FINLAND }, new Object[]
+                 { LotlCountryCodeConstants.FRANCE }, new Object[] { LotlCountryCodeConstants.CROATIA }, new Object[] 
+                { LotlCountryCodeConstants.HUNGARY }, new Object[] { LotlCountryCodeConstants.IRELAND }, new Object[] 
+                { LotlCountryCodeConstants.ICELAND }, new Object[] { LotlCountryCodeConstants.ITALY }, new Object[] { 
+                LotlCountryCodeConstants.LIECHTENSTEIN }, new Object[] { LotlCountryCodeConstants.LITHUANIA }, new Object
+                [] { LotlCountryCodeConstants.LUXEMBOURG }, new Object[] { LotlCountryCodeConstants.LATVIA }, new Object
+                [] { LotlCountryCodeConstants.MALTA }, new Object[] { LotlCountryCodeConstants.NETHERLANDS }, new Object
+                [] { LotlCountryCodeConstants.NORWAY }, new Object[] { LotlCountryCodeConstants.POLAND }, new Object[]
+                 { LotlCountryCodeConstants.PORTUGAL }, new Object[] { LotlCountryCodeConstants.ROMANIA }, new Object[
+                ] { LotlCountryCodeConstants.SWEDEN }, new Object[] { LotlCountryCodeConstants.SLOVENIA }, new Object[
+                ] { LotlCountryCodeConstants.SLOVAKIA }, new Object[] { LotlCountryCodeConstants.UNITED_KINGDOM } });
         }
 
         [NUnit.Framework.TestCaseSource("AllCountries")]
@@ -90,8 +90,8 @@ namespace iText.Signatures.Validation.Lotl {
         [NUnit.Framework.Test]
         public virtual void RefreshCalculatorZeroThrowsException() {
             LotlFetchingProperties properties = new LotlFetchingProperties(new RemoveOnFailingCountryData());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => properties.SetCacheStalenessInMilliseconds
-                (0L));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => properties.SetCacheStalenessInMilliseconds(
+                0L));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.STALENESS_MUST_BE_POSITIVE, e.Message);
         }
 
@@ -99,7 +99,8 @@ namespace iText.Signatures.Validation.Lotl {
         public virtual void TestWithPivotFetcher() {
             using (LotlService lotlService = new LotlService(new LotlFetchingProperties(new RemoveOnFailingCountryData
                 ()).SetCountryNames("NL"))) {
-                NUnit.Framework.Assert.DoesNotThrow(() => lotlService.WithPivotFetcher(new PivotFetcher(lotlService)));
+                iText.Test.JUnitAssertions.DoesNotThrow<LotlService>(() => lotlService.WithPivotFetcher(new PivotFetcher(lotlService
+                    )));
             }
         }
 
@@ -297,7 +298,7 @@ namespace iText.Signatures.Validation.Lotl {
         [NUnit.Framework.Test]
         public virtual void ServiceStaticInitializedTwiceTest() {
             LotlService.GLOBAL_SERVICE = new LotlService(new LotlFetchingProperties(new RemoveOnFailingCountryData()));
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => LotlService.InitializeGlobalCache
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => LotlService.InitializeGlobalCache
                 (new LotlFetchingProperties(new RemoveOnFailingCountryData()))).Message;
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.CACHE_ALREADY_INITIALIZED, exceptionMessage);
             LotlService.GLOBAL_SERVICE.Close();
@@ -338,7 +339,7 @@ namespace iText.Signatures.Validation.Lotl {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
                 CountrySpecificLotlFetcher countrySpecificLotlFetcher = new _CountrySpecificLotlFetcher_342(lotlService);
                 lotlService.WithCountrySpecificLotlFetcher(countrySpecificLotlFetcher);
-                NUnit.Framework.Assert.Catch(typeof(InvalidLotlDataException), () => lotlService.InitializeCache());
+                NUnit.Framework.Assert.Catch<InvalidLotlDataException>(() => lotlService.InitializeCache());
             }
         }
 
@@ -402,7 +403,7 @@ namespace iText.Signatures.Validation.Lotl {
             LotlFetchingProperties props = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             using (LotlService lotlService = new LotlService(props)) {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => {
+                NUnit.Framework.Assert.Catch<System.IO.IOException>(() => {
                     lotlService.InitializeCache(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE
                          + "nonExistingFile.json")));
                 }
@@ -415,7 +416,7 @@ namespace iText.Signatures.Validation.Lotl {
             LotlFetchingProperties props = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             using (LotlService lotlService = new LotlService(props)) {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     lotlService.InitializeCache(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE
                          + "empty.json")));
                 }
@@ -428,7 +429,7 @@ namespace iText.Signatures.Validation.Lotl {
             LotlFetchingProperties props = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             using (LotlService lotlService = new LotlService(props)) {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     lotlService.InitializeCache(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE
                          + "invalid-top-level.json")));
                 }
@@ -441,7 +442,7 @@ namespace iText.Signatures.Validation.Lotl {
             LotlFetchingProperties props = new LotlFetchingProperties(new RemoveOnFailingCountryData());
             using (LotlService lotlService = new LotlService(props)) {
                 lotlService.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     lotlService.InitializeCache(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(SOURCE
                          + "invalid-top-level.json")));
                 }
@@ -483,7 +484,7 @@ namespace iText.Signatures.Validation.Lotl {
                 props2.SetCountryNames(LotlCountryCodeConstants.NETHERLANDS, LotlCountryCodeConstants.BELGIUM);
                 using (LotlService lotlService2 = new LotlService(props2)) {
                     lotlService2.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => lotlService2.InitializeCache(new MemoryStream
+                    Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => lotlService2.InitializeCache(new MemoryStream
                         (outputStream.ToArray())));
                     NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.INITIALIZED_CACHE_DOES_NOT_CONTAIN_REQUIRED_COUNTRY
                         , "BE"), e.Message);
@@ -514,7 +515,7 @@ namespace iText.Signatures.Validation.Lotl {
                                 ));
                         }
                         else {
-                            NUnit.Framework.Assert.Fail("Only NL should be present");
+                            iText.Test.JUnitAssertions.Fail<Object>("Only NL should be present");
                         }
                     }
                 }
@@ -538,7 +539,7 @@ namespace iText.Signatures.Validation.Lotl {
                     lotlService2.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
                     lotlService2.InitializeCache(new MemoryStream(outputStream.ToArray()));
                     Thread.Sleep(150);
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidLotlDataException), () => {
+                    Exception e = NUnit.Framework.Assert.Catch<InvalidLotlDataException>(() => {
                         lotlService2.GetLotlBytes();
                     }
                     );
@@ -592,7 +593,7 @@ namespace iText.Signatures.Validation.Lotl {
                 using (LotlService lotlService2 = new LotlService(props2)) {
                     lotlService2.WithCustomResourceRetriever(new FromDiskResourceRetriever(SOURCE_FOLDER_LOTL_FILES));
                     lotlService2.InitializeCache(new MemoryStream(outputStreamNewer.ToArray()));
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                    Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                         lotlService2.InitializeCache(new MemoryStream(outputStreamOldest.ToArray()));
                     }
                     );
@@ -605,8 +606,8 @@ namespace iText.Signatures.Validation.Lotl {
         public virtual void UnsupportedExceptionTest() {
             LotlService lotlService = new _LotlService_602(new LotlFetchingProperties(new RemoveOnFailingCountryData()
                 ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => lotlService.WithPivotFetcher
-                (new PivotFetcher(lotlService)));
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => lotlService.WithPivotFetcher(new PivotFetcher
+                (lotlService)));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("next major release"));
         }
 

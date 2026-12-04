@@ -62,8 +62,8 @@ namespace iText.Kernel.Pdf.Canvas {
             fontDescriptor.Put(PdfName.CapHeight, new PdfNumber(683));
             fontDescriptor.Put(PdfName.Descent, new PdfNumber(-194));
             fontDescriptor.Put(PdfName.Flags, new PdfNumber(4));
-            fontDescriptor.Put(PdfName.FontBBox, new PdfArray(JavaUtil.ArraysAsList(new PdfObject[] { new PdfNumber(-32
-                ), new PdfNumber(-250), new PdfNumber(1048), new PdfNumber(750) })));
+            fontDescriptor.Put(PdfName.FontBBox, new PdfArray(JavaUtil.ArraysAsList<PdfObject>(new PdfObject[] { new PdfNumber
+                (-32), new PdfNumber(-250), new PdfNumber(1048), new PdfNumber(750) })));
             // normally /FontFile should be in the font, however the situation here is the same as for /ToUnicode.
             // fontDescriptor.put(PdfName.FontFile, ...);
             fontDescriptor.Put(PdfName.FontName, new PdfName("GIXYEW+CMMI10"));

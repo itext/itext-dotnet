@@ -43,7 +43,7 @@ namespace iText.Commons.Actions.Sequence {
             SequenceId sequenceId1 = new SequenceId();
             SequenceId sequenceId2 = new SequenceId();
             SequenceIdManager.SetSequenceId(element, sequenceId1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => SequenceIdManager.SetSequenceId
+            Exception e = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => SequenceIdManager.SetSequenceId
                 (element, sequenceId2));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.ELEMENT_ALREADY_HAS_IDENTIFIER
                 , sequenceId1.GetId(), sequenceId2.GetId()), e.Message);

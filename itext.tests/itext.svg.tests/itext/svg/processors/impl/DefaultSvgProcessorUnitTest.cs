@@ -155,15 +155,15 @@ namespace iText.Svg.Processors.Impl {
             //Run
             DefaultSvgProcessor processor = new DefaultSvgProcessor();
             ISvgConverterProperties props = new DummySvgConverterProperties();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => processor.Process(root, props
-                ).GetRootRenderer());
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => processor.Process(root, props).GetRootRenderer
+                ());
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.NO_ROOT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void DummyProcessingTestNullInput() {
             DefaultSvgProcessor processor = new DefaultSvgProcessor();
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => processor.Process(null, null));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => processor.Process(null, null));
         }
 
         [NUnit.Framework.Test]

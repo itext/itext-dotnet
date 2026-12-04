@@ -87,7 +87,7 @@ namespace iText.Layout.Properties.Margins {
                 this.margins.Put(margin.Key, new PageMarginContent(margin.Value));
             }
             foreach (KeyValuePair<int, PageFootnotesContent> footnote in other.footnotes) {
-                this.footnotes.Put(footnote.Key, new PageFootnotesContent(footnote.Value));
+                this.footnotes.Put((int)footnote.Key, new PageFootnotesContent(footnote.Value));
             }
             this.marginSizes = other.marginSizes;
         }

@@ -182,7 +182,7 @@ namespace iText.Signatures.Sign {
                 signerProperties.SetPageRect(rectangleForNewField);
             }
             if (fontSize != null) {
-                appearance.SetFontSize((float)fontSize);
+                appearance.SetFontSize((float)(float)fontSize);
             }
             signer.SetSignerProperties(signerProperties);
             signer.GetSignatureField().SetReuseAppearance(setReuseAppearance);

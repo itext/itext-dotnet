@@ -49,7 +49,7 @@ namespace iText.Signatures.Mac {
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void ReadSignedMacProtectedInvalidDocTest() {
             String srcFileName = SOURCE_FOLDER + "signedMacProtectedInvalidDoc.pdf";
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument ignored = new PdfDocument(new PdfReader(srcFileName, new ReaderProperties().SetPassword
                     (ENCRYPTION_PASSWORD)))) {
                 }

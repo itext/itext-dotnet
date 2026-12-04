@@ -47,23 +47,21 @@ namespace iText.Kernel.XMP.Impl {
 
         [NUnit.Framework.Test]
         public virtual void XxeTestFromString() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(XMPException), () => XMPMetaParser.Parse(XMP_WITH_XXE, null
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<XMPException>(() => XMPMetaParser.Parse(XMP_WITH_XXE, null));
             NUnit.Framework.Assert.AreEqual(DTD_EXCEPTION_MESSAGE, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void XxeTestFromByteBuffer() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(XMPException), () => XMPMetaParser.Parse(XMP_WITH_XXE.GetBytes
-                (System.Text.Encoding.UTF8), null));
+            Exception e = NUnit.Framework.Assert.Catch<XMPException>(() => XMPMetaParser.Parse(XMP_WITH_XXE.GetBytes(System.Text.Encoding
+                .UTF8), null));
             NUnit.Framework.Assert.AreEqual(DTD_EXCEPTION_MESSAGE, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void XxeTestFromInputStream() {
             using (Stream inputStream = new MemoryStream(XMP_WITH_XXE.GetBytes(System.Text.Encoding.UTF8))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(XMPException), () => XMPMetaParser.Parse(inputStream, null
-                    ));
+                Exception e = NUnit.Framework.Assert.Catch<XMPException>(() => XMPMetaParser.Parse(inputStream, null));
                 NUnit.Framework.Assert.AreEqual(DTD_EXCEPTION_MESSAGE, e.Message);
             }
         }
@@ -71,8 +69,7 @@ namespace iText.Kernel.XMP.Impl {
         [NUnit.Framework.Test]
         public virtual void XxeTestFromStringCustomXmlParser() {
             XmlProcessorCreator.SetXmlParserFactory(new SecurityTestXmlParserFactory());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => XMPMetaParser.Parse(XMP_WITH_XXE, null
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => XMPMetaParser.Parse(XMP_WITH_XXE, null));
             NUnit.Framework.Assert.AreEqual("Test message", e.Message);
         }
     }

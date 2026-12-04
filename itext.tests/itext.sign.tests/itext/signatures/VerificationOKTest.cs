@@ -39,7 +39,7 @@ namespace iText.Signatures {
             VerificationOK verificationOK = new VerificationOK(new X509MockCertificate(), typeof(CRLVerifier), "Mock verification"
                 );
             // NPE is thrown because getSubjectDN method returns null for X509MockCertificate class.
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => verificationOK.ToString());
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => verificationOK.ToString());
         }
     }
 }

@@ -84,7 +84,7 @@ namespace iText.IO.Util {
         [NUnit.Framework.Test]
         public virtual void StartBeforeSearchTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Start());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Start());
         }
 
         [NUnit.Framework.Test]
@@ -92,13 +92,13 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             while (matcher.Find()) {
             }
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Start());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Start());
         }
 
         [NUnit.Framework.Test]
         public virtual void EndBeforeSearchTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.End());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.End());
         }
 
         [NUnit.Framework.Test]
@@ -106,13 +106,13 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             while (matcher.Find()) {
             }
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.End());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.End());
         }
 
         [NUnit.Framework.Test]
         public virtual void GroupBeforeSearchTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group());
         }
 
         [NUnit.Framework.Test]
@@ -120,13 +120,13 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             while (matcher.Find()) {
             }
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group());
         }
 
         [NUnit.Framework.Test]
         public virtual void GroupWithIndexBeforeSearchTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group(0));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group(0));
         }
 
         [NUnit.Framework.Test]
@@ -134,34 +134,34 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             while (matcher.Find()) {
             }
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group(0));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group(0));
         }
 
         [NUnit.Framework.Test]
         public virtual void GroupNegativeIndexTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             NUnit.Framework.Assert.IsTrue(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Group(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Group(-1));
         }
 
         [NUnit.Framework.Test]
         public virtual void GroupIndexGraterThanGroupCountTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
             NUnit.Framework.Assert.IsTrue(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Group(3));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Group(3));
         }
 
         [NUnit.Framework.Test]
         public virtual void FindNegativeIndexTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "aabb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(-1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(-1));
         }
 
         [NUnit.Framework.Test]
         public virtual void FindIndexGraterThanInputLengthTest() {
             String input = "aabb";
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, input);
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(input.Length + 1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(input.Length + 1));
         }
 
         [NUnit.Framework.Test]
@@ -232,7 +232,7 @@ namespace iText.IO.Util {
             NUnit.Framework.Assert.IsTrue(matcher.Find());
             NUnit.Framework.Assert.AreEqual("123", matcher.Group(0));
             NUnit.Framework.Assert.AreEqual("123", matcher.Group(1));
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Group(2));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Group(2));
         }
 
         [NUnit.Framework.Test]
@@ -242,7 +242,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(iText.Commons.Utils.StringUtil.RegexCompile(testPattern
                 ), input);
             NUnit.Framework.Assert.IsFalse(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group(0));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group(0));
         }
 
         [NUnit.Framework.Test]
@@ -278,7 +278,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(iText.Commons.Utils.StringUtil.RegexCompile(testPattern
                 ), input);
             NUnit.Framework.Assert.IsFalse(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Start());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Start());
         }
 
         [NUnit.Framework.Test]
@@ -288,7 +288,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(iText.Commons.Utils.StringUtil.RegexCompile(testPattern
                 ), input);
             NUnit.Framework.Assert.IsFalse(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.End());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.End());
         }
 
         [NUnit.Framework.Test]
@@ -348,7 +348,7 @@ namespace iText.IO.Util {
             int startIndex = 4;
             Matcher matcher = iText.Commons.Utils.Matcher.Match(iText.Commons.Utils.StringUtil.RegexCompile(testPattern
                 ), input);
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(startIndex));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(startIndex));
         }
 
         [NUnit.Framework.Test]
@@ -359,7 +359,7 @@ namespace iText.IO.Util {
                 ), input);
             NUnit.Framework.Assert.IsTrue(matcher.Find());
             int startIndex = 4;
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(startIndex));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(startIndex));
         }
 
         [NUnit.Framework.Test]
@@ -369,7 +369,7 @@ namespace iText.IO.Util {
             int startIndex = -1;
             Matcher matcher = iText.Commons.Utils.Matcher.Match(iText.Commons.Utils.StringUtil.RegexCompile(testPattern
                 ), input);
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(startIndex));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(startIndex));
         }
 
         [NUnit.Framework.Test]
@@ -380,7 +380,7 @@ namespace iText.IO.Util {
                 ), input);
             NUnit.Framework.Assert.IsTrue(matcher.Find());
             int startIndex = -1;
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Find(startIndex));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Find(startIndex));
         }
 
         [NUnit.Framework.Test]
@@ -477,31 +477,31 @@ namespace iText.IO.Util {
         [NUnit.Framework.Test]
         public virtual void NegativeStartOfRegionTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Region(-1, 10));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Region(-1, 10));
         }
 
         [NUnit.Framework.Test]
         public virtual void TooLargeStartOfRegionTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Region(24, 24));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Region(24, 24));
         }
 
         [NUnit.Framework.Test]
         public virtual void NegativeEndOfRegionTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Region(1, -1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Region(1, -1));
         }
 
         [NUnit.Framework.Test]
         public virtual void TooLargeEndOfRegionTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Region(1, 24));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Region(1, 24));
         }
 
         [NUnit.Framework.Test]
         public virtual void EndGreaterThenStartRegionTest() {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => matcher.Region(10, 9));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => matcher.Region(10, 9));
         }
 
         [NUnit.Framework.Test]
@@ -563,7 +563,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
             matcher.Region(6, 13);
             NUnit.Framework.Assert.IsFalse(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Start());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Start());
         }
 
         [NUnit.Framework.Test]
@@ -571,7 +571,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
             matcher.Region(6, 13);
             NUnit.Framework.Assert.IsFalse(matcher.Find());
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.End());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.End());
         }
 
         [NUnit.Framework.Test]
@@ -621,7 +621,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
             matcher.Find();
             matcher.Region(6, 13);
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Start());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Start());
         }
 
         [NUnit.Framework.Test]
@@ -629,7 +629,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
             matcher.Find();
             matcher.Region(6, 13);
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.End());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.End());
         }
 
         [NUnit.Framework.Test]
@@ -637,7 +637,7 @@ namespace iText.IO.Util {
             Matcher matcher = iText.Commons.Utils.Matcher.Match(PATTERN, "abbbbbbbbbbbbbbbbbbbbb");
             matcher.Find();
             matcher.Region(6, 13);
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => matcher.Group());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => matcher.Group());
         }
     }
 }

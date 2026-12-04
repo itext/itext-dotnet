@@ -93,8 +93,8 @@ namespace iText.Signatures.Validation {
                 "multipleCrlIssuerCandidates/crl-issuer-candidate1.cert.pem")[0];
             IX509Certificate candidateCrlIssuerCert2 = (IX509Certificate)PemFileHelper.ReadFirstChain(SOURCE_FOLDER + 
                 "multipleCrlIssuerCandidates/crl-issuer-candidate2.cert.pem")[0];
-            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList(candidateCrlIssuerCert1, crlIssuerCert, 
-                candidateCrlIssuerCert2));
+            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(candidateCrlIssuerCert1
+                , crlIssuerCert, candidateCrlIssuerCert2));
             ValidationReport report = PerformValidation("multipleCrlIssuerCandidates", TimeTestUtil.TEST_DATE_TIME, crl
                 );
             AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
@@ -111,8 +111,8 @@ namespace iText.Signatures.Validation {
                 "multipleCrlIssuerCandidates/crl-issuer-candidate1.cert.pem")[0];
             IX509Certificate candidateCrlIssuerCert2 = (IX509Certificate)PemFileHelper.ReadFirstChain(SOURCE_FOLDER + 
                 "multipleCrlIssuerCandidates/crl-issuer-candidate2.cert.pem")[0];
-            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList(candidateCrlIssuerCert1, candidateCrlIssuerCert2
-                ));
+            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(candidateCrlIssuerCert1
+                , candidateCrlIssuerCert2));
             IX509Certificate certificateUnderTest = (IX509Certificate)PemFileHelper.ReadFirstChain(SOURCE_FOLDER + "multipleCrlIssuerCandidates/sign.cert.pem"
                 )[0];
             ValidationReport result = new ValidationReport();
@@ -491,7 +491,7 @@ namespace iText.Signatures.Validation {
             String resourcePath = SOURCE_FOLDER + testName + '/';
             String missingCertsFileName = resourcePath + "chain.pem";
             IX509Certificate[] knownCerts = PemFileHelper.ReadFirstChain(missingCertsFileName);
-            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(knownCerts));
+            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(knownCerts));
             IX509Certificate certificateUnderTest = (IX509Certificate)PemFileHelper.ReadFirstChain(resourcePath + "sign.cert.pem"
                 )[0];
             ValidationReport result = new ValidationReport();

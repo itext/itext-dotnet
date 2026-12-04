@@ -180,7 +180,7 @@ namespace iText.Pdfua.Checkers {
             Paragraph p = new Paragraph("Simple layout PDF UA test").SetFont(font);
             p.SetBackgroundColor(ColorConstants.RED);
             doc.Add(p);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 pdfDoc.Close();
             }
             );
@@ -215,7 +215,7 @@ namespace iText.Pdfua.Checkers {
             p.SetFontColor(ColorConstants.PINK);
             p.SetBackgroundColor(ColorConstants.RED);
             doc.Add(p);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 pdfDoc.Close();
             }
             );

@@ -86,7 +86,7 @@ namespace iText.Kernel.Pdf.Canvas {
         public virtual int GetMcid() {
             int mcid = -1;
             if (properties != null) {
-                mcid = (int)properties.GetAsInt(PdfName.MCID);
+                mcid = (int)(int)properties.GetAsInt(PdfName.MCID);
             }
             if (mcid == -1) {
                 throw new InvalidOperationException("CanvasTag has no MCID");

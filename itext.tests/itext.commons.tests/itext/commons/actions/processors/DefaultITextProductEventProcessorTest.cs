@@ -35,8 +35,8 @@ namespace iText.Commons.Actions.Processors {
     public class DefaultITextProductEventProcessorTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ConstructorWithNullProductNameTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new DefaultITextProductEventProcessor
-                (null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new DefaultITextProductEventProcessor(
+                null));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.PRODUCT_NAME_CAN_NOT_BE_NULL, e.Message);
         }
 

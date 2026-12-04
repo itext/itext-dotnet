@@ -151,7 +151,7 @@ namespace iText.Kernel.Pdf {
             if (diffContent != null || diffTags != null) {
                 diffTags = diffTags != null ? diffTags : "";
                 diffContent = diffContent != null ? diffContent : "";
-                NUnit.Framework.Assert.Fail(diffTags + diffContent);
+                iText.Test.JUnitAssertions.Fail<Object>(diffTags + diffContent);
             }
         }
 
@@ -371,7 +371,8 @@ namespace iText.Kernel.Pdf {
                 pdfDoc.GetOutlines(true);
             }
             catch (OutOfMemoryException) {
-                NUnit.Framework.Assert.Fail("StackOverflow thrown when reading document with a large number of outlines.");
+                iText.Test.JUnitAssertions.Fail<Object>("StackOverflow thrown when reading document with a large number of outlines."
+                    );
             }
         }
 
@@ -487,7 +488,7 @@ namespace iText.Kernel.Pdf {
                     outlineDictionary.MakeIndirect(pdfDocument);
                     outlineDictionary.Put(PdfName.First, first);
                     first.Put(PdfName.Parent, outlineDictionary);
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetCatalog().ConstructOutlines
+                    Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetCatalog().ConstructOutlines
                         (outlineDictionary, new PdfOutlineTest.EmptyNameTree()));
                     NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.CORRUPTED_OUTLINE_NO_TITLE_ENTRY
                         , first.indirectReference), exception.Message);
@@ -634,8 +635,7 @@ namespace iText.Kernel.Pdf {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "outlinesNoParentLink.pdf")
                 )) {
                 pdfDocument.GetReader().SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetOutlines(true
-                    ));
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetOutlines(true));
                 //Hardcode indirectReference, cause there is no option to get this outline due to #getOutlines method
                 // will be thrown an exception.
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.CORRUPTED_OUTLINE_NO_PARENT_ENTRY
@@ -648,8 +648,7 @@ namespace iText.Kernel.Pdf {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "outlinesHaveInfiniteLoop.pdf"
                 ))) {
                 pdfDocument.GetReader().SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetOutlines(true
-                    ));
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetOutlines(true));
                 //Hardcode indirectReference, cause there is no option to get this outline due to #getOutlines method
                 // will be thrown an exception.
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.CORRUPTED_OUTLINE_DICTIONARY_HAS_INFINITE_LOOP

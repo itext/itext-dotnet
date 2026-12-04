@@ -228,12 +228,12 @@ namespace iText.Layout.Renderer {
         private void ApplyWidth(Rectangle parentBbox, float originalWidth) {
             float? blockWidth = RetrieveWidth(originalWidth);
             if (blockWidth != null) {
-                parentBbox.SetWidth((float)blockWidth);
+                parentBbox.SetWidth((float)(float)blockWidth);
             }
             else {
                 float? minWidth = RetrieveMinWidth(parentBbox.GetWidth());
-                if (minWidth != null && minWidth > parentBbox.GetWidth()) {
-                    parentBbox.SetWidth((float)minWidth);
+                if (minWidth != null && (float)minWidth > parentBbox.GetWidth()) {
+                    parentBbox.SetWidth((float)(float)minWidth);
                 }
             }
         }
@@ -242,12 +242,12 @@ namespace iText.Layout.Renderer {
             float? height = RetrieveHeight();
             float? minHeight = RetrieveMinHeight();
             float? maxHeight = RetrieveMaxHeight();
-            if (height == null || (minHeight != null && height < minHeight)) {
-                if ((minHeight != null) && parentBBox.GetHeight() < minHeight) {
+            if (height == null || (minHeight != null && (float)height < (float)minHeight)) {
+                if ((minHeight != null) && parentBBox.GetHeight() < (float)minHeight) {
                     height = minHeight;
                 }
             }
-            if (height != null && maxHeight != null && height > maxHeight) {
+            if (height != null && maxHeight != null && (float)height > (float)maxHeight) {
                 height = maxHeight;
             }
             return height;
@@ -268,7 +268,7 @@ namespace iText.Layout.Renderer {
                 // height calcultion
                 float workingHeight = approximateHeight;
                 if (heightFromProperties != null) {
-                    workingHeight = Math.Min((float)heightFromProperties, (float)approximateHeight);
+                    workingHeight = Math.Min((float)(float)heightFromProperties, (float)approximateHeight);
                 }
                 result = LayoutColumnsAndReturnOverflowRenderer(prelayoutContext, actualBbox, workingHeight);
                 if (result.GetOverflowRenderer() == null || isLastLayout) {
@@ -313,8 +313,8 @@ namespace iText.Layout.Renderer {
                 else {
                     float columnWidthPlusGap = columnWidthTemp.Value + this.columnGap;
                     if (columnWidthPlusGap > ZERO_DELTA) {
-                        this.columnCount = Math.Min((int)columnCountTemp, Math.Max(1, (int)Math.Floor((double)((initialWidth + this
-                            .columnGap) / columnWidthPlusGap))));
+                        this.columnCount = Math.Min((int)(int)columnCountTemp, Math.Max(1, (int)Math.Floor((double)((initialWidth 
+                            + this.columnGap) / columnWidthPlusGap))));
                     }
                     else {
                         this.columnCount = 1;
@@ -327,7 +327,7 @@ namespace iText.Layout.Renderer {
         private void ClearOverFlowRendererIfNeeded(MulticolRenderer.MulticolLayoutResult result) {
             //When we have a height set on the element but the content doesn't fit in the given height
             //we don't want to render the overflow renderer as it would be rendered in the next area
-            if (heightFromProperties != null && heightFromProperties < approximateHeight) {
+            if (heightFromProperties != null && (float)heightFromProperties < approximateHeight) {
                 result.SetOverflowRenderer(null);
             }
         }
@@ -340,8 +340,8 @@ namespace iText.Layout.Renderer {
                 areaBBox.SetHeight(totalContainerHeight);
                 float? height = DetermineHeight(areaBBox);
                 if (height != null) {
-                    height = GridMulticolUtil.UpdateOccupiedHeight((float)height, isFull, this);
-                    areaBBox.SetHeight((float)height);
+                    height = GridMulticolUtil.UpdateOccupiedHeight((float)(float)height, isFull, this);
+                    areaBBox.SetHeight((float)(float)height);
                 }
             }
             Rectangle initialBBox = layoutContext.GetArea().GetBBox();

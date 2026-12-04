@@ -128,9 +128,9 @@ namespace iText.Pdfua {
                     (eClosing);
             }
             if (counter != 3) {
-                NUnit.Framework.Assert.Fail("One of the checks threw an exception\n\n" + sb.ToString());
+                iText.Test.JUnitAssertions.Fail<Object>("One of the checks threw an exception\n\n" + sb.ToString());
             }
-            NUnit.Framework.Assert.Fail(sb.ToString());
+            iText.Test.JUnitAssertions.Fail<Object>(sb.ToString());
         }
 
         public virtual void AddBeforeGenerationHook(Action<PdfDocument> action) {
@@ -210,7 +210,7 @@ namespace iText.Pdfua {
             if (veraPdf == null) {
                 return;
             }
-            NUnit.Framework.Assert.Fail("Expected no vera pdf message but was: \n" + veraPdf + "\n");
+            iText.Test.JUnitAssertions.Fail<Object>("Expected no vera pdf message but was: \n" + veraPdf + "\n");
         }
 
         private String VeraPdfResult(String filename, bool failureExpected) {
@@ -242,11 +242,11 @@ namespace iText.Pdfua {
 
         private void CheckError(Exception e, String expectedMsg) {
             if (e == null) {
-                NUnit.Framework.Assert.Fail("Expected exception but no exception was thrown");
+                iText.Test.JUnitAssertions.Fail<Object>("Expected exception but no exception was thrown");
             }
             if (!(e is PdfUAConformanceException) && !(e is Pdf20ConformanceException)) {
                 System.Console.Out.WriteLine(PrintStackTrace(e));
-                NUnit.Framework.Assert.Fail("Expected exception of type PdfUAConformanceException or Pdf20ConformanceException but was: "
+                iText.Test.JUnitAssertions.Fail<Object>("Expected exception of type PdfUAConformanceException or Pdf20ConformanceException but was: "
                      + e.GetType().FullName);
             }
             if (expectedMsg != null) {

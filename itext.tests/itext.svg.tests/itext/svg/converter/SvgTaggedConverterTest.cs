@@ -76,7 +76,7 @@ namespace iText.Svg.Converter {
                 ), new PdfUAConfig(PdfUAConformance.PDF_UA_2, "ua title", "en-US"));
             pdfDocument.AddNewPage();
             SvgConverter.DrawOnDocument(FileUtil.GetInputStreamForFile(source), pdfDocument, 1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.IMAGE_SHALL_HAVE_ALT, e.Message);
         }
 
@@ -91,7 +91,7 @@ namespace iText.Svg.Converter {
             pdfDocument.AddNewPage();
             SvgConverterProperties properties = new SvgConverterProperties();
             SvgConverter.DrawOnDocument(FileUtil.GetInputStreamForFile(source), pdfDocument, 1, properties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.IMAGE_SHALL_HAVE_ALT, e.Message);
         }
 
@@ -107,7 +107,7 @@ namespace iText.Svg.Converter {
             SvgConverterProperties properties = new SvgConverterProperties();
             properties.GetAccessibilityProperties().SetAlternateDescription("");
             SvgConverter.DrawOnDocument(FileUtil.GetInputStreamForFile(source), pdfDocument, 1, properties);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.IMAGE_SHALL_HAVE_ALT, e.Message);
         }
 
@@ -215,7 +215,7 @@ namespace iText.Svg.Converter {
                 ), new PdfUAConfig(PdfUAConformance.PDF_UA_2, "ua title", "en-US"));
             PdfPage page = pdfDocument.AddNewPage();
             SvgConverter.DrawOnPage(FileUtil.GetInputStreamForFile(source), page);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.IMAGE_SHALL_HAVE_ALT, e.Message);
         }
 

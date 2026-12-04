@@ -455,7 +455,7 @@ namespace iText.Forms.Form.Element {
                 option1.Add(new PdfString("English3"));
                 PdfArray options = new PdfArray();
                 options.Add(option1);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => builder.SetOptions(options));
+                Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => builder.SetOptions(options));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.INNER_ARRAY_SHALL_HAVE_TWO_ELEMENTS, e.Message
                     );
                 options.Clear();
@@ -463,12 +463,12 @@ namespace iText.Forms.Form.Element {
                 option1.Add(new PdfString("English"));
                 option1.Add(new PdfNumber(1));
                 options.Add(option1);
-                e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => builder.SetOptions(options));
+                e = NUnit.Framework.Assert.Catch<ArgumentException>(() => builder.SetOptions(options));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.OPTION_ELEMENT_MUST_BE_STRING_OR_ARRAY, e.Message
                     );
                 PdfArray options2 = new PdfArray();
                 options2.Add(new PdfNumber(1));
-                e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => builder.SetOptions(options2));
+                e = NUnit.Framework.Assert.Catch<ArgumentException>(() => builder.SetOptions(options2));
                 NUnit.Framework.Assert.AreEqual(FormsExceptionMessageConstant.OPTION_ELEMENT_MUST_BE_STRING_OR_ARRAY, e.Message
                     );
             }

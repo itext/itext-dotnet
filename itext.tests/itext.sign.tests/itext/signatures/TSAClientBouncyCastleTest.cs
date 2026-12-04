@@ -162,8 +162,8 @@ namespace iText.Signatures {
                 (url, signatureAlgorithm, allowedDigest);
             tsaClientBouncyCastle.SetTSAInfo(new TSAClientBouncyCastleTest.CustomItsaInfoBouncyCastle());
             byte[] digest = tsaClientBouncyCastle.GetMessageDigest().Digest();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tsaClientBouncyCastle.GetTimeStampToken
-                (digest));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => tsaClientBouncyCastle.GetTimeStampToken(digest
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.INVALID_TSA_RESPONSE
                 , url, "128: request contains unknown algorithm"), e.Message);
         }
@@ -190,7 +190,8 @@ namespace iText.Signatures {
                 this.allowedDigest = allowedDigest;
                 tsaPrivateKey = PemFileHelper.ReadFirstKey(CERTS_SRC + "signCertRsa01.pem", PASSWORD);
                 String tsaCertFileName = CERTS_SRC + "tsCertRsa.pem";
-                tsaCertificateChain = JavaUtil.ArraysAsList(PemFileHelper.ReadFirstChain(tsaCertFileName));
+                tsaCertificateChain = JavaUtil.ArraysAsList<IX509Certificate>(PemFileHelper.ReadFirstChain(tsaCertFileName
+                    ));
             }
 
             public byte[] GetExpectedTsaResponseBytes() {

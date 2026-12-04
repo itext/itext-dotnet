@@ -122,8 +122,8 @@ namespace iText.IO.Font {
             usedGlyphs.Add(60);
             usedGlyphs.Add(61);
             toMerge.Put(subsetXyz, usedGlyphs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TrueTypeFont.Merge
-                (toMerge, "NotoSans-Regular", true));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TrueTypeFont.Merge(toMerge
+                , "NotoSans-Regular", true));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.CMAP_TABLE_MERGING_IS_NOT_SUPPORTED, e.Message);
         }
 
@@ -245,16 +245,16 @@ namespace iText.IO.Font {
             usedGlyphs.Add(60);
             usedGlyphs.Add(61);
             toMerge.Put(subsetXyz, usedGlyphs);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => TrueTypeFont.Merge
-                (toMerge, "NotoSans-Regular"));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => TrueTypeFont.Merge(toMerge
+                , "NotoSans-Regular"));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.CMAP_TABLE_MERGING_IS_NOT_SUPPORTED, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void TryToReadFontSubsetWithoutGlyfTableTest() {
             byte[] fontBytes = File.ReadAllBytes(System.IO.Path.Combine(FONT_FOLDER + "subsetWithoutGlyfTable.ttf"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => FontProgramFactory
-                .CreateTrueTypeFont(fontBytes, true));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => FontProgramFactory.CreateTrueTypeFont
+                (fontBytes, true));
             String exp = MessageFormatUtil.Format(IoExceptionMessageConstant.TABLE_DOES_NOT_EXIST, "glyf");
             NUnit.Framework.Assert.AreEqual(exp, e.Message);
         }
@@ -262,14 +262,15 @@ namespace iText.IO.Font {
         [NUnit.Framework.Test]
         public virtual void ReadFontSubsetWithoutOs2TableTest() {
             byte[] fontBytes = File.ReadAllBytes(System.IO.Path.Combine(FONT_FOLDER + "subsetWithoutOsTable.ttf"));
-            NUnit.Framework.Assert.DoesNotThrow(() => FontProgramFactory.CreateTrueTypeFont(fontBytes, true));
+            iText.Test.JUnitAssertions.DoesNotThrow<TrueTypeFont>(() => FontProgramFactory.CreateTrueTypeFont(fontBytes
+                , true));
         }
 
         [NUnit.Framework.Test]
         public virtual void TryToReadFontSubsetWithoutOs2TableTest() {
             byte[] fontBytes = File.ReadAllBytes(System.IO.Path.Combine(FONT_FOLDER + "subsetWithoutOsTable.ttf"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => FontProgramFactory
-                .CreateTrueTypeFont(fontBytes, false));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => FontProgramFactory.CreateTrueTypeFont
+                (fontBytes, false));
             String exp = MessageFormatUtil.Format(IoExceptionMessageConstant.TABLE_DOES_NOT_EXIST, "os/2");
             NUnit.Framework.Assert.AreEqual(exp, e.Message);
         }

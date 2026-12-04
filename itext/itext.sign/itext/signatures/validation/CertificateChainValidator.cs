@@ -329,7 +329,7 @@ namespace iText.Signatures.Validation {
             if (StopValidation(result, localContext)) {
                 return result;
             }
-            if (SafeCalling.OnExceptionLog(() => CheckIfCertIsTrusted(result, localContext, certificate, validationDate
+            if ((bool)SafeCalling.OnExceptionLog(() => CheckIfCertIsTrusted(result, localContext, certificate, validationDate
                 , previousCertificates), false, result, (e) => new CertificateReportItem(certificate, CERTIFICATE_CHECK
                 , TRUSTSTORE_RETRIEVAL_FAILED, e, ReportItem.ReportItemStatus.INFO))) {
                 // We need to perform this check right after we allegedly found trusted root.

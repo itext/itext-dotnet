@@ -98,8 +98,8 @@ namespace iText.Signatures.Sign {
             IExternalSignatureContainer external = new ExternalBlankSignatureContainer(filter, subFilter);
             // This size is definitely not enough
             int estimatedSize = -1;
-            Exception e = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => signer.SignExternalContainer
-                (external, estimatedSize));
+            Exception e = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => signer.SignExternalContainer(external
+                , estimatedSize));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.NOT_ENOUGH_SPACE, e.Message);
         }
 
@@ -111,8 +111,7 @@ namespace iText.Signatures.Sign {
                 StampingProperties());
             PdfDictionary content = new PdfDictionary();
             content.Put(PdfName.Contents, new PdfString("test"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => dummySigner.DummyClose(content
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => dummySigner.DummyClose(content));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.TOO_BIG_KEY, e.Message);
         }
 

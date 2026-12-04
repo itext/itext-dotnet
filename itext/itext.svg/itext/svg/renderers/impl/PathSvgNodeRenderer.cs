@@ -258,8 +258,8 @@ namespace iText.Svg.Renderers.Impl {
                     shapes.AddAll(AddMoveToShapes(pathShape, pathProperties, previousShape));
                     return true;
                 }
-                String[] shapeCoordinates = GetShapeCoordinates(pathShape, previousShape, JavaUtil.ArraysCopyOfRange(pathProperties
-                    , index, index + argumentCount));
+                String[] shapeCoordinates = GetShapeCoordinates(pathShape, previousShape, JavaUtil.ArraysCopyOfRange<String
+                    >(pathProperties, index, index + argumentCount));
                 if (pathShape != null) {
                     if (shapeCoordinates != null) {
                         pathShape.SetCoordinates(shapeCoordinates, GetCurrentPoint(previousShape));
@@ -280,8 +280,8 @@ namespace iText.Svg.Renderers.Impl {
             ) {
             IList<IPathShape> shapes = new List<IPathShape>();
             int argumentCount = 2;
-            String[] shapeCoordinates = GetShapeCoordinates(pathShape, beforeMoveShape, JavaUtil.ArraysCopyOfRange(pathProperties
-                , 1, 3));
+            String[] shapeCoordinates = GetShapeCoordinates(pathShape, beforeMoveShape, JavaUtil.ArraysCopyOfRange<String
+                >(pathProperties, 1, 3));
             zOperator = new ClosePath(pathShape.IsRelative());
             Point currentPointBeforeMove = GetCurrentPoint(beforeMoveShape);
             zOperator.SetCoordinates(shapeCoordinates, currentPointBeforeMove);
@@ -295,7 +295,7 @@ namespace iText.Svg.Renderers.Impl {
                     }
                     pathShape = pathShape.IsRelative() ? SvgPathShapeFactory.CreatePathShape("l") : SvgPathShapeFactory.CreatePathShape
                         ("L");
-                    shapeCoordinates = GetShapeCoordinates(pathShape, previousShape, JavaUtil.ArraysCopyOfRange(pathProperties
+                    shapeCoordinates = GetShapeCoordinates(pathShape, previousShape, JavaUtil.ArraysCopyOfRange<String>(pathProperties
                         , index, index + 2));
                     pathShape.SetCoordinates(shapeCoordinates, previousShape.GetEndingPoint());
                     shapes.Add(pathShape);

@@ -377,9 +377,9 @@ namespace iText.Signatures.Testutils {
             String structureIsInvalidError = "Signature revocation info archival attribute structure is invalid";
             if (!IsExpectedRevocationInfoArchivalAttributeStructure(@out) || !IsExpectedRevocationInfoArchivalAttributeStructure
                 (cmp)) {
-                AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable(@out).Select((e) =>
-                     DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable(cmp).Select((e) => DUMP.
-                    DumpAsString(e)).ToList()));
+                AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable>(@out
+                    ).Select((e) => DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable
+                    >(cmp).Select((e) => DUMP.DumpAsString(e)).ToList()));
                 return false;
             }
             IAsn1Sequence outSequence = BOUNCY_CASTLE_FACTORY.CreateASN1Sequence(BOUNCY_CASTLE_FACTORY.CreateASN1Set(@out
@@ -394,9 +394,9 @@ namespace iText.Signatures.Testutils {
             for (int i = 0; i < outSequence.Size(); i++) {
                 if (BOUNCY_CASTLE_FACTORY.CreateASN1TaggedObject(outSequence.GetObjectAt(i)) == null || BOUNCY_CASTLE_FACTORY
                     .CreateASN1TaggedObject(cmpSequence.GetObjectAt(i)) == null) {
-                    AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable(@out).Select((e) =>
-                         DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable(cmp).Select((e) => DUMP.
-                        DumpAsString(e)).ToList()));
+                    AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable>(@out
+                        ).Select((e) => DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable
+                        >(cmp).Select((e) => DUMP.DumpAsString(e)).ToList()));
                     return false;
                 }
                 IAsn1TaggedObject outTaggedObject = BOUNCY_CASTLE_FACTORY.CreateASN1TaggedObject(outSequence.GetObjectAt(i
@@ -410,9 +410,9 @@ namespace iText.Signatures.Testutils {
                 }
                 if (BOUNCY_CASTLE_FACTORY.CreateASN1Sequence(outTaggedObject.GetObject()) == null || BOUNCY_CASTLE_FACTORY
                     .CreateASN1Sequence(cmpTaggedObject.GetObject()) == null) {
-                    AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable(@out).Select((e) =>
-                         DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable(cmp).Select((e) => DUMP.
-                        DumpAsString(e)).ToList()));
+                    AddError(errorText, structureIsInvalidError, String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable>(@out
+                        ).Select((e) => DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable<IAsn1Encodable
+                        >(cmp).Select((e) => DUMP.DumpAsString(e)).ToList()));
                     return false;
                 }
                 // revocation entries can be either CRLs or OCSPs in most cases
@@ -472,8 +472,8 @@ namespace iText.Signatures.Testutils {
                 }
             }
             AddError(errorText, "Signature timestamp attribute structure is invalid", String.Join("", JavaUtil.ArraysToEnumerable
-                (@out).Select((e) => DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable(cmp)
-                .Select((e) => DUMP.DumpAsString(e)).ToList()));
+                <IAsn1Encodable>(@out).Select((e) => DUMP.DumpAsString(e)).ToList()), String.Join("", JavaUtil.ArraysToEnumerable
+                <IAsn1Encodable>(cmp).Select((e) => DUMP.DumpAsString(e)).ToList()));
             return false;
         }
 

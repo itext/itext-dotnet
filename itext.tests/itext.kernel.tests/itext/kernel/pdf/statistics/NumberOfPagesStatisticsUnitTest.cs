@@ -46,7 +46,7 @@ namespace iText.Kernel.Pdf.Statistics {
 
         [NUnit.Framework.Test]
         public virtual void InvalidArgumentEventTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => new NumberOfPagesStatisticsEvent
+            Exception exception = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => new NumberOfPagesStatisticsEvent
                 (-1, ITextCoreProductData.GetInstance()));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NUMBER_OF_PAGES_CAN_NOT_BE_NEGATIVE, exception
                 .Message);
@@ -54,8 +54,8 @@ namespace iText.Kernel.Pdf.Statistics {
 
         [NUnit.Framework.Test]
         public virtual void ZeroNumberOfPagesTest() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new NumberOfPagesStatisticsEvent(0, ITextCoreProductData.GetInstance
-                ()));
+            iText.Test.JUnitAssertions.DoesNotThrow<NumberOfPagesStatisticsEvent>(() => new NumberOfPagesStatisticsEvent
+                (0, ITextCoreProductData.GetInstance()));
         }
 
         [NUnit.Framework.Test]

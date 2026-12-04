@@ -439,7 +439,7 @@ namespace iText.Svg.Renderers {
         /// while rendering a luminosity mask
         /// </returns>
         public virtual bool IsRenderingLuminosityMask() {
-            return !luminosityMaskRenderingModes.IsEmpty() && luminosityMaskRenderingModes.Peek();
+            return !luminosityMaskRenderingModes.IsEmpty() && (bool)luminosityMaskRenderingModes.Peek();
         }
 
         /// <summary>Sets a previous element text move.</summary>

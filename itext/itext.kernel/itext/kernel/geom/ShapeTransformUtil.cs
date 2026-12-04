@@ -84,7 +84,7 @@ namespace iText.Kernel.Geom {
             Point[] newBasePoints = TransformPoints(ctm, basePoints.ToArray(new Point[basePoints.Count]));
             IShape newSegment;
             if (segment is BezierCurve) {
-                newSegment = new BezierCurve(JavaUtil.ArraysAsList(newBasePoints));
+                newSegment = new BezierCurve(JavaUtil.ArraysAsList<Point>(newBasePoints));
             }
             else {
                 newSegment = new Line(newBasePoints[0], newBasePoints[1]);

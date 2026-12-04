@@ -51,7 +51,7 @@ namespace iText.Forms.Form.Element {
 
         [NUnit.Framework.Test]
         public virtual void NewSelectFieldItem3ParamConstructorTest2() {
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 new SelectFieldItem("exportValue", "displayValue", null);
             }
             );
@@ -59,7 +59,7 @@ namespace iText.Forms.Form.Element {
 
         [NUnit.Framework.Test]
         public virtual void NewSelectFieldItem3ParamConstructorTest3() {
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 new SelectFieldItem(null, "displayValue", new Paragraph("displayValue"));
             }
             );

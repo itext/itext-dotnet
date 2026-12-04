@@ -75,7 +75,7 @@ namespace iText.IO.Font.Otf {
             }
             IList<int> coverageGlyphIds = openReader.ReadCoverageFormat(subTableLocation + coverage);
             for (int k = 0; k < alternateSetCount; ++k) {
-                substMap.Put(coverageGlyphIds[k], substitute[k]);
+                substMap.Put((int)coverageGlyphIds[k], substitute[k]);
             }
         }
 

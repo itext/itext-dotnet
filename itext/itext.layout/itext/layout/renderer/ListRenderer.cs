@@ -365,11 +365,11 @@ namespace iText.Layout.Renderer {
         private LayoutResult InitializeListSymbols(LayoutContext layoutContext) {
             if (!HasOwnProperty(Property.LIST_SYMBOLS_INITIALIZED)) {
                 IList<IRenderer> symbolRenderers = new List<IRenderer>();
-                int listItemNum = (int)this.GetProperty<int?>(Property.LIST_START, 1);
+                int listItemNum = (int)(int)this.GetProperty<int?>(Property.LIST_START, 1);
                 foreach (IRenderer renderer in childRenderers) {
                     renderer.SetParent(this);
-                    listItemNum = (renderer.GetProperty<int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) != null) ? (int)renderer.GetProperty
-                        <int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) : listItemNum;
+                    listItemNum = (renderer.GetProperty<int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) != null) ? (int)(int)renderer
+                        .GetProperty<int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) : listItemNum;
                     IRenderer currentSymbolRenderer = MakeListSymbolRenderer(listItemNum, renderer);
                     if (currentSymbolRenderer != null && BaseDirection.RIGHT_TO_LEFT == this.GetProperty<BaseDirection?>(Property
                         .BASE_DIRECTION)) {
@@ -423,7 +423,7 @@ namespace iText.Layout.Renderer {
                     float calculatedMargin = marginToSetUV.GetValue();
                     if ((ListSymbolPosition)GetListItemOrListProperty(childRenderer, this, Property.LIST_SYMBOL_POSITION) == ListSymbolPosition
                         .DEFAULT) {
-                        calculatedMargin += maxSymbolWidth + (float)(symbolIndent != null ? symbolIndent : 0f);
+                        calculatedMargin += maxSymbolWidth + (float)(symbolIndent != null ? (float)symbolIndent : 0f);
                     }
                     childRenderer.SetProperty(marginToSet, UnitValue.CreatePointValue(calculatedMargin));
                     IRenderer symbolRenderer = symbolRenderers[listItemNum++];

@@ -71,9 +71,9 @@ namespace iText.Layout.Renderer {
             ApplyWidth(actualBBox, blockWidth, OverflowPropertyValue.VISIBLE);
             containerWidth = actualBBox.GetWidth();
             float? blockHeight = RetrieveHeight();
-            if (blockHeight != null && (float)blockHeight < actualBBox.GetHeight()) {
-                actualBBox.SetY(actualBBox.GetY() + actualBBox.GetHeight() - (float)blockHeight);
-                actualBBox.SetHeight((float)blockHeight);
+            if (blockHeight != null && (float)(float)blockHeight < actualBBox.GetHeight()) {
+                actualBBox.SetY(actualBBox.GetY() + actualBBox.GetHeight() - (float)(float)blockHeight);
+                actualBBox.SetHeight((float)(float)blockHeight);
             }
             Grid grid = ConstructGrid(this, new Rectangle(actualBBox.GetWidth(), blockHeight == null ? -1 : actualBBox
                 .GetHeight()));
@@ -174,10 +174,10 @@ namespace iText.Layout.Renderer {
             }
             foreach (IRenderer overflowRenderer in layoutResult.GetOverflowRenderers()) {
                 if (overflowRenderer.GetProperty<int?>(Property.GRID_ROW_START) != null) {
-                    overflowRenderer.SetProperty(Property.GRID_ROW_START, (int)overflowRenderer.GetProperty<int?>(Property.GRID_ROW_START
-                        ) - notLayoutedRow);
-                    overflowRenderer.SetProperty(Property.GRID_ROW_END, (int)overflowRenderer.GetProperty<int?>(Property.GRID_ROW_END
-                        ) - notLayoutedRow);
+                    overflowRenderer.SetProperty(Property.GRID_ROW_START, (int)(int)overflowRenderer.GetProperty<int?>(Property
+                        .GRID_ROW_START) - notLayoutedRow);
+                    overflowRenderer.SetProperty(Property.GRID_ROW_END, (int)(int)overflowRenderer.GetProperty<int?>(Property.
+                        GRID_ROW_END) - notLayoutedRow);
                 }
             }
             return layoutResult;
@@ -262,8 +262,8 @@ namespace iText.Layout.Renderer {
                     areaBBox.SetHeight(totalContainerHeight);
                 }
                 else {
-                    height = GridMulticolUtil.UpdateOccupiedHeight((float)height, isFull, this);
-                    areaBBox.SetHeight((float)height);
+                    height = GridMulticolUtil.UpdateOccupiedHeight((float)(float)height, isFull, this);
+                    areaBBox.SetHeight((float)(float)height);
                 }
             }
             Rectangle initialBBox = layoutContext.GetArea().GetBBox();
@@ -279,8 +279,8 @@ namespace iText.Layout.Renderer {
             ) {
             float? columnGapProp = renderer.GetProperty<float?>(Property.COLUMN_GAP);
             float? rowGapProp = renderer.GetProperty<float?>(Property.ROW_GAP);
-            float columnGap = columnGapProp == null ? 0f : (float)columnGapProp;
-            float rowGap = rowGapProp == null ? 0f : (float)rowGapProp;
+            float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
+            float rowGap = rowGapProp == null ? 0f : (float)(float)rowGapProp;
             // Resolving repeats
             GridTemplateResolver rowRepeatResolver = new GridTemplateResolver(actualBBox.GetHeight(), rowGap);
             GridTemplateResolver columnRepeatResolver = new GridTemplateResolver(actualBBox.GetWidth(), columnGap);

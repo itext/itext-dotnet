@@ -49,7 +49,7 @@ namespace iText.Kernel.Pdf {
         private static readonly PdfName PageNum = new PdfName("PageNum");
 
         private static ICollection<Object[]> AppendModes() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { true }, new Object[] { false } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { true }, new Object[] { false } });
         }
 
         [NUnit.Framework.OneTimeSetUp]
@@ -67,7 +67,7 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "hugeNumberOfPagesWithOnePage.pdf"), new 
                 PdfWriter(new MemoryStream()));
             PdfPage page = new PdfPage(pdfDoc, pdfDoc.GetDefaultPageSize());
-            NUnit.Framework.Assert.DoesNotThrow(() => pdfDoc.AddPage(1, page));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfPage>(() => pdfDoc.AddPage(1, page));
         }
 
         [NUnit.Framework.Test]
@@ -75,9 +75,9 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "countDontCorrespondToReal.pdf"), new PdfWriter
                 (new MemoryStream()));
             PdfPage page = new PdfPage(pdfDoc, pdfDoc.GetDefaultPageSize());
-            NUnit.Framework.Assert.DoesNotThrow(() => pdfDoc.AddPage(1, page));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfPage>(() => pdfDoc.AddPage(1, page));
             // we don't expect that Count will be different from real number of pages
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => pdfDoc.Close());
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => pdfDoc.Close());
         }
 
         [NUnit.Framework.Test]
@@ -205,7 +205,7 @@ namespace iText.Kernel.Pdf {
             PdfPage page = pdfDoc.AddNewPage();
             page.Flush();
             pdfDoc.RemovePage(page);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.AddPage(1, page));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.AddPage(1, page));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHED_PAGE_CANNOT_BE_ADDED_OR_INSERTED, e
                 .Message);
         }
@@ -218,7 +218,7 @@ namespace iText.Kernel.Pdf {
             PdfPage page = pdfDoc.AddNewPage();
             page.Flush();
             pdfDoc.RemovePage(page);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.AddPage(page));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.AddPage(page));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHED_PAGE_CANNOT_BE_ADDED_OR_INSERTED, e
                 .Message);
         }
@@ -251,7 +251,7 @@ namespace iText.Kernel.Pdf {
                 pdfDocument.SetTagged();
                 pdfDocument.AddNewPage();
                 pdfDocument.GetPage(1).Flush();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.RemovePage(1));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.RemovePage(1));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHED_PAGE_CANNOT_BE_REMOVED, e.Message);
             }
         }
@@ -262,7 +262,7 @@ namespace iText.Kernel.Pdf {
                 pdfDocument.GetCatalog().Put(PdfName.AcroForm, new PdfDictionary());
                 pdfDocument.AddNewPage();
                 pdfDocument.GetPage(1).Flush();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.RemovePage(1));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.RemovePage(1));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHED_PAGE_CANNOT_BE_REMOVED, e.Message);
             }
         }
@@ -492,7 +492,7 @@ namespace iText.Kernel.Pdf {
             using (PdfReader reader = new PdfReader(SOURCE_FOLDER + "recursivePagesNodeReference.pdf")) {
                 using (PdfWriter writer = new PdfWriter(new MemoryStream())) {
                     PdfDocument pdfDocument = new PdfDocument(reader, writer);
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.Close());
+                    Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.Close());
                     NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_PAGE_STRUCTURE
                         , 2), e.Message);
                 }
@@ -507,7 +507,7 @@ namespace iText.Kernel.Pdf {
                         ) {
                         NUnit.Framework.Assert.AreEqual(2, pdfDocument.GetNumberOfPages());
                         NUnit.Framework.Assert.IsNotNull(pdfDocument.GetPage(1));
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetPage(2));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetPage(2));
                         NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_PAGE_STRUCTURE
                             , 2), e.Message);
                     }
@@ -532,7 +532,7 @@ namespace iText.Kernel.Pdf {
             PdfReader reader = new PdfReader(SOURCE_FOLDER + "helloWorldMediaboxNotEnoughArguments.pdf");
             PdfDocument pdfDoc = new PdfDocument(reader);
             PdfPage pageOne = pdfDoc.GetPage(1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pageOne.GetPageSize());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pageOne.GetPageSize());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.WRONG_MEDIA_BOX_SIZE_TOO_FEW_ARGUMENTS
                 , 3), e.Message);
         }
@@ -656,7 +656,7 @@ namespace iText.Kernel.Pdf {
         public virtual void BrokenPageTreeWithExcessiveMultipleNegativePagesTest() {
             String inFileName = SOURCE_FOLDER + "brokenPageTreeNullMultipleSequence.pdf";
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(inFileName));
-            IList<int> pages = JavaUtil.ArraysAsList(2, 3, 4, 6, 7, 8, 9);
+            IList<int> pages = JavaUtil.ArraysAsList<int>(2, 3, 4, 6, 7, 8, 9);
             ICollection<int> nullPages = new HashSet<int>(pages);
             FindAndAssertNullPages(pdfDocument, nullPages);
         }
@@ -666,7 +666,7 @@ namespace iText.Kernel.Pdf {
         public virtual void BrokenPageTreeWithExcessiveRangeNegativePagesTest() {
             String inFileName = SOURCE_FOLDER + "brokenPageTreeNullRangeNegative.pdf";
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(inFileName));
-            IList<int> pages = JavaUtil.ArraysAsList(2, 4);
+            IList<int> pages = JavaUtil.ArraysAsList<int>(2, 4);
             ICollection<int> nullPages = new HashSet<int>(pages);
             FindAndAssertNullPages(pdfDocument, nullPages);
         }
@@ -840,9 +840,8 @@ namespace iText.Kernel.Pdf {
 
         private static void FindAndAssertNullPages(PdfDocument pdfDocument, ICollection<int> nullPages) {
             foreach (int? nullPage in nullPages) {
-                int pageNum = (int)nullPage;
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetPage(pageNum
-                    ));
+                int pageNum = (int)(int)nullPage;
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetPage(pageNum));
                 NUnit.Framework.Assert.AreEqual(exception.Message, MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant
                     .PAGE_TREE_IS_BROKEN_FAILED_TO_RETRIEVE_PAGE, pageNum));
             }

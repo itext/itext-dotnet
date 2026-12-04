@@ -48,7 +48,7 @@ namespace iText.Kernel.Pdf {
              };
 
         private static ICollection<Object[]> AppendModes() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { true }, new Object[] { false } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { true }, new Object[] { false } });
         }
 
         [NUnit.Framework.OneTimeSetUp]
@@ -246,7 +246,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Category("UnitTest")]
         public virtual void CalculateProportionallyFitRectangleWithWidthForCustomXObjectTest() {
             PdfXObject pdfXObject = new PdfXObjectTest.CustomPdfXObject(new PdfStream());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => PdfXObject.CalculateProportionallyFitRectangleWithWidth
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => PdfXObject.CalculateProportionallyFitRectangleWithWidth
                 (pdfXObject, 0, 0, 20));
             NUnit.Framework.Assert.AreEqual("PdfFormXObject or PdfImageXObject expected.", e.Message);
         }
@@ -279,7 +279,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Category("UnitTest")]
         public virtual void CalculateProportionallyFitRectangleWithHeightForCustomXObjectTest() {
             PdfXObject pdfXObject = new PdfXObjectTest.CustomPdfXObject(new PdfStream());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => PdfXObject.CalculateProportionallyFitRectangleWithHeight
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => PdfXObject.CalculateProportionallyFitRectangleWithHeight
                 (pdfXObject, 0, 0, 20));
             NUnit.Framework.Assert.AreEqual("PdfFormXObject or PdfImageXObject expected.", e.Message);
         }

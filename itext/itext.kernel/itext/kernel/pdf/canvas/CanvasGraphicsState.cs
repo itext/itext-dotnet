@@ -87,8 +87,8 @@ namespace iText.Kernel.Pdf.Canvas {
         /// An empty dash array (first element in the array) and zero phase (second element in the array)
         /// can be used to restore the dash pattern to a solid line.
         /// </remarks>
-        private PdfArray dashPattern = new PdfArray(JavaUtil.ArraysAsList(new PdfObject[] { new PdfArray(), new PdfNumber
-            (0) }));
+        private PdfArray dashPattern = new PdfArray(JavaUtil.ArraysAsList<PdfObject>(new PdfObject[] { new PdfArray
+            (), new PdfNumber(0) }));
 
         private PdfName renderingIntent = PdfName.RelativeColorimetric;
 
@@ -690,19 +690,19 @@ namespace iText.Kernel.Pdf.Canvas {
         internal virtual void UpdateFromExtGState(PdfExtGState extGState, PdfDocument pdfDocument) {
             float? lw = extGState.GetLineWidth();
             if (lw != null) {
-                lineWidth = (float)lw;
+                lineWidth = (float)(float)lw;
             }
             int? lc = extGState.GetLineCapStyle();
             if (lc != null) {
-                lineCapStyle = (int)lc;
+                lineCapStyle = (int)(int)lc;
             }
             int? lj = extGState.GetLineJoinStyle();
             if (lj != null) {
-                lineJoinStyle = (int)lj;
+                lineJoinStyle = (int)(int)lj;
             }
             float? ml = extGState.GetMiterLimit();
             if (ml != null) {
-                miterLimit = (float)ml;
+                miterLimit = (float)(float)ml;
             }
             PdfArray d = extGState.GetDashPattern();
             if (d != null) {
@@ -714,15 +714,15 @@ namespace iText.Kernel.Pdf.Canvas {
             }
             bool? op = extGState.GetStrokeOverprintFlag();
             if (op != null) {
-                strokeOverprint = (bool)op;
+                strokeOverprint = (bool)(bool)op;
             }
             op = extGState.GetFillOverprintFlag();
             if (op != null) {
-                fillOverprint = (bool)op;
+                fillOverprint = (bool)(bool)op;
             }
             int? opm = extGState.GetOverprintMode();
             if (opm != null) {
-                overprintMode = (int)opm;
+                overprintMode = (int)(int)opm;
             }
             PdfArray fnt = extGState.GetFont();
             if (fnt != null) {
@@ -769,7 +769,7 @@ namespace iText.Kernel.Pdf.Canvas {
             }
             float? fl = extGState.GetFlatnessTolerance();
             if (fl != null) {
-                flatnessTolerance = (float)fl;
+                flatnessTolerance = (float)(float)fl;
             }
             float? sm = extGState.GetSmothnessTolerance();
             if (sm != null) {
@@ -777,7 +777,7 @@ namespace iText.Kernel.Pdf.Canvas {
             }
             bool? sa = extGState.GetAutomaticStrokeAdjustmentFlag();
             if (sa != null) {
-                automaticStrokeAdjustment = (bool)sa;
+                automaticStrokeAdjustment = (bool)(bool)sa;
             }
             PdfObject bm = extGState.GetBlendMode();
             if (bm != null) {
@@ -789,19 +789,19 @@ namespace iText.Kernel.Pdf.Canvas {
             }
             float? ca = extGState.GetStrokeOpacity();
             if (ca != null) {
-                strokeAlpha = (float)ca;
+                strokeAlpha = (float)(float)ca;
             }
             ca = extGState.GetFillOpacity();
             if (ca != null) {
-                fillAlpha = (float)ca;
+                fillAlpha = (float)(float)ca;
             }
             bool? ais = extGState.GetAlphaSourceFlag();
             if (ais != null) {
-                alphaIsShape = (bool)ais;
+                alphaIsShape = (bool)(bool)ais;
             }
             bool? tk = extGState.GetTextKnockoutFlag();
             if (tk != null) {
-                textKnockout = (bool)tk;
+                textKnockout = (bool)(bool)tk;
             }
         }
 //\endcond

@@ -359,7 +359,7 @@ namespace iText.Kernel.Contrast {
         private static double CalculatePolygonArea(Point[] vertices) {
             //We calculate the convex hull of the points to avoid issues with complex polygons and the Points not being
             // in order.
-            IList<Point> hull = ConvexHullArea.ConvexHull(JavaUtil.ArraysAsList(vertices));
+            IList<Point> hull = ConvexHullArea.ConvexHull(JavaUtil.ArraysAsList<Point>(vertices));
             return PolygonArea(hull);
         }
 

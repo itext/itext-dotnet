@@ -31,35 +31,34 @@ namespace iText.Svg.Utils {
     public class TransformUtilsTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NullStringTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                (null));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform(null
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_NULL, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                (""));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("")
+                );
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_EMPTY, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void NoTransformationTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("Lorem ipsum"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("Lorem ipsum"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.INVALID_TRANSFORM_DECLARATION, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void WrongTypeOfValuesTest() {
-            NUnit.Framework.Assert.Catch(typeof(FormatException), () => TransformUtils.ParseTransform("matrix(a b c d e f)"
-                ));
+            NUnit.Framework.Assert.Catch<FormatException>(() => TransformUtils.ParseTransform("matrix(a b c d e f)"));
         }
 
         [NUnit.Framework.Test]
         public virtual void TooManyParenthesesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("(((())))"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("(((())))"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.INVALID_TRANSFORM_DECLARATION, e.Message);
         }
 
@@ -142,8 +141,8 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void UnknownTransformationTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("unknown(1 2 3)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("unknown(1 2 3)"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.UNKNOWN_TRANSFORMATION_TYPE, e.Message);
         }
 
@@ -177,24 +176,24 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void ParseInvalidRotateTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("rotate(text)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("rotate(text)"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SvgExceptionMessageConstant.INVALID_TRANSFORM_VALUE
                 , "text"), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ParseInvalidSkewXTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewX(text)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewX(text)"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SvgExceptionMessageConstant.INVALID_TRANSFORM_VALUE
                 , "text"), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ParseInvalidSkewYTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("skewY(text)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("skewY(text)"
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SvgExceptionMessageConstant.INVALID_TRANSFORM_VALUE
                 , "text"), e.Message);
         }

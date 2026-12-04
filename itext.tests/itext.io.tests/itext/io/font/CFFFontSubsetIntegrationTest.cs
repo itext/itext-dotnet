@@ -67,7 +67,7 @@ namespace iText.IO.Font {
             int glyphCid1 = 59715;
             // \uff14 "４"
             int glyphCid2 = 59066;
-            HashSet<int> glyphsUsed = new HashSet<int>(JavaUtil.ArraysAsList(glyphCid1, glyphCid2));
+            HashSet<int> glyphsUsed = new HashSet<int>(JavaUtil.ArraysAsList<int>(glyphCid1, glyphCid2));
             byte[] cffSubsetBytes = SubsetNotoSansCjkJpBoldCff(CJK_JP_BOLD_PATH, CJK_JP_BOLD_CFF_OFFSET, CJK_JP_BOLD_CFF_LENGTH
                 , glyphsUsed);
             int expectedSubsetLength = 365381;

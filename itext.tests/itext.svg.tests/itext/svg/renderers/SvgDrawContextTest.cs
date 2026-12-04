@@ -39,13 +39,13 @@ namespace iText.Svg.Renderers {
         [NUnit.Framework.Test]
         public virtual void DrawContextEmptyDequeGetFirstTest() {
             SvgDrawContext context = new SvgDrawContext(null, null);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => context.GetCurrentCanvas());
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => context.GetCurrentCanvas());
         }
 
         [NUnit.Framework.Test]
         public virtual void DrawContextEmptyDequePopTest() {
             SvgDrawContext context = new SvgDrawContext(null, null);
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => context.PopCanvas());
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => context.PopCanvas());
         }
 
         [NUnit.Framework.Test]
@@ -183,8 +183,8 @@ namespace iText.Svg.Renderers {
         public virtual void AddNullToNamedObjects() {
             SvgDrawContext context = new SvgDrawContext(null, null);
             String name = "expected";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => context.AddNamedObject(name
-                , null));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => context.AddNamedObject(name, null
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.NAMED_OBJECT_NULL, e.Message);
         }
 
@@ -192,8 +192,8 @@ namespace iText.Svg.Renderers {
         public virtual void AddNamedObjectWithNullName() {
             SvgDrawContext context = new SvgDrawContext(null, null);
             ISvgNodeRenderer expected = new DummySvgNodeRenderer();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => context.AddNamedObject(null
-                , expected));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => context.AddNamedObject(null, expected
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.NAMED_OBJECT_NAME_NULL_OR_EMPTY, e.Message);
         }
 
@@ -201,8 +201,8 @@ namespace iText.Svg.Renderers {
         public virtual void AddNamedObjectWithEmptyName() {
             SvgDrawContext context = new SvgDrawContext(null, null);
             ISvgNodeRenderer expected = new DummySvgNodeRenderer();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => context.AddNamedObject(""
-                , expected));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => context.AddNamedObject("", expected
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.NAMED_OBJECT_NAME_NULL_OR_EMPTY, e.Message);
         }
 

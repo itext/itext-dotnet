@@ -36,7 +36,7 @@ namespace iText.IO.Resolver.Resource {
                 // The user can call the reading methods as many times as he want, and if the
                 // stream has been read, then should not throw an ReadingByteLimitException exception
                 for (int i = 0; i < 101; i++) {
-                    NUnit.Framework.Assert.DoesNotThrow(() => stream.ReadByte());
+                    iText.Test.JUnitAssertions.DoesNotThrow<int>(() => stream.ReadByte());
                 }
             }
         }
@@ -47,8 +47,8 @@ namespace iText.IO.Resolver.Resource {
                 ), 100)) {
                 // The user can call the reading methods as many times as he want, and if the
                 // stream has been read, then should not throw an ReadingByteLimitException exception
-                NUnit.Framework.Assert.DoesNotThrow(() => stream.JRead(new byte[100]));
-                NUnit.Framework.Assert.DoesNotThrow(() => stream.JRead(new byte[1]));
+                iText.Test.JUnitAssertions.DoesNotThrow<int>(() => stream.JRead(new byte[100]));
+                iText.Test.JUnitAssertions.DoesNotThrow<int>(() => stream.JRead(new byte[1]));
             }
         }
 
@@ -76,7 +76,7 @@ namespace iText.IO.Resolver.Resource {
                 for (int i = 0; i < 88; i++) {
                     NUnit.Framework.Assert.AreNotEqual(-1, stream.ReadByte());
                 }
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.ReadByte());
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.ReadByte());
             }
         }
 
@@ -89,7 +89,7 @@ namespace iText.IO.Resolver.Resource {
                 NUnit.Framework.Assert.AreEqual(88, numOfReadBytes);
                 NUnit.Framework.Assert.AreEqual(10, bytes[87]);
                 NUnit.Framework.Assert.AreEqual(0, bytes[88]);
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.JRead(new byte[1]));
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.JRead(new byte[1]));
             }
         }
 
@@ -102,7 +102,7 @@ namespace iText.IO.Resolver.Resource {
                 NUnit.Framework.Assert.AreEqual(88, numOfReadBytes);
                 NUnit.Framework.Assert.AreEqual(10, bytes[87]);
                 NUnit.Framework.Assert.AreEqual(0, bytes[88]);
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.JRead(bytes, 88, 1));
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.JRead(bytes, 88, 1));
             }
         }
 
@@ -167,7 +167,7 @@ namespace iText.IO.Resolver.Resource {
         [NUnit.Framework.Test]
         public virtual void ReadingByteWithZeroLimitTest() {
             using (LimitedInputStream stream = new LimitedInputStream(new MemoryStream(new byte[1]), 0)) {
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.ReadByte());
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.ReadByte());
             }
         }
 
@@ -175,7 +175,7 @@ namespace iText.IO.Resolver.Resource {
         public virtual void ReadingByteArrayWithZeroLimitTest() {
             using (LimitedInputStream stream = new LimitedInputStream(new MemoryStream(new byte[1]), 0)) {
                 byte[] bytes = new byte[100];
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.JRead(bytes));
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.JRead(bytes));
             }
         }
 
@@ -183,7 +183,7 @@ namespace iText.IO.Resolver.Resource {
         public virtual void ReadingByteArrayWithOffsetAndZeroLimitTest() {
             using (LimitedInputStream stream = new LimitedInputStream(new MemoryStream(new byte[1]), 0)) {
                 byte[] bytes = new byte[100];
-                NUnit.Framework.Assert.Catch(typeof(ReadingByteLimitException), () => stream.JRead(bytes, 0, 100));
+                NUnit.Framework.Assert.Catch<ReadingByteLimitException>(() => stream.JRead(bytes, 0, 100));
             }
         }
 
@@ -212,7 +212,7 @@ namespace iText.IO.Resolver.Resource {
 
         [NUnit.Framework.Test]
         public virtual void IllegalReadingByteLimitValueTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new LimitedInputStream(new MemoryStream
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new LimitedInputStream(new MemoryStream
                 (new byte[0]), -1));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.READING_BYTE_LIMIT_MUST_NOT_BE_LESS_ZERO, e.Message
                 );

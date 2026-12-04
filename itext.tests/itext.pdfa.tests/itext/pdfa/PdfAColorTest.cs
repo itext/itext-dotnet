@@ -120,7 +120,7 @@ namespace iText.Pdfa {
             canvas.Fill();
             // TODO(DEVSIX-1672) in fact need to check if objects content is equal. ISO 19005-2, 6.2.4.4
             // This test should stop  throwing an exception as the acutal content is the same
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 canvas.SetFillColor(colorRed);
             }
             );
@@ -158,7 +158,7 @@ namespace iText.Pdfa {
             canvas.SetFillColor(colorGreen);
             canvas.Rectangle(new Rectangle(50, 400, 200, 100));
             canvas.Fill();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 canvas.SetFillColor(colorRed);
             }
             );

@@ -45,9 +45,9 @@ namespace iText.Layout.Renderer {
     [NUnit.Framework.Category("UnitTest")]
     public class AbstractRendererUnitTest : ExtendedITextTest {
         public static IEnumerable<Object[]> ProvideZeroWidthAndHeightRectangleSizes() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { 0.0f, 40.0f }, new Object[] { 100.0f, 0.0f }, 
-                new Object[] { 0.0f, 0.0f }, new Object[] { 0.00001f, 50.0f }, new Object[] { 90.0f, 0.00001f }, new Object
-                [] { 0.00001f, 0.00001f } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { 0.0f, 40.0f }, new Object[] { 100.0f
+                , 0.0f }, new Object[] { 0.0f, 0.0f }, new Object[] { 0.00001f, 50.0f }, new Object[] { 90.0f, 0.00001f
+                 }, new Object[] { 0.00001f, 0.00001f } });
         }
 
         [NUnit.Framework.Test]
@@ -906,7 +906,7 @@ namespace iText.Layout.Renderer {
             Document document = new Document(doc);
             RootRenderer renderer = document.GetRenderer();
             Rectangle rect = new Rectangle(0, 0);
-            NUnit.Framework.Assert.Catch(typeof(InvalidCastException), () => renderer.ApplyMargins(rect, false));
+            NUnit.Framework.Assert.Catch<InvalidCastException>(() => renderer.ApplyMargins(rect, false));
         }
 
         [NUnit.Framework.TestCaseSource("ProvideZeroWidthAndHeightRectangleSizes")]

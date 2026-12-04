@@ -62,8 +62,8 @@ namespace iText.Svg.Renderers.Impl {
         [NUnit.Framework.Ignore("DEVSIX-10290")]
         [NUnit.Framework.Test]
         public virtual void SelfReferentialMarkerCausesStackOverflowError() {
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER
-                 + "selfReferentialMarker.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialMarker.pdf")));
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER + 
+                "selfReferentialMarker.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialMarker.pdf")));
         }
 
         [NUnit.Framework.Test]

@@ -1065,11 +1065,11 @@ namespace iText.Barcodes {
             shift2 = "!\"#$%&'()*+,-./:;<=>?@[\\]^_";
             if (c40) {
                 basic = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-                shift3 = "`abcdefghijklmnopqrstuvwxyz{|}~\xb1";
+                shift3 = "`abcdefghijklmnopqrstuvwxyz{|}~\u007f";
             }
             else {
                 basic = " 0123456789abcdefghijklmnopqrstuvwxyz";
-                shift3 = "`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~\xb1";
+                shift3 = "`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~\u007f";
             }
             bool addLatch = true;
             bool usingASCII = false;

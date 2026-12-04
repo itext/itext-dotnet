@@ -470,7 +470,7 @@ namespace iText.Kernel.Pdf {
             pdfDoc.Close();
             try {
                 fos.Write(1);
-                NUnit.Framework.Assert.Fail("Exception expected");
+                iText.Test.JUnitAssertions.Fail<Object>("Exception expected");
             }
             catch (Exception) {
             }

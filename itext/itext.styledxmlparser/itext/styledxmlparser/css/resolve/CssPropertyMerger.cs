@@ -70,7 +70,7 @@ namespace iText.StyledXmlParser.Css.Resolve {
             String[] parts = iText.Commons.Utils.StringUtil.Split(value, "\\s+");
             // LinkedHashSet to make order invariant of JVM
             ICollection<String> merged = new LinkedHashSet<String>();
-            merged.AddAll(JavaUtil.ArraysAsList(parts));
+            merged.AddAll(JavaUtil.ArraysAsList<String>(parts));
             // if none and any other decoration are used together, none is displayed
             if (merged.Contains(CommonCssConstants.NONE)) {
                 merged.Clear();

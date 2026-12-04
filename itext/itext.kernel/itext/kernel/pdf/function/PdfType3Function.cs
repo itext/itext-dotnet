@@ -307,7 +307,7 @@ namespace iText.Kernel.Pdf.Function {
                 if (tempOutputSize == null) {
                     tempOutputSize = tempFunc.GetOutputSize();
                 }
-                if (tempOutputSize != tempFunc.GetOutputSize()) {
+                if ((int)tempOutputSize != tempFunc.GetOutputSize()) {
                     throw new PdfException(KernelExceptionMessageConstant.INVALID_TYPE_3_FUNCTION_FUNCTIONS_OUTPUT);
                 }
                 if (tempFunc.GetInputSize() != 1) {

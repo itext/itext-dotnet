@@ -162,7 +162,7 @@ namespace iText.Layout {
         public virtual void FootnoteAnchorWithMultipleResolvedFontTest() {
             String fileName = "footnoteAnchorFonts";
             String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDocument = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                     using (Document document = new Document(pdfDocument)) {
                         FontProvider provider = new FontProvider();

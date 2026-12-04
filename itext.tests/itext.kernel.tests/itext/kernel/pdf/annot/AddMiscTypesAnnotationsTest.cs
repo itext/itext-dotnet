@@ -117,7 +117,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_CaretAnnotation.pdf", DESTINATION_FOLDER
                 , "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -181,7 +181,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_fileAttachmentAnnotation.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -218,7 +218,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_fileAttachmentTargetTest.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -236,7 +236,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(DESTINATION_FOLDER + fileName, SOURCE_FOLDER + "cmp_" +
                  fileName, DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -314,7 +314,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_rubberStampAnnotation01.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -384,7 +384,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_printerMarkAnnotation01.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -409,7 +409,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_trapNetworkAnnotation01.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -438,7 +438,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_watermarkAnnotation01.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -477,7 +477,7 @@ namespace iText.Kernel.Pdf.Annot {
             String errorMessage = compareTool.CompareByContent(filename, SOURCE_FOLDER + "cmp_redactionAnnotation01.pdf"
                 , DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

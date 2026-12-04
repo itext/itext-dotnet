@@ -52,8 +52,8 @@ namespace iText.Kernel.Pdf {
         public virtual void OpenInvalidDocWithHugeRefTest() {
             String inputFile = SOURCE_FOLDER + "invalidDocWithHugeRef.pdf";
             MemoryLimitsAwareHandler memoryLimitsAwareHandler = new _MemoryLimitsAwareHandler_69();
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfDocument(new PdfReader(inputFile, new ReaderProperties().
-                SetMemoryLimitsAwareHandler(memoryLimitsAwareHandler))));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfDocument>(() => new PdfDocument(new PdfReader(inputFile, new ReaderProperties
+                ().SetMemoryLimitsAwareHandler(memoryLimitsAwareHandler))));
         }
 
         private sealed class _MemoryLimitsAwareHandler_69 : MemoryLimitsAwareHandler {
@@ -69,8 +69,7 @@ namespace iText.Kernel.Pdf {
             LogLevel = LogLevelConstants.ERROR)]
         public virtual void OpenInvalidDocWithHugeRefTestDefaultMemoryLimitAwareHandler() {
             String inputFile = SOURCE_FOLDER + "invalidDocWithHugeRef.pdf";
-            NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => new PdfDocument(new PdfReader(inputFile
-                )));
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => new PdfDocument(new PdfReader(inputFile)));
         }
 
         [NUnit.Framework.Test]
@@ -79,8 +78,8 @@ namespace iText.Kernel.Pdf {
         public virtual void OpenWithWriterInvalidDocWithHugeRefTest() {
             String inputFile = SOURCE_FOLDER + "invalidDocWithHugeRef.pdf";
             MemoryStream outputStream = new ByteArrayOutputStream();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(new PdfReader(inputFile
-                ), new PdfWriter(outputStream)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(new PdfReader(inputFile), new 
+                PdfWriter(outputStream)));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, e.Message
                 );
         }

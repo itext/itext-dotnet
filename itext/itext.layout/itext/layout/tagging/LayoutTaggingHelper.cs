@@ -469,14 +469,14 @@ namespace iText.Layout.Tagging {
         /// <pre>
         /// <c>
         /// TagTreePointer ptr = helper.useAutoTaggingPointerAndRememberItsPosition(renderer);
-        /// try
+        /// try {
         /// ptr.addTag("CustomRole");
         /// // ... custom operations ...
-        /// </c>
-        /// finally
+        /// finally {
         /// helper.restoreAutoTaggingPointerPosition(renderer);
         /// }
-        /// }</pre>
+        /// </c>
+        /// </pre>
         /// </remarks>
         /// <param name="renderer">the renderer whose position should be saved (used as a key for restoration)</param>
         /// <returns>the current auto-tagging pointer (position at the time of call)</returns>

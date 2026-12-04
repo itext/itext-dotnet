@@ -555,8 +555,8 @@ namespace iText.Signatures.Validation.Lotl {
                 if (QUALIFIED_TYPE_EXTENSION.Equals(qcStatement.GetStatementId().GetId())) {
                     IAsn1Encodable qcType = qcStatement.GetStatementInfo();
                     IAsn1Sequence typeSequence = FACTORY.CreateASN1Sequence(qcType);
-                    IList<String> typeIds = JavaUtil.ArraysToEnumerable(typeSequence.ToArray()).Select((type) => FACTORY.CreateASN1ObjectIdentifier
-                        (type).GetId()).ToList();
+                    IList<String> typeIds = JavaUtil.ArraysToEnumerable<IAsn1Encodable>(typeSequence.ToArray()).Select((type) =>
+                         FACTORY.CreateASN1ObjectIdentifier(type).GetId()).ToList();
                     foreach (String typeId in typeIds) {
                         switch (typeId) {
                             case ESIG_TYPE_EXTENSION: {
@@ -676,22 +676,22 @@ namespace iText.Signatures.Validation.Lotl {
             bool finalQualifiedCreationDevice;
             QualifiedValidator.CertificateType finalCertType;
             if (certQualificationOverrule != null) {
-                finalQualification = (bool)certQualificationOverrule;
+                finalQualification = (bool)(bool)certQualificationOverrule;
             }
             else {
                 if (certificateQualification != null) {
-                    finalQualification = (bool)certificateQualification;
+                    finalQualification = (bool)(bool)certificateQualification;
                 }
                 else {
                     finalQualification = false;
                 }
             }
             if (qualifiedCreationDeviceOverrule != null) {
-                finalQualifiedCreationDevice = (bool)qualifiedCreationDeviceOverrule;
+                finalQualifiedCreationDevice = (bool)(bool)qualifiedCreationDeviceOverrule;
             }
             else {
                 if (qualifiedCreationDevice != null) {
-                    finalQualifiedCreationDevice = (bool)qualifiedCreationDevice;
+                    finalQualifiedCreationDevice = (bool)(bool)qualifiedCreationDevice;
                 }
                 else {
                     finalQualifiedCreationDevice = false;

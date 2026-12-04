@@ -100,7 +100,7 @@ namespace iText.IO.Source {
             int offset = 0;
             for (int i = 0; i < values.Length; ++i) {
                 if (values[i] is int?) {
-                    result[offset] = (byte)(((int?)values[i]) & 0xFF);
+                    result[offset] = (byte)((int)((int)(int?)values[i]) & 0xFF);
                     ++offset;
                 }
                 else {

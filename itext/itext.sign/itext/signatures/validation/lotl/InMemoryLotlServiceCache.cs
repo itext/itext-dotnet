@@ -180,7 +180,7 @@ namespace iText.Signatures.Validation.Lotl {
             if (lastUpdated == null) {
                 return true;
             }
-            long lastUpdatedInMillis = (long)lastUpdated;
+            long lastUpdatedInMillis = (long)(long)lastUpdated;
             long currentTime = SystemUtil.CurrentTimeMillis();
             long timeElapsed = currentTime - lastUpdatedInMillis;
             return timeElapsed > maxAllowedStalenessInMillis;

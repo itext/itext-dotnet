@@ -103,8 +103,8 @@ namespace iText.Signatures.Validation {
                  "candidate1-ocsp-issuer.cert.pem")[0];
             IX509Certificate candidateOcspIssuerCert2 = (IX509Certificate)PemFileHelper.ReadFirstChain(SOURCE_FOLDER +
                  "candidate2-ocsp-issuer.cert.pem")[0];
-            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList(candidateOcspIssuerCert1, responderCert, 
-                candidateOcspIssuerCert2));
+            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(candidateOcspIssuerCert1
+                , responderCert, candidateOcspIssuerCert2));
             TestOcspResponseBuilder builder = new TestOcspResponseBuilder(responderCert, ocspRespPrivateKey);
             builder.SetOcspCertsChain(new IX509Certificate[] { caCert });
             TestOcspClient ocspClient = new TestOcspClient().AddBuilderForCertIssuer(caCert, builder);
@@ -124,8 +124,8 @@ namespace iText.Signatures.Validation {
                  "candidate1-ocsp-issuer.cert.pem")[0];
             IX509Certificate candidateOcspIssuerCert2 = (IX509Certificate)PemFileHelper.ReadFirstChain(SOURCE_FOLDER +
                  "candidate2-ocsp-issuer.cert.pem")[0];
-            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList(candidateOcspIssuerCert1, candidateOcspIssuerCert2
-                ));
+            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(candidateOcspIssuerCert1
+                , candidateOcspIssuerCert2));
             TestOcspResponseBuilder builder = new TestOcspResponseBuilder(responderCert, ocspRespPrivateKey);
             builder.SetOcspCertsChain(new IX509Certificate[] { caCert });
             TestOcspClient ocspClient = new TestOcspClient().AddBuilderForCertIssuer(caCert, builder);

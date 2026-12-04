@@ -160,11 +160,9 @@ namespace iText.StyledXmlParser.Css.Page {
                 return JavaCollectionsUtil.EmptyIterator<IAttribute>();
             }
 
-        /// <summary><inheritDoc/></summary>
-        IEnumerator IEnumerable.GetEnumerator() {
-            return GetEnumerator();
-        }
-
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+                return GetEnumerator();
+            }
         }
     }
 }

@@ -139,8 +139,8 @@ namespace iText.Forms.Form.Renderer {
             }
             flatRenderer.SetProperty(Property.FONT_SIZE, UnitValue.CreatePointValue(AbstractPdfFormField.DEFAULT_FONT_SIZE
                 ));
-            LayoutContext newLayoutContext = new LayoutContext(new LayoutArea(1, new Rectangle((float)areaWidth, (float
-                )areaHeight)));
+            LayoutContext newLayoutContext = new LayoutContext(new LayoutArea(1, new Rectangle((float)(float)areaWidth
+                , (float)(float)areaHeight)));
             if (flatRenderer.Layout(newLayoutContext).GetStatus() == LayoutResult.FULL) {
                 return -1;
             }

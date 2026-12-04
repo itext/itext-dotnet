@@ -82,7 +82,7 @@ namespace iText.Barcodes {
             Barcode39 barcode = new Barcode39(document);
             try {
                 Barcode39.GetBarsCode39("9781935*182610");
-                NUnit.Framework.Assert.Fail("IllegalArgumentException expected");
+                iText.Test.JUnitAssertions.Fail<Object>("IllegalArgumentException expected");
             }
             catch (ArgumentException) {
             }

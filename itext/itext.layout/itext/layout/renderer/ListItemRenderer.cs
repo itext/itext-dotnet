@@ -119,10 +119,10 @@ namespace iText.Layout.Renderer {
                 if (symbolPosition != ListSymbolPosition.DEFAULT) {
                     float? symbolIndent = this.GetPropertyAsFloat(Property.LIST_SYMBOL_INDENT);
                     if (isRtl) {
-                        x += (symbolAreaWidth + (float)(symbolIndent == null ? 0 : symbolIndent));
+                        x += (symbolAreaWidth + (float)(symbolIndent == null ? 0 : (float)symbolIndent));
                     }
                     else {
-                        x -= (symbolAreaWidth + (float)(symbolIndent == null ? 0 : symbolIndent));
+                        x -= (symbolAreaWidth + (float)(symbolIndent == null ? 0 : (float)symbolIndent));
                     }
                     if (symbolPosition == ListSymbolPosition.OUTSIDE) {
                         if (isRtl) {
@@ -157,10 +157,10 @@ namespace iText.Layout.Renderer {
                     }
                     if (yLine != null) {
                         if (symbolRenderer is LineRenderer) {
-                            symbolRenderer.Move(0, (float)yLine - ((LineRenderer)symbolRenderer).GetYLine());
+                            symbolRenderer.Move(0, (float)(float)yLine - ((LineRenderer)symbolRenderer).GetYLine());
                         }
                         else {
-                            symbolRenderer.Move(0, (float)yLine - symbolRenderer.GetOccupiedArea().GetBBox().GetY());
+                            symbolRenderer.Move(0, (float)(float)yLine - symbolRenderer.GetOccupiedArea().GetBBox().GetY());
                         }
                     }
                     else {
@@ -287,7 +287,7 @@ namespace iText.Layout.Renderer {
             if (symbolRenderer is LineRenderer) {
                 if (symbolIndent != null) {
                     symbolRenderer.GetChildRenderers()[1].SetProperty(isRtl ? Property.MARGIN_LEFT : Property.MARGIN_RIGHT, UnitValue
-                        .CreatePointValue((float)symbolIndent));
+                        .CreatePointValue((float)(float)symbolIndent));
                 }
                 if (!paragraphRenderer.childRenderers.Contains(symbolRenderer.GetChildRenderers()[1])) {
                     foreach (IRenderer childRenderer in symbolRenderer.GetChildRenderers()) {
@@ -298,7 +298,7 @@ namespace iText.Layout.Renderer {
             else {
                 if (symbolIndent != null) {
                     symbolRenderer.SetProperty(isRtl ? Property.MARGIN_LEFT : Property.MARGIN_RIGHT, UnitValue.CreatePointValue
-                        ((float)symbolIndent));
+                        ((float)(float)symbolIndent));
                 }
                 if (!paragraphRenderer.childRenderers.Contains(symbolRenderer)) {
                     paragraphRenderer.childRenderers.Add(0, symbolRenderer);

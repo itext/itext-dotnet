@@ -952,7 +952,7 @@ namespace iText.Kernel.Pdf {
             properties.AddAttributes(2, testAttr);
             try {
                 properties.AddAttributes(10, testAttr);
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.IsTrue(ExceptionUtil.IsOutOfRange(e));
@@ -1045,7 +1045,7 @@ namespace iText.Kernel.Pdf {
             try {
                 // 1 attribute array
                 pointer.MoveToKid(1).GetProperties().AddAttributes(5, new PdfStructureAttributes(testAttrDict));
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.IsTrue(ExceptionUtil.IsOutOfRange(e));
@@ -1054,7 +1054,7 @@ namespace iText.Kernel.Pdf {
             try {
                 // 3 attributes
                 pointer.MoveToKid(2).GetProperties().AddAttributes(5, new PdfStructureAttributes(testAttrDict));
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.IsTrue(ExceptionUtil.IsOutOfRange(e));
@@ -1064,7 +1064,7 @@ namespace iText.Kernel.Pdf {
                 // 1 attribute dictionary
                 pointer.MoveToKid(0).MoveToKid(StandardRoles.LI).MoveToKid(StandardRoles.LBODY).GetProperties().AddAttributes
                     (5, new PdfStructureAttributes(testAttrDict));
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.IsTrue(ExceptionUtil.IsOutOfRange(e));
@@ -1073,7 +1073,7 @@ namespace iText.Kernel.Pdf {
                 // no attributes
                 pointer.MoveToKid(StandardRoles.P).MoveToKid(StandardRoles.SPAN).GetProperties().AddAttributes(5, new PdfStructureAttributes
                     (testAttrDict));
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (Exception e) {
                 NUnit.Framework.Assert.IsTrue(ExceptionUtil.IsOutOfRange(e));
@@ -1163,7 +1163,7 @@ namespace iText.Kernel.Pdf {
             errorMessage += taggedStructureDifferences == null ? "" : taggedStructureDifferences + "\n";
             errorMessage += contentDifferences == null ? "" : contentDifferences;
             if (!String.IsNullOrEmpty(errorMessage)) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

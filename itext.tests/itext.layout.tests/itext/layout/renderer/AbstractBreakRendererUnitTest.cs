@@ -55,7 +55,7 @@ namespace iText.Layout.Renderer {
         public virtual void GetPropertyFromItselfTest() {
             AbstractBreakRenderer abstractBreakRenderer = new SectionBreakRenderer(new SectionBreak());
             abstractBreakRenderer.SetProperty(Property.IGNORE_AREA_AND_SECTION_BREAKS, true);
-            NUnit.Framework.Assert.IsTrue(abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
+            NUnit.Framework.Assert.IsTrue((bool)abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
                 ));
         }
 
@@ -65,7 +65,7 @@ namespace iText.Layout.Renderer {
             divRenderer.SetProperty(Property.IGNORE_AREA_AND_SECTION_BREAKS, true);
             AbstractBreakRenderer abstractBreakRenderer = new AreaBreakRenderer(new AreaBreak());
             divRenderer.AddChildRenderer(abstractBreakRenderer);
-            NUnit.Framework.Assert.IsTrue(abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
+            NUnit.Framework.Assert.IsTrue((bool)abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
                 ));
         }
 
@@ -80,14 +80,14 @@ namespace iText.Layout.Renderer {
         public virtual void GetPropertyWithDefaultArgumentNotUsedTest() {
             AbstractBreakRenderer abstractBreakRenderer = new SectionBreakRenderer(new SectionBreak());
             abstractBreakRenderer.SetProperty(Property.IGNORE_AREA_AND_SECTION_BREAKS, true);
-            NUnit.Framework.Assert.IsTrue(abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
+            NUnit.Framework.Assert.IsTrue((bool)abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
                 , false));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetPropertyWithDefaultArgumentUsedTest() {
             AbstractBreakRenderer abstractBreakRenderer = new SectionBreakRenderer(new SectionBreak());
-            NUnit.Framework.Assert.IsFalse(abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
+            NUnit.Framework.Assert.IsFalse((bool)abstractBreakRenderer.GetProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
                 , false));
         }
 
@@ -95,7 +95,7 @@ namespace iText.Layout.Renderer {
         public virtual void GetOwnPropertyTest() {
             AbstractBreakRenderer abstractBreakRenderer = new SectionBreakRenderer(new SectionBreak());
             abstractBreakRenderer.SetProperty(Property.IGNORE_AREA_AND_SECTION_BREAKS, true);
-            NUnit.Framework.Assert.IsTrue(abstractBreakRenderer.GetOwnProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
+            NUnit.Framework.Assert.IsTrue((bool)abstractBreakRenderer.GetOwnProperty<bool?>(Property.IGNORE_AREA_AND_SECTION_BREAKS
                 ));
         }
 

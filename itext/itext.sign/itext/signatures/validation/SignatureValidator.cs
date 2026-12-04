@@ -262,9 +262,9 @@ namespace iText.Signatures.Validation {
                 .HISTORICAL_DSS), validationReport, (e) => new ReportItem(SIGNATURE_VERIFICATION, ADD_KNOWN_CERTIFICATES_FAILED
                 , e, ReportItem.ReportItemStatus.INFO));
             IX509Certificate[] certificates = pkcs7.GetCertificates();
-            SafeCalling.OnRuntimeExceptionLog(() => certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(certificates
-                ), CertificateOrigin.SIGNATURE), validationReport, (e) => new ReportItem(SIGNATURE_VERIFICATION, ADD_KNOWN_CERTIFICATES_FAILED
-                , e, ReportItem.ReportItemStatus.INFO));
+            SafeCalling.OnRuntimeExceptionLog(() => certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate
+                >(certificates), CertificateOrigin.SIGNATURE), validationReport, (e) => new ReportItem(SIGNATURE_VERIFICATION
+                , ADD_KNOWN_CERTIFICATES_FAILED, e, ReportItem.ReportItemStatus.INFO));
             IX509Certificate signingCertificate = pkcs7.GetSigningCertificate();
             if (pkcs7.IsTsp()) {
                 ValidateTimestampChain(validationReport, signingCertificate);
@@ -487,9 +487,9 @@ namespace iText.Signatures.Validation {
                 return tsValidationReport;
             }
             IX509Certificate[] timestampCertificates = timestampSignatureContainer.GetCertificates();
-            SafeCalling.OnRuntimeExceptionLog(() => certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(timestampCertificates
-                ), CertificateOrigin.SIGNATURE), tsValidationReport, (e) => new ReportItem(SIGNATURE_VERIFICATION, ADD_KNOWN_CERTIFICATES_FAILED
-                , e, ReportItem.ReportItemStatus.INFO));
+            SafeCalling.OnRuntimeExceptionLog(() => certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate
+                >(timestampCertificates), CertificateOrigin.SIGNATURE), tsValidationReport, (e) => new ReportItem(SIGNATURE_VERIFICATION
+                , ADD_KNOWN_CERTIFICATES_FAILED, e, ReportItem.ReportItemStatus.INFO));
             ValidateTimestampChain(tsValidationReport, timestampSignatureContainer.GetSigningCertificate());
             return tsValidationReport;
         }

@@ -180,7 +180,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void ResizePageWithZeroSizeTest() {
             PageResizer resizer = new PageResizer(new PageSize(0.0F, 0.0F), PageResizer.ResizeType.DEFAULT);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => resizer.Resize(null));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => resizer.Resize(null));
             String expectedMessage = MessageFormatUtil.Format(KernelExceptionMessageConstant.CANNOT_RESIZE_PAGE_WITH_NEGATIVE_OR_INFINITE_SCALE
                 , new PageSize(0.0F, 0.0F));
             NUnit.Framework.Assert.AreEqual(expectedMessage, exception.Message);

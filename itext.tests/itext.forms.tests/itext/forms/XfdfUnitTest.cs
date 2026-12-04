@@ -30,7 +30,7 @@ namespace iText.Forms {
     public class XfdfUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void FitObjectWithEmptyPageTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(XfdfException), () => new FitObject(null));
+            Exception e = NUnit.Framework.Assert.Catch<XfdfException>(() => new FitObject(null));
             NUnit.Framework.Assert.AreEqual(XfdfException.PAGE_IS_MISSING, e.Message);
         }
     }

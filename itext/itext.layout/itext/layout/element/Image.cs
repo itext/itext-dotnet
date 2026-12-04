@@ -487,8 +487,8 @@ namespace iText.Layout.Element {
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScale(bool autoScale) {
             if (HasProperty(Property.AUTO_SCALE_WIDTH) && HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && ((bool
-                )this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH) || (bool)this.GetProperty<bool?>(Property.AUTO_SCALE_HEIGHT
-                ))) {
+                )(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH) || (bool)(bool)this.GetProperty<bool?>(Property
+                .AUTO_SCALE_HEIGHT))) {
                 LOGGER.Warn(() => iText.IO.Logs.IoLogMessageConstant.IMAGE_HAS_AMBIGUOUS_SCALE);
             }
             SetProperty(Property.AUTO_SCALE, autoScale);
@@ -504,7 +504,7 @@ namespace iText.Layout.Element {
         /// <param name="autoScale">whether or not to let the image height resize automatically</param>
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScaleHeight(bool autoScale) {
-            if (HasProperty(Property.AUTO_SCALE_WIDTH) && autoScale && (bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH
+            if (HasProperty(Property.AUTO_SCALE_WIDTH) && autoScale && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_WIDTH
                 )) {
                 SetProperty(Property.AUTO_SCALE_WIDTH, false);
                 SetProperty(Property.AUTO_SCALE_HEIGHT, false);
@@ -520,7 +520,7 @@ namespace iText.Layout.Element {
         /// <param name="autoScale">whether or not to let the image width resize automatically</param>
         /// <returns>this image</returns>
         public virtual iText.Layout.Element.Image SetAutoScaleWidth(bool autoScale) {
-            if (HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && (bool)this.GetProperty<bool?>(Property.AUTO_SCALE_HEIGHT
+            if (HasProperty(Property.AUTO_SCALE_HEIGHT) && autoScale && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE_HEIGHT
                 )) {
                 SetProperty(Property.AUTO_SCALE_WIDTH, false);
                 SetProperty(Property.AUTO_SCALE_HEIGHT, false);
@@ -722,14 +722,14 @@ namespace iText.Layout.Element {
         /// <returns>the current scaled width</returns>
         public virtual float GetImageScaledWidth() {
             return null == this.GetProperty<float?>(Property.HORIZONTAL_SCALING) ? xObject.GetWidth() : xObject.GetWidth
-                () * (float)this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
+                () * (float)(float)this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
         }
 
         /// <summary>Gets scaled height of the image.</summary>
         /// <returns>the current scaled height</returns>
         public virtual float GetImageScaledHeight() {
             return null == this.GetProperty<float?>(Property.VERTICAL_SCALING) ? xObject.GetHeight() : xObject.GetHeight
-                () * (float)this.GetProperty<float?>(Property.VERTICAL_SCALING);
+                () * (float)(float)this.GetProperty<float?>(Property.VERTICAL_SCALING);
         }
 
         /// <summary>Sets an object-fit mode for the image.</summary>

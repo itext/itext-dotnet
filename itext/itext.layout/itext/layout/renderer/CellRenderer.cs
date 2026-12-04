@@ -165,8 +165,8 @@ namespace iText.Layout.Renderer {
                 float? horizontalBorderSpacing = this.parent.GetProperty<float?>(Property.HORIZONTAL_BORDER_SPACING);
                 float[] cellSpacings = new float[4];
                 for (int i = 0; i < cellSpacings.Length; i++) {
-                    cellSpacings[i] = 0 == i % 2 ? null != verticalBorderSpacing ? (float)verticalBorderSpacing : 0f : null !=
-                         horizontalBorderSpacing ? (float)horizontalBorderSpacing : 0f;
+                    cellSpacings[i] = 0 == i % 2 ? null != verticalBorderSpacing ? (float)(float)verticalBorderSpacing : 0f : 
+                        null != horizontalBorderSpacing ? (float)(float)horizontalBorderSpacing : 0f;
                 }
                 ApplySpacings(rect, cellSpacings, reverse);
             }

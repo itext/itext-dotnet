@@ -107,16 +107,15 @@ namespace iText.Signatures.Cms {
             si.SetCrlResponses(testCrlResponse);
             si.SetDigestAlgorithm(new AlgorithmIdentifier(OID.SHA_512));
             si.SerializeSignedAttributes();
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.SetSerializedSignedAttributes(new 
-                byte[1235]));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.SetCrlResponses(testCrlResponse));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.SetOcspResponses(fakeOcspREsponses
-                ));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.SetMessageDigest(new byte[1024]));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.SetSerializedSignedAttributes(new byte[1235
+                ]));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.SetCrlResponses(testCrlResponse));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.SetOcspResponses(fakeOcspREsponses));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.SetMessageDigest(new byte[1024]));
             CmsAttribute attribute = new CmsAttribute("", FACTORY.CreateASN1Integer(1));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.AddSignedAttribute(attribute));
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => si.AddSignerCertificateToSignedAttributes
-                (signCert, OID.SHA_512));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.AddSignedAttribute(attribute));
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => si.AddSignerCertificateToSignedAttributes(signCert
+                , OID.SHA_512));
         }
 
         [NUnit.Framework.Test]
@@ -298,8 +297,8 @@ namespace iText.Signatures.Cms {
         public virtual void TestMissingSignerCertificate() {
             IAsn1Encodable testData = FACTORY.CreateASN1Primitive(Convert.FromBase64String(CMSTestHelper.B64_ENCODED_NO_SIGNED_ATTRIBS
                 ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new SignerInfo(testData, chain.SubList
-                (1, chain.Count - 1)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new SignerInfo(testData, chain.SubList(1, chain
+                .Count - 1)));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.CMS_CERTIFICATE_NOT_FOUND, e.Message);
         }
 
@@ -315,8 +314,8 @@ namespace iText.Signatures.Cms {
         public virtual void TestMissingCertificateWithSubjectKeyIdentifier() {
             IAsn1Encodable testData = FACTORY.CreateASN1Primitive(Convert.FromBase64String(CMSTestHelper.B64_ENCODED_SUBJECTKEY_IDENTIFIER
                 ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new SignerInfo(testData, chain.SubList
-                (1, chain.Count - 1)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new SignerInfo(testData, chain.SubList(1, chain
+                .Count - 1)));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.CMS_CERTIFICATE_NOT_FOUND, e.Message);
         }
 
@@ -327,8 +326,8 @@ namespace iText.Signatures.Cms {
             //should be tagged with 0
             v.Add(FACTORY.CreateDERSequence(FACTORY.CreateASN1EncodableVector()));
             IAsn1Encodable testData = FACTORY.CreateASN1Sequence(v);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new SignerInfo(testData, chain.SubList
-                (1, chain.Count - 1)));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new SignerInfo(testData, chain.SubList(1, chain
+                .Count - 1)));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.CMS_INVALID_CONTAINER_STRUCTURE, e.Message);
         }
 

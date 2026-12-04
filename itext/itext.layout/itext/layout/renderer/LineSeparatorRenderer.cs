@@ -53,12 +53,12 @@ namespace iText.Layout.Renderer {
             if (calculatedWidth == null) {
                 calculatedWidth = occupiedArea.GetBBox().GetWidth();
             }
-            if ((occupiedArea.GetBBox().GetHeight() < height || occupiedArea.GetBBox().GetWidth() < calculatedWidth) &&
-                 !HasOwnProperty(Property.FORCED_PLACEMENT)) {
+            if ((occupiedArea.GetBBox().GetHeight() < height || occupiedArea.GetBBox().GetWidth() < (float)calculatedWidth
+                ) && !HasOwnProperty(Property.FORCED_PLACEMENT)) {
                 return new LayoutResult(LayoutResult.NOTHING, null, null, this, this);
             }
-            occupiedArea.GetBBox().SetWidth((float)calculatedWidth).MoveUp(occupiedArea.GetBBox().GetHeight() - height
-                ).SetHeight(height);
+            occupiedArea.GetBBox().SetWidth((float)(float)calculatedWidth).MoveUp(occupiedArea.GetBBox().GetHeight() -
+                 height).SetHeight(height);
             ApplyMargins(occupiedArea.GetBBox(), true);
             if (this.GetProperty<float?>(Property.ROTATION_ANGLE) != null) {
                 ApplyRotationLayout(layoutContext.GetArea().GetBBox().Clone());

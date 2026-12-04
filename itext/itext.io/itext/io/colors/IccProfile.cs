@@ -54,7 +54,7 @@ namespace iText.IO.Colors {
             icc.data = data;
             int? cs;
             cs = GetIccNumberOfComponents(data);
-            int nc = cs == null ? 0 : (int)cs;
+            int nc = cs == null ? 0 : (int)(int)cs;
             icc.numComponents = nc;
             // invalid ICC
             if (nc != numComponents) {
@@ -70,7 +70,7 @@ namespace iText.IO.Colors {
         public static iText.IO.Colors.IccProfile GetInstance(byte[] data) {
             int? cs;
             cs = GetIccNumberOfComponents(data);
-            int numComponents = cs == null ? 0 : (int)cs;
+            int numComponents = cs == null ? 0 : (int)(int)cs;
             return GetInstance(data, numComponents);
         }
 

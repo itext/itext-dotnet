@@ -32,7 +32,7 @@ namespace iText.Kernel.Utils {
         public virtual void AddSingleTest() {
             PageRange range = new PageRange();
             range.AddSinglePage(5);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5), range.GetQualifyingPageNums(10));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5), range.GetQualifyingPageNums(10));
         }
 
         [NUnit.Framework.Test]
@@ -40,14 +40,14 @@ namespace iText.Kernel.Utils {
             PageRange range = new PageRange();
             range.AddSinglePage(5);
             range.AddSinglePage(1);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 1), range.GetQualifyingPageNums(7));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 1), range.GetQualifyingPageNums(7));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSequenceTest() {
             PageRange range = new PageRange();
             range.AddPageSequence(11, 19);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(11, 12, 13, 14, 15, 16), range.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(11, 12, 13, 14, 15, 16), range.GetQualifyingPageNums
                 (16));
         }
 
@@ -56,7 +56,7 @@ namespace iText.Kernel.Utils {
             PageRange range = new PageRange();
             range.AddPageSequence(22, 27);
             range.AddSinglePage(25);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(22, 23, 24, 25, 26, 27, 25), range.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(22, 23, 24, 25, 26, 27, 25), range.GetQualifyingPageNums
                 (30));
         }
 
@@ -65,22 +65,22 @@ namespace iText.Kernel.Utils {
             PageRange range = new PageRange();
             range.AddSinglePage(5);
             range.AddPageSequence(3, 8);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 3, 4, 5, 6, 7, 8), range.GetQualifyingPageNums(10
-                ));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 3, 4, 5, 6, 7, 8), range.GetQualifyingPageNums
+                (10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddCustomAfterTest() {
             PageRange range = new PageRange();
             range.AddPageRangePart(new PageRange.PageRangePartAfter(3));
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(3, 4, 5), range.GetQualifyingPageNums(5));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(3, 4, 5), range.GetQualifyingPageNums(5));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddCustomEvenTest() {
             PageRange range = new PageRange();
             range.AddPageRangePart(PageRange.PageRangePartOddEven.EVEN);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(2, 4), range.GetQualifyingPageNums(5));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(2, 4), range.GetQualifyingPageNums(5));
         }
 
         [NUnit.Framework.Test]
@@ -90,44 +90,44 @@ namespace iText.Kernel.Utils {
             PageRange.IPageRangePart seq = new PageRange.PageRangePartSequence(2, 14);
             PageRange.IPageRangePart and = new PageRange.PageRangePartAnd(odd, seq);
             range.AddPageRangePart(and);
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(3, 5, 7, 9, 11, 13), range.GetQualifyingPageNums(15)
-                );
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(3, 5, 7, 9, 11, 13), range.GetQualifyingPageNums
+                (15));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSingleConstructorTest() {
             PageRange range = new PageRange("5");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5), range.GetQualifyingPageNums(7));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5), range.GetQualifyingPageNums(7));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSinglesConstructorTest() {
             PageRange range = new PageRange("5, 1");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 1), range.GetQualifyingPageNums(10));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 1), range.GetQualifyingPageNums(10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSinglesConstructorWithNegativeNumbersTest() {
             PageRange range = new PageRange("-5, -1");
-            NUnit.Framework.Assert.AreNotEqual(JavaUtil.ArraysAsList(5, 1), range.GetQualifyingPageNums(10));
+            NUnit.Framework.Assert.AreNotEqual(JavaUtil.ArraysAsList<int>(5, 1), range.GetQualifyingPageNums(10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSinglesConstructorWithWhitespacesTest() {
             PageRange range = new PageRange(" 5 , 1  ");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 1), range.GetQualifyingPageNums(10));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 1), range.GetQualifyingPageNums(10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSinglesConstructorWithLetterTest() {
             PageRange range = new PageRange("5, A, 1");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 1), range.GetQualifyingPageNums(10));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 1), range.GetQualifyingPageNums(10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSequenceConstructorTest() {
             PageRange range = new PageRange("11-19");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(11, 12, 13, 14, 15, 16), range.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(11, 12, 13, 14, 15, 16), range.GetQualifyingPageNums
                 (16));
         }
 
@@ -136,45 +136,45 @@ namespace iText.Kernel.Utils {
             PageRange range1 = new PageRange(" 11- 19");
             PageRange range2 = new PageRange(" 11 -19");
             PageRange range3 = new PageRange(" 11 - 19");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(11, 12, 13, 14, 15, 16), range1.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(11, 12, 13, 14, 15, 16), range1.GetQualifyingPageNums
                 (16));
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(11, 12, 13, 14, 15, 16), range2.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(11, 12, 13, 14, 15, 16), range2.GetQualifyingPageNums
                 (16));
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(11, 12, 13, 14, 15, 16), range3.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(11, 12, 13, 14, 15, 16), range3.GetQualifyingPageNums
                 (16));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSequenceAndSingleConstructorTest() {
             PageRange range = new PageRange("22-27,25");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(22, 23, 24, 25, 26, 27, 25), range.GetQualifyingPageNums
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(22, 23, 24, 25, 26, 27, 25), range.GetQualifyingPageNums
                 (30));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddSingleAndSequenceConstructorTest() {
             PageRange range = new PageRange("5, 3-8");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(5, 3, 4, 5, 6, 7, 8), range.GetQualifyingPageNums(10
-                ));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(5, 3, 4, 5, 6, 7, 8), range.GetQualifyingPageNums
+                (10));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddCustomAfterConstructorTest() {
             PageRange range = new PageRange("3-");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(3, 4, 5), range.GetQualifyingPageNums(5));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(3, 4, 5), range.GetQualifyingPageNums(5));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddCustomEvenConstructorTest() {
             PageRange range = new PageRange("even");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(2, 4), range.GetQualifyingPageNums(5));
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(2, 4), range.GetQualifyingPageNums(5));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddCustomAndConstructorTest() {
             PageRange range = new PageRange("odd & 2-14");
-            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList(3, 5, 7, 9, 11, 13), range.GetQualifyingPageNums(15)
-                );
+            NUnit.Framework.Assert.AreEqual(JavaUtil.ArraysAsList<int>(3, 5, 7, 9, 11, 13), range.GetQualifyingPageNums
+                (15));
         }
 
         [NUnit.Framework.Test]

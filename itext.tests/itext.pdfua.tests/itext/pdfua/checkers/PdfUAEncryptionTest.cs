@@ -73,7 +73,7 @@ namespace iText.Pdfua.Checkers {
                 , ~EncryptionConstants.ALLOW_SCREENREADERS, 3);
             PdfUATestPdfDocument document = new PdfUATestPdfDocument(new PdfWriter(outPdf, writerProperties));
             WriteTextToDocument(document);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => document.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => document.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.TENTH_BIT_OF_P_VALUE_IN_ENCRYPTION_SHOULD_BE_NON_ZERO
                 , e.Message);
         }

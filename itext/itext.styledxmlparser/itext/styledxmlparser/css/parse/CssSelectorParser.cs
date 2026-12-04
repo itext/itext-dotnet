@@ -129,8 +129,8 @@ namespace iText.StyledXmlParser.Css.Parse {
                 bool isEscaped = false;
                 if (c == '\\') {
                     Tuple2<int, char> escapedSeq = ProcessEscape(i, selector);
-                    i = (int)escapedSeq.GetFirst();
-                    c = (char)escapedSeq.GetSecond();
+                    i = (int)(int)escapedSeq.GetFirst();
+                    c = (char)(char)escapedSeq.GetSecond();
                     isEscaped = true;
                     //Only tags can start with an escaped character
                     nextState = TrySwitchToTagState(state);

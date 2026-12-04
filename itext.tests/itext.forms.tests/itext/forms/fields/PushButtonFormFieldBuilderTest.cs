@@ -71,8 +71,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreatePushButtonWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new PushButtonFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreatePushButton());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfButtonFormField>(() => new PushButtonFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreatePushButton());
         }
 
         [NUnit.Framework.Test]

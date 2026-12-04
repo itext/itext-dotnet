@@ -41,7 +41,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "lotl_signing_cert.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "lotl.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -57,7 +57,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlContentModified.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -72,7 +72,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlSignatureModified.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -87,7 +87,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlSignedInfoModified.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -102,7 +102,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithBrokenCert.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -117,7 +117,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithoutKeyInfo.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -133,7 +133,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithRSA.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -149,7 +149,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_dsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithDSA.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -165,7 +165,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_ecdsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithECDSA_SHA1.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -181,7 +181,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_ecdsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithECDSA_SHA256.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -197,7 +197,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_ecdsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithECDSA_SHA384.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -213,7 +213,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_ecdsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithECDSA_SHA512.xml")) {
                 ValidationReport report = validator.Validate(inputStream);
@@ -229,7 +229,7 @@ namespace iText.Signatures.Validation.Lotl {
             String chainName = SRC + "signing_cert_rsa_pss.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
-            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList(certificateChain));
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
             using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithRsaPss.xml")) {
                 ValidationReport report = validator.Validate(inputStream);

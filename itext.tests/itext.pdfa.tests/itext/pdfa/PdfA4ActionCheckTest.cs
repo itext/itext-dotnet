@@ -53,7 +53,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_LAUNCH_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 doc.GetFirstPage().SetAdditionalAction(PdfName.O, PdfAction.CreateLaunch(new PdfStringFS("launch.sh")));
             }
@@ -64,14 +64,14 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_SOUND_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     Stream @is = null;
                     try {
                         @is = FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "sample.aif");
                     }
                     catch (System.IO.IOException er) {
-                        NUnit.Framework.Assert.Fail(er.Message);
+                        iText.Test.JUnitAssertions.Fail<Object>(er.Message);
                     }
                     PdfStream sound1 = new PdfStream(doc, @is);
                     sound1.Put(PdfName.R, new PdfNumber(32117));
@@ -89,7 +89,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_MOVIE_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     doc.AddNewPage().SetAdditionalAction(PdfName.O, PdfAction.CreateMovie(null, "Some movie", PdfName.Play));
                 }
@@ -102,7 +102,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_RESETFORM_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     CheckBox checkBox = new CheckBox("test");
                     checkBox.SetChecked(true);
@@ -119,7 +119,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_IMPORTDATA_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 doc.AddNewPage();
                 PdfDictionary openActions = new PdfDictionary();
@@ -133,7 +133,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_HIDE_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     PdfAnnotation[] annotations = new PdfAnnotation[] { new PdfLineAnnotation(new Rectangle(10, 10, 200, 200), 
                         new float[] { 50, 750, 50, 750 }), new PdfLineAnnotation(new Rectangle(200, 200, 200, 200), new float[
@@ -149,7 +149,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_RENDITION_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     doc.AddNewPage().SetAdditionalAction(PdfName.O, PdfAction.CreateRendition("empty", PdfFileSpec.CreateEmbeddedFileSpec
                         (doc, null, "bing", "bing", new PdfDictionary(), PdfName.AllOn), "something", new PdfCircleAnnotation(
@@ -164,7 +164,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_TRANS_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 PdfDictionary openActions = new PdfDictionary();
                 openActions.Put(PdfName.S, PdfName.Trans);
@@ -177,7 +177,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_SETSTATE_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 PdfDictionary action = new PdfDictionary();
                 action.Put(PdfName.S, PdfName.SetState);
@@ -190,7 +190,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_NOOP_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 PdfDictionary action = new PdfDictionary();
                 action.Put(PdfName.S, PdfName.NoOp);
@@ -203,7 +203,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_SETOCGSTATE_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 doc.AddNewPage().SetAdditionalAction(PdfName.O, PdfAction.CreateSetOcgState(new List<PdfActionOcgState>())
                     );
@@ -215,7 +215,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4ForbiddenActions_GOTO3DVIEW_ActionToPage_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4, null, (doc) => {
                 PdfDictionary action = new PdfDictionary();
                 action.Put(PdfName.S, PdfName.GoTo3DView);
@@ -228,7 +228,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4_SETOCGSTATE_InCatalog_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     doc.GetCatalog().SetAdditionalAction(PdfName.O, PdfAction.CreateSetOcgState(new List<PdfActionOcgState>())
                         );
@@ -243,7 +243,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4_SETOCGSTATE_Annotation_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     doc.AddNewPage().AddAnnotation(ConstructAnnotationWithAction(PdfName.SetOCGState));
                 }
@@ -268,7 +268,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4_SETGOTO3DVIEW_Annotation_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     doc.AddNewPage().AddAnnotation(ConstructAnnotationWithAction(PdfName.GoTo3DView));
                 }
@@ -328,7 +328,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4F_SETOCGSTATE_InCatalog_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4F, null, (doc) => {
                     doc.GetCatalog().SetAdditionalAction(PdfName.O, PdfAction.CreateSetOcgState(new List<PdfActionOcgState>())
                         );
@@ -343,7 +343,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4E_SETOCGSTATE_InCatalog_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4E, null, (doc) => {
                     doc.GetCatalog().SetAdditionalAction(PdfName.O, PdfAction.CreateSetOcgState(new List<PdfActionOcgState>())
                         );
@@ -358,7 +358,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4_GOTO3DVIEW_InCatalog_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4, null, (doc) => {
                     PdfDictionary action = new PdfDictionary();
                     action.Put(PdfName.S, PdfName.GoTo3DView);
@@ -374,7 +374,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4F_GOTO3DView_InCatalog_Test() {
-            Exception pdfa4Exception = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception pdfa4Exception = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 GeneratePdfADocument(PdfAConformance.PDF_A_4F, null, (doc) => {
                     PdfDictionary action = new PdfDictionary();
                     action.Put(PdfName.S, PdfName.GoTo3DView);
@@ -389,7 +389,7 @@ namespace iText.Pdfa {
 
         [NUnit.Framework.Test]
         public virtual void PdfA4E_GOTO3DView_InCatalog_Test() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => GeneratePdfADocument(PdfAConformance
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => GeneratePdfADocument(PdfAConformance
                 .PDF_A_4E, null, (doc) => {
                 PdfDictionary action = new PdfDictionary();
                 action.Put(PdfName.S, PdfName.GoTo3DView);
@@ -454,7 +454,7 @@ namespace iText.Pdfa {
             // Android-Conversion-Skip-Line TODO DEVSIX-7377
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 

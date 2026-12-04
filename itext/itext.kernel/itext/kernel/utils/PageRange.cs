@@ -432,7 +432,7 @@ namespace iText.Kernel.Utils {
             /// e.g. to configure odd pages between page 19 and 25
             /// </param>
             public PageRangePartAnd(params PageRange.IPageRangePart[] conditions) {
-                this.conditions.AddAll(JavaUtil.ArraysAsList(conditions));
+                this.conditions.AddAll(JavaUtil.ArraysAsList<PageRange.IPageRangePart>(conditions));
             }
 
             public virtual IList<int> GetAllPagesInRange(int nbPages) {

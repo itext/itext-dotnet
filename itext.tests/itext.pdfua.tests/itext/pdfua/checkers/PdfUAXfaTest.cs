@@ -46,7 +46,7 @@ namespace iText.Pdfua.Checkers {
             String input = SOURCE_FOLDER + "dynamicRequired.pdf";
             String output = DESTINATION_FOLDER + "dynamicRequired_reopen.pdf";
             PdfDocument pdfDoc = new PdfUATestPdfDocument(new PdfReader(input), new PdfWriter(output));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DYNAMIC_XFA_FORMS_SHALL_NOT_BE_USED, e.Message
                 );
             FileUtil.Copy(input, output);
@@ -69,7 +69,7 @@ namespace iText.Pdfua.Checkers {
             String input = SOURCE_FOLDER + "xfaInPdfUA2.pdf";
             String output = DESTINATION_FOLDER + "xfaFormInPdfUA2_reopen.pdf";
             PdfDocument pdfDoc = new PdfUA2TestPdfDocument(new PdfReader(input), new PdfWriter(output));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.XFA_FORMS_SHALL_NOT_BE_PRESENT, e.Message);
             FileUtil.Copy(input, output);
             // VeraPdf also complains only about the presence of the XFA forms

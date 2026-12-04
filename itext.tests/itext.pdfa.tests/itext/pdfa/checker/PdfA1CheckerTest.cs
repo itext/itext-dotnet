@@ -37,7 +37,7 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.AA, new PdfDictionary());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckCatalogValidEntries
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckCatalogValidEntries
                 (catalog));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_CATALOG_DICTIONARY_SHALL_NOT_CONTAIN_AA_ENTRY
                 , e.Message);
@@ -49,7 +49,7 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.OCProperties, new PdfDictionary());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckCatalogValidEntries
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckCatalogValidEntries
                 (catalog));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_CATALOG_DICTIONARY_SHALL_NOT_CONTAIN_OCPROPERTIES_KEY
                 , e.Message);
@@ -63,7 +63,7 @@ namespace iText.Pdfa.Checker {
             names.Put(PdfName.EmbeddedFiles, new PdfDictionary());
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Names, names);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckCatalogValidEntries
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckCatalogValidEntries
                 (catalog));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_NAME_DICTIONARY_SHALL_NOT_CONTAIN_THE_EMBEDDED_FILES_KEY
                 , e.Message);
@@ -120,8 +120,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream stream = new PdfStream();
             stream.Put(PdfName.Filter, PdfName.LZWDecode);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckInlineImage
-                (stream, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckInlineImage(stream
+                , null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.LZWDECODE_FILTER_IS_NOT_PERMITTED, e.Message);
         }
 
@@ -133,8 +133,8 @@ namespace iText.Pdfa.Checker {
             PdfArray array = new PdfArray();
             array.Add(PdfName.LZWDecode);
             stream.Put(PdfName.Filter, array);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckInlineImage
-                (stream, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckInlineImage(stream
+                , null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.LZWDECODE_FILTER_IS_NOT_PERMITTED, e.Message);
         }
 
@@ -154,8 +154,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream image = new PdfStream();
             image.Put(PdfName.Alternates, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckImage
-                (image, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckImage(image, 
+                null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.AN_IMAGE_DICTIONARY_SHALL_NOT_CONTAIN_ALTERNATES_KEY
                 , e.Message);
         }
@@ -166,8 +166,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream image = new PdfStream();
             image.Put(PdfName.OPI, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckImage
-                (image, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckImage(image, 
+                null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.AN_IMAGE_DICTIONARY_SHALL_NOT_CONTAIN_OPI_KEY
                 , e.Message);
         }
@@ -178,8 +178,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream image = new PdfStream();
             image.Put(PdfName.Interpolate, new PdfBoolean(true));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckImage
-                (image, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckImage(image, 
+                null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_VALUE_OF_INTERPOLATE_KEY_SHALL_BE_FALSE, 
                 e.Message);
         }
@@ -190,8 +190,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream image = new PdfStream();
             image.Put(PdfName.SMask, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckImage
-                (image, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckImage(image, 
+                null));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_SMASK_KEY_IS_NOT_ALLOWED_IN_XOBJECTS, e.Message
                 );
         }
@@ -202,8 +202,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream form = new PdfStream();
             form.Put(PdfName.OPI, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckFormXObject
-                (form));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckFormXObject(form
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_FORM_XOBJECT_DICTIONARY_SHALL_NOT_CONTAIN_OPI_KEY
                 , e.Message);
         }
@@ -214,8 +214,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream form = new PdfStream();
             form.Put(PdfName.PS, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckFormXObject
-                (form));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckFormXObject(form
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_FORM_XOBJECT_DICTIONARY_SHALL_NOT_CONTAIN_PS_KEY
                 , e.Message);
         }
@@ -226,8 +226,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream form = new PdfStream();
             form.Put(PdfName.Subtype2, PdfName.PS);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckFormXObject
-                (form));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckFormXObject(form
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_FORM_XOBJECT_DICTIONARY_SHALL_NOT_CONTAIN_SUBTYPE2_KEY_WITH_A_VALUE_OF_PS
                 , e.Message);
         }
@@ -238,8 +238,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream form = new PdfStream();
             form.Put(PdfName.SMask, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckFormXObject
-                (form));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckFormXObject(form
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_SMASK_KEY_IS_NOT_ALLOWED_IN_XOBJECTS, e.Message
                 );
         }
@@ -249,8 +249,8 @@ namespace iText.Pdfa.Checker {
             PdfA1Checker pdfA1Checker = new PdfA1Checker(PdfAConformance.PDF_A_1B);
             pdfA1Checker.SetFullCheckMode(true);
             PdfDictionary catalog = new PdfDictionary();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckMetaData
-                (catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckMetaData(catalog
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_CATALOG_DICTIONARY_SHALL_CONTAIN_METADATA_ENTRY
                 , e.Message);
         }
@@ -268,7 +268,7 @@ namespace iText.Pdfa.Checker {
             array.Add(dictionary);
             array.Add(dictionary2);
             catalog.Put(PdfName.OutputIntents, array);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckOutputIntents
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckOutputIntents
                 (catalog));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.IF_OUTPUTINTENTS_ARRAY_HAS_MORE_THAN_ONE_ENTRY_WITH_DESTOUTPUTPROFILE_KEY_THE_SAME_INDIRECT_OBJECT_SHALL_BE_USED_AS_THE_VALUE_OF_THAT_OBJECT
                 , e.Message);
@@ -281,8 +281,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfStream stream = new PdfStream();
             stream.Put(PdfName.Filter, PdfName.LZWDecode);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckPdfStream
-                (stream));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckPdfStream(stream
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.LZWDECODE_FILTER_IS_NOT_PERMITTED, e.Message);
         }
 
@@ -294,8 +294,8 @@ namespace iText.Pdfa.Checker {
             PdfArray array = new PdfArray();
             array.Add(PdfName.LZWDecode);
             stream.Put(PdfName.Filter, array);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckPdfStream
-                (stream));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckPdfStream(stream
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.LZWDECODE_FILTER_IS_NOT_PERMITTED, e.Message);
         }
 
@@ -312,8 +312,8 @@ namespace iText.Pdfa.Checker {
             PdfA1Checker pdfA1Checker = new PdfA1Checker(PdfAConformance.PDF_A_1B);
             pdfA1Checker.SetFullCheckMode(true);
             PdfDictionary annotation = new PdfDictionary();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckAnnotation
-                (annotation));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckAnnotation(annotation
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ANNOTATION_TYPE_0_IS_NOT_PERMITTED
                 , "null"), e.Message);
         }
@@ -324,8 +324,8 @@ namespace iText.Pdfa.Checker {
             pdfA1Checker.SetFullCheckMode(true);
             PdfDictionary annotation = new PdfDictionary();
             annotation.Put(PdfName.Subtype, PdfName.Identity);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1Checker.CheckAnnotation
-                (annotation));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1Checker.CheckAnnotation(annotation
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.AN_ANNOTATION_DICTIONARY_SHALL_CONTAIN_THE_F_KEY
                 , "null"), e.Message);
         }

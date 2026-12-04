@@ -72,7 +72,7 @@ namespace iText.Layout.Renderer {
             RotationUtils.PropertiesBackup backup = new RotationUtils.PropertiesBackup(renderer);
             float? rotation = backup.StoreFloatProperty(Property.ROTATION_ANGLE);
             if (rotation != null) {
-                float angle = (float)rotation;
+                float angle = (float)(float)rotation;
                 // Measure rotated widths at min and max widths
                 float? rotatedAtMinWidth = GetLayoutRotatedWidth(renderer, minMaxWidth.GetMinWidth(), angle);
                 float? rotatedAtMaxWidth = GetLayoutRotatedWidth(renderer, minMaxWidth.GetMaxWidth(), angle);
@@ -116,7 +116,7 @@ namespace iText.Layout.Renderer {
                 // Some renderers (like CellRenderer) may have WIDTH property set, but retrieveWidth() still returns null
                 // because width depends on a parent context (table column width). In that case optimization is needed.
                 if (rotation != null && (widthProperty == null || resolvedWidth == null)) {
-                    float angle = (float)rotation;
+                    float angle = (float)(float)rotation;
                     // Backup FORCED_PLACEMENT property to avoid successful layout of rotated element
                     // in case it doesn't fit. It also prevents mutating the renderer's state during layout.
                     backup.StoreBoolProperty(Property.FORCED_PLACEMENT);

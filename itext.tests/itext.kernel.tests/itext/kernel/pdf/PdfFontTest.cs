@@ -1518,7 +1518,7 @@ namespace iText.Kernel.Pdf {
                 PdfCanvas canvas = new PdfCanvas(page);
                 canvas.SaveState().BeginText().MoveText(36, 700).SetFontAndSize(PdfFontFactory.CreateFont("KozMinPro-Regular"
                     , "UniJIS-UCS2-HW-H", PdfFontFactory.EmbeddingStrategy.PREFER_EMBEDDED, true), 12);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => canvas.ShowText(msg));
+                Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => canvas.ShowText(msg));
                 NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.ONLY_BMP_ENCODING, e.Message);
             }
         }

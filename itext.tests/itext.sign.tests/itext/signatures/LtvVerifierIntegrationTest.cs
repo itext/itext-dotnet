@@ -77,8 +77,7 @@ namespace iText.Signatures {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(src))) {
                 LtvVerifier verifier = new LtvVerifier(pdfDocument);
                 verifier.SetVerifyRootCertificate(false);
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(VerificationException), () => verifier.VerifySignature(
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<VerificationException>(() => verifier.VerifySignature());
                 NUnit.Framework.Assert.AreEqual("Certificate C=BY,L=Minsk,O=iText,OU=test,CN=iTextTestRsaCert01 failed: " 
                     + "Couldn't verify with CRL or OCSP or trusted anchor", ex.Message);
             }
@@ -148,8 +147,7 @@ namespace iText.Signatures {
                 // dummy revision (signing cert of first revision has a chain without any revocation data).
                 // The second is main revision which verifying we want to test.
                 verifier.SwitchToPreviousRevision();
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(VerificationException), () => verifier.VerifySignature(
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<VerificationException>(() => verifier.VerifySignature());
                 NUnit.Framework.Assert.AreEqual("Certificate C=BY,L=Minsk,O=iText,OU=test,CN=iTextTestRoot failed: " + "Couldn't verify with CRL or OCSP or trusted anchor"
                     , ex.Message);
             }
@@ -182,8 +180,7 @@ namespace iText.Signatures {
                 // dummy revision (signing cert of first revision has a chain without any revocation data).
                 // The second is main revision which verifying we want to test.
                 verifier.SwitchToPreviousRevision();
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(VerificationException), () => verifier.VerifySignature(
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<VerificationException>(() => verifier.VerifySignature());
                 NUnit.Framework.Assert.AreEqual("Certificate C=BY,L=Minsk,O=iText,OU=test,CN=iTextTestIntermediateRsa01 failed: "
                      + "Couldn't verify with CRL or OCSP or trusted anchor", ex.Message);
             }

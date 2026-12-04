@@ -68,7 +68,7 @@ namespace iText.Pdfa {
             canvas.SetExtGState(state);
             canvas.BeginText().MoveText(36, 750).SetFontAndSize(font, 16).ShowText("Page with transparency").EndText()
                 .RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 ), e.Message);
         }
@@ -114,7 +114,7 @@ namespace iText.Pdfa {
             canvas.AddImageFittedIntoRectangle(ImageDataFactory.Create(SOURCE_FOLDER + "itext.png"), new Rectangle(0, 
                 0, page.GetPageSize().GetWidth() / 2, page.GetPageSize().GetHeight() / 2), false);
             canvas.RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 ), e.Message);
         }
@@ -147,7 +147,7 @@ namespace iText.Pdfa {
             canvas = new PdfCanvas(page1);
             canvas.AddXObjectAt(form, 0, 0);
             canvas.Release();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 ), e.Message);
         }
@@ -174,7 +174,7 @@ namespace iText.Pdfa {
         private void CompareResult(String outPdf, String cmpPdf) {
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 

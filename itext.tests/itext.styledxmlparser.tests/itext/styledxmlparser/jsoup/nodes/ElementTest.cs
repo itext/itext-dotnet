@@ -565,7 +565,7 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
 
         [NUnit.Framework.Test]
         public virtual void TestThrowsOnAddNullText() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<div id=1><p>Hello</p></div>");
                 iText.StyledXmlParser.Jsoup.Nodes.Element div = doc.GetElementById("1");
                 div.AppendText(null);
@@ -575,7 +575,7 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
 
         [NUnit.Framework.Test]
         public virtual void TestThrowsOnPrependNullText() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<div id=1><p>Hello</p></div>");
                 iText.StyledXmlParser.Jsoup.Nodes.Element div = doc.GetElementById("1");
                 div.PrependText(null);
@@ -941,7 +941,7 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
             NUnit.Framework.Assert.AreEqual("One", div.Child(0).Text());
             try {
                 div.Child(3);
-                NUnit.Framework.Assert.Fail("Should throw index out of bounds");
+                iText.Test.JUnitAssertions.Fail<Object>("Should throw index out of bounds");
             }
             catch (Exception) {
             }
@@ -976,19 +976,19 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
             IList<iText.StyledXmlParser.Jsoup.Nodes.Node> children = div1.ChildNodes();
             try {
                 div2.InsertChildren(6, children);
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (ArgumentException) {
             }
             try {
                 div2.InsertChildren(-5, children);
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (ArgumentException) {
             }
             try {
                 div2.InsertChildren(0, (ICollection<iText.StyledXmlParser.Jsoup.Nodes.Node>)null);
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             catch (ArgumentException) {
             }

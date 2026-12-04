@@ -162,7 +162,7 @@ namespace iText.Kernel.Mac {
                 .HMAC_WITH_SHA_256, MacProperties.KeyWrappingAlgorithm.AES_256_NO_PADD);
             WriterProperties writerProperties = new WriterProperties().SetStandardEncryption(PASSWORD, PASSWORD, 0, EncryptionConstants
                 .ENCRYPTION_AES_256, macProperties);
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outputFileName, writerProperties
                     ))) {
                     pdfDoc.AddNewPage().AddAnnotation(new PdfTextAnnotation(new Rectangle(100, 100, 100, 100)));
@@ -263,7 +263,7 @@ namespace iText.Kernel.Mac {
                 .HMAC_WITH_SHA_256, MacProperties.KeyWrappingAlgorithm.AES_256_NO_PADD);
             WriterProperties writerProperties = new WriterProperties().SetPdfVersion(PdfVersion.PDF_2_0).SetStandardEncryption
                 (PASSWORD, PASSWORD, 0, EncryptionConstants.ENCRYPTION_AES_128, macProperties);
-            String exceptionMessage = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outputFileName, writerProperties
                     ))) {
                     pdfDoc.AddNewPage().AddAnnotation(new PdfTextAnnotation(new Rectangle(100, 100, 100, 100)));

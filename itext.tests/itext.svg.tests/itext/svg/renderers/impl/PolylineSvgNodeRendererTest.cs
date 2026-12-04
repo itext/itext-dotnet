@@ -76,7 +76,7 @@ namespace iText.Svg.Renderers.Impl {
             SvgDrawContext context = new SvgDrawContext(null, null);
             PdfCanvas cv = new PdfCanvas(doc, 1);
             context.PushCanvas(cv);
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => root.Draw(context));
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => root.Draw(context));
         }
 
         [NUnit.Framework.Test]
@@ -90,7 +90,7 @@ namespace iText.Svg.Renderers.Impl {
             SvgDrawContext context = new SvgDrawContext(null, null);
             PdfCanvas cv = new PdfCanvas(doc, 1);
             context.PushCanvas(cv);
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => root.Draw(context));
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => root.Draw(context));
         }
 
         [NUnit.Framework.Test]

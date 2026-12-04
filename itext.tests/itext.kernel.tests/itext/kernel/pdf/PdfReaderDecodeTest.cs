@@ -96,8 +96,8 @@ namespace iText.Kernel.Pdf {
                 array.Add(PdfName.Fl);
                 NUnit.Framework.Assert.AreEqual(992, PdfReader.DecodeBytes(b, stream).Length);
                 array.Add(PdfName.Fl);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => PdfReader.DecodeBytes
-                    (b, stream));
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => PdfReader.DecodeBytes(b, stream
+                    ));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , handler.GetMaxSizeOfSingleDecompressedPdfStream() / 1024 / 1024 + "MB"), e.Message);
             }
@@ -154,8 +154,8 @@ namespace iText.Kernel.Pdf {
                 ().SetMemoryLimitsAwareHandler(handler)), new PdfWriter(new MemoryStream()))) {
                 PdfStream stream = pdfDocument.GetFirstPage().GetContentStream(0);
                 byte[] b = stream.GetBytes(false);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => PdfReader.DecodeBytes
-                    (b, stream));
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => PdfReader.DecodeBytes(b, stream
+                    ));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_MULTIPLE_STREAMS_IN_SUM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , handler.GetMaxSizeOfDecompressedPdfStreamsSum() / 1024 / 1024 + "MB"), e.Message);
             }
@@ -169,8 +169,8 @@ namespace iText.Kernel.Pdf {
             handler.SetMaxSizeOfDecompressedPdfStreamsSum(1500000);
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "timing.pdf", new ReaderProperties
                 ().SetMemoryLimitsAwareHandler(handler)), new PdfWriter(new MemoryStream()))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => pdfDocument.GetFirstPage
-                    ().GetContentBytes());
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => pdfDocument.GetFirstPage().GetContentBytes
+                    ());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_MULTIPLE_STREAMS_IN_SUM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , handler.GetMaxSizeOfDecompressedPdfStreamsSum() / 1024 / 1024 + "MB"), e.Message);
             }
@@ -184,8 +184,8 @@ namespace iText.Kernel.Pdf {
             handler.SetMaxSizeOfSingleDecompressedPdfStream(1500000);
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "timing.pdf", new ReaderProperties
                 ().SetMemoryLimitsAwareHandler(handler)), new PdfWriter(new MemoryStream()))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => pdfDocument.GetFirstPage
-                    ().GetContentBytes());
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => pdfDocument.GetFirstPage().GetContentBytes
+                    ());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , handler.GetMaxSizeOfSingleDecompressedPdfStream() / 1024 / 1024 + "MB"), e.Message);
             }
@@ -196,8 +196,7 @@ namespace iText.Kernel.Pdf {
             // This test demonstrates a possible false positive
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "png5000x5000.pdf"))) {
                 PdfImageXObject imageXObject = pdfDoc.GetPage(1).GetResources().GetImage(new PdfName("Im0"));
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => imageXObject.GetImageBytes
-                    ());
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => imageXObject.GetImageBytes());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , "20MB"), e.Message);
             }
@@ -206,7 +205,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void FlateBombTest() {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "pageStreamFlateBomb.pdf"))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => pdfDoc.GetPage(1).GetContentBytes
+                Exception e = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => pdfDoc.GetPage(1).GetContentBytes
                     ());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                     , "23MB"), e.Message);

@@ -827,7 +827,7 @@ namespace iText.Kernel.Font {
                         if (subset || ttf.GetDirectoryOffset() > 0) {
                             try {
                                 Tuple2<int, byte[]> subsetData = ttf.Subset(utilizedGlyphs.Keys, subset);
-                                numOfGlyphs = subsetData.GetFirst();
+                                numOfGlyphs = (int)subsetData.GetFirst();
                                 ttfBytes = subsetData.GetSecond();
                             }
                             catch (iText.IO.Exceptions.IOException) {

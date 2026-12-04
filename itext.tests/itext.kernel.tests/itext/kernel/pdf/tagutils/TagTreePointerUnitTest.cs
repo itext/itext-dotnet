@@ -35,7 +35,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void RootTagCannotBeRemovedTest() {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.RemoveTag());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.RemoveTag());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_REMOVE_DOCUMENT_ROOT_TAG, exception.
                 Message);
         }
@@ -44,8 +44,8 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void CannotMoveToKidWithNonExistingRoleTest() {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.MoveToKid(1, 
-                "role"));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.MoveToKid(1, "role")
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_KID_WITH_SUCH_ROLE, exception.Message);
         }
 
@@ -53,8 +53,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void CannotMoveToKidMcrTest01() {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.MoveToKid(1, 
-                "MCR"));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.MoveToKid(1, "MCR"));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_MOVE_TO_MARKED_CONTENT_REFERENCE, exception
                 .Message);
         }
@@ -71,8 +70,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             parent.AddKid(kid1);
             parent.AddKid(kid2);
             tagTreePointer.SetCurrentStructElem(parent);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.MoveToKid(1)
-                );
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.MoveToKid(1));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_MOVE_TO_MARKED_CONTENT_REFERENCE, exception
                 .Message);
         }
@@ -82,7 +80,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
             PdfStructElem pdfStructElem = new PdfStructElem(pdfDoc, PdfName.MCR);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.SetCurrentStructElem
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.SetCurrentStructElem
                 (pdfStructElem));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.STRUCTURE_ELEMENT_SHALL_CONTAIN_PARENT_OBJECT
                 , exception.Message);
@@ -93,7 +91,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
             PdfStructElem pdfStructElem = new PdfStructElem(pdfDoc, PdfName.MCR);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.CreateNextMcidForStructElem
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.CreateNextMcidForStructElem
                 (pdfStructElem, 1));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PAGE_IS_NOT_SET_FOR_THE_PDF_TAG_STRUCTURE, 
                 exception.Message);
@@ -103,8 +101,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void CannotMoveRootToParentTest() {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.MoveToParent
-                ());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.MoveToParent());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_MOVE_TO_PARENT_CURRENT_ELEMENT_IS_ROOT
                 , exception.Message);
         }
@@ -113,7 +110,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void CannotRelocateRootTagTest() {
             PdfDocument pdfDoc = CreateTestDocument();
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.Relocate(tagTreePointer
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.Relocate(tagTreePointer
                 ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_RELOCATE_ROOT_TAG, exception.Message
                 );
@@ -125,8 +122,8 @@ namespace iText.Kernel.Pdf.Tagutils {
             TagTreePointer tagTreePointer = new TagTreePointer(pdfDoc);
             PdfPage pdfPage = pdfDoc.AddNewPage(1);
             pdfPage.Flush();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagTreePointer.SetPageForTagging
-                (pdfPage));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tagTreePointer.SetPageForTagging(pdfPage
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PAGE_ALREADY_FLUSHED, exception.Message);
         }
 
@@ -140,8 +137,8 @@ namespace iText.Kernel.Pdf.Tagutils {
             kid1.AddKid(kid2);
             kid2.AddKid(kid1);
             TagTreePointer pointer = new TagTreePointer(doc);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pointer.MoveToKid(StandardRoles
-                .FIGURE));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pointer.MoveToKid(StandardRoles.FIGURE
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_KID_WITH_SUCH_ROLE, exception.Message);
         }
 
@@ -156,7 +153,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             kid2.AddKid(kid1);
             TagTreePointer pointer = new TagTreePointer(doc);
             pointer.MoveToKid(StandardRoles.P);
-            NUnit.Framework.Assert.DoesNotThrow(() => pointer.FlushTag());
+            iText.Test.JUnitAssertions.DoesNotThrow<TagTreePointer>(() => pointer.FlushTag());
             NUnit.Framework.Assert.IsTrue(kid1.IsFlushed());
             NUnit.Framework.Assert.IsTrue(kid2.IsFlushed());
         }
@@ -176,7 +173,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             Object pWaitingTagObj = new Object();
             waitingTagsManager.AssignWaitingState(pointer, pWaitingTagObj);
             pointer.MoveToParent().MoveToKid(StandardRoles.DIV);
-            NUnit.Framework.Assert.DoesNotThrow(() => pointer.FlushTag());
+            iText.Test.JUnitAssertions.DoesNotThrow<TagTreePointer>(() => pointer.FlushTag());
             NUnit.Framework.Assert.IsFalse(kid1.IsFlushed());
             NUnit.Framework.Assert.IsTrue(kid2.IsFlushed());
         }

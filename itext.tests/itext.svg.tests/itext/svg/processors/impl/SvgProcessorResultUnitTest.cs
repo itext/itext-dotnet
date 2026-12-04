@@ -37,8 +37,8 @@ namespace iText.Svg.Processors.Impl {
         public virtual void ContextParameterCannotBeNullTest() {
             IDictionary<String, ISvgNodeRenderer> namedObjects = new Dictionary<String, ISvgNodeRenderer>();
             ISvgNodeRenderer root = new SvgTagSvgNodeRenderer();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SvgProcessorResult
-                (namedObjects, root, null));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SvgProcessorResult(namedObjects
+                , root, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.PARAMETER_CANNOT_BE_NULL, exception.Message);
         }
 

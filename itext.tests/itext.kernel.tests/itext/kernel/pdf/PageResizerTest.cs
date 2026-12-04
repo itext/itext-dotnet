@@ -38,7 +38,7 @@ namespace iText.Kernel.Pdf {
             .CurrentContext.TestDirectory) + "/resources/itext/kernel/pdf/PageResizerTest/";
 
         private static ICollection<Object[]> AppendModes() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { true }, new Object[] { false } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { true }, new Object[] { false } });
         }
 
         [NUnit.Framework.OneTimeSetUp]

@@ -72,13 +72,13 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void InvalidOperatorTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "invalidOperator"));
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidOperatorCSensTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "invalidOperatorCSens"));
         }
 

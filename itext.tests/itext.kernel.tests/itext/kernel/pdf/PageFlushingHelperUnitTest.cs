@@ -37,7 +37,7 @@ namespace iText.Kernel.Pdf {
             pdfDocument.Close();
             pdfDocument = new PdfDocument(new PdfReader(new MemoryStream(outputStream.ToArray())));
             PageFlushingHelper pageFlushingHelper = new PageFlushingHelper(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => pageFlushingHelper.UnsafeFlushDeep
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => pageFlushingHelper.UnsafeFlushDeep
                 (pageToFlush));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHING_HELPER_FLUSHING_MODE_IS_NOT_FOR_DOC_READING_MODE
                 , exception.Message);
@@ -52,7 +52,7 @@ namespace iText.Kernel.Pdf {
             pdfDocument.Close();
             pdfDocument = new PdfDocument(new PdfReader(new MemoryStream(outputStream.ToArray())));
             PageFlushingHelper pageFlushingHelper = new PageFlushingHelper(pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => pageFlushingHelper.AppendModeFlush
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => pageFlushingHelper.AppendModeFlush
                 (pageToFlush));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FLUSHING_HELPER_FLUSHING_MODE_IS_NOT_FOR_DOC_READING_MODE
                 , exception.Message);

@@ -202,7 +202,7 @@ namespace iText.Layout {
             Style style = new Style();
             NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.SPACING_RATIO));
             style.SetSpacingRatio(expectedSpacingRatio);
-            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)style.GetProperty<float?>(Property.SPACING_RATIO
+            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)style.GetProperty<float?>(Property.SPACING_RATIO
                 ), EPS);
         }
 
@@ -236,7 +236,7 @@ namespace iText.Layout {
             Style style = new Style();
             NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.ROTATION_ANGLE));
             style.SetRotationAngle(expectedRotationAngle);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)style.GetProperty<float?>(Property.ROTATION_ANGLE
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)style.GetProperty<float?>(Property.ROTATION_ANGLE
                 ), EPS);
         }
 
@@ -246,7 +246,7 @@ namespace iText.Layout {
             Style style = new Style();
             NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.ROTATION_ANGLE));
             style.SetRotationAngle(expectedRotationAngle);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)style.GetProperty<float?>(Property.ROTATION_ANGLE
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)style.GetProperty<float?>(Property.ROTATION_ANGLE
                 ), EPS);
         }
 

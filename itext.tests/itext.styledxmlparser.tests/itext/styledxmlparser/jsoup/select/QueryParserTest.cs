@@ -44,24 +44,24 @@ namespace iText.StyledXmlParser.Jsoup.Select {
 
         [NUnit.Framework.Test]
         public virtual void ExceptionOnUncloseAttribute() {
-            NUnit.Framework.Assert.Catch(typeof(Selector.SelectorParseException), () => QueryParser.Parse("section > a[href=\"]"
+            NUnit.Framework.Assert.Catch<Selector.SelectorParseException>(() => QueryParser.Parse("section > a[href=\"]"
                 ));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestParsesSingleQuoteInContains() {
-            NUnit.Framework.Assert.Catch(typeof(Selector.SelectorParseException), () => QueryParser.Parse("p:contains(One \" One)"
+            NUnit.Framework.Assert.Catch<Selector.SelectorParseException>(() => QueryParser.Parse("p:contains(One \" One)"
                 ));
         }
 
         [NUnit.Framework.Test]
         public virtual void ExceptOnEmptySelector() {
-            NUnit.Framework.Assert.Catch(typeof(Selector.SelectorParseException), () => QueryParser.Parse(""));
+            NUnit.Framework.Assert.Catch<Selector.SelectorParseException>(() => QueryParser.Parse(""));
         }
 
         [NUnit.Framework.Test]
         public virtual void ExceptOnNullSelector() {
-            NUnit.Framework.Assert.Catch(typeof(Selector.SelectorParseException), () => QueryParser.Parse(null));
+            NUnit.Framework.Assert.Catch<Selector.SelectorParseException>(() => QueryParser.Parse(null));
         }
 
         [NUnit.Framework.Test]

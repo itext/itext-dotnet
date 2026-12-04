@@ -69,8 +69,8 @@ namespace iText.Pdfa {
                 PdfCieBasedCs.CalRgb calRgb = new PdfCieBasedCs.CalRgb(whitePoint, null, gamma, matrix);
                 PdfCanvas canvas = new PdfCanvas(doc.AddNewPage());
                 canvas.GetResources().SetDefaultCmyk(calRgb);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetFillColor(new 
-                    DeviceCmyk(0.1f, 0.1f, 0.1f, 0.1f)));
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetFillColor(new DeviceCmyk
+                    (0.1f, 0.1f, 0.1f, 0.1f)));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.COLOR_SPACE_0_SHALL_HAVE_1_COMPONENTS
                     , PdfName.DefaultCMYK.GetValue(), 4), e.Message);
             }
@@ -115,7 +115,7 @@ namespace iText.Pdfa {
             canvas.LineTo(defaultSize.GetRight(), defaultSize.GetBottom());
             canvas.LineTo(defaultSize.GetRight(), defaultSize.GetTop());
             canvas.Fill();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DEVICECMYK_MAY_BE_USED_ONLY_IF_THE_FILE_HAS_A_CMYK_PDFA_OUTPUT_INTENT_OR_DEFAULTCMYK_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -141,7 +141,7 @@ namespace iText.Pdfa {
             canvas.LineTo(defaultSize.GetRight(), defaultSize.GetBottom());
             canvas.LineTo(defaultSize.GetRight(), defaultSize.GetTop());
             canvas.Fill();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DEVICECMYK_MAY_BE_USED_ONLY_IF_THE_FILE_HAS_A_CMYK_PDFA_OUTPUT_INTENT_OR_DEFAULTCMYK_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -164,7 +164,7 @@ namespace iText.Pdfa {
             canvas.SetStrokeColor(new DeviceCmyk(0.1f, 0.1f, 0.1f, 0.1f)).BeginText().ShowText(shortText).EndText();
             canvas.SetTextRenderingMode(PdfCanvasConstants.TextRenderingMode.FILL);
             canvas.SetFillColor(DeviceGray.GRAY).BeginText().ShowText(shortText).EndText();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DEVICECMYK_MAY_BE_USED_ONLY_IF_THE_FILE_HAS_A_CMYK_PDFA_OUTPUT_INTENT_OR_DEFAULTCMYK_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -187,7 +187,7 @@ namespace iText.Pdfa {
             canvas.SetFillColor(ColorConstants.RED);
             canvas.BeginText().ShowText(shortText).EndText();
             canvas.SetFillColor(DeviceGray.GRAY).BeginText().ShowText(shortText).EndText();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DEVICECMYK_MAY_BE_USED_ONLY_IF_THE_FILE_HAS_A_CMYK_PDFA_OUTPUT_INTENT_OR_DEFAULTCMYK_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -212,7 +212,7 @@ namespace iText.Pdfa {
             canvas.SetFillColor(DeviceGray.GRAY).BeginText().ShowText(shortText).EndText();
             canvas.SetTextRenderingMode(PdfCanvasConstants.TextRenderingMode.INVISIBLE);
             canvas.SetFillColor(new DeviceCmyk(0.1f, 0.1f, 0.1f, 0.1f)).BeginText().ShowText(shortText).EndText();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.DEVICECMYK_MAY_BE_USED_ONLY_IF_THE_FILE_HAS_A_CMYK_PDFA_OUTPUT_INTENT_OR_DEFAULTCMYK_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -228,7 +228,7 @@ namespace iText.Pdfa {
             canvas.SaveState();
             canvas.BeginText().MoveText(36, 750).SetFontAndSize(font, 16).ShowText("some text").EndText().RestoreState
                 ();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.IF_DEVICE_RGB_CMYK_GRAY_USED_IN_FILE_THAT_FILE_SHALL_CONTAIN_PDFA_OUTPUTINTENT_OR_DEFAULT_RGB_CMYK_GRAY_IN_USAGE_CONTEXT
                 ), e.Message);
         }
@@ -268,7 +268,7 @@ namespace iText.Pdfa {
             canvas.LineTo(pdfDocument.GetDefaultPageSize().GetRight(), pdfDocument.GetDefaultPageSize().GetTop());
             canvas.Stroke();
             // We set fill color but stroked so the exception should be thrown
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.IF_DEVICE_RGB_CMYK_GRAY_USED_IN_FILE_THAT_FILE_SHALL_CONTAIN_PDFA_OUTPUTINTENT_OR_DEFAULT_RGB_CMYK_GRAY_IN_USAGE_CONTEXT
                 ), e.Message);
         }
@@ -282,8 +282,8 @@ namespace iText.Pdfa {
             PdfADocument doc = new PdfADocument(writer, PdfAConformance.PDF_A_2B, outputIntent);
             doc.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetExtGState(new 
-                PdfExtGState().Put(PdfName.HTP, new PdfName("Test"))));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetExtGState(new PdfExtGState
+                ().Put(PdfName.HTP, new PdfName("Test"))));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.AN_EXTGSTATE_DICTIONARY_SHALL_NOT_CONTAIN_THE_HTP_KEY
                 , e.Message);
             canvas.Rectangle(30, 30, 100, 100).Fill();
@@ -302,8 +302,8 @@ namespace iText.Pdfa {
                 PdfDictionary dict = new PdfDictionary();
                 dict.Put(PdfName.HalftoneType, new PdfNumber(5));
                 dict.Put(PdfName.HalftoneName, new PdfName("Test"));
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetExtGState(new 
-                    PdfExtGState().SetHalftone(dict)));
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetExtGState(new PdfExtGState
+                    ().SetHalftone(dict)));
                 NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.HALFTONES_SHALL_NOT_CONTAIN_HALFTONENAME, e.Message
                     );
             }
@@ -319,7 +319,7 @@ namespace iText.Pdfa {
             doc.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
             canvas.AddImageAt(ImageDataFactory.Create(SOURCE_FOLDER + "jpeg2000/p0_01.j2k"), 300, 300, false);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ONLY_JPX_BASELINE_SET_OF_FEATURES_SHALL_BE_USED
                 , e.Message);
         }
@@ -334,7 +334,7 @@ namespace iText.Pdfa {
             doc.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
             canvas.AddImageAt(ImageDataFactory.Create(SOURCE_FOLDER + "jpeg2000/file5.jp2"), 300, 300, false);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.EXACTLY_ONE_COLOUR_SPACE_SPECIFICATION_SHALL_HAVE_THE_VALUE_0X01_IN_THE_APPROX_FIELD
                 , e.Message);
         }
@@ -349,7 +349,7 @@ namespace iText.Pdfa {
             doc.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(doc.GetLastPage());
             canvas.AddImageAt(ImageDataFactory.Create(SOURCE_FOLDER + "jpeg2000/file7.jp2"), 300, 300, false);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.EXACTLY_ONE_COLOUR_SPACE_SPECIFICATION_SHALL_HAVE_THE_VALUE_0X01_IN_THE_APPROX_FIELD
                 , e.Message);
         }
@@ -406,7 +406,7 @@ namespace iText.Pdfa {
             canvas.Rectangle(200, 200, 100, 100);
             canvas.Fill();
             canvas.RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                 , e.Message);
         }
@@ -449,8 +449,8 @@ namespace iText.Pdfa {
                 canvas.Fill();
                 canvas.RestoreState();
                 canvas.SaveState();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetExtGState(new 
-                    PdfExtGState().SetBlendMode(new PdfName("UnknownBlendMode"))));
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetExtGState(new PdfExtGState
+                    ().SetBlendMode(new PdfName("UnknownBlendMode"))));
                 NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ONLY_STANDARD_BLEND_MODES_SHALL_BE_USED_FOR_THE_VALUE_OF_THE_BM_KEY_IN_AN_EXTENDED_GRAPHIC_STATE_DICTIONARY
                     , e.Message);
             }
@@ -553,8 +553,7 @@ namespace iText.Pdfa {
                 type2).GetPdfObject());
             DeviceN deviceN = new DeviceN(new PdfSpecialCs.NChannel(JavaCollectionsUtil.SingletonList(separationName), 
                 alternateSpace, type2, attributes), new float[] { 0.5f });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetColor(deviceN
-                , true));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetColor(deviceN, true));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.COLORANTS_DICTIONARY_SHALL_NOT_BE_EMPTY_IN_DEVICE_N_COLORSPACE
                 , e.Message);
             doc.Close();
@@ -583,8 +582,7 @@ namespace iText.Pdfa {
                 type2).GetPdfObject());
             DeviceN deviceN = new DeviceN(new PdfSpecialCs.DeviceN(JavaCollectionsUtil.SingletonList(separationName), 
                 alternateSpace, type2), new float[] { 0.5f });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetColor(deviceN
-                , true));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetColor(deviceN, true));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.COLORANTS_DICTIONARY_SHALL_NOT_BE_EMPTY_IN_DEVICE_N_COLORSPACE
                 , e.Message);
             doc.Close();
@@ -600,7 +598,7 @@ namespace iText.Pdfa {
             canvas.LineTo(doc.GetDefaultPageSize().GetRight(), doc.GetDefaultPageSize().GetBottom());
             canvas.LineTo(doc.GetDefaultPageSize().GetRight(), doc.GetDefaultPageSize().GetTop());
             canvas.Fill();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.IF_DEVICE_RGB_CMYK_GRAY_USED_IN_FILE_THAT_FILE_SHALL_CONTAIN_PDFA_OUTPUTINTENT_OR_DEFAULT_RGB_CMYK_GRAY_IN_USAGE_CONTEXT
                 , e.Message);
         }
@@ -608,7 +606,7 @@ namespace iText.Pdfa {
         private void CompareResult(String outPdf, String cmpPdf) {
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
     }

@@ -96,7 +96,7 @@ namespace iText.Signatures.Validation.Lotl {
                     foreach (KeyValuePair<String, long?> entry in newTimeStamps) {
                         long? newTimeStamp = entry.Value;
                         long? timeStampFromCache = currentTimeStamps.Get(entry.Key);
-                        if (timeStampFromCache != null && newTimeStamp <= timeStampFromCache) {
+                        if (timeStampFromCache != null && (long)newTimeStamp <= (long)timeStampFromCache) {
                             throw new PdfException(SignExceptionMessageConstant.CACHE_INCOMING_DATA_IS_STALER);
                         }
                     }

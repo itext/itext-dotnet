@@ -184,7 +184,7 @@ namespace iText.Layout.Renderer {
                             CellRenderer cell = rows[row - largeTableIndexOffset][col];
                             Border cellModelTopBorder = TableBorderUtil.GetCellSideBorder(((Cell)cell.GetModelElement()), Property.BORDER_TOP
                                 );
-                            int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                            int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
                             if (null == firstBorderOnCurrentPage[col] || (null != cellModelTopBorder && cellModelTopBorder.GetWidth() 
                                 > firstBorderOnCurrentPage[col].GetWidth())) {
                                 for (int i = col; i < col + colspan; i++) {
@@ -219,7 +219,7 @@ namespace iText.Layout.Renderer {
                                 CellRenderer cell = rows[row - largeTableIndexOffset][col];
                                 Border cellModelBottomBorder = TableBorderUtil.GetCellSideBorder(((Cell)cell.GetModelElement()), Property.
                                     BORDER_BOTTOM);
-                                int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                                int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
                                 if (null == lastBorderOnCurrentPage[col] || (null != cellModelBottomBorder && cellModelBottomBorder.GetWidth
                                     () > lastBorderOnCurrentPage[col].GetWidth())) {
                                     for (int i = col; i < col + colspan; i++) {
@@ -282,7 +282,7 @@ namespace iText.Layout.Renderer {
             if (row > horizontalBorders.Count) {
                 row--;
             }
-            int currCellColspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+            int currCellColspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
             int nextCellRow;
             int j;
             // consider the cell on the left side of the current one
@@ -295,9 +295,9 @@ namespace iText.Layout.Renderer {
                         nextCellRow++;
                     }
                 }
-                while (j > 0 && rows.Count != nextCellRow && (j + (int)rows[nextCellRow][j].GetPropertyAsInteger(Property.
-                    COLSPAN) != col || (int)nextCellRow - rows[(int)nextCellRow][j].GetPropertyAsInteger(Property.ROWSPAN)
-                     + 1 != row));
+                while (j > 0 && rows.Count != nextCellRow && (j + (int)(int)rows[nextCellRow][j].GetPropertyAsInteger(Property
+                    .COLSPAN) != col || (int)nextCellRow - (int)rows[(int)nextCellRow][j].GetPropertyAsInteger(Property.ROWSPAN
+                    ) + 1 != row));
                 // process only valid cells which hasn't been processed yet
                 if (j >= 0 && nextCellRow != rows.Count && nextCellRow > row) {
                     CellRenderer nextCell = rows[nextCellRow][j];
@@ -316,10 +316,10 @@ namespace iText.Layout.Renderer {
                 }
                 CellRenderer nextCell = rows[nextCellRow][col + j];
                 // otherwise the border was considered previously
-                if (row == nextCellRow - (int)nextCell.GetPropertyAsInteger(Property.ROWSPAN)) {
+                if (row == nextCellRow - (int)(int)nextCell.GetPropertyAsInteger(Property.ROWSPAN)) {
                     BuildBordersArrays(nextCell, nextCellRow);
                 }
-                j += (int)nextCell.GetPropertyAsInteger(Property.COLSPAN);
+                j += (int)(int)nextCell.GetPropertyAsInteger(Property.COLSPAN);
             }
             // consider cells on the right side of the current one
             if (col + currCellColspan < rows[row].Length) {
@@ -339,8 +339,8 @@ namespace iText.Layout.Renderer {
 
 //\cond DO_NOT_DOCUMENT
         internal virtual void BuildBordersArrays(CellRenderer cell, int row) {
-            int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
-            int rowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+            int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
+            int rowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
             int colN = ((Cell)cell.GetModelElement()).GetCol();
             Border[] cellBorders = cell.GetBorders();
             // cell with big rowspan was splitted
@@ -484,7 +484,7 @@ namespace iText.Layout.Renderer {
                             y1Offset = currentBorder.Equals(crossingBordersAtStart[0]) ? startCornerWidth / 2 : -startCornerWidth / 2;
                         }
                         float y2Offset = currentBorder.Equals(crossingBordersAtEnd[0]) ? -endCornerWidth / 2 : endCornerWidth / 2;
-                        currentBorder.DrawCellBorder(canvas, x1, y1 + (float)y1Offset, x1, y2 + y2Offset, Border.Side.NONE);
+                        currentBorder.DrawCellBorder(canvas, x1, y1 + (float)(float)y1Offset, x1, y2 + y2Offset, Border.Side.NONE);
                         y1 = y2;
                         y1Offset = null;
                     }

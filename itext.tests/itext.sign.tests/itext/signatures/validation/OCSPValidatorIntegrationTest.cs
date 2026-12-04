@@ -218,7 +218,8 @@ namespace iText.Signatures.Validation {
             IBasicOcspResponse basicOCSPResp = FACTORY.CreateBasicOCSPResponse(FACTORY.CreateASN1Primitive(ocspClient.
                 GetEncoded(checkCert, caCert, null)));
             ValidationReport report = new ValidationReport();
-            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList(caCert, responderCert));
+            certificateRetriever.AddTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(caCert, responderCert)
+                );
             OCSPValidator validator = validatorChainBuilder.BuildOCSPValidator();
             validator.Validate(report, baseContext, checkCert, basicOCSPResp.GetResponses()[0], basicOCSPResp, TimeTestUtil
                 .TEST_DATE_TIME, TimeTestUtil.TEST_DATE_TIME);

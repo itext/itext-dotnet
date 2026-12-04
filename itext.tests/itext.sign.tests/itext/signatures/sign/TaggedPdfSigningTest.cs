@@ -121,7 +121,7 @@ namespace iText.Signatures.Sign {
                 signerProperties.SetPageRect(rectangleForNewField);
             }
             if (fontSize != null) {
-                appearance.SetFontSize((float)fontSize);
+                appearance.SetFontSize((float)(float)fontSize);
             }
             signerProperties.SetReason(reason).SetLocation(location).SetSignatureAppearance(appearance);
             signer.GetSignatureField().SetReuseAppearance(setReuseAppearance);

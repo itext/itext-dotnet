@@ -75,7 +75,7 @@ namespace iText.Svg.Processors {
         [NUnit.Framework.Test]
         public virtual void ProcessorStateTestPopEmpty() {
             ProcessorState testProcessorState = new ProcessorState();
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => testProcessorState.Pop());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => testProcessorState.Pop());
         }
 
         [NUnit.Framework.Test]
@@ -93,7 +93,7 @@ namespace iText.Svg.Processors {
         [NUnit.Framework.Test]
         public virtual void ProcessorStateTestPeekEmpty() {
             ProcessorState testProcessorState = new ProcessorState();
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => testProcessorState.Pop());
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => testProcessorState.Pop());
         }
     }
 }

@@ -488,7 +488,7 @@ namespace iText.Kernel.Font {
         [NUnit.Framework.Test]
         public virtual void GetEmptyPdfStreamTest() {
             PdfFontUnitTest.TestFont font = new PdfFontUnitTest.TestFont();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => font.GetPdfFontStream(null, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => font.GetPdfFontStream(null, null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_EMBEDDING_ISSUE, e.Message);
         }
 
@@ -569,24 +569,24 @@ namespace iText.Kernel.Font {
         [NUnit.Framework.Test]
         public virtual void CannotGetFontStreamForNullBytesTest() {
             PdfFont pdfFont = PdfFontFactory.CreateFont();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfFont.GetPdfFontStream(null
-                , new int[] { 1 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfFont.GetPdfFontStream(null, new 
+                int[] { 1 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_EMBEDDING_ISSUE, exception.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void CannotGetFontStreamForNullLengthsTest() {
             PdfFont pdfFont = PdfFontFactory.CreateFont();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfFont.GetPdfFontStream(new 
-                byte[] { 1 }, null));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfFont.GetPdfFontStream(new byte[]
+                 { 1 }, null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_EMBEDDING_ISSUE, exception.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void CannotGetFontStreamForNullBytesAndLengthsTest() {
             PdfFont pdfFont = PdfFontFactory.CreateFont();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfFont.GetPdfFontStream(null
-                , null));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfFont.GetPdfFontStream(null, null
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_EMBEDDING_ISSUE, exception.Message);
         }
     }

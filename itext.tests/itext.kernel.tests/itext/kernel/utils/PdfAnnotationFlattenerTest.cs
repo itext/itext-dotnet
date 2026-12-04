@@ -63,7 +63,7 @@ namespace iText.Kernel.Utils {
                 pdfDoc.AddNewPage();
                 PdfAnnotationFlattener flattener = new PdfAnnotationFlattener();
                 IList<PdfAnnotation> annotations = null;
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     flattener.Flatten(annotations);
                 }
                 );
@@ -74,7 +74,7 @@ namespace iText.Kernel.Utils {
         public virtual void TestNullDocument() {
             PdfDocument pdfDoc = null;
             PdfAnnotationFlattener flattener = new PdfAnnotationFlattener();
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 flattener.Flatten(pdfDoc);
             }
             );
@@ -86,7 +86,7 @@ namespace iText.Kernel.Utils {
                 pdfDoc.AddNewPage();
                 IAnnotationFlattener flattener = new DefaultAnnotationFlattener();
                 PdfPage page = pdfDoc.GetFirstPage();
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     flattener.Flatten(null, page);
                 }
                 );
@@ -98,7 +98,7 @@ namespace iText.Kernel.Utils {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()))) {
                 pdfDoc.AddNewPage();
                 IAnnotationFlattener flattener = new DefaultAnnotationFlattener();
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     flattener.Flatten(new PdfLinkAnnotation(new Rectangle(20, 20)), null);
                 }
                 );
@@ -570,7 +570,7 @@ namespace iText.Kernel.Utils {
         public virtual void TestWarnAnnotationFlattenerAnnotNull() {
             WarnFormfieldFlattener warnFormfieldFlattener = new WarnFormfieldFlattener();
             PdfPage page = null;
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 warnFormfieldFlattener.Flatten(null, page);
             }
             );
@@ -580,7 +580,7 @@ namespace iText.Kernel.Utils {
         public virtual void TestWarnAnnotationFlattenerPageNull() {
             WarnFormfieldFlattener warnFormfieldFlattener = new WarnFormfieldFlattener();
             PdfAnnotation annot = new PdfCircleAnnotation(new Rectangle(100, 100, 100, 100));
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 warnFormfieldFlattener.Flatten(annot, null);
             }
             );
@@ -590,7 +590,7 @@ namespace iText.Kernel.Utils {
         public virtual void RemoveWithoutDrawingFormfieldFlattenerNull() {
             RemoveWithoutDrawingFlattener flattener = new RemoveWithoutDrawingFlattener();
             PdfPage page = null;
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 flattener.Flatten(null, page);
             }
             );
@@ -600,7 +600,7 @@ namespace iText.Kernel.Utils {
         public virtual void RemoveWithoutDrawingAnnotationFlattenerPageNull() {
             RemoveWithoutDrawingFlattener warnFormfieldFlattener = new RemoveWithoutDrawingFlattener();
             PdfAnnotation annot = new PdfCircleAnnotation(new Rectangle(100, 100, 100, 100));
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 warnFormfieldFlattener.Flatten(annot, null);
             }
             );

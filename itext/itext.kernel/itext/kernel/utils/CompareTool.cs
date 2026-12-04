@@ -1877,8 +1877,8 @@ namespace iText.Kernel.Utils {
                 throw new Exception("No files for comparing. The result or sample pdf file is not processed by GhostScript."
                     );
             }
-            JavaUtil.Sort(imageFiles, new CompareTool.FileNameComparator());
-            JavaUtil.Sort(cmpImageFiles, new CompareTool.FileNameComparator());
+            JavaUtil.Sort<FileInfo>(imageFiles, new CompareTool.FileNameComparator());
+            JavaUtil.Sort<FileInfo>(cmpImageFiles, new CompareTool.FileNameComparator());
             bool compareExecIsOk;
             String imageMagickInitError = null;
             ImageMagickHelper imageMagickHelper = null;
@@ -2501,7 +2501,7 @@ namespace iText.Kernel.Utils {
                 try {
                     double numA = Double.Parse(ma.Group(), System.Globalization.CultureInfo.InvariantCulture);
                     double numB = Double.Parse(mb.Group(), System.Globalization.CultureInfo.InvariantCulture);
-                    if (Math.Abs(numA - numB) > tolerance) {
+                    if (Math.Abs(numA - numB) > (float)tolerance) {
                         return false;
                     }
                 }

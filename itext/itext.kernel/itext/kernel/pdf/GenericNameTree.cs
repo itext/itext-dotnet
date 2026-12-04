@@ -111,7 +111,7 @@ namespace iText.Kernel.Pdf {
         /// </returns>
         public virtual PdfDictionary BuildTree() {
             PdfString[] names = items.Keys.ToArray(new PdfString[0]);
-            JavaUtil.Sort(names, new PdfStringComparator());
+            JavaUtil.Sort<PdfString>(names, new PdfStringComparator());
             if (names.Length <= NODE_SIZE) {
                 // This is the simple case where all entries fit into one node
                 PdfDictionary dic = new PdfDictionary();

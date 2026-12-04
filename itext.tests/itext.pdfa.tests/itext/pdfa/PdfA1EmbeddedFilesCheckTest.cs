@@ -50,7 +50,7 @@ namespace iText.Pdfa {
             names.Add(new PdfString("some/file/path"));
             names.Add(new PdfDictionary());
             pdfDocument.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.A_NAME_DICTIONARY_SHALL_NOT_CONTAIN_THE_EMBEDDED_FILES_KEY
                 , e.Message);
         }
@@ -66,7 +66,7 @@ namespace iText.Pdfa {
             pdfDocument.GetCatalog().Put(new PdfName("testStream"), stream);
             stream.Put(PdfName.F, new PdfDictionary());
             pdfDocument.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.STREAM_OBJECT_DICTIONARY_SHALL_NOT_CONTAIN_THE_F_FFILTER_OR_FDECODEPARAMS_KEYS
                 , e.Message);
         }
@@ -85,7 +85,7 @@ namespace iText.Pdfa {
             embeddedFile.Put(PdfName.Type, PdfName.Filespec);
             embeddedFile.Put(PdfName.EF, new PdfDictionary());
             pdfDocument.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_NOT_CONTAIN_THE_EF_KEY
                 , e.Message);
         }
@@ -97,7 +97,7 @@ namespace iText.Pdfa {
                     PdfOutputIntent outputIntent = new PdfOutputIntent("Custom", "", "http://www.color.org", "sRGB IEC61966-2.1"
                         , @is);
                     using (PdfADocument pdfDocument = new PdfADocument(writer, PdfAConformance.PDF_A_1B, outputIntent)) {
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => PdfFileSpec.CreateEmbeddedFileSpec
+                        Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => PdfFileSpec.CreateEmbeddedFileSpec
                             (pdfDocument, sourceFolder + "sample.wav", "sample.wav", "sample", null, null));
                         NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.FILE_SPECIFICATION_DICTIONARY_SHALL_NOT_CONTAIN_THE_EF_KEY
                             , e.Message);

@@ -84,13 +84,13 @@ namespace iText.Layout {
         [NUnit.Framework.Test]
         public virtual void AddNullAsStyleTest() {
             Paragraph p = new Paragraph("text");
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => p.AddStyle(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => p.AddStyle(null));
         }
 
         [NUnit.Framework.Test]
         public virtual void AddNullAsStyleIfAbsentTest() {
             Paragraph p = new Paragraph("text");
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => p.AddStyleIfAbsent(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => p.AddStyleIfAbsent(null));
         }
 
         [NUnit.Framework.Test]
@@ -112,7 +112,7 @@ namespace iText.Layout {
             Paragraph p = new Paragraph("text").AddStyle(existingStyle).AddStyleIfAbsent(absentStyle);
             NUnit.Framework.Assert.AreEqual(ColorConstants.RED, p.GetRenderer().GetProperty<TransparentColor>(Property
                 .FONT_COLOR).GetColor());
-            NUnit.Framework.Assert.AreEqual(3f, (float)p.GetProperty<float?>(Property.TEXT_RISE), EPS);
+            NUnit.Framework.Assert.AreEqual(3f, (float)(float)p.GetProperty<float?>(Property.TEXT_RISE), EPS);
         }
 
         [NUnit.Framework.Test]
@@ -164,8 +164,8 @@ namespace iText.Layout {
             style.SetSpacingRatio(expectedSpacingRatio);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)p.GetProperty<float?>(Property.SPACING_RATIO)
-                , EPS);
+            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)p.GetProperty<float?>(Property.SPACING_RATIO
+                ), EPS);
         }
 
         [NUnit.Framework.Test]
@@ -193,7 +193,7 @@ namespace iText.Layout {
             style.SetRotationAngle(expectedRotationAngle);
             Paragraph p = new Paragraph();
             p.AddStyle(style);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)p.GetProperty<float?>(Property.ROTATION_ANGLE
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)p.GetProperty<float?>(Property.ROTATION_ANGLE
                 ), EPS);
         }
 

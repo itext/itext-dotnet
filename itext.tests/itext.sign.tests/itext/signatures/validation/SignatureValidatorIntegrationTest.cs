@@ -161,7 +161,7 @@ namespace iText.Signatures.Validation {
             ValidationReport report;
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "shortValidityCertsWithOcsp.pdf"
                 ))) {
-                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList(rootCert, tsRootCert));
+                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(rootCert, tsRootCert));
                 SignatureValidator signatureValidator = builder.BuildSignatureValidator(document);
                 report = signatureValidator.ValidateSignatures();
             }
@@ -189,7 +189,7 @@ namespace iText.Signatures.Validation {
             ValidationReport report;
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "shortValidityCertsWithCrl.pdf"
                 ))) {
-                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList(rootCert, tsRootCert));
+                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(rootCert, tsRootCert));
                 SignatureValidator signatureValidator = builder.BuildSignatureValidator(document);
                 report = signatureValidator.ValidateSignatures();
             }
@@ -216,13 +216,13 @@ namespace iText.Signatures.Validation {
                 ));
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "shortValidityCertsWithCrl.pdf"
                 ))) {
-                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList(rootCert, tsRootCert));
+                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(rootCert, tsRootCert));
                 SignatureValidator signatureValidator = builder.BuildSignatureValidator(document);
                 signatureValidator.ValidateSignatures();
             }
             using (PdfDocument document_1 = new PdfDocument(new PdfReader(SOURCE_FOLDER + "shortValidityCertsWithOcsp.pdf"
                 ))) {
-                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList(rootCert, tsRootCert));
+                certificateRetriever.SetTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(rootCert, tsRootCert));
                 SignatureValidator signatureValidator = builder.BuildSignatureValidator(document_1);
                 signatureValidator.ValidateSignatures();
             }
@@ -457,8 +457,8 @@ namespace iText.Signatures.Validation {
             using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureSigningCertExpired.pdf"
                 ))) {
                 SignatureValidator signatureValidator = new ValidatorChainBuilder().WithTrustedCertificates(JavaUtil.ArraysAsList
-                    (trustedCerts)).WithRevocationDataValidatorFactory(() => new MockRevocationDataValidator()).BuildSignatureValidator
-                    (document);
+                    <IX509Certificate>(trustedCerts)).WithRevocationDataValidatorFactory(() => new MockRevocationDataValidator
+                    ()).BuildSignatureValidator(document);
                 ValidationReport report = signatureValidator.ValidateSignatures();
                 AssertValidationReport.AssertThat(report, (r) => r.HasStatus(ValidationReport.ValidationResult.VALID).HasNumberOfLogs
                     (7).HasNumberOfFailures(0).HasLogItem((l) => l.WithCheckName(SignatureValidator.SIGNATURE_VERIFICATION

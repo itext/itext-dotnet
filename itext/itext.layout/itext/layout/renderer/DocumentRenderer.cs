@@ -291,10 +291,10 @@ namespace iText.Layout.Renderer {
         }
 
         private Rectangle GetCurrentPageEffectiveArea(PageSize pageSize) {
-            float leftMargin = (float)GetPropertyAsFloat(Property.MARGIN_LEFT);
-            float bottomMargin = (float)GetPropertyAsFloat(Property.MARGIN_BOTTOM);
-            float topMargin = (float)GetPropertyAsFloat(Property.MARGIN_TOP);
-            float rightMargin = (float)GetPropertyAsFloat(Property.MARGIN_RIGHT);
+            float leftMargin = (float)(float)GetPropertyAsFloat(Property.MARGIN_LEFT);
+            float bottomMargin = (float)(float)GetPropertyAsFloat(Property.MARGIN_BOTTOM);
+            float topMargin = (float)(float)GetPropertyAsFloat(Property.MARGIN_TOP);
+            float rightMargin = (float)(float)GetPropertyAsFloat(Property.MARGIN_RIGHT);
             return new Rectangle(pageSize.GetLeft() + leftMargin, pageSize.GetBottom() + bottomMargin, pageSize.GetWidth
                 () - leftMargin - rightMargin, pageSize.GetHeight() - bottomMargin - topMargin);
         }

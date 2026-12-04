@@ -37,8 +37,8 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void NullTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(GetEvents
-                (1), null));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(GetEvents(1
+                ), null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.INVALID_USAGE_FORMAT_REQUIRED
                 , "usedProducts"), exception.Message);
         }
@@ -127,8 +127,8 @@ namespace iText.Commons.Actions.Producer {
 
         [NUnit.Framework.Test]
         public virtual void InvalidLetterFormatTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => populator.Populate(GetEvents
-                (1), "PVTX"));
+            Exception exception = NUnit.Framework.Assert.Catch<ArgumentException>(() => populator.Populate(GetEvents(1
+                ), "PVTX"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.PATTERN_CONTAINS_UNEXPECTED_CHARACTER
                 , "X"), exception.Message);
         }

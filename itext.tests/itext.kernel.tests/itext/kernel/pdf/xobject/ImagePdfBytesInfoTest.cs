@@ -87,7 +87,7 @@ namespace iText.Kernel.Pdf.Xobject {
         public virtual void NegativeNTest() {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "negativeN.pdf"))) {
                 PdfImageXObject img = GetPdfImageCObject(pdfDoc, 1, "Im1");
-                Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => {
                     ImagePdfBytesInfo imagePdfBytesInfo = new ImagePdfBytesInfo(img, PdfImageXObject.ImageBytesRetrievalProperties
                         .GetApplyFiltersOnly());
                     imagePdfBytesInfo.GetProcessedImageData(img.GetImageBytes());
@@ -101,7 +101,7 @@ namespace iText.Kernel.Pdf.Xobject {
         public virtual void UndefinedCSArrayTest() {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "undefinedInCSArray.pdf"))) {
                 PdfImageXObject img = GetPdfImageCObject(pdfDoc, 1, "Im1");
-                Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => {
                     ImagePdfBytesInfo imagePdfBytesInfo = new ImagePdfBytesInfo(img, PdfImageXObject.ImageBytesRetrievalProperties
                         .GetApplyFiltersOnly());
                     imagePdfBytesInfo.GetProcessedImageData(img.GetImageBytes());

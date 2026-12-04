@@ -36,8 +36,8 @@ namespace iText.Kernel.Crypto {
         [NUnit.Framework.Test]
         public virtual void EncryptedDocumentCustomFilterStandartTest() {
             using (PdfReader reader = new PdfReader(sourceFolder + "customSecurityHandler.pdf")) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(UnsupportedSecurityHandlerException), () => new PdfDocument
-                    (reader));
+                Exception e = NUnit.Framework.Assert.Catch<UnsupportedSecurityHandlerException>(() => new PdfDocument(reader
+                    ));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNSUPPORTED_SECURITY_HANDLER
                     , "/Standart"), e.Message);
             }

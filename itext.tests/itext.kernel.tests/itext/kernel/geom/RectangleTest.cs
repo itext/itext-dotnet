@@ -387,7 +387,7 @@ namespace iText.Kernel.Geom {
             expected = new Rectangle(-2, 0, 4, 2);
             actual = Rectangle.CreateBoundingRectangleFromQuadPoint(quadpoints);
             bool? areEqual = expected.EqualsWithEpsilon(actual);
-            NUnit.Framework.Assert.IsTrue(areEqual);
+            NUnit.Framework.Assert.IsTrue((bool)areEqual);
         }
 
         [NUnit.Framework.Test]

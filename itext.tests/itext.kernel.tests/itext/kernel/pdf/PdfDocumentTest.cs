@@ -52,7 +52,7 @@ namespace iText.Kernel.Pdf {
         public static readonly String DESTINATION_FOLDER = TestUtil.GetOutputPath() + "/kernel/pdf/PdfDocumentTest/";
 
         private static ICollection<Object[]> AppendModes() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { true }, new Object[] { false } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { true }, new Object[] { false } });
         }
 
         [NUnit.Framework.OneTimeSetUp]
@@ -467,7 +467,7 @@ namespace iText.Kernel.Pdf {
         public virtual void OpenDocumentWithInvalidCatalogVersionAndConservativeStrictnessReadingTest() {
             using (PdfReader reader = new PdfReader(SOURCE_FOLDER + "sample-with-invalid-catalog-version.pdf").SetStrictnessLevel
                 (PdfReader.StrictnessLevel.CONSERVATIVE)) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(iText.IO.Logs.IoLogMessageConstant.DOCUMENT_VERSION_IN_CATALOG_CORRUPTED, 
                     e.Message);
             }
@@ -526,7 +526,7 @@ namespace iText.Kernel.Pdf {
         public virtual void RootCannotBeReferenceFromTrailerTest() {
             String filename = SOURCE_FOLDER + "rootCannotBeReferenceFromTrailerTest.pdf";
             PdfReader corruptedReader = new PdfReader(filename);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(corruptedReader));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(corruptedReader));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CORRUPTED_ROOT_ENTRY_IN_TRAILER, e.Message);
         }
 

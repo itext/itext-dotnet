@@ -146,11 +146,11 @@ namespace iText.Kernel.Font {
             ) {
             IntHashtable byte2uni = toUnicode.CreateDirectMapping();
             foreach (int? code in byte2uni.GetKeys()) {
-                int unicode = byte2uni.Get((int)code);
+                int unicode = byte2uni.Get((int)(int)code);
                 String glyphName = AdobeGlyphList.UnicodeToName(unicode);
-                fontEncoding.codeToUnicode[(int)code] = unicode;
-                fontEncoding.unicodeToCode.Put(unicode, (int)code);
-                fontEncoding.differences[(int)code] = glyphName;
+                fontEncoding.codeToUnicode[(int)(int)code] = unicode;
+                fontEncoding.unicodeToCode.Put(unicode, (int)(int)code);
+                fontEncoding.differences[(int)(int)code] = glyphName;
                 fontEncoding.unicodeDifferences.Put(unicode, unicode);
             }
         }

@@ -112,9 +112,9 @@ namespace iText.Signatures.Sign {
             String outPdf = destinationFolder + "signPdfCms.pdf";
             Rectangle rect = new Rectangle(30, 200, 200, 100);
             String fieldName = "Signature1";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => Sign(srcFile, fieldName
-                , outPdf, chain, pk, DigestAlgorithms.SHA256, PdfSigner.CryptoStandard.CMS, "Test 1", "TestCity", rect
-                , false, true, AccessPermissions.UNSPECIFIED, 12f));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => Sign(srcFile, fieldName, outPdf
+                , chain, pk, DigestAlgorithms.SHA256, PdfSigner.CryptoStandard.CMS, "Test 1", "TestCity", rect, false, 
+                true, AccessPermissions.UNSPECIFIED, 12f));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.SIGNATURE_SHALL_CONFORM_TO_ONE_OF_THE_PADES_PROFILE
                 , e.Message);
         }
@@ -156,8 +156,8 @@ namespace iText.Signatures.Sign {
                 );
             signer.GetSignatureField().SetReuseAppearance(false);
             IExternalSignature pks = new PrivateKeySignature(pk, DigestAlgorithms.SHA256);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => signer.SignDetached(new 
-                BouncyCastleDigest(), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => signer.SignDetached(new BouncyCastleDigest
+                (), pks, chain, null, null, null, 0, PdfSigner.CryptoStandard.CADES));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ALL_THE_FONTS_MUST_BE_EMBEDDED_THIS_ONE_IS_NOT_0
                 , "Helvetica"), e.Message);
         }
@@ -193,7 +193,7 @@ namespace iText.Signatures.Sign {
                 signerProperties.SetPageRect(rectangleForNewField);
             }
             if (fontSize != null) {
-                appearance.SetFontSize((float)fontSize);
+                appearance.SetFontSize((float)(float)fontSize);
             }
             signer.GetSignatureField().SetReuseAppearance(setReuseAppearance);
             // Creating the signature

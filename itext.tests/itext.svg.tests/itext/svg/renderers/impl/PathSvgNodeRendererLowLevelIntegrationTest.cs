@@ -106,7 +106,7 @@ namespace iText.Svg.Renderers.Impl {
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             String instructions = "F";
             path.SetAttribute(SvgConstants.Attributes.D, instructions);
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.GetShapes());
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.GetShapes());
         }
 
         [NUnit.Framework.Test]
@@ -114,7 +114,7 @@ namespace iText.Svg.Renderers.Impl {
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             String instructions = "z";
             path.SetAttribute(SvgConstants.Attributes.D, instructions);
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.GetShapes());
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.GetShapes());
         }
 
         [NUnit.Framework.Test]
@@ -172,7 +172,7 @@ namespace iText.Svg.Renderers.Impl {
             String instructions = "S 100 200 300 400";
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             path.SetAttribute(SvgConstants.Attributes.D, instructions);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.GetShapes());
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.GetShapes());
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.INVALID_SMOOTH_CURVE_USE, e.Message);
         }
 
@@ -181,7 +181,7 @@ namespace iText.Svg.Renderers.Impl {
             String instructions = "T 100,200";
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             path.SetAttribute(SvgConstants.Attributes.D, instructions);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.GetShapes());
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.GetShapes());
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.INVALID_SMOOTH_CURVE_USE, e.Message);
         }
     }

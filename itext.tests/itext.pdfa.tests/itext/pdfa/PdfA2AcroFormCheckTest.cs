@@ -56,7 +56,7 @@ namespace iText.Pdfa {
             doc.GetCatalog().Put(PdfName.AcroForm, acroForm);
             try {
                 doc.Close();
-                NUnit.Framework.Assert.Fail("PdfAConformanceException expected");
+                iText.Test.JUnitAssertions.Fail<Object>("PdfAConformanceException expected");
             }
             catch (PdfAConformanceException) {
             }
@@ -103,7 +103,7 @@ namespace iText.Pdfa {
             PdfDictionary acroForm = new PdfDictionary();
             acroForm.Put(PdfName.XFA, new PdfArray());
             doc.GetCatalog().Put(PdfName.AcroForm, acroForm);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_INTERACTIVE_FORM_DICTIONARY_SHALL_NOT_CONTAIN_THE_XFA_KEY
                 , e.Message);
         }
@@ -111,7 +111,7 @@ namespace iText.Pdfa {
         private void CompareResult(String outPdf, String cmpPdf) {
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, destinationFolder, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
     }

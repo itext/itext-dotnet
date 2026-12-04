@@ -185,7 +185,7 @@ namespace iText.Signatures {
         private static TestTsaClient PrepareTsaClient(String tsaCertP12FileName) {
             IX509Certificate[] tsaChain = PemFileHelper.ReadFirstChain(tsaCertP12FileName);
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertP12FileName, PASSWORD);
-            return new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            return new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey);
         }
     }
 }

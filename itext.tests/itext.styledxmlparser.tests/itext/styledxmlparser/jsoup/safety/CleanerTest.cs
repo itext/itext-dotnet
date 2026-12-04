@@ -293,7 +293,7 @@ namespace iText.StyledXmlParser.Jsoup.Safety {
 
         [NUnit.Framework.Test]
         public virtual void BailsIfRemovingProtocolThatsNotSet() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 // a case that came up on the email list
                 Safelist w = Safelist.None();
                 // note no add tag, and removing protocol without adding first
@@ -306,7 +306,7 @@ namespace iText.StyledXmlParser.Jsoup.Safety {
         // with no protocols enforced, this was a noop. Now validates.
         [NUnit.Framework.Test]
         public virtual void HandlesControlCharactersAfterTagName() {
-            String html = "<a/\x6>";
+            String html = "<a/\u0006>";
             String clean = iText.StyledXmlParser.Jsoup.Jsoup.Clean(html, Safelist.Basic());
             NUnit.Framework.Assert.AreEqual("<a rel=\"nofollow\"></a>", clean);
         }

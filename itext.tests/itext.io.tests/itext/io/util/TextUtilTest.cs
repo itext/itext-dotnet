@@ -105,7 +105,7 @@ namespace iText.IO.Util {
         }
 
         private void Helper(bool expected, int currentCRPosition, params Glyph[] glyphs) {
-            GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList(glyphs));
+            GlyphLine glyphLine = new GlyphLine(JavaUtil.ArraysAsList<Glyph>(glyphs));
             NUnit.Framework.Assert.IsTrue(expected == iText.IO.Util.TextUtil.IsCarriageReturnFollowedByLineFeed(glyphLine
                 , currentCRPosition));
         }

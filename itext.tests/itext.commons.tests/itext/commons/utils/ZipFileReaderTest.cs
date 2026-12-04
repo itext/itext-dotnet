@@ -37,18 +37,18 @@ namespace iText.Commons.Utils {
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithNullPathTest() {
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileReader(null));
+            Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileReader(null));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.FILE_NAME_CAN_NOT_BE_NULL, ex.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithInvalidPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => new ZipFileReader("invalidPath"));
+            NUnit.Framework.Assert.Catch<Exception>(() => new ZipFileReader("invalidPath"));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithNonZipPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => new ZipFileReader(SOURCE_FOLDER + "firstFile.txt"));
+            NUnit.Framework.Assert.Catch<Exception>(() => new ZipFileReader(SOURCE_FOLDER + "firstFile.txt"));
         }
 
         [NUnit.Framework.Test]
@@ -112,7 +112,7 @@ namespace iText.Commons.Utils {
         [NUnit.Framework.Test]
         public virtual void ReadFromZipWithNullPathTest() {
             using (ZipFileReader reader = new ZipFileReader(SOURCE_FOLDER + "archive.zip")) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => reader.ReadFromZip(null));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => reader.ReadFromZip(null));
                 NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.FILE_NAME_CAN_NOT_BE_NULL, ex.Message);
             }
         }
@@ -121,8 +121,7 @@ namespace iText.Commons.Utils {
         public virtual void ReadFromZipWithNotExistingPathTest() {
             String fileName = "name";
             using (ZipFileReader reader = new ZipFileReader(SOURCE_FOLDER + "archive.zip")) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => reader.ReadFromZip(fileName
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => reader.ReadFromZip(fileName));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.ZIP_ENTRY_NOT_FOUND
                     , fileName), ex.Message);
             }
@@ -132,8 +131,7 @@ namespace iText.Commons.Utils {
         public virtual void ReadFromZipWithInvalidPathTest() {
             String fileName = "thirdFile.txt";
             using (ZipFileReader reader = new ZipFileReader(SOURCE_FOLDER + "archive.zip")) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => reader.ReadFromZip(fileName
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => reader.ReadFromZip(fileName));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.ZIP_ENTRY_NOT_FOUND
                     , fileName), ex.Message);
             }
@@ -173,7 +171,7 @@ namespace iText.Commons.Utils {
         public virtual void ReadFromZipWithClosedReaderTest() {
             ZipFileReader reader = new ZipFileReader(SOURCE_FOLDER + "archive.zip");
             reader.Dispose();
-            NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => reader.ReadFromZip("subfolder/subsubfolder/fifthFile.txt"
+            NUnit.Framework.Assert.Catch<InvalidOperationException>(() => reader.ReadFromZip("subfolder/subsubfolder/fifthFile.txt"
                 ));
         }
 

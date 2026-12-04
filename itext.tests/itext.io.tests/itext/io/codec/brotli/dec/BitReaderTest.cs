@@ -27,7 +27,8 @@ namespace iText.IO.Codec.Brotli.Dec {
                 // This exception is expected.
                 return;
             }
-            NUnit.Framework.Assert.Fail("BrotliRuntimeException should have been thrown by BitReader.checkHealth");
+            iText.Test.JUnitAssertions.Fail<Object>("BrotliRuntimeException should have been thrown by BitReader.checkHealth"
+                );
         }
 
         [NUnit.Framework.Test]
@@ -49,7 +50,8 @@ namespace iText.IO.Codec.Brotli.Dec {
                 // This exception is expected.
                 return;
             }
-            NUnit.Framework.Assert.Fail("IllegalStateException should have been thrown by 'broken' BitReader");
+            iText.Test.JUnitAssertions.Fail<Object>("IllegalStateException should have been thrown by 'broken' BitReader"
+                );
         }
     }
 }

@@ -154,7 +154,7 @@ namespace iText.Layout {
         }
 
         public static IEnumerable<Object[]> OverflowValues() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { OverflowPropertyValue.VISIBLE, OverflowPropertyValue
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { OverflowPropertyValue.VISIBLE, OverflowPropertyValue
                 .VISIBLE }, new Object[] { OverflowPropertyValue.VISIBLE, OverflowPropertyValue.HIDDEN }, new Object[]
                  { OverflowPropertyValue.HIDDEN, OverflowPropertyValue.VISIBLE }, new Object[] { OverflowPropertyValue
                 .HIDDEN, OverflowPropertyValue.HIDDEN } });

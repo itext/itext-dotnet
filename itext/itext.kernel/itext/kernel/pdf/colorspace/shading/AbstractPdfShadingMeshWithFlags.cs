@@ -42,7 +42,7 @@ namespace iText.Kernel.Pdf.Colorspace.Shading {
         /// </remarks>
         /// <returns>the number of bits. Can be 2, 4 or 8</returns>
         public virtual int GetBitsPerFlag() {
-            return (int)GetPdfObject().GetAsInt(PdfName.BitsPerFlag);
+            return (int)(int)GetPdfObject().GetAsInt(PdfName.BitsPerFlag);
         }
 
         /// <summary>Sets the number of bits used to represent the edge flag for each vertex.</summary>

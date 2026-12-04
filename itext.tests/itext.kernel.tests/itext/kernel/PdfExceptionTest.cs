@@ -29,7 +29,7 @@ namespace iText.Kernel {
     public class PdfExceptionTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void WhenCreatedPdfExceptionWrapsCauseWithUnknownExceptionMessageTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 throw new PdfException(new Exception("itext"));
             }
             );

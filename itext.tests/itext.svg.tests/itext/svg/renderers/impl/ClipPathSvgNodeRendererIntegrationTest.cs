@@ -56,16 +56,16 @@ namespace iText.Svg.Renderers.Impl {
         [NUnit.Framework.Test]
         [NUnit.Framework.Ignore("DEVSIX-10290")]
         public virtual void SelfReferentialClipPathCausesStackOverflowError() {
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER
-                 + "selfReferentialClipPath.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialClipPath.pdf")));
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER + 
+                "selfReferentialClipPath.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialClipPath.pdf")));
         }
 
         // TODO DEVSIX-10290 remove assertion when fixed and use convertAndCompareSinglePage
         [NUnit.Framework.Test]
         [NUnit.Framework.Ignore("DEVSIX-10290")]
         public virtual void MutuallyReferentialClipPathsCauseStackOverflowError() {
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER
-                 + "mutuallyReferentialClipPaths.svg"), new FileInfo(DESTINATION_FOLDER + "mutuallyReferentialClipPaths.pdf"
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER + 
+                "mutuallyReferentialClipPaths.svg"), new FileInfo(DESTINATION_FOLDER + "mutuallyReferentialClipPaths.pdf"
                 )));
         }
 

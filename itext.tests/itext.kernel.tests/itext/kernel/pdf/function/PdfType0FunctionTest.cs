@@ -124,8 +124,8 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void TestNoInputException() {
             AbstractPdfFunction<PdfStream> function = new PdfType0Function(new PdfStream());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_NOT_NULL_PARAMETERS, e.Message
                 );
         }
@@ -133,14 +133,14 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void TestSimpleValidPdfFunction() {
             AbstractPdfFunction<PdfStream> function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
-            NUnit.Framework.Assert.DoesNotThrow(() => function.Calculate(new double[] { 0 }));
+            iText.Test.JUnitAssertions.DoesNotThrow<double[]>(() => function.Calculate(new double[] { 0 }));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestInvalidBitsPerSampleException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 3);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_BITS_PER_SAMPLE_INVALID_VALUE
                 , e.Message);
         }
@@ -149,8 +149,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidOrderException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetOrder(2);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_ORDER, e.Message
                 );
         }
@@ -159,8 +159,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidDomainException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetDomain(new double[] { 0, 1, 1 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_DOMAIN, e.Message
                 );
         }
@@ -169,8 +169,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidRangeException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetRange(new double[] { 0, 1, 1 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_RANGE, e.Message
                 );
         }
@@ -179,8 +179,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidSizeException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetSize(new int[] { 2, 2 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_SIZE, e.Message);
         }
 
@@ -188,8 +188,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidEncodeException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetEncode(new int[] { 3, 4 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_ENCODE, e.Message
                 );
         }
@@ -198,8 +198,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidDecodeException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0 }, 1);
             function.SetDecode(new double[] { 0 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_DECODE, e.Message
                 );
         }
@@ -208,8 +208,8 @@ namespace iText.Kernel.Pdf.Function {
         public virtual void TestInvalidSamplesException() {
             PdfType0Function function = GenerateSimplePdfFunction(new byte[] { 0x0f, 0x0f }, 4);
             function.SetSize(new int[] { 5 });
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => function.Calculate(new double[
-                ] { 0 }));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => function.Calculate(new double[] { 0 })
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_TYPE0_FUNCTION_INVALID_SAMPLES, e.Message
                 );
         }

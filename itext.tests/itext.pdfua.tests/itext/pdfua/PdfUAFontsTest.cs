@@ -211,9 +211,8 @@ namespace iText.Pdfua {
         [NUnit.Framework.Test]
         public virtual void NonSymbolicTtfWithChangedCmapTest() {
             // TODO DEVSIX-9076 NPE when cmap of True Type Font doesn't contain Microsoft Unicode or Macintosh Roman encodings
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => PdfFontFactory.CreateFont(FONTS_FOLDER 
-                + "FreeSans_changed_cmap.ttf", PdfEncodings.MACROMAN, PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED)
-                );
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => PdfFontFactory.CreateFont(FONTS_FOLDER + "FreeSans_changed_cmap.ttf"
+                , PdfEncodings.MACROMAN, PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED));
         }
 
         [NUnit.Framework.TestCaseSource("Data")]
@@ -366,8 +365,8 @@ namespace iText.Pdfua {
         [NUnit.Framework.Test]
         public virtual void SymbolicTtfWithChangedCmapTest() {
             // TODO DEVSIX-9076 NPE when cmap of True Type Font doesn't contain Microsoft Unicode or Macintosh Roman encodings
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => PdfFontFactory.CreateFont(FONTS_FOLDER 
-                + "iTextSymbolicFontChangedCmap.ttf", PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED));
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => PdfFontFactory.CreateFont(FONTS_FOLDER + "iTextSymbolicFontChangedCmap.ttf"
+                , PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED));
         }
 
         [NUnit.Framework.Test]

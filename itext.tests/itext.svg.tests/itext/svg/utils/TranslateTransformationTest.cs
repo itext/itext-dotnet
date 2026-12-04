@@ -37,8 +37,8 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void NoTranslateValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("translate()"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("translate()"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }
@@ -66,8 +66,8 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void TooManyTranslateValuesTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => TransformUtils.ParseTransform
-                ("translate(1 2 3)"));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => TransformUtils.ParseTransform("translate(1 2 3)"
+                ));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.TRANSFORM_INCORRECT_NUMBER_OF_VALUES, e.Message
                 );
         }

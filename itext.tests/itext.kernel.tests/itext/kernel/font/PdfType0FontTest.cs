@@ -56,8 +56,8 @@ namespace iText.Kernel.Font {
         [NUnit.Framework.Test]
         public virtual void UnsupportedCmapTest() {
             TrueTypeFont ttf = new TrueTypeFont(FONTS_FOLDER + "NotoSerif-Regular_v1.7.ttf");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType0Font(ttf, PdfEncodings.
-                WINANSI));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType0Font(ttf, PdfEncodings.WINANSI)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ONLY_IDENTITY_CMAPS_SUPPORTS_WITH_TRUETYPE, 
                 e.Message);
         }
@@ -113,7 +113,7 @@ namespace iText.Kernel.Font {
             descendantFont.Put(PdfName.CIDSystemInfo, new PdfDictionary());
             descendantFonts.Add(descendantFont);
             fontDict.Put(PdfName.DescendantFonts, descendantFonts);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType0Font(fontDict));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType0Font(fontDict));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ORDERING_SHOULD_BE_DETERMINED, e.Message);
         }
 

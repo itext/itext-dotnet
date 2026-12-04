@@ -53,7 +53,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "simpleFormWithOneField.xfdf", sourceFolder + "cmp_simpleFormWithOneField.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -69,7 +69,7 @@ namespace iText.Forms {
             pdfDoc.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "simpleFormWithMultipleFields.xfdf", sourceFolder +
                  "cmp_simpleFormWithMultipleFields.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -86,7 +86,7 @@ namespace iText.Forms {
             pdfDoc.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfValueRichText.xfdf", sourceFolder + "cmp_xfdfValueRichText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -102,7 +102,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfHierarchyFields.xfdf", sourceFolder + "cmp_xfdfHierarchyFields.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -118,7 +118,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfFreeText.xfdf", sourceFolder + "cmp_xfdfFreeText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -134,7 +134,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfHighlightedText.xfdf", sourceFolder + "cmp_xfdfHighlightedText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -150,7 +150,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfUnderlineText.xfdf", sourceFolder + "cmp_xfdfUnderlineText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -166,7 +166,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfPopupNewFlags.xfdf", sourceFolder + "cmp_xfdfPopupNewFlags.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -182,7 +182,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfStrikeout.xfdf", sourceFolder + "cmp_xfdfStrikeout.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -198,7 +198,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSquigglyText.xfdf", sourceFolder + "cmp_xfdfSquigglyText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -214,7 +214,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLine.xfdf", sourceFolder + "cmp_xfdfLine.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -230,7 +230,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCircle.xfdf", sourceFolder + "cmp_xfdfCircle.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -246,7 +246,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSquare.xfdf", sourceFolder + "cmp_xfdfSquare.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -262,7 +262,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSquareAndCircleInteriorColor.xfdf", sourceFolder
                  + "cmp_xfdfSquareAndCircleInteriorColor.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -279,7 +279,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCaret.xfdf", sourceFolder + "cmp_xfdfCaret.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -296,7 +296,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfPolygon.xfdf", sourceFolder + "cmp_xfdfPolygon.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -313,7 +313,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfPolyline.xfdf", sourceFolder + "cmp_xfdfPolyline.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -329,7 +329,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfStamp.xfdf", sourceFolder + "cmp_xfdfStamp.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -345,7 +345,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfStampWithAppearance.xfdf", sourceFolder + "cmp_xfdfStampWithAppearance.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -361,7 +361,7 @@ namespace iText.Forms {
             xfdfObject.WriteToFile(xfdfFilename);
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfInk.xfdf", sourceFolder + "cmp_xfdfInk.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -378,7 +378,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfFileAttachment.xfdf", sourceFolder + "cmp_xfdfFileAttachment.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -395,7 +395,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSound.xfdf", sourceFolder + "cmp_xfdfSound.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -411,7 +411,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLink.xfdf", sourceFolder + "cmp_xfdfLink.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -427,7 +427,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkBorderStyle.xfdf", sourceFolder + "cmp_xfdfLinkBorderStyle.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -443,7 +443,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDest.xfdf", sourceFolder + "cmp_xfdfLinkDest.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -459,7 +459,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFit.xfdf", sourceFolder + "cmp_xfdfLinkDestFit.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -475,7 +475,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitB.xfdf", sourceFolder + "cmp_xfdfLinkDestFitB.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -491,7 +491,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitR.xfdf", sourceFolder + "cmp_xfdfLinkDestFitR.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -507,7 +507,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitH.xfdf", sourceFolder + "cmp_xfdfLinkDestFitH.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -523,7 +523,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitBH.xfdf", sourceFolder + "cmp_xfdfLinkDestFitBH.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -539,7 +539,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitBV.xfdf", sourceFolder + "cmp_xfdfLinkDestFitBV.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -555,7 +555,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkDestFitV.xfdf", sourceFolder + "cmp_xfdfLinkDestFitV.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -572,7 +572,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfRedact.xfdf", sourceFolder + "cmp_xfdfRedact.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -589,7 +589,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfProjection.xfdf", sourceFolder + "cmp_xfdfProjection.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -605,7 +605,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfLinkAllParams.xfdf", sourceFolder + "cmp_xfdfLinkAllParams.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -622,7 +622,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfReplaceText.xfdf", sourceFolder + "cmp_xfdfReplaceText.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -639,7 +639,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfArrow.xfdf", sourceFolder + "cmp_xfdfArrow.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -656,7 +656,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCallout.xfdf", sourceFolder + "cmp_xfdfCallout.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -673,7 +673,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCloud.xfdf", sourceFolder + "cmp_xfdfCloud.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -690,7 +690,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCloudNested.xfdf", sourceFolder + "cmp_xfdfCloudNested.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -707,7 +707,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfTextBoxAllParams.xfdf", sourceFolder + "cmp_xfdfTextBoxAllParams.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -724,7 +724,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfJavaScriptForms.xfdf", sourceFolder + "cmp_xfdfJavaScriptForms.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -741,7 +741,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfAttrColor.xfdf", sourceFolder + "cmp_xfdfAttrColor.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -758,7 +758,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfAttrFlagsOpacity.xfdf", sourceFolder + "cmp_xfdfAttrFlagsOpacity.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -775,7 +775,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfAttrTitle.xfdf", sourceFolder + "cmp_xfdfAttrTitle.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -791,7 +791,7 @@ namespace iText.Forms {
             xfdfObject.WriteToFile(xfdfFilename);
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfReferenceFor3DMeasurement.xfdf", sourceFolder 
                 + "cmp_xfdfReferenceFor3DMeasurement.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -808,7 +808,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfReferenceFor3DAngular.xfdf", sourceFolder + "cmp_xfdfReferenceFor3DAngular.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -825,7 +825,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfReferenceFor3DRadial.xfdf", sourceFolder + "cmp_xfdfReferenceFor3DRadial.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -842,7 +842,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSubelementContents.xfdf", sourceFolder + "cmp_xfdfSubelementContents.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -860,7 +860,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfSubelementOverlayAppearance.xfdf", sourceFolder
                  + "cmp_xfdfSubelementOverlayAppearance.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -878,7 +878,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfButton.xfdf", sourceFolder + "cmp_xfdfButton.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -896,7 +896,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfCheckBox.xfdf", sourceFolder + "cmp_xfdfCheckBox.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -912,7 +912,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfList.xfdf", sourceFolder + "cmp_xfdfList.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -930,7 +930,7 @@ namespace iText.Forms {
             pdfDocument.Close();
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfDropDown.xfdf", sourceFolder + "cmp_xfdfDropDown.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -945,11 +945,11 @@ namespace iText.Forms {
             String nameAbsent = null;
             String valuePresent = "value";
             String valueAbsent = null;
-            Exception e = NUnit.Framework.Assert.Catch(typeof(XfdfException), () => annot.AddAttribute(new AttributeObject
-                (nameAbsent, valuePresent)));
+            Exception e = NUnit.Framework.Assert.Catch<XfdfException>(() => annot.AddAttribute(new AttributeObject(nameAbsent
+                , valuePresent)));
             NUnit.Framework.Assert.AreEqual(XfdfException.ATTRIBUTE_NAME_OR_VALUE_MISSING, e.Message);
-            Exception e2 = NUnit.Framework.Assert.Catch(typeof(XfdfException), () => annot.AddAttribute(new AttributeObject
-                (namePresent, valueAbsent)));
+            Exception e2 = NUnit.Framework.Assert.Catch<XfdfException>(() => annot.AddAttribute(new AttributeObject(namePresent
+                , valueAbsent)));
             NUnit.Framework.Assert.AreEqual(XfdfException.ATTRIBUTE_NAME_OR_VALUE_MISSING, e2.Message);
         }
 
@@ -966,7 +966,7 @@ namespace iText.Forms {
             }
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfAnnotationAttributes.xfdf", sourceFolder + "xfdfAnnotationAttributes.xfdf"
                 )) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
 
@@ -983,7 +983,7 @@ namespace iText.Forms {
             }
             if (!new CompareTool().CompareXmls(destinationFolder + "xfdfOnlyRequiredAnnotationAttributes.xfdf", sourceFolder
                  + "xfdfOnlyRequiredAnnotationAttributes.xfdf")) {
-                NUnit.Framework.Assert.Fail("Xfdf files are not equal");
+                iText.Test.JUnitAssertions.Fail<Object>("Xfdf files are not equal");
             }
         }
     }

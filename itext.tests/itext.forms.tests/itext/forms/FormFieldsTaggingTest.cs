@@ -273,12 +273,12 @@ namespace iText.Forms {
             CompareTool compareTool = new CompareTool();
             String compareResult = compareTool.CompareTagStructures(outFileName, cmpFileName);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
             compareResult = compareTool.CompareByContent(outFileName, cmpFileName, destinationFolder, "diff" + outFileName
                 );
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
     }

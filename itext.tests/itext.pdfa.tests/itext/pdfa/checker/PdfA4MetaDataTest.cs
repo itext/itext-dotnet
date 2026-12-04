@@ -50,7 +50,7 @@ namespace iText.Pdfa.Checker {
         public virtual void PdfA4DocumentShallContainMetaDataKey() {
             PdfDictionary dictionary = new PdfDictionary();
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(PdfAConformance.PDF_A_4).CheckMetaData(dictionary);
             }
             );
@@ -64,7 +64,7 @@ namespace iText.Pdfa.Checker {
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Metadata, new PdfStream(bytes));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -78,7 +78,7 @@ namespace iText.Pdfa.Checker {
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Metadata, new PdfStream(bytes));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -96,7 +96,7 @@ namespace iText.Pdfa.Checker {
             metadata.Put(PdfName.Type, PdfName.Metadata);
             metadata.Put(PdfName.Subtype, PdfName.XML);
             catalog.Put(PdfName.Metadata, metadata);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -126,7 +126,7 @@ namespace iText.Pdfa.Checker {
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Metadata, new PdfStream(xmpContent.GetBytes(System.Text.Encoding.UTF8)));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -141,7 +141,7 @@ namespace iText.Pdfa.Checker {
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Metadata, new PdfStream(xmpContent.GetBytes(System.Text.Encoding.UTF8)));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -156,7 +156,7 @@ namespace iText.Pdfa.Checker {
             PdfA4Checker checker = new PdfA4Checker(PdfAConformance.PDF_A_4);
             PdfDictionary catalog = new PdfDictionary();
             catalog.Put(PdfName.Metadata, new PdfStream(bytes));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 checker.CheckMetaData(catalog);
             }
             );
@@ -176,7 +176,7 @@ namespace iText.Pdfa.Checker {
                 xmpMeta.DeleteProperty(XMPConst.NS_PDFA_ID, XMPConst.PART);
             }
             ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -201,7 +201,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -226,7 +226,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -246,7 +246,7 @@ namespace iText.Pdfa.Checker {
                 xmpMeta.DeleteProperty(XMPConst.NS_PDFA_ID, XMPConst.REV);
             }
             ));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -271,7 +271,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -296,7 +296,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -321,7 +321,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -421,7 +421,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -450,8 +450,8 @@ namespace iText.Pdfa.Checker {
             MemoryStream baos = new MemoryStream();
             XMPMetaFactory.Serialize(xmpMeta, baos);
             catalog.Put(PdfName.Metadata, new PdfStream(baos.ToArray()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => new PdfA4Checker(conformance
-                ).CheckMetaData(catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => new PdfA4Checker(conformance).CheckMetaData
+                (catalog));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.XMP_METADATA_HISTORY_ENTRY_SHALL_CONTAIN_KEY
                 , "stEvt:when"), e.Message);
         }
@@ -465,8 +465,8 @@ namespace iText.Pdfa.Checker {
             MemoryStream baos = new MemoryStream();
             XMPMetaFactory.Serialize(xmpMeta, baos);
             catalog.Put(PdfName.Metadata, new PdfStream(baos.ToArray()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => new PdfA4Checker(conformance
-                ).CheckMetaData(catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => new PdfA4Checker(conformance).CheckMetaData
+                (catalog));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.XMP_METADATA_HISTORY_ENTRY_SHALL_CONTAIN_KEY
                 , "stEvt:action"), e.Message);
         }
@@ -504,7 +504,7 @@ namespace iText.Pdfa.Checker {
                 }
             }
             ));
-            Exception e_1 = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e_1 = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 new PdfA4Checker(conformance).CheckMetaData(catalog);
             }
             );
@@ -525,7 +525,7 @@ namespace iText.Pdfa.Checker {
             MemoryStream os = new MemoryStream();
             XMPMetaFactory.Serialize(xmpMeta, os);
             doc.SetXmpMetadata(xmpMeta, new SerializeOptions().SetEncodeUTF16BE(true));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 doc.Close();
             }
             );
@@ -542,7 +542,7 @@ namespace iText.Pdfa.Checker {
                 );
             doc.AddNewPage();
             doc.GetPage(1).SetXmpMetadata(bytes);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 doc.Close();
             }
             );
@@ -552,7 +552,7 @@ namespace iText.Pdfa.Checker {
         private void GeneratePdfADocument(PdfAConformance conformance, String outPdf, Action<PdfDocument> consumer
             ) {
             if (outPdf == null) {
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
             PdfWriter writer = new PdfWriter(outPdf, new WriterProperties().SetPdfVersion(PdfVersion.PDF_2_0));
             PdfADocument doc = new PdfADocument(writer, conformance, new PdfOutputIntent("Custom", "", "http://www.color.org"

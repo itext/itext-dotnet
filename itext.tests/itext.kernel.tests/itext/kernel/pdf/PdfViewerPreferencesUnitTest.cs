@@ -32,8 +32,7 @@ namespace iText.Kernel.Pdf {
             PdfViewerPreferences preferences = new PdfViewerPreferences();
             PdfName pdfName = PdfName.PrintScaling;
             PdfArray pdfArray = new PdfArray(pdfName);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => preferences.SetEnforce(pdfArray
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => preferences.SetEnforce(pdfArray));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PRINT_SCALING_ENFORCE_ENTRY_INVALID, exception
                 .Message);
         }

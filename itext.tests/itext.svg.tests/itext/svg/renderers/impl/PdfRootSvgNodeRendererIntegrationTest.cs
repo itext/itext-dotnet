@@ -101,7 +101,7 @@ namespace iText.Svg.Renderers.Impl {
             PdfCanvas canvas = new PdfCanvas(pdfForm, document);
             SvgDrawContext context = new SvgDrawContext(null, null);
             context.PushCanvas(canvas);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => root.Draw(context));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => root.Draw(context));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.ROOT_SVG_NO_BBOX, e.Message);
         }
 

@@ -45,8 +45,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, new PdfStream(bytes));
                 PdfUAMetadataUnitTest.PdfUA1MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA1MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.METADATA_SHALL_CONTAIN_DC_TITLE_ENTRY, e.Message
                     );
             }
@@ -61,11 +61,11 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, new PdfStream(bytes));
             PdfUAMetadataUnitTest.PdfUA1MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA1MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.METADATA_SHALL_CONTAIN_UA_VERSION_IDENTIFIER
                 , e.Message);
-            e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.METADATA_SHALL_CONTAIN_UA_VERSION_IDENTIFIER
                 , e.Message);
         }
@@ -79,8 +79,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, new PdfStream(bytes));
                 PdfUAMetadataUnitTest.PdfUA1MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA1MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.METADATA_SHALL_CONTAIN_UA_VERSION_IDENTIFIER
                     , e.Message);
             }
@@ -94,8 +94,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, new PdfDictionary());
                 PdfUAMetadataUnitTest.PdfUA1MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA1MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DOCUMENT_SHALL_CONTAIN_XMP_METADATA_STREAM, 
                     e.Message);
             }
@@ -107,7 +107,7 @@ namespace iText.Pdfua {
                 (new PdfWriter(new MemoryStream()), new PdfUAConfig(PdfUAConformance.PDF_UA_1, "en-us", "title"));
             pdfDocument.SetPdfVersion(PdfVersion.PDF_2_0);
             pdfDocument.AddNewPage();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.INVALID_PDF_VERSION, e.Message);
         }
 
@@ -121,11 +121,11 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, new PdfStream(bytes));
             PdfUAMetadataUnitTest.PdfUA1MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA1MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DOCUMENT_SHALL_CONTAIN_XMP_METADATA_STREAM, 
                 e.Message);
-            e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.DOCUMENT_SHALL_CONTAIN_XMP_METADATA_STREAM, 
                 e.Message);
         }
@@ -154,8 +154,8 @@ namespace iText.Pdfua {
                 catalog.Remove(PdfName.Metadata);
                 PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.METADATA_SHALL_BE_PRESENT_IN_THE_CATALOG_DICTIONARY
                     , e.Message);
             }
@@ -169,8 +169,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, new PdfString("Error"));
                 PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_METADATA_VALUE, e.Message);
             }
         }
@@ -188,10 +188,10 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, metadata);
             PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_METADATA_VALUE, e.Message);
-            e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_METADATA_VALUE, e.Message);
         }
 
@@ -207,8 +207,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, metadata);
                 PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_PART
                     , 2, null), e.Message);
             }
@@ -226,11 +226,11 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, metadata);
             PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_PART
                 , 2, 1), e.Message);
-            NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
         }
 
         [NUnit.Framework.Test]
@@ -245,8 +245,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, metadata);
                 PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_REV
                     , e.Message);
             }
@@ -264,11 +264,11 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, metadata);
             PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_REV
                 , e.Message);
-            NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
         }
 
         [NUnit.Framework.Test]
@@ -284,11 +284,11 @@ namespace iText.Pdfua {
             catalog.Put(PdfName.Metadata, metadata);
             PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                catalog));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XMP_METADATA_HEADER_SHALL_CONTAIN_VERSION_IDENTIFIER_REV
                 , e.Message);
-            NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => pdfDocument.Close());
+            NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => pdfDocument.Close());
         }
 
         [NUnit.Framework.Test]
@@ -303,8 +303,8 @@ namespace iText.Pdfua {
                 catalog.Put(PdfName.Metadata, metadata);
                 PdfUAMetadataUnitTest.PdfUA2MetadataChecker checker = new PdfUAMetadataUnitTest.PdfUA2MetadataChecker(pdfDocument
                     );
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => checker.CheckMetadata(
-                    catalog));
+                Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => checker.CheckMetadata(catalog)
+                    );
                 NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.METADATA_SHALL_CONTAIN_DC_TITLE_ENTRY, e.Message
                     );
             }

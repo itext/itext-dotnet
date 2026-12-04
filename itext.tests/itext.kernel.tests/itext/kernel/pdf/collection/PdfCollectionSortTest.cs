@@ -52,7 +52,7 @@ namespace iText.Kernel.Pdf.Collection {
             PdfCollectionSort sort = new PdfCollectionSort(key);
             NUnit.Framework.Assert.IsNull(sort.GetPdfObject().Get(PdfName.A));
             sort.SetSortOrder(testAscending);
-            NUnit.Framework.Assert.IsTrue(sort.GetPdfObject().GetAsBool(PdfName.A));
+            NUnit.Framework.Assert.IsTrue((bool)sort.GetPdfObject().GetAsBool(PdfName.A));
         }
 
         [NUnit.Framework.Test]
@@ -63,7 +63,7 @@ namespace iText.Kernel.Pdf.Collection {
             // this line will throw an exception as number of parameters of setSortOrder()
             // method should be exactly the same as number of keys of PdfCollectionSort
             // here we have one key but two params
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => sort.SetSortOrder(testAscendings));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => sort.SetSortOrder(testAscendings));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.YOU_NEED_A_SINGLE_BOOLEAN_FOR_THIS_COLLECTION_SORT_DICTIONARY
                 , e.Message);
         }
@@ -88,7 +88,7 @@ namespace iText.Kernel.Pdf.Collection {
             // this line will throw an exception as number of parameters of setSortOrder()
             // method should be exactly the same as number of keys of PdfCollectionSort
             // here we have three keys but one param
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => sort.SetSortOrder(testAscending));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => sort.SetSortOrder(testAscending));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.YOU_HAVE_TO_DEFINE_A_BOOLEAN_ARRAY_FOR_THIS_COLLECTION_SORT_DICTIONARY
                 , e.Message);
         }
@@ -101,7 +101,7 @@ namespace iText.Kernel.Pdf.Collection {
             // this line will throw an exception as number of parameters of setSortOrder()
             // method should be exactly the same as number of keys of PdfCollectionSort
             // here we have three keys but two params
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => sort.SetSortOrder(testAscendings));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => sort.SetSortOrder(testAscendings));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NUMBER_OF_BOOLEANS_IN_THE_ARRAY_DOES_NOT_CORRESPOND_WITH_THE_NUMBER_OF_FIELDS
                 , e.Message);
         }

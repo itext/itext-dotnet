@@ -41,8 +41,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
             // for internal purposes
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(inputFileName))) {
                 PdfDocumentContentParser contentParser = new PdfDocumentContentParser(pdfDocument);
-                NUnit.Framework.Assert.DoesNotThrow(() => contentParser.ProcessContent(1, new LocationTextExtractionStrategy
-                    ()));
+                iText.Test.JUnitAssertions.DoesNotThrow<LocationTextExtractionStrategy>(() => contentParser.ProcessContent
+                    (1, new LocationTextExtractionStrategy()));
             }
         }
 
@@ -56,8 +56,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfReader(inputFileName))) {
                 PdfDocumentContentParser contentParser = new PdfDocumentContentParser(pdfDocument);
                 ClipperBridge.floatMultiplier = Math.Pow(10, 14);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(ClipperException), () => contentParser.ProcessContent(1, 
-                    new LocationTextExtractionStrategy()));
+                Exception e = NUnit.Framework.Assert.Catch<ClipperException>(() => contentParser.ProcessContent(1, new LocationTextExtractionStrategy
+                    ()));
                 NUnit.Framework.Assert.AreEqual(ClipperExceptionConstant.COORDINATE_OUTSIDE_ALLOWED_RANGE, e.Message);
                 ClipperBridge.floatMultiplier = null;
             }

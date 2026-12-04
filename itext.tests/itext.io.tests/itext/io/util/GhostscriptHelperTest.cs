@@ -65,7 +65,7 @@ namespace iText.IO.Util {
 
         [NUnit.Framework.Test]
         public virtual void GhostScriptEnvVarIsIncorrect() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new GhostscriptHelper("-"));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new GhostscriptHelper("-"));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.GS_ENVIRONMENT_VARIABLE_IS_NOT_SPECIFIED, e.Message
                 );
         }
@@ -75,7 +75,7 @@ namespace iText.IO.Util {
             String inputPdf = SOURCE_FOLDER + "imageHandlerUtilTest.pdf";
             String exceptionMessage = "Cannot open output directory for " + inputPdf;
             GhostscriptHelper ghostscriptHelper = new GhostscriptHelper();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ghostscriptHelper.RunGhostScriptImageGeneration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => ghostscriptHelper.RunGhostScriptImageGeneration
                 (inputPdf, "-", "outputPageImage.png", "1"));
             NUnit.Framework.Assert.AreEqual(exceptionMessage, e.Message);
         }
@@ -86,7 +86,7 @@ namespace iText.IO.Util {
             String invalidPageList = "q@W";
             String exceptionMessage = "Invalid page list: " + invalidPageList;
             GhostscriptHelper ghostscriptHelper = new GhostscriptHelper();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => ghostscriptHelper.RunGhostScriptImageGeneration
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => ghostscriptHelper.RunGhostScriptImageGeneration
                 (inputPdf, DESTINATION_FOLDER, "outputPageImage.png", invalidPageList));
             NUnit.Framework.Assert.AreEqual(exceptionMessage, e.Message);
         }
@@ -172,8 +172,8 @@ namespace iText.IO.Util {
             GhostscriptHelper ghostscriptHelper = new GhostscriptHelper();
             // In .NET the type of the thrown exception is different, therefore we just check here that
             // any exception has been thrown.
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf
-                , DESTINATION_FOLDER, outputImagePattern));
+            NUnit.Framework.Assert.Catch<Exception>(() => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf, DESTINATION_FOLDER
+                , outputImagePattern));
         }
 
         [NUnit.Framework.Test]
@@ -208,8 +208,8 @@ namespace iText.IO.Util {
             GhostscriptHelper ghostscriptHelper = new GhostscriptHelper();
             // In .NET the type of the thrown exception is different, therefore we just check here that
             // any exception has been thrown.
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf
-                , DESTINATION_FOLDER, outputImagePattern, pageList));
+            NUnit.Framework.Assert.Catch<Exception>(() => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf, DESTINATION_FOLDER
+                , outputImagePattern, pageList));
         }
 
         [NUnit.Framework.Test]
@@ -220,8 +220,8 @@ namespace iText.IO.Util {
             GhostscriptHelper ghostscriptHelper = new GhostscriptHelper();
             // In .NET the type of the thrown exception is different, therefore we just check here that
             // any exception has been thrown.
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf
-                , destinationFolder, outputImagePattern));
+            NUnit.Framework.Assert.Catch<Exception>(() => ghostscriptHelper.RunGhostScriptImageGeneration(inputPdf, destinationFolder
+                , outputImagePattern));
         }
     }
 }

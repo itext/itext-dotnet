@@ -483,11 +483,11 @@ namespace iText.StyledXmlParser.Jsoup.Nodes {
             return this;
         }
 
-        public virtual QuirksMode QuirksMode() {
+        public virtual iText.StyledXmlParser.Jsoup.Nodes.QuirksMode QuirksMode() {
             return quirksMode;
         }
 
-        public virtual Document QuirksMode(QuirksMode quirksMode) {
+        public virtual Document QuirksMode(iText.StyledXmlParser.Jsoup.Nodes.QuirksMode quirksMode) {
             this.quirksMode = quirksMode;
             return this;
         }

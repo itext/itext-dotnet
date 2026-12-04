@@ -43,7 +43,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
 
         [NUnit.Framework.Test]
         public virtual void RichTextWithXxeIsRejected() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfUA2AnnotationChecker.GetRichTextStringValue
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfUA2AnnotationChecker.GetRichTextStringValue
                 (new PdfString(RICH_TEXT_WITH_XXE)));
             NUnit.Framework.Assert.AreEqual(ExceptionTestUtil.GetDoctypeIsDisallowedExceptionMessage(), e.Message);
         }
@@ -53,7 +53,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             PdfLineAnnotation lineAnnotation = new PdfLineAnnotation(new Rectangle(0, 0, 100, 100), new float[] { 2, 3
                  });
             PdfStructElem parent = new PdfStructElem(null, PdfName.Div);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(lineAnnotation.GetPdfObject(), parent);
             }
             );
@@ -178,7 +178,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
         public virtual void BasicInkAnnotationThrowsOnNoContents() {
             PdfInkAnnotation annotation = new PdfInkAnnotation(new Rectangle(2, 2, 100, 100));
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annotation.GetPdfObject(), parent);
             }
             );
@@ -190,7 +190,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             PdfInkAnnotation annotation = new PdfInkAnnotation(new Rectangle(2, 2, 100, 100));
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
             annotation.SetContents("");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annotation.GetPdfObject(), parent);
             }
             );
@@ -212,7 +212,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
         public virtual void BasicPopup() {
             PdfPopupAnnotation annotation = new PdfPopupAnnotation(new Rectangle(2, 2, 100, 100));
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annotation.GetPdfObject(), parent);
             }
             );
@@ -236,7 +236,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             annotation.Put(PdfName.Subtype, PdfName.Sound);
             PdfAnnotation annot = PdfAnnotation.MakeAnnotation(annotation);
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annot.GetPdfObject(), parent);
             }
             );
@@ -250,7 +250,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             annotation.Put(PdfName.Subtype, PdfName.Movie);
             PdfAnnotation annot = PdfAnnotation.MakeAnnotation(annotation);
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annot.GetPdfObject(), parent);
             }
             );
@@ -264,7 +264,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             annotation.Put(PdfName.Subtype, PdfName.PrinterMark);
             PdfAnnotation annot = PdfAnnotation.MakeAnnotation(annotation);
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annot.GetPdfObject(), parent);
             }
             );
@@ -278,7 +278,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             annotation.Put(PdfName.Subtype, PdfName.TrapNet);
             PdfAnnotation annot = PdfAnnotation.MakeAnnotation(annotation);
             PdfStructElem parent = new PdfStructElem(null, PdfName.Annot);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 new PdfUA2AnnotationChecker().CheckSingleAnnotation(annot.GetPdfObject(), parent);
             }
             );
@@ -331,8 +331,8 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             fsDict.Remove(PdfName.AFRelationship);
             PdfFileAttachmentAnnotation annotation = new PdfFileAttachmentAnnotation(new Rectangle(2, 2, 100, 100), fs
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => doc.GetPage(1).AddAnnotation
-                (annotation));
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => doc.GetPage(1).AddAnnotation(annotation
+                ));
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.FILE_SPEC_SHALL_CONTAIN_AFRELATIONSHIP, e.Message
                 );
         }
@@ -355,7 +355,7 @@ namespace iText.Pdfua.Checkers.Utils.Ua2 {
             TagTreePointer tagPointer = doc.GetTagStructureContext().GetAutoTaggingPointer();
             tagPointer.AddTag(StandardRoles.ANNOT);
             tagPointer.SetPageForTagging(page).AddAnnotationTag(annotation);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.FILE_SPEC_SHALL_CONTAIN_AFRELATIONSHIP, e.Message
                 );
         }

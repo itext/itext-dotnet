@@ -71,8 +71,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DefaultTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(1f, 1f, 1f
-                ), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(1f
+                , 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -104,8 +104,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void Item1BasisGtWidthGrow0Shrink01Test01() {
             Rectangle bBox = new Rectangle(545, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(150f), UnitValue.CreatePointValue
-                (50f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(150f), UnitValue
+                .CreatePointValue(50f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -131,9 +131,9 @@ namespace iText.Layout.Renderer {
         public virtual void DifferentBasisGrow1Shrink0MarginBorderPaddingOnContainerTest01() {
             Style style = new Style().SetWidth(100).SetHeight(100).SetMargin(15).SetBorder(new SolidBorder(10)).SetPadding
                 (50);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(style, JavaUtil.ArraysAsList(UnitValue.CreatePointArray
-                (new float[] { 10f, 20f, 30f })), JavaUtil.ArraysAsList(1f, 1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f)
-                );
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(style, JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointArray
+                (new float[] { 10f, 20f, 30f })), JavaUtil.ArraysAsList<float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             NUnit.Framework.Assert.AreEqual(23.333334f, rectangleTable[0][0].GetRectangle().GetWidth(), EPS);
@@ -144,9 +144,9 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisGrow1Shrink0MarginBorderPaddingOnContainerNoWidthTest01() {
             Style style = new Style().SetMargin(15).SetBorder(new SolidBorder(10)).SetPadding(5);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(style, JavaUtil.ArraysAsList(UnitValue.CreatePointArray
-                (new float[] { 50f, 100f, 150f })), JavaUtil.ArraysAsList(1f, 1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f
-                ));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(style, JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointArray
+                (new float[] { 50f, 100f, 150f })), JavaUtil.ArraysAsList<float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             NUnit.Framework.Assert.AreEqual(104.333336f, rectangleTable[0][0].GetRectangle().GetWidth(), EPS);
@@ -175,9 +175,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleCentralAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.CENTER);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -197,9 +198,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.CENTER);
             stretchStyle.SetProperty(Property.FLEX_FORCE_START_ON_TOP, true);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -219,9 +221,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.CENTER);
             stretchStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -256,9 +259,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleFlexEndAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.FLEX_END);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -278,9 +282,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.FLEX_END);
             stretchStyle.SetProperty(Property.FLEX_FORCE_START_ON_TOP, true);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -300,9 +305,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.FLEX_END);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> flexItemInfos in rectangleTable) {
@@ -316,9 +322,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleFlexStartAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.FLEX_START);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> flexItemInfos in rectangleTable) {
@@ -332,9 +339,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleSpaceEvenlyAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_EVENLY);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> flexItemInfos in rectangleTable) {
@@ -349,9 +357,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_EVENLY);
             stretchStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -393,9 +402,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_AROUND);
             stretchStyle.SetProperty(Property.FLEX_FORCE_START_ON_TOP, true);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -414,9 +424,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleSpaceAroundAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_AROUND);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -436,9 +447,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_AROUND);
             stretchStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(100f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (100f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -457,9 +469,10 @@ namespace iText.Layout.Renderer {
         public virtual void SimpleSpaceBetweenAlignmentTest() {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_BETWEEN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(150f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (150f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -495,9 +508,10 @@ namespace iText.Layout.Renderer {
             Style stretchStyle = new Style(WRAP_STYLE);
             stretchStyle.SetProperty(Property.ALIGN_CONTENT, AlignContentPropertyValue.SPACE_BETWEEN);
             stretchStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(100f)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(stretchStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (100f)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -514,9 +528,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100Grow0Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -529,9 +543,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100Grow1Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -544,9 +558,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100Grow01Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0.1f
-                , 0.1f, 0.1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(0.1f, 0.1f, 0.1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -559,9 +573,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis200Grow0Shrink1ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -575,8 +589,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void Basis100Grow0CustomShrinkContainerHeight50ColumnTest() {
             IList<IList<FlexItemInfo>> rectangleTable = TestFlex(new Style(COLUMN_STYLE).SetHeight(50), JavaUtil.ArraysAsList
-                (UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0f, 0f), JavaUtil.ArraysAsList
-                (1f, 3f));
+                <UnitValue>(UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f), JavaUtil.ArraysAsList<float>(1f, 3f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -591,9 +605,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis200Grow0CustomShrinkColumnTest1() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0f, 1f, 3f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 1f, 3f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -608,9 +622,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis200Grow0Shrink01ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0.1f, 0.1f, 0.1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.1f, 0.1f, 0.1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -623,9 +637,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis200Height150Grow0Shrink1ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f), new Style().SetHeight(UnitValue.CreatePointValue(150)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f), new Style().SetHeight(UnitValue.CreatePointValue
+                (150)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -638,9 +653,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100Height150Grow1Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue(150)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue
+                (150)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -653,9 +669,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100Height50Grow1Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue(50)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue
+                (50)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -668,9 +685,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis100MaxHeight100Grow1Shrink0ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetMaxHeight(UnitValue.CreatePointValue(100)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetMaxHeight(UnitValue.CreatePointValue
+                (100)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -683,9 +701,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis200MinHeight150Grow0Shrink1ColumnTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f), new Style().SetMinHeight(UnitValue.CreatePointValue(150)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(200f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(200f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f), new Style().SetMinHeight(UnitValue.CreatePointValue
+                (150)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -698,9 +717,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void UsualDirectionColumnWithDefiniteWidthTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue(50)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(UnitValue.CreatePointValue
+                (50)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -713,9 +733,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void UsualDirectionColumnWithDefiniteMaxWidthTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetMaxWidth(UnitValue.CreatePointValue(50)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetMaxWidth(UnitValue.CreatePointValue
+                (50)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -728,9 +749,10 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void UsualDirectionColumnWithDefiniteMinWidthTest() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetMinWidth(UnitValue.CreatePointValue(150)));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetMinWidth(UnitValue.CreatePointValue
+                (150)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -744,8 +766,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DirectionColumnWithoutBasisWithDefiniteHeightTest() {
             IList<IList<FlexItemInfo>> rectangleTable = TestFlex(COLUMN_STYLE, NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList
-                (1f, 1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue(50))
-                );
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetHeight(UnitValue.CreatePointValue
+                (50)));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -760,9 +782,9 @@ namespace iText.Layout.Renderer {
         public virtual void DirectionColumnWithWrapElementsToGrowTest() {
             Style columnWrapStyle = new Style(WRAP_STYLE);
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(1f, 1f
-                , 1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -777,9 +799,9 @@ namespace iText.Layout.Renderer {
         public virtual void DirectionColumnWithWrapElementsNotToGrowTest() {
             Style columnWrapStyle = new Style(WRAP_STYLE);
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -794,9 +816,9 @@ namespace iText.Layout.Renderer {
         public virtual void DirectionColumnWithWrapElementsToShrinkTest() {
             Style columnWrapStyle = new Style(WRAP_STYLE);
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (120f), UnitValue.CreatePointValue(120f), UnitValue.CreatePointValue(120f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(120f), UnitValue.CreatePointValue(120f), UnitValue.CreatePointValue(120f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -811,9 +833,9 @@ namespace iText.Layout.Renderer {
         public virtual void DirectionColumnWithWrapElementsNotToShrinkTest() {
             Style columnWrapStyle = new Style(WRAP_STYLE);
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (120f), UnitValue.CreatePointValue(120f), UnitValue.CreatePointValue(120f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(120f), UnitValue.CreatePointValue(120f), UnitValue.CreatePointValue(120f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -828,9 +850,10 @@ namespace iText.Layout.Renderer {
         public virtual void DirectionColumnWithWrapDefiniteWidthAndHeightTest() {
             Style columnWrapStyle = new Style(WRAP_STYLE);
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f), new Style().SetWidth(100f).SetHeight(120f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f), new Style().SetWidth(100f).SetHeight(120f
+                ));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -847,9 +870,9 @@ namespace iText.Layout.Renderer {
             columnWrapStyle.SetProperty(Property.FLEX_DIRECTION, FlexDirectionPropertyValue.COLUMN);
             columnWrapStyle.SetProperty(Property.ALIGN_ITEMS, AlignmentPropertyValue.FLEX_START);
             columnWrapStyle.SetProperty(Property.JUSTIFY_CONTENT, JustifyContent.FLEX_END);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.AreEqual(3, rectangleTable.Count);
             for (int i = 0; i < rectangleTable.Count; ++i) {
@@ -868,9 +891,9 @@ namespace iText.Layout.Renderer {
             Style columnWrapStyle = new Style(COLUMN_STYLE);
             columnWrapStyle.SetProperty(Property.ALIGN_ITEMS, AlignmentPropertyValue.FLEX_START);
             columnWrapStyle.SetProperty(Property.JUSTIFY_CONTENT, JustifyContent.FLEX_END);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -888,9 +911,9 @@ namespace iText.Layout.Renderer {
             Style columnWrapStyle = new Style(COLUMN_STYLE);
             columnWrapStyle.SetProperty(Property.ALIGN_ITEMS, AlignmentPropertyValue.CENTER);
             columnWrapStyle.SetProperty(Property.JUSTIFY_CONTENT, JustifyContent.FLEX_START);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -908,9 +931,9 @@ namespace iText.Layout.Renderer {
             Style columnWrapStyle = new Style(COLUMN_STYLE);
             columnWrapStyle.SetProperty(Property.ALIGN_ITEMS, AlignmentPropertyValue.FLEX_END);
             columnWrapStyle.SetProperty(Property.JUSTIFY_CONTENT, JustifyContent.CENTER);
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList(0f, 0f
-                , 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(columnWrapStyle, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(75f), UnitValue.CreatePointValue(75f), UnitValue.CreatePointValue(75f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -926,8 +949,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void ImgAsFlexItemTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (30f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(30f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -992,8 +1015,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow0Shrink1Item2Grow05Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0f, 0.5f, 
-                0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0f
+                , 0.5f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -1005,8 +1028,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow0Shrink1Item2Grow2Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0f, 2f, 0f
-                ), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0f
+                , 2f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             for (int i = 0; i < rectangleTable.Count; i++) {
@@ -1018,8 +1041,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow2Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(2f, 2f, 2f
-                ), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(2f
+                , 2f, 2f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1032,8 +1055,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow05SumGt1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0.5f, 0.5f
-                , 0.5f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0.5f
+                , 0.5f, 0.5f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1046,8 +1069,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow01SumLt1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0.1f, 0.1f
-                , 0.1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0.1f
+                , 0.1f, 0.1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1060,8 +1083,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow0Shrink05SumGt1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0f, 0f, 0f
-                ), JavaUtil.ArraysAsList(0.5f, 0.5f, 0.5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0f
+                , 0f, 0f), JavaUtil.ArraysAsList<float>(0.5f, 0.5f, 0.5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1074,8 +1097,8 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void BasisMinGrow0Shrink01SumLt1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList(0f, 0f, 0f
-                ), JavaUtil.ArraysAsList(0.1f, 0.1f, 0.1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(NULL_FLEX_BASIS_LIST, JavaUtil.ArraysAsList<float>(0f
+                , 0f, 0f), JavaUtil.ArraysAsList<float>(0.1f, 0.1f, 0.1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1088,9 +1111,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis50SumLtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue(50f)), JavaUtil.ArraysAsList(0f, 0f, 0f)
-                , JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue(50f)), JavaUtil.ArraysAsList<float>
+                (0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1103,9 +1126,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis250SumGtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(250f
-                ), UnitValue.CreatePointValue(250f), UnitValue.CreatePointValue(250f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (250f), UnitValue.CreatePointValue(250f), UnitValue.CreatePointValue(250f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1118,9 +1141,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0f, 0f, 0f
-                ), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1135,9 +1158,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 1f, 1f
-                ), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1153,8 +1176,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink0Item2MarginBorderPadding30Test01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (80f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(80f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(400).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1184,8 +1207,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MarginBorderPadding30Test01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (80f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(80f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(200).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1214,8 +1237,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void LtWidthGrow0Shrink1Item2MarginBorderPadding30Test01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (50f), UnitValue.CreatePointValue(50f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(50f), UnitValue.CreatePointValue(50f));
             Div div = new Div().SetWidth(200).SetHeight(300);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1249,8 +1272,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void LtWidthGrow0Shrink1Item2MBP30JustifyContentCenterTest() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (50f), UnitValue.CreatePointValue(50f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(50f), UnitValue.CreatePointValue(50f));
             Div div = new Div().SetWidth(200).SetHeight(300);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1298,8 +1321,8 @@ namespace iText.Layout.Renderer {
                 .FLEX_START, AlignmentPropertyValue.FLEX_START };
             for (int j = 0; j < justifyContentValues.Length; ++j) {
                 Rectangle bBox = new Rectangle(575, 842);
-                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                    (50f), UnitValue.CreatePointValue(50f));
+                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                    .CreatePointValue(50f), UnitValue.CreatePointValue(50f));
                 Div div = new Div().SetWidth(200).SetHeight(300);
                 DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                     ()))));
@@ -1347,8 +1370,8 @@ namespace iText.Layout.Renderer {
                 .SELF_END, AlignmentPropertyValue.FLEX_END, AlignmentPropertyValue.FLEX_END };
             for (int j = 0; j < justifyContentValues.Length; ++j) {
                 Rectangle bBox = new Rectangle(575, 842);
-                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                    (50f), UnitValue.CreatePointValue(50f));
+                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                    .CreatePointValue(50f), UnitValue.CreatePointValue(50f));
                 Div div = new Div().SetWidth(200).SetHeight(300);
                 DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                     ()))));
@@ -1394,8 +1417,8 @@ namespace iText.Layout.Renderer {
                 AlignmentPropertyValue.NORMAL };
             foreach (AlignmentPropertyValue alignItemsValue in alignItemsValues) {
                 Rectangle bBox = new Rectangle(575, 842);
-                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                    (50f), UnitValue.CreatePointValue(50f));
+                IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                    .CreatePointValue(50f), UnitValue.CreatePointValue(50f));
                 Div div = new Div().SetWidth(200).SetHeight(300);
                 DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                     ()))));
@@ -1437,8 +1460,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void LtWidthGrow0Shrink1Item2MBP30JustifyContentCenterDontFitTest() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(100f), UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(200).SetHeight(200);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1479,8 +1502,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MuchContentTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(37.5f), UnitValue.CreatePointValue
-                (60f), UnitValue.CreatePointValue(75f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(37.5f), UnitValue
+                .CreatePointValue(60f), UnitValue.CreatePointValue(75f));
             Div div = new Div().SetWidth(300).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1515,8 +1538,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MuchContentSetMinWidthLtBasisTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(37.5f), UnitValue.CreatePointValue
-                (60f), UnitValue.CreatePointValue(75f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(37.5f), UnitValue
+                .CreatePointValue(60f), UnitValue.CreatePointValue(75f));
             Div div = new Div().SetWidth(300).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1551,8 +1574,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MaxWidthLtBasisTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (80f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(80f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(400).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1581,8 +1604,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MaxWidthLtBasisTest02() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (80f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(80f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1612,8 +1635,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MaxWidthLtBasisTest03() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(7f), UnitValue.CreatePointValue
-                (80f), UnitValue.CreatePointValue(7f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(7f), UnitValue
+                .CreatePointValue(80f), UnitValue.CreatePointValue(7f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1642,8 +1665,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Item1MinWidthGtBasisTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f), UnitValue.CreatePointValue
-                (150f), UnitValue.CreatePointValue(200f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(100f), UnitValue
+                .CreatePointValue(150f), UnitValue.CreatePointValue(200f));
             Div div = new Div().SetWidth(400).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1673,8 +1696,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void ImgGtUsedWidthTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f), UnitValue.CreatePointValue
-                (30f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(50f), UnitValue
+                .CreatePointValue(30f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
                 ()))));
@@ -1707,8 +1730,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MuchContentSetMinWidthGtBasisTest01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(37.5f), UnitValue.CreatePointValue
-                (60f), UnitValue.CreatePointValue(75f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(37.5f), UnitValue
+                .CreatePointValue(60f), UnitValue.CreatePointValue(75f));
             Div div = new Div().SetWidth(300).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1743,8 +1766,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void Basis1Grow0Test01() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(1f), UnitValue.CreatePointValue
-                (30f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(1f), UnitValue
+                .CreatePointValue(30f));
             Div div = new Div().SetWidth(100).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1779,8 +1802,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MuchContentSetMinWidthGtBasisTest02() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(37.5f), UnitValue.CreatePointValue
-                (60f), UnitValue.CreatePointValue(75f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(37.5f), UnitValue
+                .CreatePointValue(60f), UnitValue.CreatePointValue(75f));
             Div div = new Div().SetWidth(300).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1815,8 +1838,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink1Item2MuchContentSetMinWidthGtBasisTest03() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(112.5f), UnitValue.CreatePointValue
-                (60f), UnitValue.CreatePointValue(187.5f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(112.5f), UnitValue
+                .CreatePointValue(60f), UnitValue.CreatePointValue(187.5f));
             Div div = new Div().SetWidth(300).SetHeight(100);
             // We use Courier as a monotype font to ensure that min width calculated by iText
             // is more or less the same as the width calculated by browsers
@@ -1850,9 +1873,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumEqWidthGrow1Shrink1Item2Basis0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (400f), UnitValue.CreatePointValue(0f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 1f
-                , 1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(400f), UnitValue.CreatePointValue(0f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             NUnit.Framework.Assert.AreEqual(1, rectangleTable[0].Count);
@@ -1870,8 +1893,8 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumEqWidthGrow1Shrink1Item2Basis0NoContentTest02() {
             Rectangle bBox = new Rectangle(575, 842);
-            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList(UnitValue.CreatePointValue(400f), UnitValue.CreatePointValue
-                (0f), UnitValue.CreatePointValue(100f));
+            IList<UnitValue> flexBasisValues = JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue(400f), UnitValue
+                .CreatePointValue(0f), UnitValue.CreatePointValue(100f));
             Div div = new Div().SetWidth(400).SetHeight(100);
             div.SetProperty(Property.FLEX_WRAP, FlexWrapPropertyValue.WRAP);
             DocumentRenderer documentRenderer = new DocumentRenderer(new Document(new PdfDocument(new PdfWriter(new MemoryStream
@@ -1902,9 +1925,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow0Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0f, 0f, 0f
-                ), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1919,9 +1942,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow0Shrink0Item2Grow2Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(0f, 2f, 0f
-                ), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList<float
+                >(0f, 2f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1936,9 +1959,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumLtWidthGrow1Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(50f)
-                , UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList(1f, 1f, 1f
-                ), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (50f), UnitValue.CreatePointValue(80f), UnitValue.CreatePointValue(100f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1953,9 +1976,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1970,9 +1993,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink05Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0.5f, 0.5f, 0.5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.5f, 0.5f, 0.5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -1987,9 +2010,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink01Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0.1f, 0.1f, 0.1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.1f, 0.1f, 0.1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2004,9 +2027,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink5Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(5f, 5f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(5f, 5f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2021,9 +2044,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2038,9 +2061,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Item3Shrink50Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 50f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 50f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2055,9 +2078,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Item3Shrink5Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2072,9 +2095,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2089,9 +2112,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePointValue(100f
-                ), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePointValue
+                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2106,9 +2129,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void Basis250SumGtWidthGrow0Shrink1WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (250f), UnitValue.CreatePointValue(250f), UnitValue.CreatePointValue(250f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(250f), UnitValue.CreatePointValue(250f), UnitValue.CreatePointValue(250f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2121,9 +2144,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink1WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2138,9 +2161,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink05WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0.5f, 0.5f, 0.5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.5f, 0.5f, 0.5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2155,9 +2178,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink01WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0.1f, 0.1f, 0.1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.1f, 0.1f, 0.1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2172,9 +2195,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink5WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(5f, 5f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(5f, 5f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2189,9 +2212,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2206,9 +2229,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Item3Shrink50WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(1f, 1f, 50f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 50f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2223,9 +2246,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink1Item3Shrink5WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(1f, 1f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2240,9 +2263,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow0Shrink0WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(0f, 
-                0f, 0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2257,9 +2280,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisSumGtWidthGrow1Shrink0WrapTest01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList(UnitValue.CreatePointValue
-                (100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList(1f, 
-                1f, 1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(WRAP_STYLE, JavaUtil.ArraysAsList<UnitValue>(UnitValue
+                .CreatePointValue(100f), UnitValue.CreatePointValue(200f), UnitValue.CreatePointValue(300f)), JavaUtil.ArraysAsList
+                <float>(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2274,9 +2297,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumLtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(10
-                ), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (10), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2291,9 +2314,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumLtWidthGrow1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(10
-                ), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (10), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2308,9 +2331,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumLtWidthGrow0Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(10
-                ), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (10), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2325,9 +2348,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumLtWidthGrow0Shrink0Item2Grow2Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(10
-                ), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList(0f, 2f, 
-                0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (10), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList<float
+                >(0f, 2f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2342,9 +2365,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumLtWidthGrow1Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(10
-                ), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (10), UnitValue.CreatePercentValue(20), UnitValue.CreatePercentValue(30)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2359,9 +2382,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow0Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2376,9 +2399,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow0Shrink05Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0.5f, 0.5f, 0.5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.5f, 0.5f, 0.5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2393,9 +2416,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow0Shrink01Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0.1f, 0.1f, 0.1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0.1f, 0.1f, 0.1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2410,9 +2433,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow0Shrink5Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(5f, 5f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(5f, 5f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2427,9 +2450,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow1Shrink1Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 1f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 1f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2444,9 +2467,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow1Shrink1Item3Shrink50Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 50f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 50f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2461,9 +2484,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow1Shrink1Item3Shrink5Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(1f, 1f, 5f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(1f, 1f, 5f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2478,9 +2501,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow0Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(0f, 0f, 
-                0f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(0f, 0f, 0f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {
@@ -2495,9 +2518,9 @@ namespace iText.Layout.Renderer {
 
         [NUnit.Framework.Test]
         public virtual void DifferentBasisPercentSumGtWidthGrow1Shrink0Test01() {
-            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList(UnitValue.CreatePercentValue(30
-                ), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList(1f, 1f, 
-                1f), JavaUtil.ArraysAsList(0f, 0f, 0f));
+            IList<IList<FlexItemInfo>> rectangleTable = TestFlex(JavaUtil.ArraysAsList<UnitValue>(UnitValue.CreatePercentValue
+                (30), UnitValue.CreatePercentValue(40), UnitValue.CreatePercentValue(50)), JavaUtil.ArraysAsList<float
+                >(1f, 1f, 1f), JavaUtil.ArraysAsList<float>(0f, 0f, 0f));
             // after checks
             NUnit.Framework.Assert.IsFalse(rectangleTable.IsEmpty());
             foreach (IList<FlexItemInfo> line in rectangleTable) {

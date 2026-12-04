@@ -85,7 +85,7 @@ namespace iText.Kernel.Pdf {
             PdfDocument sourceDoc = new PdfDocument(new PdfReader(inPath));
             PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outPath));
             pdfDoc.SetTagged();
-            sourceDoc.CopyPagesTo(JavaUtil.ArraysAsList(2, 1, 3), pdfDoc);
+            sourceDoc.CopyPagesTo(JavaUtil.ArraysAsList<int>(2, 1, 3), pdfDoc);
             sourceDoc.Close();
             pdfDoc.Close();
             Compare(outPath, cmpPath, destinationFolder, "diff_04");

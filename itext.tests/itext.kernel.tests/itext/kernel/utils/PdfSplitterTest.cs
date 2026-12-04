@@ -50,7 +50,7 @@ namespace iText.Kernel.Utils {
         public virtual void SplitDocumentTest01() {
             String inputFileName = sourceFolder + "iphone_user_guide.pdf";
             PdfDocument inputPdfDoc = new PdfDocument(new PdfReader(inputFileName));
-            IList<int> pageNumbers = JavaUtil.ArraysAsList(30, 100);
+            IList<int> pageNumbers = JavaUtil.ArraysAsList<int>(30, 100);
             IList<PdfDocument> splitDocuments = new _PdfSplitter_70(inputPdfDoc).SplitByPageNumbers(pageNumbers);
             foreach (PdfDocument doc in splitDocuments) {
                 doc.Close();

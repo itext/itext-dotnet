@@ -43,9 +43,9 @@ namespace iText.Layout {
         private static readonly String DESTINATION_FOLDER = TestUtil.GetOutputPath() + "/layout/TransformTest/";
 
         private static IEnumerable<Object[]> Transforms() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { new Transform(), "noOp" }, new Object[] { new 
-                Transform().AddTransform(new Transform.SingleTransform()), "noOp2" }, new Object[] { new Transform(1, 
-                0, 0, (float)Math.Cos(MathUtil.ToRadians(60)), UnitValue.CreatePointValue(0), UnitValue.CreatePointValue
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { new Transform(), "noOp" }, new Object
+                [] { new Transform().AddTransform(new Transform.SingleTransform()), "noOp2" }, new Object[] { new Transform
+                (1, 0, 0, (float)Math.Cos(MathUtil.ToRadians(60)), UnitValue.CreatePointValue(0), UnitValue.CreatePointValue
                 (0)), "manualRotateX" }, new Object[] { new Transform().Translate(30, 0).Translate(UnitValue.CreatePercentValue
                 (0), UnitValue.CreatePercentValue(30)), "translate" }, new Object[] { new Transform().Rotate((float)Math
                 .PI / 4), "rotateCenter" }, new Object[] { new Transform().Rotate((float)-Math.PI / 4), "rotateClockWiseCenter"

@@ -104,7 +104,7 @@ namespace iText.Commons.Json {
         public virtual void DeserializeInvalidJsonFileStringTest() {
             String source = SOURCE_FOLDER + "invalidJson.json";
             String jsonString = GetJsonStringFromFile(source);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(jsonString));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(jsonString));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
@@ -141,13 +141,13 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void SpecialNumberValuesTest() {
             JsonNumber nanNumber = new JsonNumber(double.NaN);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => nanNumber.ToJson());
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => nanNumber.ToJson());
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to serialize json into string"));
             JsonNumber infNumber = new JsonNumber(double.PositiveInfinity);
-            e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => infNumber.ToJson());
+            e = NUnit.Framework.Assert.Catch<ITextException>(() => infNumber.ToJson());
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to serialize json into string"));
             JsonNumber negInfNumber = new JsonNumber(double.NegativeInfinity);
-            e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => negInfNumber.ToJson());
+            e = NUnit.Framework.Assert.Catch<ITextException>(() => negInfNumber.ToJson());
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to serialize json into string"));
             JsonNumber maxLongNumber = new JsonNumber(long.MaxValue - 100);
             String maxLongNumberStr = maxLongNumber.ToJson();
@@ -211,8 +211,7 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonMissingQuoteTest() {
             String malformedJson = "{\"key: \"value\"}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
@@ -220,8 +219,7 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonTrailingCommaTest() {
             String malformedJson = "{\"key\": \"value\",}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 #endif // NETSTANDARD2_0
@@ -229,46 +227,42 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonUnterminatedArrayTest() {
             String malformedJson = "[1, 2, 3";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void MalformedJsonUnterminatedObjectTest() {
             String malformedJson = "{\"key\": \"value\"";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void MalformedJsonInvalidNumberTest() {
             String malformedJson = "{\"key\": 12.34.56}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyJsonStringTest() {
             String emptyJson = "";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(emptyJson));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(emptyJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void WhitespaceOnlyJsonTest() {
             String whitespaceJson = "   \t\n   ";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(whitespaceJson
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(whitespaceJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void TooBigNumberTestTest() {
             String numberJson = "999999999999999999999999999999";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(numberJson));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(numberJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
@@ -322,8 +316,7 @@ namespace iText.Commons.Json {
         public virtual void LeadingZerosInNumbersTest() {
             // JSON does not allow leading zeros, but we can test what happens after deserialization
             String jsonWithNumber = "{\"value\": 007}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(jsonWithNumber
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(jsonWithNumber));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 #endif // NETSTANDARD2_0
@@ -356,16 +349,14 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonMissingColonTest() {
             String malformedJson = "{\"key\" \"value\"}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
         [NUnit.Framework.Test]
         public virtual void MalformedJsonExtraCommaInArrayTest() {
             String malformedJson = "[1, 2,, 3]";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 
@@ -373,8 +364,7 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonSingleQuotesTest() {
             String malformedJson = "{'key': 'value'}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 #endif // NETSTANDARD2_0
@@ -383,8 +373,7 @@ namespace iText.Commons.Json {
         [NUnit.Framework.Test]
         public virtual void MalformedJsonUnescapedNewlineInStringTest() {
             String malformedJson = "{\"key\": \"value with\nnewline\"}";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ITextException), () => JsonValue.FromJson(malformedJson)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ITextException>(() => JsonValue.FromJson(malformedJson));
             NUnit.Framework.Assert.IsTrue(e.Message.Contains("Failed to parse json string"));
         }
 #endif // NETSTANDARD2_0

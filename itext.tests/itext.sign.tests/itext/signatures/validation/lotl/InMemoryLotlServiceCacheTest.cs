@@ -62,7 +62,7 @@ namespace iText.Signatures.Validation.Lotl {
             cache.SetLotlResult(result);
             // Simulate staleness by waiting longer than the max allowed staleness
             Thread.Sleep(500);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetLotlResult();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
@@ -118,7 +118,7 @@ namespace iText.Signatures.Validation.Lotl {
             cache.SetCountrySpecificLotlResult(result);
             // Simulate staleness by waiting longer than the max allowed staleness
             Thread.Sleep(500);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetCountrySpecificLotls();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
@@ -164,7 +164,7 @@ namespace iText.Signatures.Validation.Lotl {
             cache.SetPivotResult(result);
             // Simulate staleness by waiting longer than the max allowed staleness
             Thread.Sleep(500);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetPivotResult();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
@@ -190,7 +190,7 @@ namespace iText.Signatures.Validation.Lotl {
             cache.SetEuropeanResourceFetcherResult(result);
             // Simulate staleness by waiting longer than the max allowed staleness
             Thread.Sleep(500);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetEUJournalCertificates();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
@@ -261,19 +261,19 @@ namespace iText.Signatures.Validation.Lotl {
             cache.SetAllValues(lotlResult, europeanResult, pivotResult, countrySpecificLotlCache);
             // Simulate staleness by waiting longer than the max allowed staleness
             Thread.Sleep(500);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetLotlResult();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetEUJournalCertificates();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetPivotResult();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            NUnit.Framework.Assert.Catch<PdfException>(() => {
                 cache.GetCountrySpecificLotls();
             }
             , SignExceptionMessageConstant.STALE_DATA_IS_USED);

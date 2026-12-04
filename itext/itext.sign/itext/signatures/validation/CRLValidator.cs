@@ -205,7 +205,7 @@ namespace iText.Signatures.Validation {
             int interimReasonsMask = ComputeInterimReasonsMask(issuingDistPoint, distributionPoint);
             int? reasonsMask = checkedReasonsMask.Get(certificate);
             if (reasonsMask != null) {
-                interimReasonsMask |= (int)reasonsMask;
+                interimReasonsMask |= (int)(int)reasonsMask;
             }
             // Verify the CRL issuer.
             VerifyCrlIntegrity(report, localContext, certificate, crl, responseGenerationDate);
@@ -321,9 +321,9 @@ namespace iText.Signatures.Validation {
                 return;
             }
             // We need to sort certificates to process them starting from those, better suited for PAdES validation.
-            IList<IX509Certificate[]> certificatesList = JavaUtil.ArraysToEnumerable(certificateSets).Sorted((array1, 
-                array2) => JavaUtil.IntegerCompare((int)(certificateRetriever.GetCertificateOrigin(array1[0])), (int)(
-                certificateRetriever.GetCertificateOrigin(array2[0])))).ToList();
+            IList<IX509Certificate[]> certificatesList = JavaUtil.ArraysToEnumerable<IX509Certificate[]>(certificateSets
+                ).Sorted((array1, array2) => JavaUtil.IntegerCompare((int)(certificateRetriever.GetCertificateOrigin(array1
+                [0])), (int)(certificateRetriever.GetCertificateOrigin(array2[0])))).ToList();
             ValidationReport[] candidateReports = new ValidationReport[certificatesList.Count];
             for (int i = 0; i < certificatesList.Count; i++) {
                 ValidationReport candidateReport = new ValidationReport();

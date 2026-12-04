@@ -38,14 +38,15 @@ namespace iText.Layout.Properties {
                     int value = (int)field.GetValue(null);
                     maxFieldValue = Math.Max(maxFieldValue, value);
                     if (fieldValues.Contains(value)) {
-                        NUnit.Framework.Assert.Fail(MessageFormatUtil.Format("Multiple fields with same value: {0}", value));
+                        iText.Test.JUnitAssertions.Fail<Object>(MessageFormatUtil.Format("Multiple fields with same value: {0}", value
+                            ));
                     }
                     fieldValues.Add(value);
                 }
             }
             for (int i = 1; i <= maxFieldValue; i++) {
                 if (!fieldValues.Contains(i)) {
-                    NUnit.Framework.Assert.Fail(MessageFormatUtil.Format("Missing value: {0}", i));
+                    iText.Test.JUnitAssertions.Fail<Object>(MessageFormatUtil.Format("Missing value: {0}", i));
                 }
             }
             System.Console.Out.WriteLine(MessageFormatUtil.Format("Max field value: {0}", maxFieldValue));

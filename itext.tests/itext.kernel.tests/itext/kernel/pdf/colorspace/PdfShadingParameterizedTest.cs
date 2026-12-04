@@ -32,9 +32,9 @@ namespace iText.Kernel.Pdf.Colorspace {
     [NUnit.Framework.Category("UnitTest")]
     public class PdfShadingParameterizedTest : ExtendedITextTest {
         public static IEnumerable<Object[]> Parameters() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "FreeFormGouraudShadedTriangleMesh", 4 }, new 
-                Object[] { "LatticeFormGouraudShadedTriangleMesh", 5 }, new Object[] { "CoonsPatchMesh", 6 }, new Object
-                [] { "TensorProductPatchMesh", 7 } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "FreeFormGouraudShadedTriangleMesh"
+                , 4 }, new Object[] { "LatticeFormGouraudShadedTriangleMesh", 5 }, new Object[] { "CoonsPatchMesh", 6 }
+                , new Object[] { "TensorProductPatchMesh", 7 } });
         }
 
         [NUnit.Framework.TestCaseSource("Parameters")]
@@ -42,8 +42,8 @@ namespace iText.Kernel.Pdf.Colorspace {
             PdfDictionary dict = new PdfDictionary();
             dict.Put(PdfName.ShadingType, new PdfNumber(shadingType));
             dict.Put(PdfName.ColorSpace, PdfName.DeviceRGB);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => AbstractPdfShading.MakeShading(dict
-                ), "Creating " + shadingName + " should throw PdfException.");
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => AbstractPdfShading.MakeShading(dict), "Creating "
+                 + shadingName + " should throw PdfException.");
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNEXPECTED_SHADING_TYPE, e.Message);
         }
     }

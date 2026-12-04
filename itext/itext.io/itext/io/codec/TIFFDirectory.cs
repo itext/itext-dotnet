@@ -408,7 +408,7 @@ namespace iText.IO.Codec {
                 return null;
             }
             else {
-                return fields[(int)i];
+                return fields[(int)(int)i];
             }
         }
 
@@ -428,7 +428,7 @@ namespace iText.IO.Codec {
             int[] tags = new int[fieldIndex.Count];
             int i = 0;
             foreach (int? integer in fieldIndex.Keys) {
-                tags[i++] = (int)integer;
+                tags[i++] = (int)(int)integer;
             }
             return tags;
         }
@@ -457,7 +457,7 @@ namespace iText.IO.Codec {
         /// <returns>the value of a particular index of a given tag as a byte</returns>
         public virtual byte GetFieldAsByte(int tag, int index) {
             int? i = fieldIndex.Get(tag);
-            byte[] b = fields[(int)i].GetAsBytes();
+            byte[] b = fields[(int)(int)i].GetAsBytes();
             return b[index];
         }
 
@@ -492,7 +492,7 @@ namespace iText.IO.Codec {
         /// <returns>The value of the given index of the given tag as a long</returns>
         public virtual long GetFieldAsLong(int tag, int index) {
             int? i = fieldIndex.Get(tag);
-            return fields[(int)i].GetAsLong(index);
+            return fields[(int)(int)i].GetAsLong(index);
         }
 
         /// <summary>
@@ -526,7 +526,7 @@ namespace iText.IO.Codec {
         /// <returns>The value of the given index of the given tag as a float</returns>
         public virtual float GetFieldAsFloat(int tag, int index) {
             int? i = fieldIndex.Get(tag);
-            return fields[(int)i].GetAsFloat(index);
+            return fields[(int)(int)i].GetAsFloat(index);
         }
 
         /// <summary>Returns the value of index 0 of a given tag as a float.</summary>
@@ -556,7 +556,7 @@ namespace iText.IO.Codec {
         /// <returns>The value of the given index of the given tag as a double</returns>
         public virtual double GetFieldAsDouble(int tag, int index) {
             int? i = fieldIndex.Get(tag);
-            return fields[(int)i].GetAsDouble(index);
+            return fields[(int)(int)i].GetAsDouble(index);
         }
 
         /// <summary>Returns the value of index 0 of a given tag as a double.</summary>

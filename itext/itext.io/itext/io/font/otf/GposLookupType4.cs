@@ -118,11 +118,11 @@ namespace iText.IO.Font.Otf {
             IList<OtfMarkRecord> markRecords = OtfReadCommon.ReadMarkArray(openReader, markArrayLocation);
             GposLookupType4.MarkToBase markToBase = new GposLookupType4.MarkToBase();
             for (int k = 0; k < markCoverage.Count; ++k) {
-                markToBase.marks.Put(markCoverage[k], markRecords[k]);
+                markToBase.marks.Put((int)markCoverage[k], markRecords[k]);
             }
             IList<GposAnchor[]> baseArray = OtfReadCommon.ReadBaseArray(openReader, classCount, baseArrayLocation);
             for (int k = 0; k < baseCoverage.Count; ++k) {
-                markToBase.bases.Put(baseCoverage[k], baseArray[k]);
+                markToBase.bases.Put((int)baseCoverage[k], baseArray[k]);
             }
             marksbases.Add(markToBase);
         }

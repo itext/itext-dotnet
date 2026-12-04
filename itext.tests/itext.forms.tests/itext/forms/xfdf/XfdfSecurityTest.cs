@@ -39,8 +39,8 @@ namespace iText.Forms.Xfdf {
         public virtual void XxeVulnerabilityXfdfTest() {
             XmlProcessorCreator.SetXmlParserFactory(null);
             using (Stream inputStream = new MemoryStream(XFDF_WITH_XXE.GetBytes(System.Text.Encoding.UTF8))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => XfdfFileUtils.CreateXfdfDocumentFromStream
-                    (inputStream));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => XfdfFileUtils.CreateXfdfDocumentFromStream(
+                    inputStream));
                 NUnit.Framework.Assert.AreEqual(ExceptionTestUtil.GetDoctypeIsDisallowedExceptionMessage(), e.Message);
             }
         }
@@ -49,8 +49,8 @@ namespace iText.Forms.Xfdf {
         public virtual void XxeVulnerabilityXfdfCustomXmlParserTest() {
             XmlProcessorCreator.SetXmlParserFactory(new SecurityTestXmlParserFactory());
             using (Stream inputStream = new MemoryStream(XFDF_WITH_XXE.GetBytes(System.Text.Encoding.UTF8))) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => XfdfFileUtils.CreateXfdfDocumentFromStream
-                    (inputStream));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => XfdfFileUtils.CreateXfdfDocumentFromStream(
+                    inputStream));
                 NUnit.Framework.Assert.AreEqual("Test message", e.Message);
             }
         }

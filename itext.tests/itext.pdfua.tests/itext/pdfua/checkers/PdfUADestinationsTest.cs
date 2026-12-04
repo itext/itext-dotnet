@@ -523,7 +523,7 @@ namespace iText.Pdfua.Checkers {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("No implementation for " + destinationWrapType);
+                    iText.Test.JUnitAssertions.Fail<Object>("No implementation for " + destinationWrapType);
                     break;
                 }
             }

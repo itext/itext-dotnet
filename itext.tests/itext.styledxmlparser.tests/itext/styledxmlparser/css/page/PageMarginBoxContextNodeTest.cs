@@ -38,17 +38,16 @@ namespace iText.StyledXmlParser.Css.Page {
             NUnit.Framework.Assert.AreEqual(marginBoxName, pageMarginBoxContextNode.GetMarginBoxName());
             NUnit.Framework.Assert.AreEqual(PageMarginBoxContextNode.PAGE_MARGIN_BOX_TAG, pageMarginBoxContextNode.Name
                 ());
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => pageMarginBoxContextNode.GetLang());
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => pageMarginBoxContextNode.GetLang());
             NUnit.Framework.Assert.IsNull(pageMarginBoxContextNode.GetAdditionalHtmlStyles());
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => pageMarginBoxContextNode.AddAdditionalHtmlStyles
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => pageMarginBoxContextNode.AddAdditionalHtmlStyles
                 (new Dictionary<String, String>()));
             IAttributes attributes = pageMarginBoxContextNode.GetAttributes();
             NUnit.Framework.Assert.IsNotNull(attributes);
             NUnit.Framework.Assert.AreEqual(0, attributes.Size());
             String someKey = "someKey";
             String someValue = "someValue";
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => attributes.SetAttribute(someKey, someValue
-                ));
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => attributes.SetAttribute(someKey, someValue));
             NUnit.Framework.Assert.IsNull(attributes.GetAttribute(someKey));
             NUnit.Framework.Assert.IsNull(pageMarginBoxContextNode.GetAttribute(someKey));
             NUnit.Framework.Assert.IsNull(pageMarginBoxContextNode.GetContainingBlockForMarginBox());
@@ -67,7 +66,7 @@ namespace iText.StyledXmlParser.Css.Page {
             PageContextNode pageContextNode = new PageContextNode();
             CssPseudoElementNode pseudoElementNode = new CssPseudoElementNode(pageContextNode, "test");
             // Pass this mode to the constructor
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PageMarginBoxContextNode(pseudoElementNode
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PageMarginBoxContextNode(pseudoElementNode
                 , "test"));
             NUnit.Framework.Assert.AreEqual("Page-margin-box context node shall have a page context node as parent.", 
                 e.Message);

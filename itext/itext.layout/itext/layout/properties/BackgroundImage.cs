@@ -301,14 +301,14 @@ namespace iText.Layout.Properties {
             if (width != null) {
                 widthAndHeight[0] = width;
                 if (!isGradient && height == null) {
-                    float difference = GetImageWidth() < EPS ? 1F : (float)width / GetImageWidth();
+                    float difference = GetImageWidth() < EPS ? 1F : (float)(float)width / GetImageWidth();
                     widthAndHeight[1] = GetImageHeight() * difference;
                 }
             }
             if (height != null) {
                 widthAndHeight[1] = height;
                 if (!isGradient && width == null) {
-                    float difference = GetImageHeight() < EPS ? 1F : (float)height / GetImageHeight();
+                    float difference = GetImageHeight() < EPS ? 1F : (float)(float)height / GetImageHeight();
                     widthAndHeight[0] = GetImageWidth() * difference;
                 }
             }
@@ -318,7 +318,7 @@ namespace iText.Layout.Properties {
             if (widthAndHeight[1] == null) {
                 widthAndHeight[1] = isGradient ? areaHeight : GetImageHeight();
             }
-            return new float[] { (float)widthAndHeight[0], (float)widthAndHeight[1] };
+            return new float[] { (float)(float)widthAndHeight[0], (float)(float)widthAndHeight[1] };
         }
 
         private static BackgroundSize CalculateBackgroundSizeForArea(iText.Layout.Properties.BackgroundImage image

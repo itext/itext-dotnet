@@ -100,7 +100,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as provided String is longer then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
@@ -110,7 +110,7 @@ namespace iText.Pdfa.Checker {
             PdfName longName = BuildLongName();
             // An exception should be thrown as provided name is longer then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (longName));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_NAME_IS_TOO_LONG, e.Message);
         }
@@ -120,7 +120,7 @@ namespace iText.Pdfa.Checker {
             PdfNumber largeNumber = new PdfNumber(pdfA1CheckerFull.GetMaxIntegerValue() + 1L);
             // An exception should be thrown as provided integer is larger then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (largeNumber));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.INTEGER_NUMBER_IS_OUT_OF_RANGE, e.Message);
         }
@@ -130,7 +130,7 @@ namespace iText.Pdfa.Checker {
             PdfNumber largeNumber = new PdfNumber(pdfA1CheckerFull.GetMinIntegerValue() - 1L);
             // An exception should be thrown as provided integer is smaller then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (largeNumber));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.INTEGER_NUMBER_IS_OUT_OF_RANGE, e.Message);
         }
@@ -148,7 +148,7 @@ namespace iText.Pdfa.Checker {
             PdfArray longArray = BuildLongArray();
             // An exception should be thrown as provided array has more elements then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (longArray));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_ARRAY_CAPACITY_IS_EXCEEDED, e.Message
                 );
@@ -159,7 +159,7 @@ namespace iText.Pdfa.Checker {
             PdfDictionary longDictionary = BuildLongDictionary();
             // An exception should be thrown as provided dictionary has more entries
             // then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (longDictionary));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_DICTIONARY_CAPACITY_IS_EXCEEDED, e.Message
                 );
@@ -170,7 +170,7 @@ namespace iText.Pdfa.Checker {
             PdfStream longStream = BuildStreamWithLongDictionary();
             // An exception should be thrown as dictionary of the stream has more entries
             // then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (longStream));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_DICTIONARY_CAPACITY_IS_EXCEEDED, e.Message
                 );
@@ -181,8 +181,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as dictionary contains value which is longer then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInDictionary(longString
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInDictionary(longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
@@ -195,7 +194,7 @@ namespace iText.Pdfa.Checker {
             dict.Put(longName, new PdfString("value3"));
             // An exception should be thrown as dictionary contains key which is longer then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA1CheckerFull.CheckPdfObject
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA1CheckerFull.CheckPdfObject
                 (dict));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_NAME_IS_TOO_LONG, e.Message);
         }
@@ -205,8 +204,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as one element is longer then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInArray(longString
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInArray(longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
@@ -215,7 +213,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(longString
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(longString
                 ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
@@ -225,8 +223,7 @@ namespace iText.Pdfa.Checker {
             PdfName longName = BuildLongName();
             // An exception should be thrown as content stream has a name which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(longName
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(longName));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_NAME_IS_TOO_LONG, e.Message);
         }
 
@@ -235,7 +232,7 @@ namespace iText.Pdfa.Checker {
             PdfNumber largeNumber = new PdfNumber(pdfA1CheckerFull.GetMaxIntegerValue() + 1L);
             // An exception should be thrown as provided integer is larger then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(largeNumber
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(largeNumber
                 ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.INTEGER_NUMBER_IS_OUT_OF_RANGE, e.Message);
         }
@@ -245,7 +242,7 @@ namespace iText.Pdfa.Checker {
             PdfNumber largeNumber = new PdfNumber(pdfA1CheckerFull.GetMinIntegerValue() - 1L);
             // An exception should be thrown as provided integer is smaller then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(largeNumber
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(largeNumber
                 ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.INTEGER_NUMBER_IS_OUT_OF_RANGE, e.Message);
         }
@@ -263,8 +260,8 @@ namespace iText.Pdfa.Checker {
             PdfArray longArray = BuildLongArray();
             // An exception should be thrown as provided array has more elements then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(longArray
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(longArray)
+                );
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_ARRAY_CAPACITY_IS_EXCEEDED, e.Message
                 );
         }
@@ -274,7 +271,7 @@ namespace iText.Pdfa.Checker {
             PdfDictionary longDictionary = BuildLongDictionary();
             // An exception should be thrown as provided dictionary has more entries
             // then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(longDictionary
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(longDictionary
                 ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_DICTIONARY_CAPACITY_IS_EXCEEDED, e.Message
                 );
@@ -306,8 +303,8 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInArrayInContentStream
-                (longString));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInArrayInContentStream(longString
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
@@ -316,7 +313,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInDictionaryInContentStream
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInDictionaryInContentStream
                 (longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
@@ -330,8 +327,7 @@ namespace iText.Pdfa.Checker {
             dict.Put(longName, new PdfString("value3"));
             // An exception should be thrown as content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInContentStream(dict
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInContentStream(dict));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_NAME_IS_TOO_LONG, e.Message);
         }
 
@@ -340,8 +336,8 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as there is a string element which
             // doesn't match the limitations provided in specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInComplexStructure
-                (longString));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInComplexStructure(longString
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
@@ -350,8 +346,8 @@ namespace iText.Pdfa.Checker {
             PdfArray longArray = BuildLongArray();
             // An exception should be thrown as provided array has more elements then
             // it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInComplexStructure
-                (longArray));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInComplexStructure(longArray
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_ARRAY_CAPACITY_IS_EXCEEDED, e.Message
                 );
         }
@@ -361,8 +357,8 @@ namespace iText.Pdfa.Checker {
             PdfDictionary longDictionary = BuildLongDictionary();
             // An exception should be thrown as provided dictionary has more entries
             // then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInComplexStructure
-                (longDictionary));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInComplexStructure(longDictionary
+                ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_DICTIONARY_CAPACITY_IS_EXCEEDED, e.Message
                 );
         }
@@ -372,8 +368,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as form xobject content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInFormXObject(longString
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInFormXObject(longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
@@ -382,7 +377,7 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as tiling pattern's content stream has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInTilingPattern(longString
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInTilingPattern(longString
                 ));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
@@ -400,14 +395,13 @@ namespace iText.Pdfa.Checker {
             PdfString longString = BuildLongString();
             // An exception should be thrown as content stream of type3 font has a string which
             // is longer then it is allowed per specification
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckInType3Font(longString
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckInType3Font(longString));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.PDF_STRING_IS_TOO_LONG, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void DeviceNColorspaceWithMoreThan8Components() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CheckColorspace(BuildDeviceNColorspace
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CheckColorspace(BuildDeviceNColorspace
                 (10)));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_NUMBER_OF_COLOR_COMPONENTS_IN_DEVICE_N_COLORSPACE_SHOULD_NOT_EXCEED
                 , e.Message);

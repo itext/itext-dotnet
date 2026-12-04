@@ -42,7 +42,7 @@ namespace iText.StyledXmlParser.Css.Validate.Impl.Datatype {
         /// </summary>
         /// <param name="allowedValues">the allowed values</param>
         public CssEnumValidator(params String[] allowedValues) {
-            this.allowedValues = new HashSet<String>(JavaUtil.ArraysAsList(allowedValues));
+            this.allowedValues = new HashSet<String>(JavaUtil.ArraysAsList<String>(allowedValues));
         }
 
         /// <summary>

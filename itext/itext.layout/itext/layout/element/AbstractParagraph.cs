@@ -77,7 +77,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T Add(ILeafElement element) {
             childElements.Add(element);
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T Add(Paragraph element) {
             childElements.Add(element);
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T Add(VerticalParagraph element) {
             childElements.Add(element);
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary>
@@ -127,7 +127,7 @@ namespace iText.Layout.Element {
             foreach (ILeafElement element in elements) {
                 Add(element);
             }
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T SetFirstLineIndent(float indent) {
             SetProperty(Property.FIRST_LINE_INDENT, indent);
-            return (T)this;
+            return (T)(object)this;
         }
 
         public override T1 GetDefaultProperty<T1>(int property) {
@@ -183,7 +183,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T SetOrphansControl(ParagraphOrphansControl orphansControl) {
             SetProperty(Property.ORPHANS_CONTROL, orphansControl);
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace iText.Layout.Element {
         /// <returns>this Element</returns>
         public virtual T SetWidowsControl(ParagraphWidowsControl widowsControl) {
             SetProperty(Property.WIDOWS_CONTROL, widowsControl);
-            return (T)this;
+            return (T)(object)this;
         }
 
         /// <summary><inheritDoc/></summary>

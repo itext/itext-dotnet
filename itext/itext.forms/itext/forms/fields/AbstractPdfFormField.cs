@@ -544,7 +544,7 @@ namespace iText.Forms.Fields {
 
                             case "g": {
                                 if (stack.Count >= 1) {
-                                    float gray = System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
+                                    float gray = (float)System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
                                         );
                                     if (gray != 0) {
                                         ret[DA_COLOR] = new DeviceGray(gray);
@@ -555,11 +555,11 @@ namespace iText.Forms.Fields {
 
                             case "rg": {
                                 if (stack.Count >= 3) {
-                                    float red = System.Convert.ToSingle(stack[stack.Count - 3], System.Globalization.CultureInfo.InvariantCulture
+                                    float red = (float)System.Convert.ToSingle(stack[stack.Count - 3], System.Globalization.CultureInfo.InvariantCulture
                                         );
-                                    float green = System.Convert.ToSingle(stack[stack.Count - 2], System.Globalization.CultureInfo.InvariantCulture
+                                    float green = (float)System.Convert.ToSingle(stack[stack.Count - 2], System.Globalization.CultureInfo.InvariantCulture
                                         );
-                                    float blue = System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
+                                    float blue = (float)System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
                                         );
                                     ret[DA_COLOR] = new DeviceRgb(red, green, blue);
                                 }
@@ -568,13 +568,13 @@ namespace iText.Forms.Fields {
 
                             case "k": {
                                 if (stack.Count >= 4) {
-                                    float cyan = System.Convert.ToSingle(stack[stack.Count - 4], System.Globalization.CultureInfo.InvariantCulture
+                                    float cyan = (float)System.Convert.ToSingle(stack[stack.Count - 4], System.Globalization.CultureInfo.InvariantCulture
                                         );
-                                    float magenta = System.Convert.ToSingle(stack[stack.Count - 3], System.Globalization.CultureInfo.InvariantCulture
+                                    float magenta = (float)System.Convert.ToSingle(stack[stack.Count - 3], System.Globalization.CultureInfo.InvariantCulture
                                         );
-                                    float yellow = System.Convert.ToSingle(stack[stack.Count - 2], System.Globalization.CultureInfo.InvariantCulture
+                                    float yellow = (float)System.Convert.ToSingle(stack[stack.Count - 2], System.Globalization.CultureInfo.InvariantCulture
                                         );
-                                    float black = System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
+                                    float black = (float)System.Convert.ToSingle(stack[stack.Count - 1], System.Globalization.CultureInfo.InvariantCulture
                                         );
                                     ret[DA_COLOR] = new DeviceCmyk(cyan, magenta, yellow, black);
                                 }

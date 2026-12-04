@@ -49,8 +49,8 @@ namespace iText.Layout.Renderer {
                     bool isSpecialWhitespaceGlyph = xAdvance != null;
                     if (isSpecialWhitespaceGlyph) {
                         Glyph newGlyph = new Glyph(space);
-                        System.Diagnostics.Debug.Assert(xAdvance <= short.MaxValue && xAdvance >= short.MinValue);
-                        newGlyph.SetXAdvance((short)(int)xAdvance);
+                        System.Diagnostics.Debug.Assert((int)xAdvance <= short.MaxValue && (int)xAdvance >= short.MinValue);
+                        newGlyph.SetXAdvance((short)(int)(int)xAdvance);
                         line.Set(i, newGlyph);
                     }
                 }

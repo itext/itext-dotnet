@@ -73,7 +73,8 @@ namespace iText.Signatures.Sign {
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertFileName, PASSWORD);
             IX509Certificate ocspCert = (IX509Certificate)PemFileHelper.ReadFirstChain(ocspCertFileName)[0];
             IPrivateKey ocspPrivateKey = PemFileHelper.ReadFirstKey(ocspCertFileName, PASSWORD);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             TestOcspClient testOcspClient = new TestOcspClient();
             TestOcspResponseBuilder ocspBuilderRootCert = new TestOcspResponseBuilder(ocspCert, ocspPrivateKey);
             TestOcspResponseBuilder ocspBuilderOcspCert = new TestOcspResponseBuilder(rootCert, rootPrivateKey);
@@ -111,7 +112,8 @@ namespace iText.Signatures.Sign {
             IPrivateKey rootPrivateKey = PemFileHelper.ReadFirstKey(rootCertFileName, PASSWORD);
             IX509Certificate[] tsaChain = PemFileHelper.ReadFirstChain(tsaCertFileName);
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertFileName, PASSWORD);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             TestOcspClient testOcspClient = new TestOcspClient();
             testOcspClient.AddBuilderForCertIssuer(rootCert, rootPrivateKey);
             SignerProperties signerProperties = CreateSignerProperties();

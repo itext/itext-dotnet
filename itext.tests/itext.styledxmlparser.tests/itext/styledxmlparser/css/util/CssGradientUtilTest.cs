@@ -151,7 +151,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void EmptyParsedArguments1Test() {
             String gradientValue = "linear-gradient()";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                 , "linear-gradient()"), e.Message);
@@ -161,7 +161,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void EmptyParsedArguments2Test() {
             String gradientValue = "linear-gradient( , )";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                 , "linear-gradient( , )"), e.Message);
@@ -172,7 +172,7 @@ namespace iText.StyledXmlParser.Css.Util {
             String[] invalidGradientValues = new String[] { "linear-gradient(, red, blue)", "linear-gradient(red,,blue)"
                 , "linear-gradient(red, blue,)" };
             foreach (String gradientValue in invalidGradientValues) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+                Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                     (gradientValue, 24, 12));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                     , gradientValue), e.Message);
@@ -184,7 +184,7 @@ namespace iText.StyledXmlParser.Css.Util {
             String[] invalidGradientValues = new String[] { "radial-gradient(, red, blue)", "radial-gradient(red,,blue)"
                 , "radial-gradient(red, blue,)" };
             foreach (String gradientValue in invalidGradientValues) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+                Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                     (gradientValue, 24, 12));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                     , gradientValue), e.Message);
@@ -195,7 +195,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidFirstArgumentTest() {
             String gradientValue = "linear-gradient(not-angle-or-color, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "not-angle-or-color"), e.Message);
@@ -205,7 +205,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest0() {
             String gradientValue = "linear-gradient(to , orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "to"), e.Message);
@@ -215,7 +215,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest1() {
             String gradientValue = "linear-gradient(to, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "to"), e.Message);
@@ -225,7 +225,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest2() {
             String gradientValue = "linear-gradient(to left left, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_TO_SIDE_OR_CORNER_STRING
                 , "to left left"), e.Message);
@@ -235,7 +235,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest3() {
             String gradientValue = "linear-gradient(to bottom top, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_TO_SIDE_OR_CORNER_STRING
                 , "to bottom top"), e.Message);
@@ -245,7 +245,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest4() {
             String gradientValue = "linear-gradient(to left right, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_TO_SIDE_OR_CORNER_STRING
                 , "to left right"), e.Message);
@@ -255,7 +255,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidToSideTest5() {
             String gradientValue = "linear-gradient(to top right right, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_TO_SIDE_OR_CORNER_STRING
                 , "to top right right"), e.Message);
@@ -265,7 +265,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidColorWithThreeOffsetsValueTest() {
             String gradientValue = "linear-gradient(red, orange 20pt 30pt 100pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 20pt 30pt 100pt"), e.Message);
@@ -275,7 +275,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidColorOffsetValueTest() {
             String gradientValue = "linear-gradient(red, orange 20, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 20"), e.Message);
@@ -285,7 +285,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidMultipleHintsInARowValueTest() {
             String gradientValue = "linear-gradient(red, orange, 20%, 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "30%"), e.Message);
@@ -295,7 +295,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidMultipleHintsInARowWithoutCommaValueTest() {
             String gradientValue = "linear-gradient(red, orange, 20% 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "20% 30%"), e.Message);
@@ -305,7 +305,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidFirstElementIsAHintValueTest() {
             String gradientValue = "linear-gradient(5%, red, orange, 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "5%"), e.Message);
@@ -315,7 +315,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidLastElementIsAHintValueTest() {
             String gradientValue = "linear-gradient(red, orange, 30%, green 200pt, blue 250pt, 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "120%"), e.Message);
@@ -780,7 +780,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(0.17turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "0.17turn"), e.Message);
@@ -791,7 +791,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(-0.17turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "-0.17turn"), e.Message);
@@ -802,7 +802,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(0turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "0turn"), e.Message);
@@ -1267,7 +1267,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(0.17turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "0.17turn"), e.Message);
@@ -1278,7 +1278,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(-0.17turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "-0.17turn"), e.Message);
@@ -1289,7 +1289,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3595. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(0turn, orange -20pt, red 0%, green, blue 100%, orange 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "0turn"), e.Message);
@@ -1756,7 +1756,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(to right, orange 3ch, red 3ch, green 9ch, blue 9ch)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3ch"), e.Message);
@@ -1767,7 +1767,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(to right, orange 3vh, red 3vh, green 9vh, blue 9vh)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vh"), e.Message);
@@ -1778,7 +1778,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(to right, orange 3vw, red 3vw, green 9vw, blue 9vw)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vw"), e.Message);
@@ -1789,7 +1789,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(to right, orange 3vmin, red 3vmin, green 9vmin, blue 9vmin)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vmin"), e.Message);
@@ -1800,7 +1800,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "linear-gradient(to right, orange 3vmax, red 3vmax, green 9vmax, blue 9vmax)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vmax"), e.Message);
@@ -2011,7 +2011,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(to right, orange 3ch, red 3ch, green 9ch, blue 9ch)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3ch"), e.Message);
@@ -2022,7 +2022,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(to right, orange 3vh, red 3vh, green 9vh, blue 9vh)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vh"), e.Message);
@@ -2033,7 +2033,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(to right, orange 3vw, red 3vw, green 9vw, blue 9vw)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vw"), e.Message);
@@ -2044,7 +2044,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(to right, orange 3vmin, red 3vmin, green 9vmin, blue 9vmin)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vmin"), e.Message);
@@ -2055,7 +2055,7 @@ namespace iText.StyledXmlParser.Css.Util {
             // TODO: DEVSIX-3596. Remove Exception expectation after fix and update the logic of the test similar to the already existed tests logic
             String gradientValue = "repeating-linear-gradient(to right, orange 3vmax, red 3vmax, green 9vmax, blue 9vmax)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssLinearGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssLinearGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssLinearGradient
                 (gradientValue, 12, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 3vmax"), e.Message);
@@ -2681,16 +2681,16 @@ namespace iText.StyledXmlParser.Css.Util {
                 , "radial-gradient(at, red, blue)", "radial-gradient(circle at center at top, red, blue)", "radial-gradient(-50px, red, blue)"
                  };
             foreach (String invalidGradient in invalidGradients) {
-                NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
-                    (invalidGradient, 24, 12), "Expected exception for: " + invalidGradient);
+                NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient(invalidGradient
+                    , 24, 12), "Expected exception for: " + invalidGradient);
             }
         }
 
         [NUnit.Framework.Test]
         [LogMessage(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.INVALID_CSS_PROPERTY_DECLARATION)]
         public virtual void RadialGradientInvalidPositionTest() {
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
-                ("radial-gradient(at left right, red, blue)", 24, 12));
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient("radial-gradient(at left right, red, blue)"
+                , 24, 12));
         }
 
         [NUnit.Framework.Test]
@@ -2792,7 +2792,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void EmptyRadialGradientArguments1Test() {
             String gradientValue = "radial-gradient()";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                 , "radial-gradient()"), e.Message);
@@ -2802,7 +2802,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void EmptyRadialGradientArguments2Test() {
             String gradientValue = "radial-gradient( , )";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                 , "radial-gradient( , )"), e.Message);
@@ -2812,7 +2812,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientFirstArgumentTest() {
             String gradientValue = "radial-gradient(not-shape-or-color, orange 100pt, red 150pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_FUNCTION_ARGUMENTS_LIST
                 , "not-shape-or-color"), e.Message);
@@ -2822,7 +2822,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientColorWithThreeOffsetsValueTest() {
             String gradientValue = "radial-gradient(red, orange 20pt 30pt 100pt, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 20pt 30pt 100pt"), e.Message);
@@ -2832,7 +2832,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientColorOffsetValueTest() {
             String gradientValue = "radial-gradient(red, orange 20, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "orange 20"), e.Message);
@@ -2842,7 +2842,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientMultipleHintsInARowValueTest() {
             String gradientValue = "radial-gradient(red, orange, 20%, 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "30%"), e.Message);
@@ -2852,7 +2852,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientMultipleHintsInARowWithoutCommaValueTest() {
             String gradientValue = "radial-gradient(red, orange, 20% 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "20% 30%"), e.Message);
@@ -2862,7 +2862,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientFirstElementIsAHintValueTest() {
             String gradientValue = "radial-gradient(circle, 5%, red, orange, 30%, green 200pt, blue 250pt)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "5%"), e.Message);
@@ -2872,7 +2872,7 @@ namespace iText.StyledXmlParser.Css.Util {
         public virtual void InvalidRadialGradientLastElementIsAHintValueTest() {
             String gradientValue = "radial-gradient(circle, red, orange, 30%, green 200pt, blue 250pt, 120%)";
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, 24, 12));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , "120%"), e.Message);
@@ -3727,7 +3727,7 @@ namespace iText.StyledXmlParser.Css.Util {
         private void AssertInvalidRadialGradientMetric(String gradientValue, float emValue, float remValue, String
              expectedInvalidColorStop) {
             NUnit.Framework.Assert.IsTrue(CssGradientUtil.IsCssRadialGradientValue(gradientValue));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssGradientUtil.ParseCssRadialGradient
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssGradientUtil.ParseCssRadialGradient
                 (gradientValue, emValue, remValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.INVALID_GRADIENT_COLOR_STOP_VALUE
                 , expectedInvalidColorStop), e.Message);

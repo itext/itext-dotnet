@@ -83,7 +83,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            while (boxWidth != null && boxWidth > right - left);
+            while (boxWidth != null && (float)boxWidth > right - left);
             if (layoutBox.GetWidth() > right - left) {
                 layoutBox.SetX(left).SetWidth(right - left);
             }
@@ -147,7 +147,7 @@ namespace iText.Layout.Renderer {
             float floatElemWidth;
             bool overflowFit = AbstractRenderer.IsOverflowFit(overflowX);
             if (blockWidth != null) {
-                floatElemWidth = (float)blockWidth + AbstractRenderer.CalculateAdditionalWidth(renderer);
+                floatElemWidth = (float)(float)blockWidth + AbstractRenderer.CalculateAdditionalWidth(renderer);
                 if (overflowFit && floatElemWidth > parentBBox.GetWidth()) {
                     floatElemWidth = parentBBox.GetWidth();
                 }
@@ -393,7 +393,7 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
         internal static bool IsRendererFloating(IRenderer renderer, FloatPropertyValue? kidFloatPropertyVal) {
             int? position = renderer.GetProperty<int?>(Property.POSITION);
-            bool notAbsolutePos = position == null || position != LayoutPosition.ABSOLUTE;
+            bool notAbsolutePos = position == null || (int)position != LayoutPosition.ABSOLUTE;
             return notAbsolutePos && kidFloatPropertyVal != null && !kidFloatPropertyVal.Equals(FloatPropertyValue.NONE
                 );
         }

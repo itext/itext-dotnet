@@ -123,7 +123,7 @@ namespace iText.Layout.Renderer {
             textRendererFirst.SetProperty(Property.FONT, pdfFont);
             textRendererFirst.SetText(thai.JSubstring(0, 8));
             textRendererFirst.text.SetStart(3);
-            textRendererFirst.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList(3, 8)));
+            textRendererFirst.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList<int>(3, 8)));
             textRendererFirst.SetParent(document.GetRenderer());
             float longestWordLength = textRendererFirst.GetMinMaxWidth().GetMaxWidth();
             TextRenderer textRendererSecond = new TextRenderer(new Text(thai.Substring(8)));
@@ -183,7 +183,8 @@ namespace iText.Layout.Renderer {
             NUnit.Framework.Assert.AreEqual(THAI_TEXT, sequentialTextContent);
             NUnit.Framework.Assert.AreEqual(1, indicesOfFloating.Count);
             NUnit.Framework.Assert.AreEqual(1, (int)indicesOfFloating[0]);
-            IList<int> possibleBreaks = new List<int>(JavaUtil.ArraysAsList(3, 8, 10, 12, 15, 20, 23, 26, 28, 30, 36));
+            IList<int> possibleBreaks = new List<int>(JavaUtil.ArraysAsList<int>(3, 8, 10, 12, 15, 20, 23, 26, 28, 30, 
+                36));
             TextSequenceWordWrapping.DistributePossibleBreakPointsOverSequentialTextRenderers(lineRenderer, 0, numberOfSequentialTextRenderers
                 , possibleBreaks, indicesOfFloating);
             IList<int> possibleBreaksFirstPart = textRendererFirstPart.GetSpecialScriptsWordBreakPoints();
@@ -372,8 +373,8 @@ namespace iText.Layout.Renderer {
             textRenderer.SetParent(document.GetRenderer());
             textRenderer.SetProperty(Property.FONT, PdfFontFactory.CreateFont(THAI_FONT, PdfEncodings.IDENTITY_H));
             textRenderer.SetText(THAI_TEXT);
-            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList(3, 8, 10, 12, 15, 20, 23
-                , 26, 28, 30, 36)));
+            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList<int>(3, 8, 10, 12, 15, 20
+                , 23, 26, 28, 30, 36)));
             MinMaxWidth minMaxWidth = textRenderer.GetMinMaxWidth();
             NUnit.Framework.Assert.IsTrue(minMaxWidth.GetMinWidth() < minMaxWidth.GetMaxWidth());
         }
@@ -386,8 +387,8 @@ namespace iText.Layout.Renderer {
             TextRenderer textRenderer = new TextRenderer(new Text(""));
             textRenderer.SetProperty(Property.FONT, PdfFontFactory.CreateFont(THAI_FONT, PdfEncodings.IDENTITY_H));
             textRenderer.SetText(THAI_TEXT);
-            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList(3, 8, 10, 12, 15, 20, 23
-                , 26, 28, 30, 36)));
+            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList<int>(3, 8, 10, 12, 15, 20
+                , 23, 26, 28, 30, 36)));
             LineRenderer lineRenderer = new LineRenderer();
             lineRenderer.SetParent(document.GetRenderer());
             lineRenderer.AddChild(textRenderer);
@@ -459,7 +460,8 @@ namespace iText.Layout.Renderer {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             Document document = new Document(pdfDocument);
             document.SetFont(PdfFontFactory.CreateFont(THAI_FONT, PdfEncodings.IDENTITY_H));
-            List<int> possibleBreaks = new List<int>(JavaUtil.ArraysAsList(3, 8, 10, 12, 15, 20, 23, 26, 28, 30, 36));
+            List<int> possibleBreaks = new List<int>(JavaUtil.ArraysAsList<int>(3, 8, 10, 12, 15, 20, 23, 26, 28, 30, 
+                36));
             TextRenderer textRenderer = new TextRenderer(new Text(THAI_TEXT));
             textRenderer.SetSpecialScriptsWordBreakPoints(possibleBreaks);
             LineRenderer lineRendererWithOneChild = new LineRenderer();
@@ -534,8 +536,8 @@ namespace iText.Layout.Renderer {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             Document document = new Document(pdfDocument);
             TextRenderer textRenderer = new TextRenderer(new iText.Layout.Element.Text(THAI_TEXT));
-            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList(3, 8, 10, 12, 15, 20, 23
-                , 26, 28, 30, 36)));
+            textRenderer.SetSpecialScriptsWordBreakPoints(new List<int>(JavaUtil.ArraysAsList<int>(3, 8, 10, 12, 15, 20
+                , 23, 26, 28, 30, 36)));
             textRenderer.SetProperty(Property.FONT, PdfFontFactory.CreateFont(THAI_FONT, PdfEncodings.IDENTITY_H));
             LineRenderer lineRenderer = new LineRenderer();
             lineRenderer.SetParent(document.GetRenderer());
@@ -716,12 +718,12 @@ namespace iText.Layout.Renderer {
             glyphLine.SetActualText(3, 6, "\u1793\u17c1\u17c7");
             textRenderer.SetText(glyphLine, PdfFontFactory.CreateFont(KHMER_FONT, PdfEncodings.IDENTITY_H));
             lineRenderer.AddChild(textRenderer);
-            IList<int> possibleBreakPoints = new List<int>(JavaUtil.ArraysAsList(1, 2, 3, 4, 5, 6, 7));
+            IList<int> possibleBreakPoints = new List<int>(JavaUtil.ArraysAsList<int>(1, 2, 3, 4, 5, 6, 7));
             TextSequenceWordWrapping.DistributePossibleBreakPointsOverSequentialTextRenderers(lineRenderer, 0, 1, possibleBreakPoints
                 , new List<int>());
             IList<int> distributed = ((TextRenderer)lineRenderer.GetChildRenderers()[0]).GetSpecialScriptsWordBreakPoints
                 ();
-            NUnit.Framework.Assert.AreEqual(new List<int>(JavaUtil.ArraysAsList(3, 6)), distributed);
+            NUnit.Framework.Assert.AreEqual(new List<int>(JavaUtil.ArraysAsList<int>(3, 6)), distributed);
         }
 
         [NUnit.Framework.Test]

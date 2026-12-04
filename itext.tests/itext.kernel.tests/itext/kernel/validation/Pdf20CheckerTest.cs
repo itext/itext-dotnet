@@ -65,7 +65,7 @@ namespace iText.Kernel.Validation {
             PdfArray a = new PdfArray();
             a.Add(new PdfMcrNumber(new PdfNumber(10), new PdfStructElem(new PdfDictionary())).GetPdfObject());
             elem.GetPdfObject().Put(PdfName.K, a);
-            NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => {
+            NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => {
                 handler.ProcessElement(elem);
             }
             );
@@ -84,7 +84,7 @@ namespace iText.Kernel.Validation {
             child.GetPdfObject().Put(PdfName.S, PdfName.P);
             a.Add(child.GetPdfObject());
             elem.GetPdfObject().Put(PdfName.K, a);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Pdf20ConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<Pdf20ConformanceException>(() => {
                 handler.ProcessElement(elem);
             }
             );

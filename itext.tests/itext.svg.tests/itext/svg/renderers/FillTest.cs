@@ -96,7 +96,7 @@ namespace iText.Svg.Renderers {
 
         [NUnit.Framework.Test]
         public virtual void EofillUnsuportedAtributeTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "eofillUnsuportedAtributeTest"));
         }
 

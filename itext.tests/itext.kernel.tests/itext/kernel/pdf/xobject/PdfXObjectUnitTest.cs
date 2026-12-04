@@ -32,8 +32,8 @@ namespace iText.Kernel.Pdf.Xobject {
         [NUnit.Framework.Test]
         public virtual void NoSubTypeProvidedTest() {
             PdfStream pdfStream = new PdfStream();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => PdfXObject.MakeXObject
-                (pdfStream));
+            Exception exception = NUnit.Framework.Assert.Catch<NotSupportedException>(() => PdfXObject.MakeXObject(pdfStream
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNSUPPORTED_XOBJECT_TYPE, exception.Message
                 );
         }
@@ -42,8 +42,8 @@ namespace iText.Kernel.Pdf.Xobject {
         public virtual void UnsupportedSubTypeIsSet() {
             PdfStream pdfStream = new PdfStream();
             pdfStream.Put(PdfName.Subtype, new PdfName("Unsupported SubType"));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => PdfXObject.MakeXObject
-                (pdfStream));
+            Exception exception = NUnit.Framework.Assert.Catch<NotSupportedException>(() => PdfXObject.MakeXObject(pdfStream
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNSUPPORTED_XOBJECT_TYPE, exception.Message
                 );
         }

@@ -733,7 +733,7 @@ namespace iText.Layout.Renderer {
                 foreach (int j in possibleBreakPoints) {
                     int found = TextRenderer.FindPossibleBreaksSplitPosition(amountOfChars, j, true);
                     if (found >= 0) {
-                        glyphLineBased.Add(indices[found]);
+                        glyphLineBased.Add((int)indices[found]);
                     }
                 }
                 return glyphLineBased;

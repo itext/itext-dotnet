@@ -383,8 +383,7 @@ namespace iText.Forms.Form.Element {
             sigField.SetContent("test");
             sigField.SetInteractive(true);
             sigField.SetBorder(new SolidBorder(ColorConstants.GREEN, 1));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => document.Add(sigField)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => document.Add(sigField));
             NUnit.Framework.Assert.AreEqual(LayoutExceptionMessageConstant.INVALID_FONT_PROPERTY_VALUE, e.Message);
         }
 

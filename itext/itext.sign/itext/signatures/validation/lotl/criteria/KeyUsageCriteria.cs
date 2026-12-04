@@ -113,7 +113,7 @@ namespace iText.Signatures.Validation.Lotl.Criteria {
                 if (requiredKeyUsage[i] == null) {
                     continue;
                 }
-                if (keyUsage[i] != requiredKeyUsage[i]) {
+                if (keyUsage[i] != (bool)requiredKeyUsage[i]) {
                     return false;
                 }
             }

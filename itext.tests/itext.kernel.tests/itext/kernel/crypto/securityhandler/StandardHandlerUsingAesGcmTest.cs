@@ -192,8 +192,8 @@ namespace iText.Kernel.Crypto.Securityhandler {
             encMap.Put(PdfName.R, new PdfNumber(7));
             encMap.Put(PdfName.V, new PdfNumber(6));
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, password
-                , documentId));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, password, documentId
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CF_NOT_FOUND_ENCRYPTION, e.Message);
         }
 
@@ -211,8 +211,8 @@ namespace iText.Kernel.Crypto.Securityhandler {
             cfmDict.Put(PdfName.CFM, PdfName.AESV4);
             encMap.Put(PdfName.CF, embeddedFilesDict);
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, password
-                , documentId));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, password, documentId
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.STDCF_NOT_FOUND_ENCRYPTION, e.Message);
         }
 
@@ -233,8 +233,8 @@ namespace iText.Kernel.Crypto.Securityhandler {
             embeddedFilesDict.Put(PdfName.StdCF, cfmDict);
             encMap.Put(PdfName.CF, embeddedFilesDict);
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, password
-                , documentId));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, password, documentId
+                ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_COMPATIBLE_ENCRYPTION_FOUND, e.Message);
         }
 
@@ -244,7 +244,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
                 PdfObject obj = pdfDoc.GetPdfObject(14);
                 if (obj != null && obj.IsStream()) {
                     // Get decoded stream bytes.
-                    NUnit.Framework.Assert.Catch(typeof(Exception), () => ((PdfStream)obj).GetBytes());
+                    NUnit.Framework.Assert.Catch<Exception>(() => ((PdfStream)obj).GetBytes());
                 }
             }
         }

@@ -93,8 +93,8 @@ namespace iText.Pdfa.Checker {
                         PdfResources pageResources = pageToCheck.GetResources();
                         pageResources.AddPattern(new PdfPattern.Shading(new PdfDictionary()));
                         pageResources.AddPattern(tillingPattern);
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA2Checker.CheckSinglePage
-                            (pageToCheck));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA2Checker.CheckSinglePage(pageToCheck
+                            ));
                         NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                             , e.Message);
                     }
@@ -138,8 +138,8 @@ namespace iText.Pdfa.Checker {
                         PdfPage pageToCheck = document.AddNewPage();
                         pageToCheck.AddAnnotation(new PdfPopupAnnotation(new Rectangle(0f, 0f)));
                         pageToCheck.AddAnnotation(annotation);
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA2Checker.CheckSinglePage
-                            (pageToCheck));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA2Checker.CheckSinglePage(pageToCheck
+                            ));
                         NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                             , e.Message);
                     }
@@ -163,8 +163,8 @@ namespace iText.Pdfa.Checker {
                         PdfPage pageToCheck = document.AddNewPage();
                         pageToCheck.AddAnnotation(new PdfPopupAnnotation(new Rectangle(0f, 0f)));
                         pageToCheck.AddAnnotation(annotation);
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfA2Checker.CheckSinglePage
-                            (pageToCheck));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfA2Checker.CheckSinglePage(pageToCheck
+                            ));
                         NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.THE_DOCUMENT_DOES_NOT_CONTAIN_A_PDFA_OUTPUTINTENT_BUT_PAGE_CONTAINS_TRANSPARENCY_AND_DOES_NOT_CONTAIN_BLENDING_COLOR_SPACE
                             , e.Message);
                     }

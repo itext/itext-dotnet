@@ -58,7 +58,7 @@ namespace iText.Signatures.Validation {
             EuropeanTrustedCertificatesResourceLoader loader = new EuropeanTrustedCertificatesResourceLoader(new EuropeanTrustedListConfiguration
                 ());
             IX509Certificate c = loader.LoadCertificates()[0];
-            Exception e = NUnit.Framework.Assert.Catch((typeof(PdfException)), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 EuropeanTrustedCertificatesResourceLoader.VerifyCertificate(null, c);
             }
             );
@@ -70,7 +70,7 @@ namespace iText.Signatures.Validation {
             EuropeanTrustedCertificatesResourceLoader loader = new EuropeanTrustedCertificatesResourceLoader(new EuropeanTrustedListConfiguration
                 ());
             IX509Certificate c = loader.LoadCertificates()[0];
-            NUnit.Framework.Assert.Catch((typeof(Exception)), () => {
+            NUnit.Framework.Assert.Catch<Exception>(() => {
                 EuropeanTrustedCertificatesResourceLoader.VerifyCertificate("aklsjaslkfdjaslkfdj", c);
             }
             );
@@ -81,7 +81,7 @@ namespace iText.Signatures.Validation {
             EuropeanTrustedCertificatesResourceLoader loader = new EuropeanTrustedCertificatesResourceLoader(new EuropeanTrustedListConfiguration
                 ());
             IX509Certificate c = loader.LoadCertificates()[0];
-            NUnit.Framework.Assert.Catch((typeof(Exception)), () => {
+            NUnit.Framework.Assert.Catch<Exception>(() => {
                 EuropeanTrustedCertificatesResourceLoader.VerifyCertificate("**dsf sdfs fsdf @@", c);
             }
             );

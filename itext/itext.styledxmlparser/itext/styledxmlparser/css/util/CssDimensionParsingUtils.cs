@@ -199,37 +199,37 @@ namespace iText.StyledXmlParser.Css.Util {
             // inches
             if (unit.StartsWith(CommonCssConstants.IN) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.
                 IN))) {
-                return (float)(f * 72);
+                return (float)((double)f * 72);
             }
             else {
                 // centimeters
                 if (unit.StartsWith(CommonCssConstants.CM) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.
                     CM))) {
-                    return (float)((f / 2.54) * 72);
+                    return (float)(((double)f / 2.54) * 72);
                 }
                 else {
                     // quarter of a millimeter (1/40th of a centimeter).
                     if (unit.StartsWith(CommonCssConstants.Q) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.Q
                         ))) {
-                        return (float)((f / 2.54) * 72 / 40);
+                        return (float)(((double)f / 2.54) * 72 / 40);
                     }
                     else {
                         // millimeters
                         if (unit.StartsWith(CommonCssConstants.MM) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.
                             MM))) {
-                            return (float)((f / 25.4) * 72);
+                            return (float)(((double)f / 25.4) * 72);
                         }
                         else {
                             // picas
                             if (unit.StartsWith(CommonCssConstants.PC) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.
                                 PC))) {
-                                return (float)(f * 12);
+                                return (float)((double)f * 12);
                             }
                             else {
                                 // pixels (1px = 0.75pt).
                                 if (unit.StartsWith(CommonCssConstants.PX) || (unit.Equals("") && defaultMetric.Equals(CommonCssConstants.
                                     PX))) {
-                                    return (float)(f * 0.75);
+                                    return (float)((double)f * 0.75);
                                 }
                             }
                         }
@@ -270,15 +270,15 @@ namespace iText.StyledXmlParser.Css.Util {
             }
             String unit = relativeValue.Substring(pos);
             if (unit.StartsWith(CommonCssConstants.PERCENTAGE)) {
-                f = baseValue * f / 100;
+                f = baseValue * (double)f / 100;
             }
             else {
                 if (unit.StartsWith(CommonCssConstants.EM) || unit.StartsWith(CommonCssConstants.REM)) {
-                    f = baseValue * f;
+                    f = baseValue * (double)f;
                 }
                 else {
                     if (unit.StartsWith(CommonCssConstants.EX)) {
-                        f = baseValue * f / 2;
+                        f = baseValue * (double)f / 2;
                     }
                 }
             }
@@ -307,7 +307,7 @@ namespace iText.StyledXmlParser.Css.Util {
             }
             else {
                 if (CssTypesValidationUtils.IsPercentageValue(value)) {
-                    return new UnitValue(UnitValue.PERCENT, (float)ParseFloat(value.JSubstring(0, value.Length - 1)));
+                    return new UnitValue(UnitValue.PERCENT, (float)(float)ParseFloat(value.JSubstring(0, value.Length - 1)));
                 }
                 else {
                     if (CssTypesValidationUtils.IsRemValue(value)) {

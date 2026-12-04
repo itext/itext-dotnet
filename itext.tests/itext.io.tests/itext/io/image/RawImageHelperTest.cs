@@ -33,7 +33,7 @@ namespace iText.IO.Image {
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_BLACKIS1);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
             bool? blackIs1 = (bool?)pngImageData1.GetDecodeParms().Get("BlackIs1");
-            NUnit.Framework.Assert.IsTrue(blackIs1, "CCITT_BLACKIS1 is false.");
+            NUnit.Framework.Assert.IsTrue((bool)blackIs1, "CCITT_BLACKIS1 is false.");
         }
 
         [NUnit.Framework.Test]
@@ -43,7 +43,7 @@ namespace iText.IO.Image {
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENCODEDBYTEALIGN);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
             bool? blackIs1 = (bool?)pngImageData1.GetDecodeParms().Get("EncodedByteAlign");
-            NUnit.Framework.Assert.IsTrue(blackIs1, "CCITT_ENCODEDBYTEALIGN is false.");
+            NUnit.Framework.Assert.IsTrue((bool)blackIs1, "CCITT_ENCODEDBYTEALIGN is false.");
         }
 
         [NUnit.Framework.Test]
@@ -53,7 +53,7 @@ namespace iText.IO.Image {
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENDOFLINE);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
             bool? blackIs1 = (bool?)pngImageData1.GetDecodeParms().Get("EndOfLine");
-            NUnit.Framework.Assert.IsTrue(blackIs1, "CCITT_ENDOFLINE is false.");
+            NUnit.Framework.Assert.IsTrue((bool)blackIs1, "CCITT_ENDOFLINE is false.");
         }
 
         [NUnit.Framework.Test]
@@ -63,7 +63,7 @@ namespace iText.IO.Image {
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENDOFBLOCK);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
             bool? blackIs1 = (bool?)pngImageData1.GetDecodeParms().Get("EndOfBlock");
-            NUnit.Framework.Assert.IsFalse(blackIs1, "CCITT_ENDOFBLOCK is true.");
+            NUnit.Framework.Assert.IsFalse((bool)blackIs1, "CCITT_ENDOFBLOCK is true.");
         }
     }
 }

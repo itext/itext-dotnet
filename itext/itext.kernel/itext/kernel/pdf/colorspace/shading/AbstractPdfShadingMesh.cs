@@ -34,7 +34,7 @@ namespace iText.Kernel.Pdf.Colorspace.Shading {
         /// <summary>Gets the number of bits used to represent each vertex coordinate.</summary>
         /// <returns>the number of bits. Can be 1, 2, 4, 8, 12, 16, 24, or 32</returns>
         public virtual int GetBitsPerCoordinate() {
-            return (int)GetPdfObject().GetAsInt(PdfName.BitsPerCoordinate);
+            return (int)(int)GetPdfObject().GetAsInt(PdfName.BitsPerCoordinate);
         }
 
         /// <summary>Sets the number of bits used to represent each vertex coordinate.</summary>
@@ -47,7 +47,7 @@ namespace iText.Kernel.Pdf.Colorspace.Shading {
         /// <summary>Gets the number of bits used to represent each colour component.</summary>
         /// <returns>the number of bits. Can be 1, 2, 4, 8, 12, or 16</returns>
         public virtual int GetBitsPerComponent() {
-            return (int)GetPdfObject().GetAsInt(PdfName.BitsPerComponent);
+            return (int)(int)GetPdfObject().GetAsInt(PdfName.BitsPerComponent);
         }
 
         /// <summary>Sets the number of bits used to represent each colour component.</summary>

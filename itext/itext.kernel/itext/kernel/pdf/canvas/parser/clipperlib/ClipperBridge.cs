@@ -509,8 +509,8 @@ namespace iText.Kernel.Pdf.Canvas.Parser.ClipperLib {
         /// </param>
         /// <returns>true if polyline path was successfully added, false otherwise.</returns>
         public bool AddPolylineSubjectToClipper(Clipper clipper, Point[] lineVertices) {
-            return clipper.AddPath(new List<IntPoint>(ConvertToLongPoints(new List<Point>(JavaUtil.ArraysAsList(lineVertices
-                )))), PolyType.SUBJECT, false);
+            return clipper.AddPath(new List<IntPoint>(ConvertToLongPoints(new List<Point>(JavaUtil.ArraysAsList<Point>
+                (lineVertices)))), PolyType.SUBJECT, false);
         }
 
         /// <summary>
@@ -549,7 +549,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser.ClipperLib {
             if (floatMultiplier == null) {
                 return approximatedFloatMultiplier;
             }
-            return (double)floatMultiplier;
+            return (double)(double)floatMultiplier;
         }
 
 //\cond DO_NOT_DOCUMENT

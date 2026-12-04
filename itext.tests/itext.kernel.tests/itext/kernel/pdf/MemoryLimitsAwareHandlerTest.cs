@@ -141,8 +141,8 @@ namespace iText.Kernel.Pdf {
             // There we add 2 instead of 1 since xref structures used 1-based indexes, so we decrement the capacity
             // before check.
             int capacityExceededTheLimit = memoryLimitsAwareHandler.GetMaxNumberOfElementsInXrefStructure() + 2;
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => memoryLimitsAwareHandler
-                .CheckIfXrefStructureExceedsTheLimit(capacityExceededTheLimit));
+            Exception ex = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => memoryLimitsAwareHandler.CheckIfXrefStructureExceedsTheLimit
+                (capacityExceededTheLimit));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, ex.
                 Message);
         }

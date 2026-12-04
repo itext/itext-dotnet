@@ -76,14 +76,14 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void InvalidHeight() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER
                 , DESTINATION_FOLDER, "invalidHeight"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "abc"), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidWidth() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER
                 , DESTINATION_FOLDER, "invalidWidth"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "abc"), e.Message);
         }

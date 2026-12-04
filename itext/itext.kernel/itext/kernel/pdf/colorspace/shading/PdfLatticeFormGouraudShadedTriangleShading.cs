@@ -137,7 +137,7 @@ namespace iText.Kernel.Pdf.Colorspace.Shading {
         /// <summary>Gets the number of vertices in each row of the lattice.</summary>
         /// <returns>the number of vertices. Can only be greater than 1</returns>
         public virtual int GetVerticesPerRow() {
-            return (int)GetPdfObject().GetAsInt(PdfName.VerticesPerRow);
+            return (int)(int)GetPdfObject().GetAsInt(PdfName.VerticesPerRow);
         }
 
         /// <summary>Sets the number of vertices in each row of the lattice.</summary>

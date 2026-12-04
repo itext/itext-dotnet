@@ -292,7 +292,7 @@ namespace iText.Layout {
                     doc.Add(p);
                     // First page will be flushed by now, because immediateFlush is set to false by default.
                     int pageNumberToDrawTextOn = 1;
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => doc.ShowTextAligned(new Paragraph("Hello Bruno on page 1!"
+                    Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => doc.ShowTextAligned(new Paragraph("Hello Bruno on page 1!"
                         ), 36, 36, pageNumberToDrawTextOn, TextAlignment.LEFT, VerticalAlignment.TOP, 0));
                     NUnit.Framework.Assert.AreEqual(LayoutExceptionMessageConstant.CANNOT_DRAW_ELEMENTS_ON_ALREADY_FLUSHED_PAGES
                         , e.Message);

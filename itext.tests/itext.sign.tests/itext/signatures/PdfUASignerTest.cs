@@ -75,7 +75,7 @@ namespace iText.Signatures {
         [NUnit.Framework.Test]
         public virtual void InvisibleSignatureWithNoTU() {
             MemoryStream inPdf = GenerateSimplePdfUA1Document();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 GenerateSignature(inPdf, "invisibleSignatureWithNoTU", (signer) => {
                 }
                 );
@@ -121,7 +121,7 @@ namespace iText.Signatures {
         [NUnit.Framework.Test]
         public virtual void VisibleSignatureWithoutTUFont() {
             MemoryStream inPdf = GenerateSimplePdfUA1Document();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 GenerateSignature(inPdf, "visibleSignatureWithoutTUFont", (signer) => {
                     signer.SetSignerProperties(new SignerProperties().SetFieldName("Signature12"));
                     SignatureFieldAppearance appearance = new SignatureFieldAppearance(SignerProperties.IGNORED_ID);
@@ -144,7 +144,7 @@ namespace iText.Signatures {
         [NUnit.Framework.Test]
         public virtual void VisibleSignatureWithNoFontSelected() {
             MemoryStream inPdf = GenerateSimplePdfUA1Document();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 GenerateSignature(inPdf, "visibleSignatureWithNoFontSelected", (signer) => {
                     signer.SetSignerProperties(new SignerProperties().SetFieldName("Signature12"));
                     SignatureFieldAppearance appearance = new SignatureFieldAppearance(SignerProperties.IGNORED_ID);
@@ -246,7 +246,7 @@ namespace iText.Signatures {
             //Should throw the correct exception if the font is not set
             MemoryStream inPdf = GenerateSimplePdfUA1Document();
             PdfFont font = PdfFontFactory.CreateFont(FONT);
-            NUnit.Framework.Assert.Catch(typeof(PdfUAConformanceException), () => {
+            NUnit.Framework.Assert.Catch<PdfUAConformanceException>(() => {
                 GenerateSignature(inPdf, "pdfSignerVisibleSignatureWithFontEmptyTU", (signer) => {
                     signer.SetSignerProperties(new SignerProperties().SetFieldName("Signature12"));
                     SignatureFieldAppearance appearance = new SignatureFieldAppearance(SignerProperties.IGNORED_ID);

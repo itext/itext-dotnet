@@ -53,7 +53,7 @@ namespace iText.IO.Util {
             int[] array = new int[collection.Count];
             int k = 0;
             foreach (int? key in collection) {
-                array[k++] = (int)key;
+                array[k++] = (int)(int)key;
             }
             return array;
         }

@@ -185,7 +185,7 @@ namespace iText.Kernel.Utils {
         public virtual void GsEnvironmentVariableSpecifiedIncorrectlyTest() {
             String outPdf = sourceFolder + "simple_pdf.pdf";
             String cmpPdf = sourceFolder + "cmp_simple_pdf.pdf";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => new CompareTool("unspecified", null).CompareVisually
+            Exception e = NUnit.Framework.Assert.Catch<Exception>(() => new CompareTool("unspecified", null).CompareVisually
                 (outPdf, cmpPdf, destinationFolder, "diff_"));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.GS_ENVIRONMENT_VARIABLE_IS_NOT_SPECIFIED, e.Message
                 );
@@ -358,8 +358,8 @@ namespace iText.Kernel.Utils {
                 .CreateFit(page1FirstDocument)).SetBorder(new PdfArray(new float[] { 0, 0, 1 })));
             page1FirstDocument.Flush();
             firstDocument.Close();
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new CompareTool().CompareByContent(firstPdf
-                , secondPdf, destinationFolder));
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new CompareTool().CompareByContent(firstPdf, secondPdf
+                , destinationFolder));
             NUnit.Framework.Assert.IsTrue(new FileInfo(firstPdf).Exists);
         }
 
@@ -390,7 +390,7 @@ namespace iText.Kernel.Utils {
             CompareTool.CreateTestPdfWriter(destinationFolder + "cleanupTest/cleanupTest.pdf");
             NUnit.Framework.Assert.IsNotNull(MemoryFirstPdfWriter.Get(destinationFolder + "cleanupTest/cleanupTest.pdf"
                 ));
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => CompareTool.Cleanup(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => CompareTool.Cleanup(null));
             CompareTool.Cleanup(destinationFolder + "cleanupTest");
             NUnit.Framework.Assert.IsNull(MemoryFirstPdfWriter.Get(destinationFolder + "cleanupTest/cleanupTest.pdf"));
         }

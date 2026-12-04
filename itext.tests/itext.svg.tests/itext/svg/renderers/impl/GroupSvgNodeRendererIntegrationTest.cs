@@ -78,8 +78,8 @@ namespace iText.Svg.Renderers.Impl {
             }
             svg.Append("</svg>");
             byte[] svgBytes = svg.ToString().GetBytes(System.Text.Encoding.UTF8);
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new MemoryStream(svgBytes
-                ), new MemoryStream()));
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new MemoryStream(svgBytes), new 
+                MemoryStream()));
         }
 
         [NUnit.Framework.Test]

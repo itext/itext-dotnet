@@ -1154,7 +1154,7 @@ namespace iText.Forms.Fields {
             if (justification == null && GetParent() != null) {
                 justification = GetParent().GetAsInt(PdfName.Q);
             }
-            return justification == null ? null : NumberToHorizontalAlignment((int)justification);
+            return justification == null ? null : NumberToHorizontalAlignment((int)(int)justification);
         }
 
         /// <summary>
@@ -1544,8 +1544,8 @@ namespace iText.Forms.Fields {
                         }
                     }
                     foreach (PdfWidgetAnnotation widget in GetWidgets()) {
-                        IList<String> states = JavaUtil.ArraysAsList(PdfFormAnnotation.MakeFormAnnotation(widget.GetPdfObject(), GetDocument
-                            ()).GetAppearanceStates());
+                        IList<String> states = JavaUtil.ArraysAsList<String>(PdfFormAnnotation.MakeFormAnnotation(widget.GetPdfObject
+                            (), GetDocument()).GetAppearanceStates());
                         if (states.Contains(value)) {
                             widget.SetAppearanceState(new PdfName(value));
                         }
@@ -1589,7 +1589,7 @@ namespace iText.Forms.Fields {
             }
             ICollection<String> allStates = new HashSet<String>();
             foreach (PdfFormAnnotation annotation in GetChildFormAnnotations()) {
-                allStates.AddAll(JavaUtil.ArraysAsList(annotation.GetAppearanceStates()));
+                allStates.AddAll(JavaUtil.ArraysAsList<String>(annotation.GetAppearanceStates()));
                 if (allStates.Count > 2) {
                     return false;
                 }

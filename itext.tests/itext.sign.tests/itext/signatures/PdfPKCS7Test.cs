@@ -46,8 +46,8 @@ namespace iText.Signatures {
             // PdfPKCS7 is created here the same way it's done in PdfSigner#signDetached,
             // only the hash algorithm is altered
             String hashAlgorithm = "";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfPKCS7(null, chain, hashAlgorithm
-                , new BouncyCastleDigest(), false));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfPKCS7(null, chain, hashAlgorithm, new 
+                BouncyCastleDigest(), false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(SignExceptionMessageConstant.UNKNOWN_HASH_ALGORITHM
                 , hashAlgorithm), e.Message);
         }
@@ -81,7 +81,7 @@ namespace iText.Signatures {
         public virtual void NotAvailableSignatureTest() {
             String hashAlgorithm = "GOST3411";
             // Throws different exceptions on .net and java, bc/bcfips
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => new PdfPKCS7(pk, chain, hashAlgorithm, new BouncyCastleDigest
+            NUnit.Framework.Assert.Catch<Exception>(() => new PdfPKCS7(pk, chain, hashAlgorithm, new BouncyCastleDigest
                 (), false));
         }
 
@@ -237,7 +237,7 @@ namespace iText.Signatures {
             PdfPKCS7 pkcs7 = CreateSimplePdfPKCS7();
             pkcs7.basicResp = BOUNCY_CASTLE_FACTORY.CreateBasicOCSPResponse(BOUNCY_CASTLE_FACTORY.CreateASN1InputStream
                 (File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER, "simpleOCSPResponse.bin"))).ReadObject());
-            pkcs7.signCerts = JavaUtil.ArraysAsList(new IX509Certificate[] { null, null });
+            pkcs7.signCerts = JavaUtil.ArraysAsList<IX509Certificate>(new IX509Certificate[] { null, null });
             NUnit.Framework.Assert.IsFalse(pkcs7.IsRevocationValid());
         }
 
@@ -256,7 +256,7 @@ namespace iText.Signatures {
         public virtual void GetEncodedPkcs1NullPrivateKeyTest() {
             String hashAlgorithm = DigestAlgorithms.SHA256;
             PdfPKCS7 pkcs7 = new PdfPKCS7(null, chain, hashAlgorithm, new BouncyCastleDigest(), true);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pkcs7.GetEncodedPKCS1());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pkcs7.GetEncodedPKCS1());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNKNOWN_PDF_EXCEPTION, exception.Message);
         }
 
@@ -264,9 +264,9 @@ namespace iText.Signatures {
         public virtual void GetEncodedPkcs7UnknownExceptionTest() {
             String hashAlgorithm = DigestAlgorithms.SHA256;
             PdfPKCS7 pkcs7 = new PdfPKCS7(pk, chain, hashAlgorithm, new BouncyCastleDigest(), true);
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(chain), pk);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pkcs7.GetEncodedPKCS7(null, 
-                PdfSigner.CryptoStandard.CMS, testTsa, null, null));
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(chain), pk);
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pkcs7.GetEncodedPKCS7(null, PdfSigner.CryptoStandard
+                .CMS, testTsa, null, null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNKNOWN_PDF_EXCEPTION, exception.Message);
         }
 

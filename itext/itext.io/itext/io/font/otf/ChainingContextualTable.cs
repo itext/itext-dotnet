@@ -43,7 +43,7 @@ namespace iText.IO.Font.Otf {
         /// <returns>the matching context rule</returns>
         public override T GetMatchingContextRule(GlyphLine line) {
             if (line.GetIdx() >= line.GetEnd()) {
-                return null;
+                return default(T);
             }
             Glyph g = line.Get(line.GetIdx());
             IList<T> rules = GetSetOfRulesForStartGlyph(g.GetCode());
@@ -56,7 +56,7 @@ namespace iText.IO.Font.Otf {
                     return rule;
                 }
             }
-            return null;
+            return default(T);
         }
 
         /// <summary>Checks if given glyph line at the given position matches given rule.</summary>

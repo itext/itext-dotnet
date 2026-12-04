@@ -208,7 +208,7 @@ namespace iText.Kernel.Utils {
             errorMessage += tagStructErrorMessage == null ? "" : tagStructErrorMessage + "\n";
             errorMessage += contentErrorMessage == null ? "" : contentErrorMessage;
             if (!String.IsNullOrEmpty(errorMessage)) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -248,7 +248,7 @@ namespace iText.Kernel.Utils {
             errorMessage += tagStructErrorMessage == null ? "" : tagStructErrorMessage + "\n";
             errorMessage += contentErrorMessage == null ? "" : contentErrorMessage;
             if (!String.IsNullOrEmpty(errorMessage)) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -365,7 +365,7 @@ namespace iText.Kernel.Utils {
             String errorMessage = compareTool.CompareByContent(resultFile, sourceFolder + "cmp_mergeOutlinesNamedDestinations.pdf"
                 , destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

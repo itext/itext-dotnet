@@ -194,8 +194,8 @@ namespace iText.Layout.Renderer {
 
 //\cond DO_NOT_DOCUMENT
         internal override void BuildBordersArrays(CellRenderer cell, int row, int col) {
-            int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
-            int rowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+            int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
+            int rowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
             int colN = ((Cell)cell.GetModelElement()).GetCol();
             Border[] cellBorders = cell.GetBorders();
             // cell with big rowspan was splitted

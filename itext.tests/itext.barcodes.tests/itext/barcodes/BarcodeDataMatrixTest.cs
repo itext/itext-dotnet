@@ -198,8 +198,8 @@ namespace iText.Barcodes {
             barcodeDataMatrix.SetWidth(18);
             barcodeDataMatrix.SetHeight(18);
             byte[] str = "AbcdFFghijklmnop".GetBytes();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => barcodeDataMatrix.SetCode
-                (str, -1, str.Length));
+            Exception e = NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => barcodeDataMatrix.SetCode(str, 
+                -1, str.Length));
         }
 
         [NUnit.Framework.Test]
@@ -208,8 +208,8 @@ namespace iText.Barcodes {
             barcodeDataMatrix.SetWidth(18);
             barcodeDataMatrix.SetHeight(18);
             byte[] str = "AbcdFFghijklmnop".GetBytes();
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => barcodeDataMatrix.SetCode(str, 0, str
-                .Length + 1));
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => barcodeDataMatrix.SetCode(str, 0, str.Length 
+                + 1));
         }
 
         [NUnit.Framework.Test]
@@ -218,8 +218,7 @@ namespace iText.Barcodes {
             barcodeDataMatrix.SetWidth(18);
             barcodeDataMatrix.SetHeight(18);
             byte[] str = "AbcdFFghijklmnop".GetBytes();
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => barcodeDataMatrix.SetCode(str, 0, -1)
-                );
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => barcodeDataMatrix.SetCode(str, 0, -1));
         }
 
         [NUnit.Framework.Test]

@@ -37,8 +37,8 @@ namespace iText.Webpimagesupport {
         public virtual void WebpExceptionTest() {
             byte[] rawWebPBytes = new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', 0x00, 0x00, 0x00, 0x00, (byte
                 )'W', (byte)'E', (byte)'B', (byte)'P', 55 };
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new WebPImageData
-                (rawWebPBytes));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawWebPBytes
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -46,8 +46,8 @@ namespace iText.Webpimagesupport {
         [NUnit.Framework.Test]
         public virtual void ZeroBytesWebpExceptionTest() {
             byte[] rawWebPBytes = new byte[] {  };
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new WebPImageData
-                (rawWebPBytes));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawWebPBytes
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -55,8 +55,7 @@ namespace iText.Webpimagesupport {
         [NUnit.Framework.Test]
         public virtual void UrlWebpExceptionTest() {
             Uri url = new Uri("https://someNonsense");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new WebPImageData
-                (url));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(url));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -65,8 +64,8 @@ namespace iText.Webpimagesupport {
         public virtual void NotWebpExceptionTest() {
             byte[] rawNotWebpBytes = new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', 0x00, 0x00, 0x00, 0x00, 
                 (byte)'W', (byte)'E', (byte)'B' };
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new WebPImageData
-                (rawNotWebpBytes));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawNotWebpBytes
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }

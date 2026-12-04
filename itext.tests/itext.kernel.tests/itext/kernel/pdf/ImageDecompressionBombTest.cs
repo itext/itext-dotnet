@@ -42,24 +42,24 @@ namespace iText.Kernel.Pdf {
         }
 
         public static ICollection<Object[]> BombImagesSource() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "10K.png" }, new Object[] { "10K.jpeg" }, new 
-                Object[] { "10K.j2k" }, new Object[] { "10K.tiff" }, new Object[] { "10K.gif" } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "10K.png" }, new Object[] { "10K.jpeg"
+                 }, new Object[] { "10K.j2k" }, new Object[] { "10K.tiff" }, new Object[] { "10K.gif" } });
         }
 
         public static ICollection<Object[]> LargeHeaderSmallDataSource() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "largeHeaderSmallData.jp2" }, new Object[] { 
-                "largeHeaderSmallData.jpeg" }, new Object[] { "largeHeaderSmallData.png" } });
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "largeHeaderSmallData.jp2" }, new Object
+                [] { "largeHeaderSmallData.jpeg" }, new Object[] { "largeHeaderSmallData.png" } });
         }
 
         public static ICollection<Object[]> SmallHeaderLargeDataSource() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "smallHeaderLargeData.png" }, new Object[] { 
-                "smallHeaderLargeData.jpeg" }, new Object[] { "smallHeaderLargeData.j2k" }, new Object[] { "smallHeaderLargeData.tiff"
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "smallHeaderLargeData.png" }, new Object
+                [] { "smallHeaderLargeData.jpeg" }, new Object[] { "smallHeaderLargeData.j2k" }, new Object[] { "smallHeaderLargeData.tiff"
                  }, new Object[] { "smallHeaderLargeData.gif" } });
         }
 
         [NUnit.Framework.TestCaseSource("BombImagesSource")]
         public virtual void BombImagesTest(String fileName) {
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => ProcessImage(fileName));
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ProcessImage(fileName));
         }
 
         [NUnit.Framework.TestCaseSource("LargeHeaderSmallDataSource")]
@@ -68,7 +68,7 @@ namespace iText.Kernel.Pdf {
             // decompression bombs rather than the one shown in processImage.
             // Images tested here can be read without OOM, but we still throw and can't distinguish them from the ones
             // tested in bombImagesTest.
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => ProcessImage(fileName));
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ProcessImage(fileName));
         }
 
         [NUnit.Framework.Ignore("DEVSIX-9835: OutOfMemoryError when processing PNG images with small reported dimensions but large actual data"
@@ -128,7 +128,7 @@ namespace iText.Kernel.Pdf {
                     }
                 }
             }
-            NUnit.Framework.Assert.Fail("No image XObject found in PDF");
+            iText.Test.JUnitAssertions.Fail<Object>("No image XObject found in PDF");
             return null;
         }
     }

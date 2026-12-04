@@ -170,7 +170,7 @@ namespace iText.Signatures {
                                         keyUsages.Add("null");
                                     }
                                     else {
-                                        keyUsages.Add((bool)keyUsage ? "true" : "false");
+                                        keyUsages.Add((bool)(bool)keyUsage ? "true" : "false");
                                     }
                                 }
                                 JsonObject keyUsageCriteriaJson = new JsonObject();

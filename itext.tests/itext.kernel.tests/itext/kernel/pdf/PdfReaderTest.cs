@@ -265,8 +265,8 @@ namespace iText.Kernel.Pdf {
             PdfReader pdfReader = new PdfReader(fileName, new ReaderProperties().SetMemoryLimitsAwareHandler(memoryLimitsAwareHandler
                 ));
             PdfDocument document = new PdfDocument(pdfReader);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => PdfTextExtractor
-                .GetTextFromPage(document.GetPage(1)));
+            Exception exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => PdfTextExtractor.GetTextFromPage
+                (document.GetPage(1)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_MULTIPLE_STREAMS_IN_SUM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
                 , memoryLimitsAwareHandler.GetMaxSizeOfDecompressedPdfStreamsSum() / 1024 / 1024 + "MB"), exception.Message
                 );
@@ -729,7 +729,7 @@ namespace iText.Kernel.Pdf {
             try {
                 //NOTE test with abnormal object declaration that iText can't resolve.
                 PdfDocument document = new PdfDocument(reader);
-                NUnit.Framework.Assert.Fail("Expect exception");
+                iText.Test.JUnitAssertions.Fail<Object>("Expect exception");
             }
             catch (PdfException e) {
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_PAGE_STRUCTURE_PAGES_MUST_BE_PDF_DICTIONARY
@@ -1461,7 +1461,7 @@ namespace iText.Kernel.Pdf {
             String filename = SOURCE_FOLDER + "hello.pdf";
             PdfReader reader = new PdfReader(filename);
             PdfDocument pdfDoc1 = new PdfDocument(reader);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_READER_HAS_BEEN_ALREADY_UTILIZED, e.Message
                 );
         }
@@ -1512,8 +1512,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void HasRebuiltXrefPdfDocumentNotReadTest() {
             PdfReader hasRebuiltXrefReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => hasRebuiltXrefReader.HasRebuiltXref
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => hasRebuiltXrefReader.HasRebuiltXref());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1538,8 +1537,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void HasHybridXrefPdfDocumentNotReadTest() {
             PdfReader hasHybridXrefPdfReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => hasHybridXrefPdfReader.HasHybridXref
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => hasHybridXrefPdfReader.HasHybridXref());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1564,7 +1562,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void HasXrefStmPdfDocumentNotReadTest() {
             PdfReader hasXrefStmReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => hasXrefStmReader.HasXrefStm());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => hasXrefStmReader.HasXrefStm());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1589,7 +1587,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void HasFixedXrefPdfDocumentNotReadTest() {
             PdfReader hasFixedXrefReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => hasFixedXrefReader.HasFixedXref());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => hasFixedXrefReader.HasFixedXref());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1614,7 +1612,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void GetLastXrefPdfDocumentNotReadTest() {
             PdfReader getLastXrefReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getLastXrefReader.GetLastXref());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getLastXrefReader.GetLastXref());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1639,8 +1637,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void GetPermissionsPdfDocumentNotReadTest() {
             PdfReader getPermissionsReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getPermissionsReader.GetPermissions
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getPermissionsReader.GetPermissions());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1665,7 +1662,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void IsOpenedWithFullPPdfDocumentNotReadTest() {
             PdfReader isOpenedWithFullPReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => isOpenedWithFullPReader.IsOpenedWithFullPermission
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => isOpenedWithFullPReader.IsOpenedWithFullPermission
                 ());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
@@ -1691,8 +1688,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void GetCryptoModePdfDocumentNotReadTest() {
             PdfReader getCryptoModeReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getCryptoModeReader.GetCryptoMode()
-                );
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getCryptoModeReader.GetCryptoMode());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1717,7 +1713,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void ComputeUserPasswordPdfDocumentNotReadTest() {
             PdfReader computeUserPasswordReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => computeUserPasswordReader.ComputeUserPassword
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => computeUserPasswordReader.ComputeUserPassword
                 ());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
@@ -1743,8 +1739,8 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void GetOriginalFileIdPdfDocumentNotReadTest() {
             PdfReader getOriginalFileIdReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getOriginalFileIdReader.GetOriginalFileId
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getOriginalFileIdReader.GetOriginalFileId()
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1769,8 +1765,8 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void GetModifiedFileIdPdfDocumentNotReadTest() {
             PdfReader getModifiedFileIdReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getModifiedFileIdReader.GetModifiedFileId
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getModifiedFileIdReader.GetModifiedFileId()
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1795,7 +1791,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void IsEncryptedPdfDocumentNotReadTest() {
             PdfReader isEncryptedReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => isEncryptedReader.IsEncrypted());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => isEncryptedReader.IsEncrypted());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -1826,7 +1822,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void NoPdfVersionTest() {
             PdfReader pdfReader = new PdfReader(SOURCE_FOLDER + "noPdfVersion.pdf");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfReader.ReadPdf());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfReader.ReadPdf());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_VERSION_IS_NOT_VALID, exception.Message
                 );
         }
@@ -1834,7 +1830,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void StartxrefIsNotFollowedByANumberTest() {
             PdfReader pdfReader = new PdfReader(SOURCE_FOLDER + "startxrefIsNotFollowedByANumber.pdf");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfReader.ReadXref());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfReader.ReadXref());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_STARTXREF_IS_NOT_FOLLOWED_BY_A_NUMBER, 
                 exception.Message);
         }
@@ -1842,8 +1838,8 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void StartxrefNotFoundTest() {
             PdfReader pdfReader = new PdfReader(SOURCE_FOLDER + "startxrefNotFound.pdf");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => pdfReader
-                .ReadXref());
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => pdfReader.ReadXref
+                ());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PDF_STARTXREF_NOT_FOUND, exception.Message);
         }
 
@@ -1854,8 +1850,7 @@ namespace iText.Kernel.Pdf {
             //Later in the test we will need to delete a file. Since we do not want to delete it from sources, we will
             // copy it to destination folder.
             FileInfo copiedFile = CopyFileForTest(fileName, copiedFileName);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new PdfReader(fileName
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new PdfReader(fileName));
             NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.PDF_HEADER_NOT_FOUND, e.Message);
             //This check is meaningfull only on Windows, since on other OS the fact of a stream being open doesn't
             // prevent the stream from being deleted.
@@ -1867,7 +1862,7 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "emptyPdf.pdf";
             using (Stream pdfStream = FileUtil.GetInputStreamForFile(fileName)) {
                 IRandomAccessSource randomAccessSource = new RandomAccessSourceFactory().CreateSource(pdfStream);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new PdfReader(randomAccessSource
+                Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new PdfReader(randomAccessSource
                     , new ReaderProperties()));
                 //An exception would be thrown, if stream is closed.
                 NUnit.Framework.Assert.AreEqual(-1, pdfStream.ReadByte());
@@ -1889,8 +1884,8 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void EndArrayClosingBracketInsteadOfEndDicTest() {
             String fileName = SOURCE_FOLDER + "endArrayClosingBracketInsteadOfEndDic.pdf";
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new PdfDocument
-                (new PdfReader(fileName)));
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new PdfDocument(
+                new PdfReader(fileName)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNEXPECTED_TOKEN, 
                 "]"), exception.InnerException.Message);
         }
@@ -1898,8 +1893,8 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void EndDicClosingBracketInsideTheDicTest() {
             String fileName = SOURCE_FOLDER + "endDicClosingBracketInsideTheDic.pdf";
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => new PdfDocument
-                (new PdfReader(fileName)));
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new PdfDocument(
+                new PdfReader(fileName)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNEXPECTED_TOKEN, 
                 ">>"), exception.InnerException.Message);
         }
@@ -1996,8 +1991,8 @@ namespace iText.Kernel.Pdf {
             PdfReader reader = new PdfReader(fileName);
             reader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
             PdfDocument document = new PdfDocument(reader);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => document
-                .GetPdfObject(4));
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => document.GetPdfObject
+                (4));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNEXPECTED_TOKEN, 
                 "obj"), exception.InnerException.Message);
         }
@@ -2009,8 +2004,7 @@ namespace iText.Kernel.Pdf {
                 IRandomAccessSource randomAccessSource = new RandomAccessSourceFactory().ExtractOrCreateSource(pdfStream);
                 RASInputStream rasInputStream = new RASInputStream(randomAccessSource);
                 randomAccessSource.Close();
-                Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => new PdfReader(rasInputStream
-                    ));
+                Exception e = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => new PdfReader(rasInputStream));
                 NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.ALREADY_CLOSED, e.Message);
             }
         }
@@ -2023,8 +2017,7 @@ namespace iText.Kernel.Pdf {
                 RASInputStream rasInputStream = new RASInputStream(randomAccessSource);
                 using (PdfReader reader = new PdfReader(rasInputStream)) {
                     randomAccessSource.Close();
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => new PdfDocument(reader
-                        ));
+                    Exception e = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => new PdfDocument(reader));
                     NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.ALREADY_CLOSED, e.Message);
                 }
             }
@@ -2037,7 +2030,7 @@ namespace iText.Kernel.Pdf {
                 IRandomAccessSource randomAccessSource = new RandomAccessSourceFactory().ExtractOrCreateSource(pdfStream);
                 RASInputStream rasInputStream = new RASInputStream(randomAccessSource);
                 using (PdfReader reader = new PdfReader(rasInputStream)) {
-                    NUnit.Framework.Assert.DoesNotThrow(() => new PdfDocument(reader));
+                    iText.Test.JUnitAssertions.DoesNotThrow<PdfDocument>(() => new PdfDocument(reader));
                 }
             }
         }
@@ -2054,15 +2047,15 @@ namespace iText.Kernel.Pdf {
         }
 
         private void ReadingNotCompletedTest(PdfReader reader) {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void GetPdfAConformancePdfDocumentNotReadTest() {
             PdfReader getModifiedFileIdReader = PdfDocumentNotReadTestInit();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => getModifiedFileIdReader.GetPdfConformance
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => getModifiedFileIdReader.GetPdfConformance()
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_HAS_NOT_BEEN_READ_YET, e.Message);
         }
 
@@ -2078,8 +2071,8 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefStreamPointsItselfTest() {
             String fileName = SOURCE_FOLDER + "xrefStreamPointsItself.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STREAM_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2091,8 +2084,8 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "xrefStreamPointsItself.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
                 pdfReader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.CONSERVATIVE, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STREAM_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2104,8 +2097,8 @@ namespace iText.Kernel.Pdf {
         public virtual void ExactLimitOfObjectNrSizeTest() {
             String fileName = SOURCE_FOLDER + "exactLimitOfObjectNr.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, exception
                     .Message);
             }
@@ -2126,8 +2119,8 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefStreamsHaveCycledReferencesTest() {
             String fileName = SOURCE_FOLDER + "cycledReferencesInXrefStreams.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STREAM_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2139,8 +2132,8 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "cycledReferencesInXrefStreams.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
                 pdfReader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.CONSERVATIVE, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STREAM_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2153,7 +2146,7 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefTablesHaveCycledReferencesTest() {
             String fileName = SOURCE_FOLDER + "cycledReferencesInXrefTables.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                NUnit.Framework.Assert.DoesNotThrow(() => new PdfDocument(pdfReader));
+                iText.Test.JUnitAssertions.DoesNotThrow<PdfDocument>(() => new PdfDocument(pdfReader));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.IsTrue(pdfReader.HasRebuiltXref());
             }
@@ -2165,7 +2158,7 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefTablePointsItselfTest() {
             String fileName = SOURCE_FOLDER + "xrefTablePointsItself.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                NUnit.Framework.Assert.DoesNotThrow(() => new PdfDocument(pdfReader));
+                iText.Test.JUnitAssertions.DoesNotThrow<PdfDocument>(() => new PdfDocument(pdfReader));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.IsTrue(pdfReader.HasRebuiltXref());
             }
@@ -2176,8 +2169,8 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "xrefTablePointsItself.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
                 pdfReader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.CONSERVATIVE, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_TABLE_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2189,8 +2182,8 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "cycledReferencesInXrefTables.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
                 pdfReader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.CONSERVATIVE, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_TABLE_HAS_CYCLED_REFERENCES, exception
                     .Message);
@@ -2201,8 +2194,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CheckXrefStreamInvalidSize() {
             String fileName = SOURCE_FOLDER + "xrefStreamInvalidSize.pdf";
             using (PdfReader reader = new PdfReader(fileName)) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => new PdfDocument(reader
-                    ));
+                Exception ex = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_STRUCTURE_SIZE_EXCEEDED_THE_LIMIT, ex.
                     Message);
             }
@@ -2218,15 +2210,15 @@ namespace iText.Kernel.Pdf {
             indirectReferenceToString.SetRefersTo(stringXrefPrev);
             using (PdfReader reader = new PdfReader(new MemoryStream(CreatePdfDocumentForTest()))) {
                 reader.SetStrictnessLevel(PdfReader.StrictnessLevel.LENIENT);
-                NUnit.Framework.Assert.DoesNotThrow(() => reader.GetXrefPrev(numberXrefPrev));
-                NUnit.Framework.Assert.DoesNotThrow(() => reader.GetXrefPrev(indirectReferenceXrefPrev));
+                iText.Test.JUnitAssertions.DoesNotThrow<PdfNumber>(() => reader.GetXrefPrev(numberXrefPrev));
+                iText.Test.JUnitAssertions.DoesNotThrow<PdfNumber>(() => reader.GetXrefPrev(indirectReferenceXrefPrev));
                 // Check string xref prev with StrictnessLevel#LENIENT.
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => reader.GetXrefPrev
-                    (stringXrefPrev));
+                Exception exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => reader.GetXrefPrev(stringXrefPrev
+                    ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
                 // Check indirect reference to string xref prev with StrictnessLevel#LENIENT.
-                exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => reader.GetXrefPrev(indirectReferenceToString
+                exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => reader.GetXrefPrev(indirectReferenceToString
                     ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
@@ -2243,19 +2235,19 @@ namespace iText.Kernel.Pdf {
             indirectReferenceToString.SetRefersTo(stringXrefPrev);
             using (PdfReader reader = new PdfReader(new MemoryStream(CreatePdfDocumentForTest()))) {
                 reader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                NUnit.Framework.Assert.DoesNotThrow(() => reader.GetXrefPrev(numberXrefPrev));
+                iText.Test.JUnitAssertions.DoesNotThrow<PdfNumber>(() => reader.GetXrefPrev(numberXrefPrev));
                 // Check indirect reference to number xref prev with StrictnessLevel#CONSERVATIVE.
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => reader.GetXrefPrev
-                    (indirectReferenceXrefPrev));
+                Exception exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => reader.GetXrefPrev(indirectReferenceXrefPrev
+                    ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
                 // Check string xref prev with StrictnessLevel#CONSERVATIVE.
-                exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => reader.GetXrefPrev(stringXrefPrev
+                exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => reader.GetXrefPrev(stringXrefPrev
                     ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
                 // Check indirect reference to string xref prev with StrictnessLevel#CONSERVATIVE.
-                exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => reader.GetXrefPrev(indirectReferenceToString
+                exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => reader.GetXrefPrev(indirectReferenceToString
                     ));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
@@ -2328,8 +2320,8 @@ namespace iText.Kernel.Pdf {
             // Simply open document with StrictnessLevel#CONSERVATIVE.
             using (PdfReader reader = new PdfReader(fileName)) {
                 reader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => new PdfDocument
-                    (reader));
+                Exception exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => new PdfDocument(reader)
+                    );
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                     .Message);
             }
@@ -2338,8 +2330,8 @@ namespace iText.Kernel.Pdf {
             using (PdfReader reader_1 = new PdfReader(fileName)) {
                 using (PdfWriter writer = new PdfWriter(new ByteArrayOutputStream())) {
                     reader_1.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => new PdfDocument
-                        (reader_1, writer, properties));
+                    Exception exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => new PdfDocument(reader_1
+                        , writer, properties));
                     NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                         .Message);
                 }
@@ -2348,8 +2340,8 @@ namespace iText.Kernel.Pdf {
             using (PdfReader reader_2 = new PdfReader(fileName)) {
                 using (PdfWriter writer_1 = new PdfWriter(new ByteArrayOutputStream())) {
                     reader_2.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidXRefPrevException), () => new PdfDocument
-                        (reader_2, writer_1));
+                    Exception exception = NUnit.Framework.Assert.Catch<InvalidXRefPrevException>(() => new PdfDocument(reader_2
+                        , writer_1));
                     NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.XREF_PREV_SHALL_BE_DIRECT_NUMBER_OBJECT, exception
                         .Message);
                 }
@@ -2379,7 +2371,7 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "NoEndstreamKeyword.pdf";
             using (PdfReader reader = new PdfReader(fileName)) {
                 reader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.STREAM_SHALL_END_WITH_ENDSTREAM, exception.
                     Message);
                 PdfCatalog catalog = new PdfCatalog((PdfDictionary)reader.trailer.Get(PdfName.Root, true));
@@ -2395,8 +2387,8 @@ namespace iText.Kernel.Pdf {
             String fileName = SOURCE_FOLDER + "NoEndstreamKeyword.pdf";
             using (PdfReader reader = new PdfReader(fileName)) {
                 reader.SetStrictnessLevel(PdfReader.StrictnessLevel.CONSERVATIVE);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader, new 
-                    PdfWriter(new ByteArrayOutputStream())));
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader, new PdfWriter
+                    (new ByteArrayOutputStream())));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.STREAM_SHALL_END_WITH_ENDSTREAM, exception.
                     Message);
             }
@@ -2538,7 +2530,7 @@ namespace iText.Kernel.Pdf {
             pdfDocument.catalog.GetPdfObject().Put(PdfName.StructTreeRoot, pdfDictionary);
             pdfDocument.Close();
             PdfReader pdfReader = new _PdfReader_2859(objNumber, new MemoryStream(bsaos.ToArray()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(pdfReader));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(pdfReader));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_OBJECT_STREAM_NUMBER
                 , 5, 4, 492), e.Message);
         }
@@ -2565,7 +2557,7 @@ namespace iText.Kernel.Pdf {
             FileInfo file = new FileInfo(SOURCE_FOLDER + "big_table_lot_of_mcrs.pdf");
             MemoryLimitsAwareHandler memoryLimitsAwareHandler = new _MemoryLimitsAwareHandler_2878();
             memoryLimitsAwareHandler.SetMaxSizeOfDecompressedPdfStreamsSum(100000);
-            NUnit.Framework.Assert.Catch(typeof(MemoryLimitsAwareException), () => {
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => {
                 using (PdfReader reader = new PdfReader(file, new ReaderProperties().SetMemoryLimitsAwareHandler(memoryLimitsAwareHandler
                     ))) {
                     using (PdfDocument document = new PdfDocument(reader)) {
@@ -2655,8 +2647,8 @@ namespace iText.Kernel.Pdf {
             actual = new byte[5];
             NUnit.Framework.Assert.AreEqual(2, source.Get(10, actual, 0, actual.Length));
             NUnit.Framework.Assert.AreEqual(new byte[] { (byte)'d', (byte)'!', 0, 0, 0 }, actual);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => new PdfReader.ReusableRandomAccessSource
-                (null));
+            Exception e = NUnit.Framework.Assert.Catch<Exception>(() => new PdfReader.ReusableRandomAccessSource(null)
+                );
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PASSED_BYTE_BUFFER_CAN_NOT_BE_NULL, e.Message
                 );
         }
@@ -2665,8 +2657,8 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefStreamObjectPointsItselfTest() {
             String fileName = SOURCE_FOLDER + "xrefObjPointsItself.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 // 2 0 R refers to 8 0 R, which refers to 8 0 R
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.XREF_STREAM_HAS_SELF_REFERENCED_OBJECT
@@ -2678,8 +2670,8 @@ namespace iText.Kernel.Pdf {
         public virtual void XrefStreamObjectPointsLoopTest() {
             String fileName = SOURCE_FOLDER + "xrefObjPointsLoop.pdf";
             using (PdfReader pdfReader = new PdfReader(fileName)) {
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(XrefCycledReferencesException), () => new PdfDocument
-                    (pdfReader));
+                Exception exception = NUnit.Framework.Assert.Catch<XrefCycledReferencesException>(() => new PdfDocument(pdfReader
+                    ));
                 // 2 0 R refers to 8 0 R, which refers to 7 0 R which refers to 2 0 R
                 NUnit.Framework.Assert.AreEqual(PdfReader.StrictnessLevel.LENIENT, pdfReader.GetStrictnessLevel());
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.XREF_STREAM_HAS_SELF_REFERENCED_OBJECT

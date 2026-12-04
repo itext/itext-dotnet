@@ -101,7 +101,7 @@ namespace iText.Kernel.Pdf {
                 pdfDoc.GetCatalog().AddDeveloperExtension(MULTI_EXTENSION_1);
                 pdfDoc.GetCatalog().AddDeveloperExtension(MULTI_EXTENSION_2);
             }
-            AssertMultiExtension(baos.ToArray(), MULTI_EXTENSION_1.GetPrefix(), JavaUtil.ArraysAsList(MULTI_EXTENSION_1
+            AssertMultiExtension(baos.ToArray(), MULTI_EXTENSION_1.GetPrefix(), JavaUtil.ArraysAsList<int>(MULTI_EXTENSION_1
                 .GetExtensionLevel(), MULTI_EXTENSION_2.GetExtensionLevel()));
         }
 
@@ -123,7 +123,7 @@ namespace iText.Kernel.Pdf {
                 pdfDoc.GetCatalog().AddDeveloperExtension(MULTI_EXTENSION_2);
                 pdfDoc.GetCatalog().RemoveDeveloperExtension(MULTI_EXTENSION_2);
             }
-            AssertMultiExtension(baos.ToArray(), MULTI_EXTENSION_1.GetPrefix(), JavaUtil.ArraysAsList(MULTI_EXTENSION_1
+            AssertMultiExtension(baos.ToArray(), MULTI_EXTENSION_1.GetPrefix(), JavaUtil.ArraysAsList<int>(MULTI_EXTENSION_1
                 .GetExtensionLevel()));
         }
 

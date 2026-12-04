@@ -79,8 +79,8 @@ namespace iText.Forms.Form.Renderer {
                 }
             }
             bool? flatten = GetPropertyAsBoolean(FormProperty.FORM_FIELD_FLATTEN);
-            return flatten == null ? (bool)modelElement.GetDefaultProperty<bool>(FormProperty.FORM_FIELD_FLATTEN) : (bool
-                )flatten;
+            return flatten == null ? (bool)(bool)modelElement.GetDefaultProperty<bool>(FormProperty.FORM_FIELD_FLATTEN
+                ) : (bool)(bool)flatten;
         }
 
         /// <summary>Gets the default value of the form field.</summary>

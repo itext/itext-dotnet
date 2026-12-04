@@ -28,7 +28,7 @@ namespace iText.Signatures {
     public class SignatureMechanismsTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void GetNull() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SignatureMechanisms.GetAlgorithm(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => SignatureMechanisms.GetAlgorithm(null));
         }
 
         [NUnit.Framework.Test]

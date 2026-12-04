@@ -31,8 +31,7 @@ namespace iText.Kernel.Pdf {
     public class PdfStreamUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void CannotCreatePdfStreamWithoutDocumentTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfStream(null, null, 1
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfStream(null, null, 1));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CREATE_PDFSTREAM_BY_INPUT_STREAM_WITHOUT_PDF_DOCUMENT
                 , exception.Message);
         }
@@ -42,8 +41,8 @@ namespace iText.Kernel.Pdf {
             Stream inputStream = new MemoryStream(new byte[] {  });
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfStream pdfStream = new PdfStream(pdfDocument, inputStream, 1);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfStream.SetData(new byte[
-                ] {  }, true));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfStream.SetData(new byte[] {  }, 
+                true));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_SET_DATA_TO_PDF_STREAM_WHICH_WAS_CREATED_BY_INPUT_STREAM
                 , exception.Message);
         }

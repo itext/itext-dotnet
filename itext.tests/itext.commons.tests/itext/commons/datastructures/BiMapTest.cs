@@ -50,7 +50,7 @@ namespace iText.Commons.Datastructures {
         public virtual void PutTest() {
             BiMap<String, int> map = new BiMap<String, int>();
             map.Put("a", 1);
-            NUnit.Framework.Assert.AreEqual(1, (int)map.GetByKey("a"));
+            NUnit.Framework.Assert.AreEqual(1, (int)(int)map.GetByKey("a"));
             NUnit.Framework.Assert.AreEqual("a", map.GetByValue(1));
         }
 
@@ -59,7 +59,7 @@ namespace iText.Commons.Datastructures {
             BiMap<String, int> map = new BiMap<String, int>();
             map.Put("a", 1);
             map.Put("a", 2);
-            NUnit.Framework.Assert.AreEqual(2, (int)map.GetByKey("a"));
+            NUnit.Framework.Assert.AreEqual(2, (int)(int)map.GetByKey("a"));
             NUnit.Framework.Assert.AreEqual("a", map.GetByValue(2));
         }
 
@@ -68,7 +68,7 @@ namespace iText.Commons.Datastructures {
             BiMap<String, int> map = new BiMap<String, int>();
             map.Put("a", 1);
             map.Put("b", 1);
-            NUnit.Framework.Assert.AreEqual(1, (int)map.GetByKey("b"));
+            NUnit.Framework.Assert.AreEqual(1, (int)(int)map.GetByKey("b"));
             NUnit.Framework.Assert.AreEqual("b", map.GetByValue(1));
         }
 
@@ -77,7 +77,7 @@ namespace iText.Commons.Datastructures {
             BiMap<String, int> map = new BiMap<String, int>();
             map.Put("a", 1);
             map.Put("a", 1);
-            NUnit.Framework.Assert.AreEqual(1, (int)map.GetByKey("a"));
+            NUnit.Framework.Assert.AreEqual(1, (int)(int)map.GetByKey("a"));
             NUnit.Framework.Assert.AreEqual("a", map.GetByValue(1));
         }
 
@@ -87,11 +87,11 @@ namespace iText.Commons.Datastructures {
             map.Put("a", 1);
             map.Put("b", 2);
             map.Put("c", 3);
-            NUnit.Framework.Assert.AreEqual(1, (int)map.GetByKey("a"));
+            NUnit.Framework.Assert.AreEqual(1, (int)(int)map.GetByKey("a"));
             NUnit.Framework.Assert.AreEqual("a", map.GetByValue(1));
-            NUnit.Framework.Assert.AreEqual(2, (int)map.GetByKey("b"));
+            NUnit.Framework.Assert.AreEqual(2, (int)(int)map.GetByKey("b"));
             NUnit.Framework.Assert.AreEqual("b", map.GetByValue(2));
-            NUnit.Framework.Assert.AreEqual(3, (int)map.GetByKey("c"));
+            NUnit.Framework.Assert.AreEqual(3, (int)(int)map.GetByKey("c"));
             NUnit.Framework.Assert.AreEqual("c", map.GetByValue(3));
             NUnit.Framework.Assert.AreEqual(3, map.Size());
         }
@@ -122,7 +122,7 @@ namespace iText.Commons.Datastructures {
         public virtual void GetByValue() {
             BiMap<String, int> map = new BiMap<String, int>();
             map.Put("a", 1);
-            NUnit.Framework.Assert.AreEqual(1, (int)map.GetByKey("a"));
+            NUnit.Framework.Assert.AreEqual(1, (int)(int)map.GetByKey("a"));
         }
 
         [NUnit.Framework.Test]

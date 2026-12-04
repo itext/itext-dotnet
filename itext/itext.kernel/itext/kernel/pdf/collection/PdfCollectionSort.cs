@@ -42,7 +42,7 @@ namespace iText.Kernel.Pdf.Collection {
         /// <param name="keys">the keys of the fields that will be used to sort entries</param>
         public PdfCollectionSort(String[] keys)
             : this(new PdfDictionary()) {
-            GetPdfObject().Put(PdfName.S, new PdfArray(JavaUtil.ArraysAsList(keys), true));
+            GetPdfObject().Put(PdfName.S, new PdfArray(JavaUtil.ArraysAsList<String>(keys), true));
         }
 
         /// <summary>Defines the sort order of the field (ascending or descending).</summary>

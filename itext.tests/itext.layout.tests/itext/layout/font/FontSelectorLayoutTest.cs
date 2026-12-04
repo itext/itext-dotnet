@@ -89,7 +89,7 @@ namespace iText.Layout.Font {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 using (Document doc = new Document(pdfDoc)) {
                     doc.SetFont(PdfFontFactory.CreateFont("HeiseiMin-W3", "UniJIS-UCS2-H"));
-                    NUnit.Framework.Assert.DoesNotThrow(() => doc.Add(new Paragraph("\u9F9C")));
+                    iText.Test.JUnitAssertions.DoesNotThrow<Document>(() => doc.Add(new Paragraph("\u9F9C")));
                 }
             }
         }

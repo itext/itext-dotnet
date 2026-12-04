@@ -66,7 +66,7 @@ namespace iText.Kernel.Pdf {
         }
 
         public virtual void AddEntry(int key, PdfObject value) {
-            items.Put(key, value);
+            items.Put((int)key, value);
         }
 
         public virtual PdfDictionary BuildTree() {
@@ -77,7 +77,7 @@ namespace iText.Kernel.Pdf {
                 PdfDictionary dic = new PdfDictionary();
                 PdfArray ar = new PdfArray();
                 foreach (int? number in numbers) {
-                    ar.Add(new PdfNumber((int)number));
+                    ar.Add(new PdfNumber((int)(int)number));
                     ar.Add(items.Get(number));
                 }
                 dic.Put(PdfName.Nums, ar);
@@ -90,12 +90,12 @@ namespace iText.Kernel.Pdf {
                 int end = Math.Min(offset + NODE_SIZE, numbers.Length);
                 PdfDictionary dic = new PdfDictionary();
                 PdfArray arr = new PdfArray();
-                arr.Add(new PdfNumber((int)numbers[offset]));
-                arr.Add(new PdfNumber((int)numbers[end - 1]));
+                arr.Add(new PdfNumber((int)(int)numbers[offset]));
+                arr.Add(new PdfNumber((int)(int)numbers[end - 1]));
                 dic.Put(PdfName.Limits, arr);
                 arr = new PdfArray();
                 for (; offset < end; ++offset) {
-                    arr.Add(new PdfNumber((int)numbers[offset]));
+                    arr.Add(new PdfNumber((int)(int)numbers[offset]));
                     arr.Add(items.Get(numbers[offset]));
                 }
                 dic.Put(PdfName.Nums, arr);
@@ -120,8 +120,8 @@ namespace iText.Kernel.Pdf {
                     int end = Math.Min(offset + NODE_SIZE, top);
                     PdfDictionary dic = (PdfDictionary)new PdfDictionary().MakeIndirect(catalog.GetDocument());
                     PdfArray arr = new PdfArray();
-                    arr.Add(new PdfNumber((int)numbers[k * skip]));
-                    arr.Add(new PdfNumber((int)numbers[Math.Min((k + 1) * skip, numbers.Length) - 1]));
+                    arr.Add(new PdfNumber((int)(int)numbers[k * skip]));
+                    arr.Add(new PdfNumber((int)(int)numbers[Math.Min((k + 1) * skip, numbers.Length) - 1]));
                     dic.Put(PdfName.Limits, arr);
                     arr = new PdfArray();
                     for (; offset < end; ++offset) {

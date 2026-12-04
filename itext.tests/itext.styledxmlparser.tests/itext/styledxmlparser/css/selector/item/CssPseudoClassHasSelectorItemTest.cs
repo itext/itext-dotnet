@@ -381,7 +381,7 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
         [NUnit.Framework.Test]
         public virtual void HasNestedHasInFullSelectorShouldThrowTest() {
             // Factory returns null for nested :has(), and parser treats unsupported pseudo selector as an error.
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CssSelector("div:has(p:has(span))"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CssSelector("div:has(p:has(span))"));
         }
 
         [NUnit.Framework.Test]

@@ -68,42 +68,42 @@ namespace iText.Signatures {
 
         [NUnit.Framework.Test]
         public virtual void NullIdentifierIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo(null, 
-                POLICY_HASH, POLICY_DIGEST_ALGORITHM, POLICY_URI));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo(null, POLICY_HASH
+                , POLICY_DIGEST_ALGORITHM, POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy identifier cannot be null", e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyIdentifierIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo("", POLICY_HASH
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo("", POLICY_HASH
                 , POLICY_DIGEST_ALGORITHM, POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy identifier cannot be null", e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void NullPolicyHashIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo(POLICY_IDENTIFIER
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo(POLICY_IDENTIFIER
                 , (byte[])null, POLICY_DIGEST_ALGORITHM, POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy hash cannot be null", e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void NullEncodedPolicyHashIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo(POLICY_IDENTIFIER
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo(POLICY_IDENTIFIER
                 , (String)null, POLICY_DIGEST_ALGORITHM, POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy hash cannot be null", e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void NullDigestAlgorithmIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo(POLICY_IDENTIFIER
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo(POLICY_IDENTIFIER
                 , POLICY_HASH, null, POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy digest algorithm cannot be null", e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyDigestAlgorithmIsNotAllowedTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new SignaturePolicyInfo(POLICY_IDENTIFIER
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new SignaturePolicyInfo(POLICY_IDENTIFIER
                 , POLICY_HASH, "", POLICY_URI));
             NUnit.Framework.Assert.AreEqual("Policy digest algorithm cannot be null", e.Message);
         }
@@ -137,8 +137,7 @@ namespace iText.Signatures {
         public virtual void ToSignaturePolicyIdentifierUnexpectedAlgorithmTest() {
             SignaturePolicyInfo info = new SignaturePolicyInfo(POLICY_IDENTIFIER, POLICY_HASH, "SHA-12345", POLICY_URI
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => info.ToSignaturePolicyIdentifier
-                ());
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => info.ToSignaturePolicyIdentifier());
             NUnit.Framework.Assert.AreEqual("Invalid policy hash algorithm", e.Message);
         }
     }

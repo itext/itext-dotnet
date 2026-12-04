@@ -165,7 +165,7 @@ namespace iText.Layout.Renderer {
         private float Sum(IList<float> trackSizes) {
             float sum = 0.0f;
             foreach (float? size in trackSizes) {
-                sum += (float)size;
+                sum += (float)(float)size;
             }
             return sum;
         }

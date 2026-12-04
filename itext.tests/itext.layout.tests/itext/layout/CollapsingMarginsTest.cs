@@ -283,7 +283,7 @@ namespace iText.Layout {
                 areas.Add(new Rectangle(200, 30, 150, 600));
                 areas.Add(new Rectangle(370, 30, 150, 600));
                 div.SetNextRenderer(new CollapsingMarginsTest.CustomColumnDocumentRenderer(div, areas));
-                NUnit.Framework.Assert.Catch(typeof(Exception), () => doc.Add(div));
+                NUnit.Framework.Assert.Catch<Exception>(() => doc.Add(div));
             }
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, destinationFolder
                 , "diff"));

@@ -167,50 +167,50 @@ namespace iText.Svg.Utils {
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxViewBoxIsNullTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (null, new Rectangle(10F, 10F), null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(null, 
+                new Rectangle(10F, 10F), null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.VIEWBOX_IS_INCORRECT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxViewBoxWidthIsZeroTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (new Rectangle(0F, 10F), new Rectangle(10F, 10F), null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(new Rectangle
+                (0F, 10F), new Rectangle(10F, 10F), null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.VIEWBOX_IS_INCORRECT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxViewBoxHeightIsZeroTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (new Rectangle(10F, 0F), new Rectangle(10F, 10F), null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(new Rectangle
+                (10F, 0F), new Rectangle(10F, 10F), null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.VIEWBOX_IS_INCORRECT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxViewBoxWidthIsNegativeTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (new Rectangle(-10F, 10F), new Rectangle(10F, 10F), null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(new Rectangle
+                (-10F, 10F), new Rectangle(10F, 10F), null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.VIEWBOX_IS_INCORRECT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxViewBoxHeightIsNegativeTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (new Rectangle(10F, -10F), new Rectangle(10F, 10F), null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(new Rectangle
+                (10F, -10F), new Rectangle(10F, 10F), null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.VIEWBOX_IS_INCORRECT, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxCurrentViewPortIsNullTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (new Rectangle(10F, 10F), null, null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(new Rectangle
+                (10F, 10F), null, null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.CURRENT_VIEWPORT_IS_NULL, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ApplyViewBoxAllNullTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => SvgCoordinateUtils.ApplyViewBox
-                (null, null, null, null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => SvgCoordinateUtils.ApplyViewBox(null, 
+                null, null, null));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.CURRENT_VIEWPORT_IS_NULL, e.Message);
         }
 

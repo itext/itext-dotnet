@@ -89,7 +89,7 @@ namespace iText.Forms.Fields.Merging {
             }
             count++;
             countMap.Put(normalizedName, count);
-            return (int)count;
+            return (int)(int)count;
         }
 //\endcond
     }

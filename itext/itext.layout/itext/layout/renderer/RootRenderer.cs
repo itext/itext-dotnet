@@ -270,10 +270,10 @@ namespace iText.Layout.Renderer {
             if (Convert.ToInt32(LayoutPosition.ABSOLUTE).Equals(positionedRenderer.GetProperty<int?>(Property.POSITION
                 )) && AbstractRenderer.HorizontalCoordinateMissingForAbsolutePosition(positionedRenderer) && AbstractRenderer
                 .VerticalCoordinateMissingForAbsolutePosition(positionedRenderer)) {
-                layoutArea = new LayoutArea((int)positionedPageNumber, currentArea.GetBBox().Clone());
+                layoutArea = new LayoutArea((int)(int)positionedPageNumber, currentArea.GetBBox().Clone());
             }
             else {
-                layoutArea = new LayoutArea((int)positionedPageNumber, initialCurrentArea.GetBBox().Clone());
+                layoutArea = new LayoutArea((int)(int)positionedPageNumber, initialCurrentArea.GetBBox().Clone());
             }
             Rectangle fullBbox = layoutArea.GetBBox().Clone();
             PreparePositionedRendererAndAreaForLayout(positionedRenderer, fullBbox, layoutArea.GetBBox());

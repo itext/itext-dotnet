@@ -100,8 +100,8 @@ namespace iText.Svg.Renderers.Impl {
         [NUnit.Framework.Test]
         [NUnit.Framework.Ignore("DEVSIX-10290")]
         public virtual void SelfReferentialPatternCausesStackOverflowError() {
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER
-                 + "selfReferentialPattern.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialPattern.pdf")));
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER + 
+                "selfReferentialPattern.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialPattern.pdf")));
         }
 
         [NUnit.Framework.Test]

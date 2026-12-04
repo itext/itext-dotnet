@@ -132,8 +132,7 @@ namespace iText.Kernel.Pdf.Collection {
             PdfCollectionItem item = new PdfCollectionItem(schema);
             // this line will throw an exception as setPrefix() method may be called
             // only if value was set previously
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => item.SetPrefix(fieldName, fieldPrefix
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => item.SetPrefix(fieldName, fieldPrefix));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.YOU_MUST_SET_A_VALUE_BEFORE_ADDING_A_PREFIX
                 , e.Message);
         }

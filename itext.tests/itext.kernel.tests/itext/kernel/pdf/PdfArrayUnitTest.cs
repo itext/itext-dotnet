@@ -30,7 +30,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToArrayOfBooleansTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToBooleanArray());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToBooleanArray());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_AN_ARRAY_OF_BOOLEANS
                 , exception.Message);
         }
@@ -38,7 +38,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToDoubleArrayTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToDoubleArray());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToDoubleArray());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_DOUBLE_ARRAY, exception
                 .Message);
         }
@@ -46,7 +46,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToIntArrayTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToIntArray());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToIntArray());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_INT_ARRAY, exception
                 .Message);
         }
@@ -54,7 +54,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToFloatArrayTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToFloatArray());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToFloatArray());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_FLOAT_ARRAY, exception
                 .Message);
         }
@@ -62,7 +62,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToLongArrayTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToLongArray());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToLongArray());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_LONG_ARRAY, exception
                 .Message);
         }
@@ -70,7 +70,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotConvertArrayOfPdfStringsToRectangleTest() {
             PdfArray pdfArray = new PdfArray(new PdfString(""));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfArray.ToRectangle());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfArray.ToRectangle());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_CONVERT_PDF_ARRAY_TO_RECTANGLE, exception
                 .Message);
         }

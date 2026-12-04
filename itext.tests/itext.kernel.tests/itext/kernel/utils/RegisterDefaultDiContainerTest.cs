@@ -63,7 +63,7 @@ namespace iText.Kernel.Utils {
         [NUnit.Framework.Test]
         public virtual void DocumentPropsSetWithNullInstance() {
             DocumentProperties documentProperties = new DocumentProperties();
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 documentProperties.RegisterDependency(typeof(IPageTreeListFactory), null);
             }
             );
@@ -73,7 +73,7 @@ namespace iText.Kernel.Utils {
         public virtual void DocumentPropsSetWithNullType() {
             DocumentProperties documentProperties = new DocumentProperties();
             Func<Object> dummySupplier = () => new Object();
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 documentProperties.RegisterDependency(null, dummySupplier);
             }
             );

@@ -51,10 +51,10 @@ namespace iText.Webpimagesupport {
         }
 
         public static IEnumerable<Object[]> GetWebPImages() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { "5_webp_ll", false, false }, new Object[] { "lossless"
-                , false, false }, new Object[] { "lossyWebPImage", false, false }, new Object[] { "opaqueWebPImage", false
-                , false }, new Object[] { "animatedWebPImage", false, false }, new Object[] { "displayP3Profile", true
-                , true }, new Object[] { "linearRGBProfile", false, true }, 
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { "5_webp_ll", false, false }, new Object
+                [] { "lossless", false, false }, new Object[] { "lossyWebPImage", false, false }, new Object[] { "opaqueWebPImage"
+                , false, false }, new Object[] { "animatedWebPImage", false, false }, new Object[] { "displayP3Profile"
+                , true, true }, new Object[] { "linearRGBProfile", false, true }, 
                         // TODO DEVSIX-10022 - Support image orientation set in exif metadata
                         
                         // when modern browsers start supporting it

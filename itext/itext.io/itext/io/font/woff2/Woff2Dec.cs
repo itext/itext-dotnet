@@ -869,7 +869,7 @@ namespace iText.IO.Font.Woff2 {
                 }
             }
             else {
-                tables.AddAll(JavaUtil.ArraysAsList(hdr.tables));
+                tables.AddAll(JavaUtil.ArraysAsList<Woff2Common.Table>(hdr.tables));
             }
             return tables;
         }
@@ -1104,7 +1104,8 @@ namespace iText.IO.Font.Woff2 {
              hdr, Woff2Out @out) {
             byte[] output = new byte[ComputeOffsetToFirstTable(hdr)];
             // Re-order tables in output (OTSpec) order
-            IList<Woff2Common.Table> sorted_tables = new List<Woff2Common.Table>(JavaUtil.ArraysAsList(hdr.tables));
+            IList<Woff2Common.Table> sorted_tables = new List<Woff2Common.Table>(JavaUtil.ArraysAsList<Woff2Common.Table
+                >(hdr.tables));
             if (hdr.header_version != 0) {
                 // collection font; we have to sort the table offset vector in each font
                 foreach (Woff2Dec.TtcFont ttc_font in hdr.ttc_fonts) {

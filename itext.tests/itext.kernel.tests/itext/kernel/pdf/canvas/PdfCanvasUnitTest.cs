@@ -45,7 +45,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfResources pdfResources = new PdfResources();
             PdfCanvas pdfCanvas = new PdfCanvas(pdfStream, pdfResources, pdfDocument);
             NUnit.Framework.Assert.IsTrue(pdfCanvas.gsStack.IsEmpty());
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfCanvas.RestoreState());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfCanvas.RestoreState());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNBALANCED_SAVE_RESTORE_STATE_OPERATORS, exception
                 .Message);
         }
@@ -56,7 +56,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfStream pdfStream = new PdfStream();
             PdfResources pdfResources = new PdfResources();
             PdfCanvas pdfCanvas = new PdfCanvas(pdfStream, pdfResources, pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfCanvas.EndLayer());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfCanvas.EndLayer());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNBALANCED_LAYER_OPERATORS, exception.Message
                 );
         }
@@ -67,8 +67,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfStream pdfStream = new PdfStream();
             PdfResources pdfResources = new PdfResources();
             PdfCanvas pdfCanvas = new PdfCanvas(pdfStream, pdfResources, pdfDocument);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfCanvas.EndMarkedContent(
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfCanvas.EndMarkedContent());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNBALANCED_BEGIN_END_MARKED_CONTENT_OPERATORS
                 , exception.Message);
         }
@@ -78,7 +77,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfPage pdfPage = pdfDocument.AddNewPage();
             PdfCanvas pdfCanvas = new PdfCanvas(pdfPage);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfCanvas.ShowText("text"));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfCanvas.ShowText("text"));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_AND_SIZE_MUST_BE_SET_BEFORE_WRITING_ANY_TEXT
                 , exception.Message);
         }
@@ -89,8 +88,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfPage pdfPage = pdfDocument.AddNewPage();
             PdfCanvas pdfCanvas = new PdfCanvas(pdfPage);
             PdfArray pdfArray = new PdfArray();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfCanvas.ShowText(pdfArray
-                ));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfCanvas.ShowText(pdfArray));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.FONT_AND_SIZE_MUST_BE_SET_BEFORE_WRITING_ANY_TEXT
                 , exception.Message);
         }

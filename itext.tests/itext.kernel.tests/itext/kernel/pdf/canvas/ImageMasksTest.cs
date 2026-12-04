@@ -147,7 +147,7 @@ namespace iText.Kernel.Pdf.Canvas {
         [NUnit.Framework.Test]
         public virtual void ImageWithInvalidMaskTest() {
             ImageData mask = ImageDataFactory.Create(sourceFolder + "mask.png");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => mask.MakeMask());
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => mask.MakeMask());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.THIS_IMAGE_CAN_NOT_BE_AN_IMAGE_MASK
                 ), e.Message);
         }

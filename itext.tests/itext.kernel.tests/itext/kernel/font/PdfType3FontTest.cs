@@ -175,7 +175,7 @@ namespace iText.Kernel.Font {
             dictionary.Put(PdfName.Widths, new PdfArray());
             PdfType3Font type3Font = new PdfType3FontTest.DisableEnsureUnderlyingObjectHasIndirectReference(this, dictionary
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => type3Font.Flush());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => type3Font.Flush());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_GLYPHS_DEFINED_FOR_TYPE_3_FONT, e.Message
                 );
         }
@@ -214,7 +214,7 @@ namespace iText.Kernel.Font {
             PdfDictionary dictionary = new PdfDictionary();
             dictionary.Put(PdfName.FontMatrix, new PdfArray());
             dictionary.Put(PdfName.Widths, new PdfArray());
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfType3Font(dictionary));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfType3Font>(() => new PdfType3Font(dictionary));
         }
 
         [NUnit.Framework.Test]
@@ -225,7 +225,7 @@ namespace iText.Kernel.Font {
             PdfDictionary charProcs = new PdfDictionary();
             dictionary.Put(PdfName.CharProcs, charProcs);
             dictionary.Put(PdfName.Widths, new PdfArray());
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfType3Font(dictionary));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfType3Font>(() => new PdfType3Font(dictionary));
         }
 
         [NUnit.Framework.Test]
@@ -238,7 +238,7 @@ namespace iText.Kernel.Font {
             dictionary.Put(PdfName.Widths, new PdfArray());
             PdfDictionary encoding = new PdfDictionary();
             dictionary.Put(PdfName.Encoding, encoding);
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfType3Font(dictionary));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfType3Font>(() => new PdfType3Font(dictionary));
         }
 
         [NUnit.Framework.Test]
@@ -247,7 +247,7 @@ namespace iText.Kernel.Font {
             dictionary.Put(PdfName.Widths, new PdfArray());
             dictionary.Put(PdfName.ToUnicode, PdfName.IdentityH);
             dictionary.Put(PdfName.Encoding, new PdfName("zapfdingbatsencoding"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Font(dictionary));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Font(dictionary));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.MISSING_REQUIRED_FIELD_IN_FONT_DICTIONARY
                 , PdfName.FontMatrix), e.Message);
         }
@@ -258,7 +258,7 @@ namespace iText.Kernel.Font {
             dictionary.Put(PdfName.FontMatrix, new PdfArray());
             dictionary.Put(PdfName.ToUnicode, PdfName.IdentityH);
             dictionary.Put(PdfName.Encoding, new PdfName("zapfdingbatsencoding"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfType3Font(dictionary));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfType3Font(dictionary));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.MISSING_REQUIRED_FIELD_IN_FONT_DICTIONARY
                 , PdfName.Widths), e.Message);
         }
@@ -275,7 +275,7 @@ namespace iText.Kernel.Font {
             differences.Add(1, new PdfName("A"));
             encoding.Put(PdfName.Differences, differences);
             font.Put(PdfName.Encoding, encoding);
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfType3Font(font));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfType3Font>(() => new PdfType3Font(font));
         }
 
         private class DisableEnsureUnderlyingObjectHasIndirectReference : PdfType3Font {

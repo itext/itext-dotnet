@@ -161,7 +161,8 @@ namespace iText.Layout {
             using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                 using (Document document = new Document(pdfDoc)) {
                     document.SetProperty(Property.COLLAPSING_MARGINS, true);
-                    document.SetPageMargins((pageNum) => true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins1()));
+                    document.SetPageMargins((pageNum) => (bool)true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins1()
+                        ));
                     AddSiblingBlock(document, "PAGE 1");
                     document.Add(new AreaBreak());
                     AddSiblingBlock(document, "PAGE 2");
@@ -202,7 +203,8 @@ namespace iText.Layout {
             using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                 using (Document document = new Document(pdfDoc)) {
                     document.SetProperty(Property.COLLAPSING_MARGINS, true);
-                    document.SetPageMargins((pageNum) => true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins2()));
+                    document.SetPageMargins((pageNum) => (bool)true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins2()
+                        ));
                     AddSiblingBlock(document, "A4 PAGE");
                     document.Add(new AreaBreak(PageSize.A5));
                     AddSiblingBlock(document, "A5 PAGE");
@@ -306,14 +308,15 @@ namespace iText.Layout {
             String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
             using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                 using (Document document = new Document(pdfDoc)) {
-                    document.SetPageMargins((pageNum) => true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins1()));
+                    document.SetPageMargins((pageNum) => (bool)true, new PageMarginBoxes(PageMarginsTestUtil.GetPageMargins1()
+                        ));
                     document.SetProperty(Property.COLLAPSING_MARGINS, false);
                     document.Add(new Paragraph("COLLAPSING OFF").SetFontSize(14));
                     AddSiblingBlock(document, "NO COLLAPSE");
                     document.Add(new AreaBreak());
                     document.SetProperty(Property.COLLAPSING_MARGINS, true);
                     Paragraph collapsingOn = new Paragraph("COLLAPSING ON").SetFontSize(14);
-                    NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => document.Add(collapsingOn), "Expected NPE when adding a new p element with changed collapse property."
+                    NUnit.Framework.Assert.Catch<NullReferenceException>(() => document.Add(collapsingOn), "Expected NPE when adding a new p element with changed collapse property."
                         );
                 }
             }

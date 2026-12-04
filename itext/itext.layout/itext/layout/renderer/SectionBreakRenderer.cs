@@ -192,8 +192,8 @@ namespace iText.Layout.Renderer {
         }
 
         private static float GetPageEffectiveHeight(Rectangle pageSize, DocumentRenderer renderer) {
-            float bottomMargin = (float)renderer.GetPropertyAsFloat(Property.MARGIN_BOTTOM);
-            float topMargin = (float)renderer.GetPropertyAsFloat(Property.MARGIN_TOP);
+            float bottomMargin = (float)(float)renderer.GetPropertyAsFloat(Property.MARGIN_BOTTOM);
+            float topMargin = (float)(float)renderer.GetPropertyAsFloat(Property.MARGIN_TOP);
             return pageSize.GetHeight() - bottomMargin - topMargin;
         }
     }

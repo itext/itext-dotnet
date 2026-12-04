@@ -36,7 +36,7 @@ namespace iText.Kernel.Pdf.Tagutils {
         public virtual void TagTreeIteratorTagPointerNull() {
             String errorMessage = MessageFormatUtil.Format(KernelExceptionMessageConstant.ARG_SHOULD_NOT_BE_NULL, "tagTreepointer"
                 );
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new TagTreeIterator(null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new TagTreeIterator(null));
             NUnit.Framework.Assert.AreEqual(e.Message, errorMessage);
         }
 
@@ -47,7 +47,7 @@ namespace iText.Kernel.Pdf.Tagutils {
             PdfDocument doc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream(), new WriterProperties()));
             doc.SetTagged();
             TagTreeIterator it = new TagTreeIterator(doc.GetStructTreeRoot());
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => it.AddHandler(null));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => it.AddHandler(null));
             NUnit.Framework.Assert.AreEqual(e.Message, errorMessage);
         }
 

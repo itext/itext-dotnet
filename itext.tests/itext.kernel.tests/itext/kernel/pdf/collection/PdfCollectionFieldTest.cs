@@ -143,7 +143,7 @@ namespace iText.Kernel.Pdf.Collection {
             PdfCollectionField field = new PdfCollectionField(fieldName, PdfCollectionField.FILENAME);
             // this line will throw an exception as getValue() method is not
             // supported for subType which differs from S, N and D.
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => field.GetValue(stringValue));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => field.GetValue(stringValue));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNACCEPTABLE_FIELD_VALUE
                 , stringValue, fieldName), e.Message);
         }

@@ -78,7 +78,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -99,7 +99,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -120,7 +120,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -141,7 +141,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -162,7 +162,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -183,7 +183,7 @@ namespace iText.Svg.Renderers.Impl {
             String result = new CompareTool().CompareByContent(DESTINATION_FOLDER + filename, SOURCE_FOLDER + "cmp_" +
                  filename, DESTINATION_FOLDER, "diff_");
             if (result != null && !result.Contains("No visual differences")) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -263,13 +263,13 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void InvalidZOperatorTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "invalidZOperatorTest01"));
         }
 
         [NUnit.Framework.Test]
         public virtual void InvalidOperatorTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "invalidOperatorTest01"));
         }
 
@@ -351,7 +351,7 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void EofillUnsuportedPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "eofillUnsuportedPathTest"));
         }
 

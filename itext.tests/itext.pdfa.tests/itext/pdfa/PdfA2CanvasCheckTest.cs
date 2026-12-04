@@ -54,7 +54,7 @@ namespace iText.Pdfa {
             using (PdfADocument pdfDocument = new PdfADocument(writer, PdfAConformance.PDF_A_2B, outputIntent)) {
                 pdfDocument.AddNewPage();
                 PdfCanvas canvas = new PdfCanvas(pdfDocument.GetLastPage());
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                     for (int i = 0; i < 29; i++) {
                         canvas.SaveState();
                     }
@@ -85,7 +85,7 @@ namespace iText.Pdfa {
             }
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 
@@ -98,8 +98,8 @@ namespace iText.Pdfa {
             using (PdfADocument pdfDocument = new PdfADocument(writer, PdfAConformance.PDF_A_2B, outputIntent)) {
                 pdfDocument.AddNewPage();
                 PdfCanvas canvas = new PdfCanvas(pdfDocument.GetLastPage());
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.SetRenderingIntent
-                    (new PdfName("Test")));
+                Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.SetRenderingIntent(new PdfName
+                    ("Test")));
                 NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.IF_SPECIFIED_RENDERING_SHALL_BE_ONE_OF_THE_FOLLOWING_RELATIVECOLORIMETRIC_ABSOLUTECOLORIMETRIC_PERCEPTUAL_OR_SATURATION
                     , e.Message);
             }

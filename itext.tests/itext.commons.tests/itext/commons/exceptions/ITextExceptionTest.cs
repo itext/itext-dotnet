@@ -28,7 +28,7 @@ namespace iText.Commons.Exceptions {
     public class ITextExceptionTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void NoParametersConstructorTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ITextException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ITextException>(() => {
                 throw new ITextException();
             }
             );
@@ -38,7 +38,7 @@ namespace iText.Commons.Exceptions {
 
         [NUnit.Framework.Test]
         public virtual void StringConstructorTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ITextException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ITextException>(() => {
                 throw new ITextException("message");
             }
             );
@@ -48,7 +48,7 @@ namespace iText.Commons.Exceptions {
         [NUnit.Framework.Test]
         public virtual void ThrowableConstructorTest() {
             Exception cause = new Exception("cause");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(ITextException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<ITextException>(() => {
                 throw new ITextException(cause);
             }
             );

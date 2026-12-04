@@ -29,72 +29,72 @@ namespace iText.Kernel.Pdf.Colorspace {
     public class PdfCieBasedCsUnitTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void WhitePointOfCalGrayIsIncorrectEmptyTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalGray(new 
-                float[] {  }));
-            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
-                .Message);
-        }
-
-        [NUnit.Framework.Test]
-        public virtual void WhitePointOfCalRgbIsIncorrectEmptyTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalRgb(new 
-                float[] {  }));
-            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
-                .Message);
-        }
-
-        [NUnit.Framework.Test]
-        public virtual void WhitePointOfLabIsIncorrectEmptyTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.Lab(new float
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalGray(new float
                 [] {  }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
+        public virtual void WhitePointOfCalRgbIsIncorrectEmptyTest() {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalRgb(new float[
+                ] {  }));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void WhitePointOfLabIsIncorrectEmptyTest() {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.Lab(new float[] { 
+                 }));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void WhitePointOfCalGrayIsIncorrectTooLittlePointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalGray(new 
-                float[] { 1, 2 }));
-            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
-                .Message);
-        }
-
-        [NUnit.Framework.Test]
-        public virtual void WhitePointOfCalRgbIsIncorrectTooLittlePointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalRgb(new 
-                float[] { 1, 2 }));
-            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
-                .Message);
-        }
-
-        [NUnit.Framework.Test]
-        public virtual void WhitePointOfLabIsIncorrectTooLittlePointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.Lab(new float
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalGray(new float
                 [] { 1, 2 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
+        public virtual void WhitePointOfCalRgbIsIncorrectTooLittlePointsTest() {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalRgb(new float[
+                ] { 1, 2 }));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void WhitePointOfLabIsIncorrectTooLittlePointsTest() {
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.Lab(new float[] { 
+                1, 2 }));
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
+                .Message);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void WhitePointOfCalGrayIsIncorrectTooMuchPointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalGray(new 
-                float[] { 1, 2, 3, 4 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalGray(new float
+                [] { 1, 2, 3, 4 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void WhitePointOfCalRgbIsIncorrectTooMuchPointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.CalRgb(new 
-                float[] { 1, 2, 3, 4 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.CalRgb(new float[
+                ] { 1, 2, 3, 4 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
                 .Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void WhitePointOfLabIsIncorrectTooMuchPointsTest() {
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfCieBasedCs.Lab(new float
-                [] { 1, 2, 3, 4 }));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfCieBasedCs.Lab(new float[] { 
+                1, 2, 3, 4 }));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.WHITE_POINT_IS_INCORRECTLY_SPECIFIED, exception
                 .Message);
         }

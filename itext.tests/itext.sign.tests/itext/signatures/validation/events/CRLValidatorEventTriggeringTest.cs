@@ -112,7 +112,7 @@ namespace iText.Signatures.Validation.Events {
             String resourcePath = SOURCE_FOLDER + testName + '/';
             String missingCertsFileName = resourcePath + "chain.pem";
             IX509Certificate[] knownCerts = PemFileHelper.ReadFirstChain(missingCertsFileName);
-            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(knownCerts));
+            certificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(knownCerts));
             IX509Certificate certificateUnderTest = (IX509Certificate)PemFileHelper.ReadFirstChain(resourcePath + "sign.cert.pem"
                 )[0];
             ValidationReport result = new ValidationReport();

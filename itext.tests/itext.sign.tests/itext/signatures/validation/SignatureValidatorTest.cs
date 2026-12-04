@@ -560,11 +560,11 @@ namespace iText.Signatures.Validation {
                     , mockDocumentRevisionsValidator);
                 SignatureValidator signatureValidator = builder.BuildSignatureValidator(document);
                 signatureValidator.ValidateSignatures();
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => signatureValidator.ValidateSignatures
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => signatureValidator.ValidateSignatures
                     ());
                 NUnit.Framework.Assert.AreEqual(SignatureValidator.VALIDATION_PERFORMED, exception.Message);
-                exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => signatureValidator.ValidateSignature(
-                    "Signature1"));
+                exception = NUnit.Framework.Assert.Catch<PdfException>(() => signatureValidator.ValidateSignature("Signature1"
+                    ));
                 NUnit.Framework.Assert.AreEqual(SignatureValidator.VALIDATION_PERFORMED, exception.Message);
             }
         }

@@ -608,10 +608,8 @@ namespace iText.Kernel.Pdf {
             list = null;
         }
 
-        /// <summary><inheritDoc/></summary>
-        IEnumerator IEnumerable.GetEnumerator() {
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
             return GetEnumerator();
         }
-
     }
 }

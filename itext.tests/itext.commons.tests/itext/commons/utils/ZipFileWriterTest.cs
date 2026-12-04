@@ -42,13 +42,13 @@ namespace iText.Commons.Utils {
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithNullPathTest() {
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileWriter(null));
+            Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileWriter(null));
             NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.FILE_NAME_CAN_NOT_BE_NULL, ex.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ConstructorWithNotExistingDirsInPathTest() {
-            NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileWriter(DESTINATION_FOLDER + "notExistingDir/archive.zip"
+            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileWriter(DESTINATION_FOLDER + "notExistingDir/archive.zip"
                 ));
         }
 
@@ -56,7 +56,7 @@ namespace iText.Commons.Utils {
         public virtual void ConstructorWithAlreadyExistedFilePathTest() {
             String fileName = "constructorWithAlreadyExistedFilePath.zip";
             FileUtil.Copy(SOURCE_FOLDER + fileName, DESTINATION_FOLDER + fileName);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileWriter(DESTINATION_FOLDER
+            Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileWriter(DESTINATION_FOLDER
                  + fileName));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.FILE_NAME_ALREADY_EXIST
                 , DESTINATION_FOLDER + fileName), ex.Message);
@@ -66,7 +66,7 @@ namespace iText.Commons.Utils {
         public virtual void ConstructorWithNotZipFileTest() {
             String fileName = "testFile.txt";
             FileUtil.Copy(SOURCE_FOLDER + fileName, DESTINATION_FOLDER + fileName);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileWriter(DESTINATION_FOLDER
+            Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileWriter(DESTINATION_FOLDER
                  + fileName));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.FILE_NAME_ALREADY_EXIST
                 , DESTINATION_FOLDER + fileName), ex.Message);
@@ -76,7 +76,7 @@ namespace iText.Commons.Utils {
         public virtual void ConstructorWithDirectoryPathTest() {
             String pathToDirectory = DESTINATION_FOLDER + "constructorWithDirectoryPath/";
             FileUtil.CreateDirectories(pathToDirectory);
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => new ZipFileWriter(pathToDirectory
+            Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => new ZipFileWriter(pathToDirectory
                 ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(CommonsExceptionMessageConstant.FILE_NAME_ALREADY_EXIST
                 , pathToDirectory), ex.Message);
@@ -100,8 +100,8 @@ namespace iText.Commons.Utils {
             // Android-Conversion-Ignore-Test (TODO DEVSIX-6906 fix different behavior of ZipFileWriter\Reader)
             String pathToFile = DESTINATION_FOLDER + "addNullFileEntry.zip";
             using (ZipFileWriter writer = new ZipFileWriter(pathToFile)) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddEntry("fileName.txt"
-                    , (FileInfo)null));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddEntry("fileName.txt", (
+                    FileInfo)null));
                 NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.FILE_SHOULD_EXIST, ex.Message);
             }
         }
@@ -110,8 +110,8 @@ namespace iText.Commons.Utils {
         public virtual void AddEntryWithNotExistingFileTest() {
             // Android-Conversion-Ignore-Test (TODO DEVSIX-6906 fix different behavior of ZipFileWriter\Reader)
             using (ZipFileWriter writer = new ZipFileWriter(DESTINATION_FOLDER + "addEntryWithNotExistingFile.zip")) {
-                NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddEntry("fileName", new FileInfo
-                    (SOURCE_FOLDER + "invalidPath")));
+                NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddEntry("fileName", new FileInfo(SOURCE_FOLDER
+                     + "invalidPath")));
             }
         }
 
@@ -120,8 +120,8 @@ namespace iText.Commons.Utils {
             // Android-Conversion-Ignore-Test (TODO DEVSIX-6906 fix different behavior of ZipFileWriter\Reader)
             String pathToFile = DESTINATION_FOLDER + "addNullStreamEntry.zip";
             using (ZipFileWriter writer = new ZipFileWriter(pathToFile)) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddEntry("fileName.txt"
-                    , (Stream)null));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddEntry("fileName.txt", (
+                    Stream)null));
                 NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.STREAM_CAN_NOT_BE_NULL, ex.Message);
             }
         }
@@ -131,7 +131,7 @@ namespace iText.Commons.Utils {
             // Android-Conversion-Ignore-Test (TODO DEVSIX-6906 fix different behavior of ZipFileWriter\Reader)
             String pathToFile = DESTINATION_FOLDER + "addNullJsonEntry.zip";
             using (ZipFileWriter writer = new ZipFileWriter(pathToFile)) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddJsonEntry("fileName.txt"
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddJsonEntry("fileName.txt"
                     , null));
                 NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.JSON_OBJECT_CAN_NOT_BE_NULL, ex.Message);
             }
@@ -143,8 +143,8 @@ namespace iText.Commons.Utils {
             String pathToFile = DESTINATION_FOLDER + "addEntryWhenWriterIsClosed.zip";
             ZipFileWriter writer = new ZipFileWriter(pathToFile);
             writer.Dispose();
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => writer.AddEntry("firstName", new FileInfo(SOURCE_FOLDER
-                 + "testFile.txt")));
+            NUnit.Framework.Assert.Catch<Exception>(() => writer.AddEntry("firstName", new FileInfo(SOURCE_FOLDER + "testFile.txt"
+                )));
         }
 
         [NUnit.Framework.Test]
@@ -213,8 +213,7 @@ namespace iText.Commons.Utils {
             String fileNameInZip = "entry.json";
             using (ZipFileWriter writer = new ZipFileWriter(pathToFile)) {
                 writer.AddJsonEntry(fileNameInZip, "©");
-                NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddJsonEntry(fileNameInZip, "aaa"
-                    ));
+                NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddJsonEntry(fileNameInZip, "aaa"));
             }
         }
 
@@ -262,8 +261,8 @@ namespace iText.Commons.Utils {
             String pathToFile = DESTINATION_FOLDER + "addEntryWithNullFileName.zip";
             String firstTextFilePath = SOURCE_FOLDER + "testFile.txt";
             using (ZipFileWriter writer = new ZipFileWriter(pathToFile)) {
-                Exception ex = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => writer.AddEntry(null, new 
-                    FileInfo(firstTextFilePath)));
+                Exception ex = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => writer.AddEntry(null, new FileInfo
+                    (firstTextFilePath)));
                 NUnit.Framework.Assert.AreEqual(CommonsExceptionMessageConstant.FILE_NAME_SHOULD_BE_UNIQUE, ex.Message);
             }
         }

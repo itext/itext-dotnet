@@ -240,7 +240,7 @@ namespace iText.Layout.Renderer {
                             }
                             BuildBordersArrays(currentRow[col], row, col);
                             hasCells = true;
-                            int colspan = (int)currentRow[col].GetPropertyAsInteger(Property.COLSPAN);
+                            int colspan = (int)(int)currentRow[col].GetPropertyAsInteger(Property.COLSPAN);
                             col += colspan - 1;
                         }
                         else {
@@ -531,7 +531,7 @@ namespace iText.Layout.Renderer {
                 // Found a cell
                 if (cr != null && cr[c] != null) {
                     CellRenderer cell = cr[c];
-                    int origRowspan = (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+                    int origRowspan = (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
                     int spansToRestore = 0;
                     // Here we analyze whether current cell's rowspan touches a non-empty row before
                     // numOfRowsToRemove. If it doesn't touch it we will need to 'restore' a few
@@ -548,7 +548,7 @@ namespace iText.Layout.Renderer {
                     rowspan += spansToRestore;
                     rowspan = Math.Min(rowspan, origRowspan);
                     cell.SetProperty(Property.ROWSPAN, rowspan);
-                    int colspan = (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                    int colspan = (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
                     c += colspan;
                 }
                 else {

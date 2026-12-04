@@ -89,24 +89,22 @@ namespace iText.Signatures {
         [NUnit.Framework.Test]
         public virtual void GetOcspResponseWhenUrlCertIsNullTest() {
             OcspClientBouncyCastle castle = new OcspClientBouncyCastle();
-            NUnit.Framework.Assert.Catch(typeof(WebException), () => castle.GetOcspResponse(checkCert, rootCert, null)
-                );
+            NUnit.Framework.Assert.Catch<WebException>(() => castle.GetOcspResponse(checkCert, rootCert, null));
         }
 
         [NUnit.Framework.Test]
         [LogMessage("Getting OCSP from http://asd", LogLevel = LogLevelConstants.INFO)]
         public virtual void IncorrectUrlTest() {
             OcspClientBouncyCastle castle = new OcspClientBouncyCastle();
-            NUnit.Framework.Assert.Catch(typeof(WebException), () => castle.GetOcspResponse(checkCert, rootCert, "http://asd"
-                ));
+            NUnit.Framework.Assert.Catch<WebException>(() => castle.GetOcspResponse(checkCert, rootCert, "http://asd")
+                );
         }
 
         [NUnit.Framework.Test]
         [LogMessage("Getting OCSP from", LogLevel = LogLevelConstants.INFO)]
         public virtual void MalformedUrlTest() {
             OcspClientBouncyCastle castle = new OcspClientBouncyCastle();
-            NUnit.Framework.Assert.Catch(typeof(UriFormatException), () => castle.GetOcspResponse(checkCert, rootCert, 
-                ""));
+            NUnit.Framework.Assert.Catch<UriFormatException>(() => castle.GetOcspResponse(checkCert, rootCert, ""));
         }
 
         [NUnit.Framework.Test]
@@ -114,7 +112,7 @@ namespace iText.Signatures {
             .INFO)]
         public virtual void ConnectionRefusedTest() {
             OcspClientBouncyCastle castle = new OcspClientBouncyCastle();
-            NUnit.Framework.Assert.Catch(typeof(WebException), () => castle.GetOcspResponse(checkCert, rootCert, ocspServiceUrl
+            NUnit.Framework.Assert.Catch<WebException>(() => castle.GetOcspResponse(checkCert, rootCert, ocspServiceUrl
                 ));
         }
 

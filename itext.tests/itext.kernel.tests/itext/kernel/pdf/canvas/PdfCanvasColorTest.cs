@@ -478,8 +478,8 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()));
             PdfPattern.Tiling circle = new PdfPattern.Tiling(15, 15, 10, 20, false);
             new PdfPatternCanvas(circle, doc).Circle(7.5f, 7.5f, 2.5f).Fill().Release();
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PatternColor(circle, new PdfSpecialCs.Pattern
-                (), new float[0]));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new PatternColor(circle, new PdfSpecialCs.Pattern(), 
+                new float[0]));
         }
 
         [NUnit.Framework.Test]
@@ -488,7 +488,7 @@ namespace iText.Kernel.Pdf.Canvas {
             PdfPattern.Tiling circle = new PdfPattern.Tiling(15, 15, 10, 20, false);
             new PdfPatternCanvas(circle, doc).Circle(7.5f, 7.5f, 2.5f).Fill().Release();
             PatternColor redCirclePattern = new PatternColor(circle, ColorConstants.RED);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PatternColor(circle, redCirclePattern));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new PatternColor(circle, redCirclePattern));
         }
 
         private void SetColorSameColorSpacesTest(String pdfName, bool pattern) {

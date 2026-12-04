@@ -174,7 +174,7 @@ namespace iText.Barcodes {
             // Set incorrect type
             barcode.SetCodeType(1234);
             // We do expect an exception here
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => barcode.GetBarcodeSize());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => barcode.GetBarcodeSize());
             NUnit.Framework.Assert.AreEqual("Invalid code type", e.Message);
         }
     }

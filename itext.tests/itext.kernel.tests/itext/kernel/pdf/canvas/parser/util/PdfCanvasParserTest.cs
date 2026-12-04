@@ -66,8 +66,7 @@ namespace iText.Kernel.Pdf.Canvas.Parser.Util {
             PdfTokenizer tokeniser = new PdfTokenizer(new RandomAccessFileOrArray(factory.CreateSource(docInBytes)));
             PdfResources resources = pdfDocument.GetPage(1).GetResources();
             PdfCanvasParser ps = new PdfCanvasParser(tokeniser, resources);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ps.Parse
-                (null));
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ps.Parse(null));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.UNEXPECTED_TOKEN, 
                 ">>"), exception.InnerException.Message);
         }

@@ -127,7 +127,7 @@ namespace iText.Forms.Form.Renderer {
                 (new TextArea(""));
             areaRenderer.SetOccupiedArea(new LayoutArea(1, new Rectangle(100, 100, 100, 100)));
             float? lastY = areaRenderer.CallGetLastYLineRecursively();
-            NUnit.Framework.Assert.AreEqual(100, lastY, EPS);
+            NUnit.Framework.Assert.AreEqual(100, (float)lastY, EPS);
         }
 
         private class CustomTextAreaRenderer : TextAreaRenderer {

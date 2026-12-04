@@ -132,7 +132,7 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void TextAbsolutePositionInvalidXTest() {
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "text-absolutePosition-invalidX"));
         }
 
@@ -154,7 +154,7 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void TextAbsolutePositionInvalidYTest() {
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "text-absolutePosition-invalidY"));
         }
 

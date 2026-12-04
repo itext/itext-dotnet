@@ -87,7 +87,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(@out, sourceFolder + "cmp_" + filename, destinationFolder
                 , "diff_", PdfEncryptionTestUtils.USER, PdfEncryptionTestUtils.USER);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
 
@@ -103,7 +103,7 @@ namespace iText.Kernel.Crypto.Pdfencryption {
             String compareResult = compareTool.CompareByContent(@out, sourceFolder + "cmp_" + filename, destinationFolder
                 , "diff_", null, null);
             if (compareResult != null) {
-                NUnit.Framework.Assert.Fail(compareResult);
+                iText.Test.JUnitAssertions.Fail<Object>(compareResult);
             }
         }
     }

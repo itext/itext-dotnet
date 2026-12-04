@@ -50,8 +50,8 @@ namespace iText.Svg.Renderers.Impl {
         [NUnit.Framework.Test]
         [NUnit.Framework.Ignore("DEVSIX-10290")]
         public virtual void SelfReferentialGradientCausesStackOverflowError() {
-            NUnit.Framework.Assert.Catch(typeof(OutOfMemoryException), () => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER
-                 + "selfReferentialGradient.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialGradient.pdf")));
+            NUnit.Framework.Assert.Catch<OutOfMemoryException>(() => ConvertToSinglePage(new FileInfo(SOURCE_FOLDER + 
+                "selfReferentialGradient.svg"), new FileInfo(DESTINATION_FOLDER + "selfReferentialGradient.pdf")));
         }
 
         [NUnit.Framework.Test]

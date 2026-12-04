@@ -48,7 +48,7 @@ namespace iText.Layout.Element {
         }
 
         public static IEnumerable<Object[]> AlignItemsAndJustifyContentProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { AlignmentPropertyValue.FLEX_END, JustifyContent
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { AlignmentPropertyValue.FLEX_END, JustifyContent
                 .FLEX_END, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.COLUMN, 1 }, new Object[] { AlignmentPropertyValue
                 .CENTER, JustifyContent.CENTER, FlexWrapPropertyValue.NOWRAP, FlexDirectionPropertyValue.COLUMN_REVERSE
                 , 2 }, new Object[] { AlignmentPropertyValue.STRETCH, JustifyContent.CENTER, FlexWrapPropertyValue.NOWRAP

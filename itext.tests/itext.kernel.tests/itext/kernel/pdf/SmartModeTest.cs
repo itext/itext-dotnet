@@ -110,7 +110,7 @@ namespace iText.Kernel.Pdf {
                 outputDoc.FlushCopiedObjects(sourceDoc);
             }
             if (!exceptionCaught) {
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
         }
 

@@ -821,7 +821,7 @@ namespace iText.Layout.Renderer {
         ///     </remarks>
         /// <param name="availableSpace">space available along the main axis of a layout box</param>
         public virtual void Justify(float availableSpace) {
-            float ratio = (float)this.GetPropertyAsFloat(Property.SPACING_RATIO);
+            float ratio = (float)(float)this.GetPropertyAsFloat(Property.SPACING_RATIO);
             IRenderer lastChildRenderer = GetLastNonFloatChildRenderer();
             IRenderer lastTextRenderer = GetLastChildTextRenderer();
             if (lastChildRenderer == null) {
@@ -867,12 +867,13 @@ namespace iText.Layout.Renderer {
                 }
                 childPosition = lastPosition;
                 if (child is TextRenderer && GetWritingMode(child) == GetWritingMode(this)) {
-                    float childHSCale = (float)((TextRenderer)child).GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
+                    float childHSCale = (float)(float)((TextRenderer)child).GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f
+                        );
                     float? oldCharacterSpacing = ((TextRenderer)child).GetPropertyAsFloat(Property.CHARACTER_SPACING);
                     float? oldWordSpacing = ((TextRenderer)child).GetPropertyAsFloat(Property.WORD_SPACING);
-                    child.SetProperty(Property.CHARACTER_SPACING, (null == oldCharacterSpacing ? 0 : (float)oldCharacterSpacing
+                    child.SetProperty(Property.CHARACTER_SPACING, (null == oldCharacterSpacing ? 0 : (float)(float)oldCharacterSpacing
                         ) + characterSpacing / childHSCale);
-                    child.SetProperty(Property.WORD_SPACING, (null == oldWordSpacing ? 0 : (float)oldWordSpacing) + wordSpacing
+                    child.SetProperty(Property.WORD_SPACING, (null == oldWordSpacing ? 0 : (float)(float)oldWordSpacing) + wordSpacing
                          / childHSCale);
                     bool isLastTextRenderer = child == lastTextRenderer;
                     float spaceAddition = (isLastTextRenderer ? (((TextRenderer)child).LineLength() - 1) : ((TextRenderer)child
@@ -1417,11 +1418,11 @@ namespace iText.Layout.Renderer {
 
         private void ProcessDefaultTab(IRenderer tabRenderer, float curWidth, float lineWidth) {
             float? tabDefault = this.GetPropertyAsFloat(Property.TAB_DEFAULT);
-            float? tabWidth = tabDefault - curWidth % tabDefault;
-            if (curWidth + tabWidth > lineWidth) {
+            float? tabWidth = (float)tabDefault - curWidth % (float)tabDefault;
+            if (curWidth + (float)tabWidth > lineWidth) {
                 tabWidth = lineWidth - curWidth;
             }
-            tabRenderer.SetProperty(Property.WIDTH, UnitValue.CreatePointValue((float)tabWidth));
+            tabRenderer.SetProperty(Property.WIDTH, UnitValue.CreatePointValue((float)(float)tabWidth));
             tabRenderer.SetProperty(Property.MIN_HEIGHT, UnitValue.CreatePointValue(maxAscent - maxDescent));
         }
 
@@ -1593,8 +1594,8 @@ namespace iText.Layout.Renderer {
                             childAscent = childRenderer.GetOccupiedArea().GetBBox().GetHeight();
                         }
                         else {
-                            childAscent = childRenderer.GetOccupiedArea().GetBBox().GetTop() - (float)yLine;
-                            childDescent = -((float)yLine - childRenderer.GetOccupiedArea().GetBBox().GetBottom());
+                            childAscent = childRenderer.GetOccupiedArea().GetBBox().GetTop() - (float)(float)yLine;
+                            childDescent = -((float)(float)yLine - childRenderer.GetOccupiedArea().GetBBox().GetBottom());
                         }
                     }
                     else {
@@ -1837,7 +1838,7 @@ namespace iText.Layout.Renderer {
                     float? yLine = IsInlineBlockChild(renderer) && renderer is AbstractRenderer ? ((AbstractRenderer)renderer)
                         .GetLastYLineRecursively() : null;
                     renderer.Move(0, actualYLine - (yLine == null ? renderer.GetOccupiedArea().GetBBox().GetBottom() : (float)
-                        yLine));
+                        (float)yLine));
                 }
             }
         }
@@ -1859,8 +1860,8 @@ namespace iText.Layout.Renderer {
                 IRenderer unwrapped = UnwrapChildRendererIfNeeded(renderer);
                 float textChunkWidth = unwrapped.GetOccupiedArea().GetBBox().GetWidth();
                 unwrapped.Move((lineWidth - textChunkWidth) / 2, 0);
-                hasTextRise = hasTextRise || (unwrapped is TextRenderer && ((TextRenderer)unwrapped).GetPropertyAsFloat(Property
-                    .TEXT_RISE) != 0);
+                hasTextRise = hasTextRise || (unwrapped is TextRenderer && (float)((TextRenderer)unwrapped).GetPropertyAsFloat
+                    (Property.TEXT_RISE) != 0);
             }
             if (hasTextRise || HasInlineBlocksWithVerticalAlignment()) {
                 InlineVerticalAlignmentHelper.AdjustChildrenXLineVerticalText(this, minMaxWidth);
@@ -1874,7 +1875,7 @@ namespace iText.Layout.Renderer {
             }
             // LineRenderer first child contains initial x of the occupied area, in order to identify originX we need to
             // also add relative x position of the first text chunk in the svg which is ParagraphRenderer first child.
-            float originX = (float)GetChildRenderers()[0].GetOccupiedArea().GetBBox().GetLeft() + (float)((TextRenderer
+            float originX = (float)GetChildRenderers()[0].GetOccupiedArea().GetBBox().GetLeft() + (float)(float)((TextRenderer
                 )GetParent().GetChildRenderers()[0]).GetPropertyAsFloat(Property.LEFT, 0f);
             float[] minMaxX = GetMinMaxX();
             float leftmostX = minMaxX[0];
@@ -1950,7 +1951,7 @@ namespace iText.Layout.Renderer {
                     TextRenderer textRenderer = (TextRenderer)renderer;
                     float x = textRenderer.GetOccupiedArea().GetBBox().GetX();
                     if (textRenderer.IsRelativePosition()) {
-                        x += (float)textRenderer.GetPropertyAsFloat(Property.LEFT, 0f);
+                        x += (float)(float)textRenderer.GetPropertyAsFloat(Property.LEFT, 0f);
                     }
                     if (x < leftmostX) {
                         leftmostX = x;

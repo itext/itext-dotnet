@@ -84,8 +84,8 @@ namespace iText.Commons.Utils {
         [NUnit.Framework.Test]
         public virtual void SplitKeepEmptyParts02() {
             String source = null;
-            NUnit.Framework.Assert.Catch(typeof(Exception), () => StringSplitUtil.SplitKeepTrailingWhiteSpace(source, 
-                SPLIT_PERIOD));
+            NUnit.Framework.Assert.Catch<Exception>(() => StringSplitUtil.SplitKeepTrailingWhiteSpace(source, SPLIT_PERIOD
+                ));
         }
 
         [NUnit.Framework.Test]

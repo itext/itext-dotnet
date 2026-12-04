@@ -66,8 +66,8 @@ namespace iText.StyledXmlParser.Css.Pseudo {
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put("font-size", "12px");
             styles.Put("color", "red");
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => pseudoElementNode.AddAdditionalHtmlStyles
-                (styles));
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => pseudoElementNode.AddAdditionalHtmlStyles(styles
+                ));
         }
 
         [NUnit.Framework.Test]
@@ -80,8 +80,7 @@ namespace iText.StyledXmlParser.Css.Pseudo {
         public virtual void AttributesStubSetAttributeTest() {
             CssPseudoElementNode pseudoElementNode = new CssPseudoElementNode(null, "after");
             IAttributes attributes = pseudoElementNode.GetAttributes();
-            NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => attributes.SetAttribute("content", "iText"
-                ));
+            NUnit.Framework.Assert.Catch<NotSupportedException>(() => attributes.SetAttribute("content", "iText"));
         }
 
         [NUnit.Framework.Test]
@@ -100,7 +99,7 @@ namespace iText.StyledXmlParser.Css.Pseudo {
         public virtual void AttributesStubIteratorTest() {
             CssPseudoElementNode pseudoElementNode = new CssPseudoElementNode(null, "after");
             foreach (IAttribute attr in pseudoElementNode.GetAttributes()) {
-                NUnit.Framework.Assert.Fail("AttributesStub must return an empty iterator");
+                iText.Test.JUnitAssertions.Fail<Object>("AttributesStub must return an empty iterator");
             }
         }
     }

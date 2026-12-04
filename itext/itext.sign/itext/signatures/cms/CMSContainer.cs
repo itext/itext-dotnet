@@ -208,7 +208,7 @@ namespace iText.Signatures.Cms {
         /// <summary>Adds a set of certificates.</summary>
         /// <param name="certs">the certificates to be added</param>
         public virtual void AddCertificates(IX509Certificate[] certs) {
-            certificates = JavaUtil.ArraysAsList(certs);
+            certificates = JavaUtil.ArraysAsList<IX509Certificate>(certs);
         }
 
         /// <summary>Retrieves a copy of the list of certificates.</summary>

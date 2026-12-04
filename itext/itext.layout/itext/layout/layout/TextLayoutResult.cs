@@ -49,15 +49,13 @@ namespace iText.Layout.Layout {
 
         /// <summary>
         /// Creates the
-        /// <see cref="LayoutResult"/>
-        /// result of
+        /// <see cref="LayoutResult">result of</see>
         /// <see cref="iText.Layout.Renderer.TextRenderer.Layout(LayoutContext)">layouting</see>
         /// }.
         /// </summary>
         /// <remarks>
         /// Creates the
-        /// <see cref="LayoutResult"/>
-        /// result of
+        /// <see cref="LayoutResult">result of</see>
         /// <see cref="iText.Layout.Renderer.TextRenderer.Layout(LayoutContext)">layouting</see>
         /// }.
         /// The
@@ -78,8 +76,7 @@ namespace iText.Layout.Layout {
 
         /// <summary>
         /// Creates the
-        /// <see cref="LayoutResult"/>
-        /// result of
+        /// <see cref="LayoutResult">result of</see>
         /// <see cref="iText.Layout.Renderer.TextRenderer.Layout(LayoutContext)">layouting</see>
         /// }.
         /// </summary>

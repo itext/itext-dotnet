@@ -173,7 +173,7 @@ namespace iText.Layout.Element {
         /// </returns>
         /// <seealso cref="TabStop"/>
         public virtual iText.Layout.Element.Paragraph AddTabStops(params TabStop[] tabStops) {
-            AddTabStopsAsProperty(JavaUtil.ArraysAsList(tabStops));
+            AddTabStopsAsProperty(JavaUtil.ArraysAsList<TabStop>(tabStops));
             return this;
         }
 

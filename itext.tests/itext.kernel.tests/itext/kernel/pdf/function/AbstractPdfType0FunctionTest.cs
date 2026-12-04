@@ -98,8 +98,8 @@ namespace iText.Kernel.Pdf.Function {
         [NUnit.Framework.Test]
         public virtual void TestLinearFunctionsDim3() {
             // f(x, y, z) = (x+y, x-y, x+y+z) : [0,1]x[0,1]x[0,1] -> [0,2]x[-1,1]x[0,3]
-            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList(x[0] + x[1], x[0] - x[1], x[0] 
-                + x[1] + x[2]);
+            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList<double>(x[0] + x[1], x[0] - x[1
+                ], x[0] + x[1] + x[2]);
             double[] domain = new double[] { 0, 1, 0, 1, 0, 1 };
             int[] size = new int[] { 2, 2, 2 };
             double[] range = new double[] { 0, 2, -1, 1, 0, 3 };
@@ -108,9 +108,10 @@ namespace iText.Kernel.Pdf.Function {
             byte[] samples = new byte[] { 0x11, (byte)0x94, 0x66, 0x15, (byte)0xa4, (byte)0xa7 };
             PdfType0Function pdfFunction = new PdfType0Function(domain, size, range, order, null, decode, bitsPerSample
                 , samples);
-            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList(0.0, 0.0, 0.0), JavaUtil.ArraysAsList
-                (1.0, 1.0, 1.0), JavaUtil.ArraysAsList(0.05, 0.95, 0.35), JavaUtil.ArraysAsList(0.15, 0.01, 0.88), JavaUtil.ArraysAsList
-                (0.99, 0.99, 0.5), JavaUtil.ArraysAsList(0.98, 0.1, 0.01));
+            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList<double>(0.0, 0.0, 0.0), JavaUtil.ArraysAsList
+                <double>(1.0, 1.0, 1.0), JavaUtil.ArraysAsList<double>(0.05, 0.95, 0.35), JavaUtil.ArraysAsList<double
+                >(0.15, 0.01, 0.88), JavaUtil.ArraysAsList<double>(0.99, 0.99, 0.5), JavaUtil.ArraysAsList<double>(0.98
+                , 0.1, 0.01));
             foreach (IList<double> argument in arguments) {
                 double[] expected = function.Invoke(argument).Select((d) => d).ToArray();
                 double[] actual = pdfFunction.Calculate(argument.Select((d) => d).ToArray());
@@ -122,7 +123,7 @@ namespace iText.Kernel.Pdf.Function {
             // f(x) = (x^4, 1 - x + x^3, 1 - x^2) : [-1,1] -> [0,1]x[0.5,1.5]x[0,1]
             Func<double, IList<double>> function = (x) => {
                 double x2 = x * x;
-                return JavaUtil.ArraysAsList(x2 * x2, 1 - x + x * x2, 1 - x2);
+                return JavaUtil.ArraysAsList<double>(x2 * x2, 1 - x + x * x2, 1 - x2);
             }
             ;
             double[] domain = new double[] { -1, 1 };
@@ -147,7 +148,7 @@ namespace iText.Kernel.Pdf.Function {
             // f(x) = (x^4, 1 - x + x^3, 1 - x^2) : [-1,1] -> [0,1]x[0.5,1.5]x[0,1]
             Func<double, IList<double>> function = (x) => {
                 double x2 = x * x;
-                return JavaUtil.ArraysAsList(x2 * x2, 1 - x + x * x2, 1 - x2);
+                return JavaUtil.ArraysAsList<double>(x2 * x2, 1 - x + x * x2, 1 - x2);
             }
             ;
             double[] domain = new double[] { -1, 1 };
@@ -173,8 +174,8 @@ namespace iText.Kernel.Pdf.Function {
 
         protected internal virtual void TestPolynomialsDim2(double[] expectedDelta) {
             // f(x, y) = (x^2+y, x+xy); [0, 1]x[0, 1] -> [0, 2]x[0,2]
-            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList(x[0] * x[0] + x[1], x[0] + x[0]
-                 * x[1]);
+            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList<double>(x[0] * x[0] + x[1], x[0
+                ] + x[0] * x[1]);
             double[] domain = new double[] { 0, 1, 0, 1 };
             int[] size = new int[] { 6, 2 };
             double[] range = new double[] { 0, 2, 0, 2 };
@@ -184,9 +185,9 @@ namespace iText.Kernel.Pdf.Function {
                 10 };
             PdfType0Function pdfFunction = new PdfType0Function(domain, size, range, order, null, decode, bitsPerSample
                 , samples);
-            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList(0.0, 0.0), JavaUtil.ArraysAsList
-                (1.0, 1.0), JavaUtil.ArraysAsList(0.05, 0.99), JavaUtil.ArraysAsList(0.9, 0.55), JavaUtil.ArraysAsList
-                (0.35, 0.11), JavaUtil.ArraysAsList(0.5, 0.99));
+            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList<double>(0.0, 0.0), JavaUtil.ArraysAsList
+                <double>(1.0, 1.0), JavaUtil.ArraysAsList<double>(0.05, 0.99), JavaUtil.ArraysAsList<double>(0.9, 0.55
+                ), JavaUtil.ArraysAsList<double>(0.35, 0.11), JavaUtil.ArraysAsList<double>(0.5, 0.99));
             foreach (IList<double> argument in arguments) {
                 double[] expected = function.Invoke(argument).Select((d) => d).ToArray();
                 double[] actual = pdfFunction.Calculate(argument.Select((d) => d).ToArray());
@@ -198,8 +199,8 @@ namespace iText.Kernel.Pdf.Function {
 
         protected internal virtual void TestPolynomialsDim2WithEncoding(double[] expectedDelta) {
             // f(x, y) = (x^2+y, x+xy); [0, 1]x[0, 1] -> [0, 2]x[0,2]
-            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList(x[0] * x[0] + x[1], x[0] + x[0]
-                 * x[1]);
+            Func<IList<double>, IList<double>> function = (x) => JavaUtil.ArraysAsList<double>(x[0] * x[0] + x[1], x[0
+                ] + x[0] * x[1]);
             double[] domain = new double[] { 0, 1, 0, 1 };
             int[] size = new int[] { 10, 5 };
             double[] range = new double[] { 0, 2, 0, 2 };
@@ -212,9 +213,9 @@ namespace iText.Kernel.Pdf.Function {
                 , 41, 8, 50, 10, 8, 4, 9, 4 };
             PdfType0Function pdfFunction = new PdfType0Function(domain, size, range, order, encode, decode, bitsPerSample
                 , samples);
-            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList(0.0, 0.0), JavaUtil.ArraysAsList
-                (1.0, 1.0), JavaUtil.ArraysAsList(0.05, 0.99), JavaUtil.ArraysAsList(0.9, 0.55), JavaUtil.ArraysAsList
-                (0.35, 0.11), JavaUtil.ArraysAsList(0.5, 0.99));
+            IList<IList<double>> arguments = JavaUtil.ArraysAsList(JavaUtil.ArraysAsList<double>(0.0, 0.0), JavaUtil.ArraysAsList
+                <double>(1.0, 1.0), JavaUtil.ArraysAsList<double>(0.05, 0.99), JavaUtil.ArraysAsList<double>(0.9, 0.55
+                ), JavaUtil.ArraysAsList<double>(0.35, 0.11), JavaUtil.ArraysAsList<double>(0.5, 0.99));
             foreach (IList<double> argument in arguments) {
                 double[] expected = function.Invoke(argument).Select((d) => d).ToArray();
                 double[] actual = pdfFunction.Calculate(argument.Select((d) => d).ToArray());
@@ -297,7 +298,7 @@ namespace iText.Kernel.Pdf.Function {
                 samples);
             for (double x = 0; x < 1.01; x += 0.03) {
                 for (double y = 0; y < 1.01; y += 0.03) {
-                    double expected = function.Invoke(JavaUtil.ArraysAsList(x, y));
+                    double expected = function.Invoke(JavaUtil.ArraysAsList<double>(x, y));
                     double actual = pdfFunction.Calculate(new double[] { x, y })[0];
                     NUnit.Framework.Assert.AreEqual(expected, actual, delta);
                 }
@@ -325,8 +326,8 @@ namespace iText.Kernel.Pdf.Function {
             int pos = 0;
             for (int i = 0; i < size[1]; ++i) {
                 for (int j = 0; j < size[0]; ++j) {
-                    double value = function.Invoke(JavaUtil.ArraysAsList(domain[0] + j * (domain[1] - domain[0]) / (size[0] - 
-                        1), domain[0] + i * (domain[1] - domain[0]) / (size[1] - 1)));
+                    double value = function.Invoke(JavaUtil.ArraysAsList<double>(domain[0] + j * (domain[1] - domain[0]) / (size
+                        [0] - 1), domain[0] + i * (domain[1] - domain[0]) / (size[1] - 1)));
                     long sampleValue = (long)MathematicUtil.Round(unchecked((long)(0xffffffffL)) * ((value - range[0]) / (range
                         [1] - range[0])));
                     for (int k = 24; k >= 0; k -= 8) {

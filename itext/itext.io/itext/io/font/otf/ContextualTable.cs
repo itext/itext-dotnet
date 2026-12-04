@@ -66,7 +66,7 @@ namespace iText.IO.Font.Otf {
         /// <returns>matching context rule or null, if none was found.</returns>
         public virtual T GetMatchingContextRule(GlyphLine line) {
             if (line.GetIdx() >= line.GetEnd()) {
-                return null;
+                return default(T);
             }
             Glyph g = line.Get(line.GetIdx());
             IList<T> rules = GetSetOfRulesForStartGlyph(g.GetCode());
@@ -78,7 +78,7 @@ namespace iText.IO.Font.Otf {
                     return rule;
                 }
             }
-            return null;
+            return default(T);
         }
 
         /// <summary>Gets a set of rules, which start with given glyph id.</summary>

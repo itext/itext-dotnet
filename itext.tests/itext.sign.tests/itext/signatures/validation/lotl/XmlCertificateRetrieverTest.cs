@@ -178,7 +178,7 @@ namespace iText.Signatures.Validation.Lotl {
             XmlCertificateRetriever certificateRetriever = new XmlCertificateRetriever(new XmlDefaultCertificateHandler
                 ());
             //No checking for message as it is different for C# and java because of differences in library
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => certificateRetriever.GetCertificates(iText.Commons.Utils.FileUtil.GetInputStreamForFile
+            NUnit.Framework.Assert.Catch<PdfException>(() => certificateRetriever.GetCertificates(iText.Commons.Utils.FileUtil.GetInputStreamForFile
                 (System.IO.Path.Combine(xmlPath))));
         }
 
@@ -187,7 +187,7 @@ namespace iText.Signatures.Validation.Lotl {
             String xmlPath = SOURCE_FOLDER + "invalidCertificate.xml";
             XmlCertificateRetriever certificateRetriever = new XmlCertificateRetriever(new XmlDefaultCertificateHandler
                 ());
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => certificateRetriever.GetCertificates
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => certificateRetriever.GetCertificates
                 (iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(xmlPath))));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.FAILED_TO_RETRIEVE_CERTIFICATE, exception.Message
                 );

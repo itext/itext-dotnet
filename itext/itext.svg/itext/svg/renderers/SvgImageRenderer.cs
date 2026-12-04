@@ -60,30 +60,30 @@ namespace iText.Svg.Renderers {
                         ()), RetrieveHeight());
                     PdfArray bbox = svgImage.GetSvgImageXObject().GetBBox();
                     if (retrievedArea.width != null && retrievedArea.height != null) {
-                        bbox.Set(2, new PdfNumber((double)retrievedArea.width));
-                        bbox.Set(3, new PdfNumber((double)retrievedArea.height));
-                        imageWidth = (float)retrievedArea.width;
-                        imageHeight = (float)retrievedArea.height;
+                        bbox.Set(2, new PdfNumber((double)(float)retrievedArea.width));
+                        bbox.Set(3, new PdfNumber((double)(float)retrievedArea.height));
+                        imageWidth = (float)(float)retrievedArea.width;
+                        imageHeight = (float)(float)retrievedArea.height;
                     }
                     else {
                         if (retrievedArea.width != null) {
                             SvgImageRenderer.Area bboxArea = new SvgImageRenderer.Area(((PdfNumber)bbox.Get(2)).FloatValue(), ((PdfNumber
                                 )bbox.Get(3)).FloatValue());
-                            double verticalScaling = (double)retrievedArea.width / bboxArea.width;
-                            bbox.Set(2, new PdfNumber((double)retrievedArea.width));
+                            double verticalScaling = (double)(float)retrievedArea.width / bboxArea.width;
+                            bbox.Set(2, new PdfNumber((double)(float)retrievedArea.width));
                             bbox.Set(3, new PdfNumber(bboxArea.height * verticalScaling));
-                            imageWidth = (float)retrievedArea.width;
+                            imageWidth = (float)(float)retrievedArea.width;
                             imageHeight = imageHeight * (float)verticalScaling;
                         }
                         else {
                             if (retrievedArea.height != null) {
                                 SvgImageRenderer.Area bboxArea = new SvgImageRenderer.Area(((PdfNumber)bbox.Get(2)).FloatValue(), ((PdfNumber
                                     )bbox.Get(3)).FloatValue());
-                                double horizontalScaling = (double)retrievedArea.height / bboxArea.height;
+                                double horizontalScaling = (double)(float)retrievedArea.height / bboxArea.height;
                                 bbox.Set(2, new PdfNumber(bboxArea.width * horizontalScaling));
-                                bbox.Set(3, new PdfNumber((double)retrievedArea.height));
+                                bbox.Set(3, new PdfNumber((double)(float)retrievedArea.height));
                                 imageWidth = imageWidth * (float)horizontalScaling;
-                                imageHeight = (float)retrievedArea.height;
+                                imageHeight = (float)(float)retrievedArea.height;
                             }
                         }
                     }
@@ -114,19 +114,19 @@ namespace iText.Svg.Renderers {
                 .PRESERVE_ASPECT_RATIO));
             SvgImageRenderer.Area area = new SvgImageRenderer.Area();
             area.width = retrievedArea.width == null ? (aspectRatio == null ? SvgConstants.Values.DEFAULT_VIEWPORT_WIDTH
-                 : layoutBox.GetWidth()) : (float)retrievedArea.width;
+                 : layoutBox.GetWidth()) : (float)(float)retrievedArea.width;
             area.height = retrievedArea.height == null ? (aspectRatio == null ? SvgConstants.Values.DEFAULT_VIEWPORT_HEIGHT
-                 : layoutBox.GetHeight()) : (float)retrievedArea.height;
+                 : layoutBox.GetHeight()) : (float)(float)retrievedArea.height;
             UnitValue elementWidth = svgImageXObject.GetElementWidth();
             UnitValue elementHeight = svgImageXObject.GetElementHeight();
             //For aspect ratio none we're using the default viewport instead of layoutBox to behave like a browser
             //But this only for <img>, for all other cases using layoutBox as a fallback
             SvgImageRenderer.Area finalArea = new SvgImageRenderer.Area();
             if (preserveAspectRatioNone && svgImageXObject.IsCreatedByImg()) {
-                finalArea.width = retrievedArea.width == null ? SvgConstants.Values.DEFAULT_VIEWPORT_WIDTH : (float)retrievedArea
-                    .width;
-                finalArea.height = retrievedArea.height == null ? SvgConstants.Values.DEFAULT_VIEWPORT_HEIGHT : (float)retrievedArea
-                    .height;
+                finalArea.width = retrievedArea.width == null ? SvgConstants.Values.DEFAULT_VIEWPORT_WIDTH : (float)(float
+                    )retrievedArea.width;
+                finalArea.height = retrievedArea.height == null ? SvgConstants.Values.DEFAULT_VIEWPORT_HEIGHT : (float)(float
+                    )retrievedArea.height;
             }
             else {
                 finalArea = InitMissingMetricsAndApplyAspectRatio(aspectRatio, retrievedArea, area, elementWidth, elementHeight
@@ -167,7 +167,7 @@ namespace iText.Svg.Renderers {
                 bool isAspectRatioApplied = TryToApplyAspectRatio(retrievedArea, area, area, aspectRatio);
                 if (!isAspectRatioApplied && aspectRatio != null && retrievedArea.height == null) {
                     // retrievedArea.width is also null here
-                    area.height = (float)(area.width / aspectRatio);
+                    area.height = (float)(area.width / (float)aspectRatio);
                 }
                 finalArea.width = area.width;
                 finalArea.height = area.height;
@@ -182,13 +182,13 @@ namespace iText.Svg.Renderers {
             }
             if (retrievedArea.width == null && retrievedArea.height != null) {
                 resultArea.height = inputArea.height;
-                resultArea.width = (float)(inputArea.height * (float)aspectRatio);
+                resultArea.width = (float)(inputArea.height * (float)(float)aspectRatio);
                 return true;
             }
             else {
                 if (retrievedArea.width != null && retrievedArea.height == null) {
                     resultArea.width = inputArea.width;
-                    resultArea.height = (float)(inputArea.width / (float)aspectRatio);
+                    resultArea.height = (float)(inputArea.width / (float)(float)aspectRatio);
                     return true;
                 }
             }

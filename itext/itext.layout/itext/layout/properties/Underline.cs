@@ -164,7 +164,7 @@ namespace iText.Layout.Properties {
         /// <param name="textWidth">the width of the text area used to calculate the variable position</param>
         /// <returns>the distance in points from the left edge of the text area</returns>
         public virtual float GetXPosition(float textWidth) {
-            return xPosition == null ? GetYPosition(textWidth) : (float)xPosition + xPositionMul * textWidth;
+            return xPosition == null ? GetYPosition(textWidth) : (float)(float)xPosition + xPositionMul * textWidth;
         }
 
         /// <summary>

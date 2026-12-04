@@ -106,7 +106,7 @@ namespace iText.Forms.Form.Renderer {
             AbstractSelectField selectField = (AbstractSelectField)modelElement;
             IList<SelectFieldItem> options = selectField.GetOptions();
             Div optionsContainer = new Div();
-            int topIndex = (int)this.GetProperty<int?>(FormProperty.LIST_BOX_TOP_INDEX, 0);
+            int topIndex = (int)(int)this.GetProperty<int?>(FormProperty.LIST_BOX_TOP_INDEX, 0);
             IList<SelectFieldItem> visibleOptions = topIndex > 0 ? options.SubList(topIndex, options.Count) : options;
             foreach (SelectFieldItem option in visibleOptions) {
                 optionsContainer.Add(option.GetElement());
@@ -151,12 +151,12 @@ namespace iText.Forms.Form.Renderer {
             if (height == null) {
                 calculatedHeight = GetCalculatedHeight(this);
                 float? maxHeight = RetrieveMaxHeight();
-                if (maxHeight != null && maxHeight < calculatedHeight) {
-                    calculatedHeight = (float)maxHeight;
+                if (maxHeight != null && (float)maxHeight < calculatedHeight) {
+                    calculatedHeight = (float)(float)maxHeight;
                 }
                 float? minHeight = RetrieveMinHeight();
-                if (minHeight != null && minHeight > calculatedHeight) {
-                    calculatedHeight = (float)minHeight;
+                if (minHeight != null && (float)minHeight > calculatedHeight) {
+                    calculatedHeight = (float)(float)minHeight;
                 }
             }
             else {
@@ -197,7 +197,7 @@ namespace iText.Forms.Form.Renderer {
             choiceField.SetListSelected(selectedOptions.ToArray(new String[selectedOptions.Count]));
             int? topIndex = modelElement.GetOwnProperty<int?>(FormProperty.LIST_BOX_TOP_INDEX);
             if (topIndex != null) {
-                choiceField.SetTopIndex((int)topIndex);
+                choiceField.SetTopIndex((int)(int)topIndex);
             }
             TransparentColor color = GetPropertyAsTransparentColor(Property.FONT_COLOR);
             if (color != null) {
@@ -218,13 +218,13 @@ namespace iText.Forms.Form.Renderer {
         private float GetCalculatedHeight(IRenderer flatRenderer) {
             int? sizeProp = this.GetProperty<int?>(FormProperty.FORM_FIELD_SIZE);
             int size;
-            if (sizeProp == null || sizeProp <= 0) {
+            if (sizeProp == null || (int)sizeProp <= 0) {
                 // Ensure height will not be negative or zero.
                 // There is no particular reason for setting specifically 4.
                 size = 4;
             }
             else {
-                size = (int)sizeProp;
+                size = (int)(int)sizeProp;
             }
             float maxOptionActualHeight = GetMaxOptionActualHeight(flatRenderer);
             if (maxOptionActualHeight == float.Epsilon) {
@@ -282,7 +282,7 @@ namespace iText.Forms.Form.Renderer {
 
         private bool IsMultiple() {
             bool? propertyAsBoolean = GetPropertyAsBoolean(FormProperty.FORM_FIELD_MULTIPLE);
-            return propertyAsBoolean != null && (bool)propertyAsBoolean;
+            return propertyAsBoolean != null && (bool)(bool)propertyAsBoolean;
         }
 
         private void ApplySelectedStyle(IRenderer selectedOption) {

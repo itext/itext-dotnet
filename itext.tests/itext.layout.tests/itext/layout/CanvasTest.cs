@@ -246,7 +246,7 @@ namespace iText.Layout {
                 Div divWithPosition = new Div().SetFixedPosition(50, 20, 80);
                 divWithPosition.Add(new Paragraph("Paragraph in Div with set position"));
                 notFittingDiv.Add(divWithPosition);
-                NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => canvas.Add(notFittingDiv));
+                NUnit.Framework.Assert.Catch<NullReferenceException>(() => canvas.Add(notFittingDiv));
                 canvas.Close();
             }
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(@out, cmp, DESTINATION_FOLDER));

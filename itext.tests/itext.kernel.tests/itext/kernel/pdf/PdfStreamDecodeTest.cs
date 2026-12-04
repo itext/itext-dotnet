@@ -61,7 +61,7 @@ namespace iText.Kernel.Pdf {
             PdfStream pdfStream = new PdfStream(FLATE_DECODED_BYTES);
             pdfStream.Put(PdfName.Filter, new PdfArray(JavaUtil.ArraysAsList((PdfObject)PdfName.FlateDecode, (PdfObject
                 )PdfName.JBIG2Decode)));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfStream.GetBytes(true));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfStream.GetBytes(true));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.THIS_FILTER_IS_NOT_SUPPORTED
                 , PdfName.JBIG2Decode), e.Message);
         }

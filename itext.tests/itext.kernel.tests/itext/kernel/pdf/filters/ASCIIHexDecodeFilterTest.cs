@@ -47,8 +47,7 @@ namespace iText.Kernel.Pdf.Filters {
         [NUnit.Framework.Test]
         public virtual void DecodingIllegalaCharacterTest() {
             byte[] bytes = "4c6f72656d20697073756d2eg>".GetBytes();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => ASCIIHexDecodeFilter.ASCIIHexDecode
-                (bytes));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => ASCIIHexDecodeFilter.ASCIIHexDecode(bytes));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ILLEGAL_CHARACTER_IN_ASCIIHEXDECODE, e.Message
                 );
         }

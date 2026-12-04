@@ -48,7 +48,7 @@ namespace iText.Kernel.Pdf {
             StringBuilder stringBytes = new StringBuilder().Append("$D$N/FirstDict$A$S");
             String end = "$D$\\D$\\A$\\D";
             for (int i = 0; i < 10000; i++) {
-                stringBytes.Append("\x0");
+                stringBytes.Append("\u0000");
             }
             stringBytes.Append(end);
             SerializedObjectContent expected = new SerializedObjectContent(stringBytes.ToString().GetBytes(System.Text.Encoding

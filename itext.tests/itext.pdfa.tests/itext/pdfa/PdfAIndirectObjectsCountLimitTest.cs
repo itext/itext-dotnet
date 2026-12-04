@@ -86,7 +86,7 @@ namespace iText.Pdfa {
                     // generated document contains exactly 10 indirect objects. Given 9 is the allowed
                     // limit per "mock specification" conformance exception should be thrown as the limit
                     // is exceeded
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => document.Close());
+                    Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => document.Close());
                     NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_NUMBER_OF_INDIRECT_OBJECTS_EXCEEDED, 
                         e.Message);
                 }
@@ -116,7 +116,7 @@ namespace iText.Pdfa {
                     pdfa.AddNewPage();
                     // during closing of pdfa object exception will be thrown as new document will contain
                     // 12 indirect objects and limit per "mock specification" conformance will be exceeded
-                    Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => pdfa.Close());
+                    Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => pdfa.Close());
                     NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.MAXIMUM_NUMBER_OF_INDIRECT_OBJECTS_EXCEEDED, 
                         e.Message);
                 }

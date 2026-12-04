@@ -26,6 +26,7 @@ using System.Linq;
 using Org.BouncyCastle.Security.Certificates;
 using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle;
+using iText.Commons.Bouncycastle.Asn1;
 using iText.Commons.Bouncycastle.Cert;
 using iText.Commons.Utils;
 
@@ -63,8 +64,8 @@ namespace iText.Signatures.Validation.Lotl.Criteria {
         /// </returns>
         public virtual bool CheckCriteria(IX509Certificate certificate) {
             try {
-                IList<String> subjectAttributes = JavaUtil.ArraysToEnumerable(certificate.GetSubjectAttributeTypes()).Select
-                    ((asn1Attribute) => asn1Attribute.GetId()).ToList();
+                IList<String> subjectAttributes = JavaUtil.ArraysToEnumerable<IDerObjectIdentifier>(certificate.GetSubjectAttributeTypes
+                    ()).Select((asn1Attribute) => asn1Attribute.GetId()).ToList();
                 foreach (String requiredAttributeId in requiredAttributeIds) {
                     if (!subjectAttributes.Contains(requiredAttributeId)) {
                         return false;

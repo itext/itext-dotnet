@@ -91,9 +91,9 @@ namespace iText.Signatures.Sign {
             String outPdf = DESTINATION_FOLDER + "signedPdf2CertificationAfterApproval.pdf";
             Rectangle rect = new Rectangle(30, 50, 200, 100);
             String fieldName = "Signature2";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => Sign(srcFile, fieldName, outPdf, chain
-                , pk, DigestAlgorithms.RIPEMD160, PdfSigner.CryptoStandard.CADES, "Test 1", "TestCity", rect, false, true
-                , AccessPermissions.NO_CHANGES_PERMITTED, null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => Sign(srcFile, fieldName, outPdf, chain, pk, 
+                DigestAlgorithms.RIPEMD160, PdfSigner.CryptoStandard.CADES, "Test 1", "TestCity", rect, false, true, AccessPermissions
+                .NO_CHANGES_PERMITTED, null));
             NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.CERTIFICATION_SIGNATURE_CREATION_FAILED_DOC_SHALL_NOT_CONTAIN_SIGS
                 , e.Message);
         }
@@ -187,7 +187,7 @@ namespace iText.Signatures.Sign {
                 signerProperties.SetPageRect(rectangleForNewField);
             }
             if (fontSize != null) {
-                appearance.SetFontSize((float)fontSize);
+                appearance.SetFontSize((float)(float)fontSize);
             }
             signer.SetSignerProperties(signerProperties);
             signer.GetSignatureField().SetReuseAppearance(setReuseAppearance);

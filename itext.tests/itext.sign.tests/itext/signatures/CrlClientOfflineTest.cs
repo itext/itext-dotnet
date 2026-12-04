@@ -41,7 +41,7 @@ namespace iText.Signatures {
         [NUnit.Framework.Test]
         public virtual void CheckUnknownPdfExceptionWhenCrlIsNull() {
             ICollection<byte[]> listOfByteArrays = null;
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => listOfByteArrays.AddAll(new CrlClientOffline
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => listOfByteArrays.AddAll(new CrlClientOffline
                 (BouncyCastleFactoryCreator.GetFactory().CreateNullCrl()).GetEncoded(null, "")));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNKNOWN_PDF_EXCEPTION, e.Message);
         }

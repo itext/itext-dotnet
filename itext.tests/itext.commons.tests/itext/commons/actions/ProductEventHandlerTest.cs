@@ -48,8 +48,8 @@ namespace iText.Commons.Actions {
             ProductEventHandler handler = ProductEventHandler.INSTANCE;
             AbstractContextBasedITextEvent @event = new ITextTestEvent(new SequenceId(), null, "test-event", "Unknown Product"
                 );
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(UnknownProductException), () => handler.OnAcceptedEvent
-                (@event));
+            Exception ex = NUnit.Framework.Assert.Catch<UnknownProductException>(() => handler.OnAcceptedEvent(@event)
+                );
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(UnknownProductException.UNKNOWN_PRODUCT, "Unknown Product"
                 ), ex.Message);
         }
@@ -116,7 +116,7 @@ namespace iText.Commons.Actions {
             handler.AddProcessor(new ProductEventHandlerTest.RepeatEventProcessor(5));
             AbstractContextBasedITextEvent @event = new ITextTestEvent(new SequenceId(), null, "test", ProductNameConstant
                 .ITEXT_CORE);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ProductEventHandlerRepeatException), () => handler.OnAcceptedEvent
+            Exception e = NUnit.Framework.Assert.Catch<ProductEventHandlerRepeatException>(() => handler.OnAcceptedEvent
                 (@event));
             NUnit.Framework.Assert.AreEqual("customMessage5", e.Message);
         }

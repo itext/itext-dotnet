@@ -69,7 +69,7 @@ namespace iText.Signatures.Verify {
             IX509Certificate checkCert = (IX509Certificate)PemFileHelper.ReadFirstChain(checkCertFileName)[0];
             crlBuilder.AddCrlEntry(checkCert, TimeTestUtil.TEST_DATE_TIME.AddDays(-40), FACTORY.CreateCRLReason().GetKeyCompromise
                 ());
-            NUnit.Framework.Assert.Catch(typeof(VerificationException), () => VerifyTest(crlBuilder));
+            NUnit.Framework.Assert.Catch<VerificationException>(() => VerifyTest(crlBuilder));
         }
 
         [NUnit.Framework.Test]

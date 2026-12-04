@@ -64,8 +64,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateCheckBoxWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new CheckBoxFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateCheckBox());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfButtonFormField>(() => new CheckBoxFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateCheckBox());
         }
 
         [NUnit.Framework.Test]

@@ -40,11 +40,11 @@ namespace iText.Kernel.Pdf {
             dict.Put(new PdfName("4"), new PdfNumber(4).MakeIndirect(doc));
             dict.Put(new PdfName("5"), new PdfNumber(5));
             dict.Put(new PdfName("6"), new PdfNumber(6));
-            IList<int> nums = new List<int>(JavaUtil.ArraysAsList(1, 2, 3, 4, 5, 6));
+            IList<int> nums = new List<int>(JavaUtil.ArraysAsList<int>(1, 2, 3, 4, 5, 6));
             foreach (KeyValuePair<PdfName, PdfObject> e in dict.EntrySet()) {
                 NUnit.Framework.Assert.AreEqual(e.Key.ToString(), "/" + e.Value);
                 if (!nums.Remove(Convert.ToInt32(((PdfNumber)e.Value).IntValue()))) {
-                    NUnit.Framework.Assert.Fail("Element not found");
+                    iText.Test.JUnitAssertions.Fail<Object>("Element not found");
                 }
             }
         }
@@ -204,11 +204,11 @@ namespace iText.Kernel.Pdf {
             dict.Put(new PdfName("4"), new PdfNumber(4).MakeIndirect(doc));
             dict.Put(new PdfName("5"), new PdfNumber(5));
             dict.Put(new PdfName("6"), new PdfNumber(6));
-            IList<int> nums = new List<int>(JavaUtil.ArraysAsList(1, 2, 3, 4, 5, 6));
+            IList<int> nums = new List<int>(JavaUtil.ArraysAsList<int>(1, 2, 3, 4, 5, 6));
             foreach (KeyValuePair<PdfName, PdfObject> e in dict.EntrySet()) {
                 NUnit.Framework.Assert.AreEqual(e.Key.ToString(), "/" + e.Value);
                 if (!nums.Remove(Convert.ToInt32(((PdfNumber)e.Value).IntValue()))) {
-                    NUnit.Framework.Assert.Fail("Element not found");
+                    iText.Test.JUnitAssertions.Fail<Object>("Element not found");
                 }
             }
         }

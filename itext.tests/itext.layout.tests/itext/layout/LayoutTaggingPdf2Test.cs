@@ -232,7 +232,7 @@ namespace iText.Layout {
                 Paragraph customRolePara = new Paragraph("Hello world text.");
                 customRolePara.GetAccessibilityProperties().SetRole(LayoutTaggingPdf2Test.HtmlRoles.p);
                 customRolePara.GetAccessibilityProperties().SetNamespace(explicitDefaultNs);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(customRolePara));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(customRolePara));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "p", "http://iso.org/pdf/ssn"), e.Message);
             }
@@ -250,7 +250,7 @@ namespace iText.Layout {
                 explicitDefaultNs.AddNamespaceRoleMapping(LayoutTaggingPdf2Test.HtmlRoles.p, StandardRoles.P);
                 Paragraph customRolePara = new Paragraph("Hello world text.");
                 customRolePara.GetAccessibilityProperties().SetRole(LayoutTaggingPdf2Test.HtmlRoles.p);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(customRolePara));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(customRolePara));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "p"), e.Message);
             }
@@ -264,7 +264,7 @@ namespace iText.Layout {
             using (Document document = new Document(pdfDocument)) {
                 Paragraph customRolePara = new Paragraph("Hello world text.");
                 customRolePara.GetAccessibilityProperties().SetRole(LayoutTaggingPdf2Test.HtmlRoles.p);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(customRolePara));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(customRolePara));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "p", "http://iso.org/pdf2/ssn"), e.Message);
             }
@@ -307,7 +307,7 @@ namespace iText.Layout {
                 customRolePara2.GetAccessibilityProperties().SetRole(LayoutTaggingPdf2Test.HtmlRoles.p);
                 // not explicitly setting namespace that we've manually created. This will lead to the situation, when
                 // /Namespaces entry in StructTreeRoot would have two different namespace dictionaries with the same name.
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(customRolePara2));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(customRolePara2));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "p", "http://iso.org/pdf2/ssn"), e.Message);
             }
@@ -358,7 +358,7 @@ namespace iText.Layout {
                 Text customRolePText1 = new Text("Hello world text.");
                 customRolePText1.GetAccessibilityProperties().SetRole(LayoutTaggingPdf2Test.HtmlRoles.span);
                 customRolePText1.GetAccessibilityProperties().SetNamespace(stdNs2);
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(new Paragraph(customRolePText1
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(new Paragraph(customRolePText1
                     )));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IN_NAMESPACE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "span", "http://iso.org/pdf2/ssn"), e.Message);
@@ -373,7 +373,7 @@ namespace iText.Layout {
             using (Document document = new Document(pdfDocument)) {
                 Paragraph h9Para = new Paragraph("Header level 9");
                 h9Para.GetAccessibilityProperties().SetRole("H9");
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(h9Para));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(h9Para));
                 NUnit.Framework.Assert.AreEqual(String.Format(LayoutExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                     , "H9"), e.Message);
             }
@@ -619,7 +619,7 @@ namespace iText.Layout {
             errorMessage += taggedStructureDifferences == null ? "" : taggedStructureDifferences + "\n";
             errorMessage += contentDifferences == null ? "" : contentDifferences;
             if (!String.IsNullOrEmpty(errorMessage)) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

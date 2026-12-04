@@ -81,7 +81,7 @@ namespace iText.Forms {
             String errorMessage = compareTool.CompareByContent(destinationFolder + "defaultAppearanceExtractionTest.pdf"
                 , sourceFolder + "cmp_defaultAppearanceExtractionTest.pdf", destinationFolder, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 

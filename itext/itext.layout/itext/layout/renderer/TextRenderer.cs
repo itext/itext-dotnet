@@ -92,7 +92,7 @@ namespace iText.Layout.Renderer {
         // Glyph that needs to be rotated for vertical writing according to Unicode Annex #50
         // and https://unicode.org/Public/UCD/latest/ucd/VerticalOrientation.txt
         private static readonly ICollection<int> VERTICAL_WRITING_ROTATED_GLYPHS = new HashSet<int>(JavaUtil.ArraysAsList
-            (
+            <int>(
                 // Ideographic Space.
                 0x3000, 
                 // LEFT PARENTHESIS "(".
@@ -298,12 +298,12 @@ namespace iText.Layout.Renderer {
                 hScale = 1F;
             }
             else {
-                textRise = (float)this.GetPropertyAsFloat(Property.TEXT_RISE);
+                textRise = (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE);
                 characterSpacing = this.GetPropertyAsFloat(Property.CHARACTER_SPACING);
                 wordSpacing = this.GetPropertyAsFloat(Property.WORD_SPACING);
                 verticalCharacterSpacing = 0F;
                 verticalWordSpacing = 0F;
-                hScale = (float)this.GetProperty(Property.HORIZONTAL_SCALING, (float?)1F);
+                hScale = (float)(float)this.GetProperty(Property.HORIZONTAL_SCALING, (float?)1F);
             }
             ISplitCharacters splitCharacters = this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS);
             float italicSkewAddition = true.Equals(GetPropertyAsBoolean(Property.ITALIC_SIMULATION)) ? ITALIC_ANGLE * 
@@ -419,7 +419,7 @@ namespace iText.Layout.Renderer {
                         }
                         continue;
                     }
-                    if (tabAnchorCharacter != null && tabAnchorCharacter == text.Get(ind).GetUnicode()) {
+                    if (tabAnchorCharacter != null && (char)tabAnchorCharacter == text.Get(ind).GetUnicode()) {
                         tabAnchorCharacterPosition = currentLineWidth + nonBreakablePartWidth;
                         tabAnchorCharacter = null;
                     }
@@ -1003,7 +1003,7 @@ namespace iText.Layout.Renderer {
                         }
                     }
                 }
-                bool isStrokeTransparent = textRenderingMode == PdfCanvasConstants.TextRenderingMode.FILL_STROKE && strokeColor
+                bool isStrokeTransparent = (int)textRenderingMode == PdfCanvasConstants.TextRenderingMode.FILL_STROKE && strokeColor
                      != null && strokeColor.GetOpacity() < 1;
                 if (isStrokeTransparent) {
                     // Most of the viewers display stroke opacity incorrectly, that's why we draw stroked text in 2 steps:
@@ -1098,7 +1098,7 @@ namespace iText.Layout.Renderer {
             }
             float? characterSpacing = this.GetPropertyAsFloat(Property.CHARACTER_SPACING);
             float? wordSpacing = this.GetPropertyAsFloat(Property.WORD_SPACING);
-            float hScale = (float)this.GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
+            float hScale = (float)(float)this.GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
             bool isVerticalWriting = IsVerticalWriting();
             int firstNonSpaceCharIndex = line.GetEnd() - 1;
             while (firstNonSpaceCharIndex >= line.GetStart()) {
@@ -1114,7 +1114,7 @@ namespace iText.Layout.Renderer {
                 RenderingMode? mode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
                 float[] ascenderDescender = CalculateAscenderDescender(font, mode);
                 float glyphHeight = CalculateGlyphMainAxisAdvance(ascenderDescender[0], ascenderDescender[1], fontSize, isVerticalWriting
-                     ? 0 : (float)this.GetPropertyAsFloat(Property.TEXT_RISE), characterSpacing, wordSpacing, currentGlyph
+                     ? 0 : (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE), characterSpacing, wordSpacing, currentGlyph
                     , isVerticalWriting);
                 trimmedSpace += isVerticalWriting ? glyphHeight : (currentCharWidth - xAdvance);
                 if (isVerticalWriting) {
@@ -1148,7 +1148,7 @@ namespace iText.Layout.Renderer {
         public virtual float GetDescent() {
             float mainAxisSize = IsVerticalWriting() ? GetOccupiedAreaBBox().GetWidth() : GetOccupiedAreaBBox().GetHeight
                 ();
-            float textRise = IsVerticalWriting() ? 0 : (float)this.GetPropertyAsFloat(Property.TEXT_RISE);
+            float textRise = IsVerticalWriting() ? 0 : (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE);
             return -(mainAxisSize - yLineOffset - textRise);
         }
 
@@ -1164,7 +1164,7 @@ namespace iText.Layout.Renderer {
         /// </returns>
         public virtual float GetYLine() {
             // In vertical writing, text rise moves the occupied area along the x axis during line alignment.
-            float textRise = IsVerticalWriting() ? 0 : (float)this.GetPropertyAsFloat(Property.TEXT_RISE);
+            float textRise = IsVerticalWriting() ? 0 : (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE);
             return occupiedArea.GetBBox().GetY() + occupiedArea.GetBBox().GetHeight() - yLineOffset - textRise;
         }
 
@@ -1445,7 +1445,7 @@ namespace iText.Layout.Renderer {
 //\endcond
 
         protected internal override Rectangle GetBackgroundArea(Rectangle occupiedAreaWithMargins) {
-            float textRise = IsVerticalWriting() ? 0 : (float)this.GetPropertyAsFloat(Property.TEXT_RISE);
+            float textRise = IsVerticalWriting() ? 0 : (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE);
             return occupiedAreaWithMargins.MoveUp(textRise).DecreaseHeight(textRise);
         }
 
@@ -1573,7 +1573,7 @@ namespace iText.Layout.Renderer {
                 (), underline.GetOpacity()) : null;
             TransparentColor underlineStrokeColor = underline.GetStrokeColor();
             bool doStroke = underlineStrokeColor != null;
-            bool isClippingMode = this.GetProperty<int?>(Property.TEXT_RENDERING_MODE) > PdfCanvasConstants.TextRenderingMode
+            bool isClippingMode = (int)this.GetProperty<int?>(Property.TEXT_RENDERING_MODE) > PdfCanvasConstants.TextRenderingMode
                 .INVISIBLE;
             RenderingMode? renderingMode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
             // In SVG renderingMode we should always use underline color, it is not related to the font color of the current text,
@@ -1619,8 +1619,8 @@ namespace iText.Layout.Renderer {
                     float yLine = GetYLine();
                     // yLine compensates text rise which is set on canvas separately,
                     // so we need to add it back to get correct underline position
-                    float underlineYPosition = underline.GetYPosition(fontSize) + yLine + (float)this.GetPropertyAsFloat(Property
-                        .TEXT_RISE);
+                    float underlineYPosition = underline.GetYPosition(fontSize) + yLine + (float)(float)this.GetPropertyAsFloat
+                        (Property.TEXT_RISE);
                     float italicWidthSubtraction = .5f * fontSize * italicAngleTan;
                     underlineBBox = new Rectangle(innerAreaBbox.GetX(), underlineYPosition - underlineThickness / 2, innerAreaBbox
                         .GetWidth() - italicWidthSubtraction, underlineThickness);
@@ -1667,7 +1667,7 @@ namespace iText.Layout.Renderer {
                 LOGGER.Error(() => MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.PROPERTY_IN_PERCENTS_NOT_SUPPORTED
                     , Property.FONT_SIZE));
             }
-            return GetGlyphLineWidth(line, fontSize.GetValue(), (float)this.GetPropertyAsFloat(Property.HORIZONTAL_SCALING
+            return GetGlyphLineWidth(line, fontSize.GetValue(), (float)(float)this.GetPropertyAsFloat(Property.HORIZONTAL_SCALING
                 , 1f), this.GetPropertyAsFloat(Property.CHARACTER_SPACING), this.GetPropertyAsFloat(Property.WORD_SPACING
                 ));
         }
@@ -1703,8 +1703,8 @@ namespace iText.Layout.Renderer {
                     }
                     else {
                         FontCharacteristics fc = CreateFontCharacteristics();
-                        IFontSelectorStrategy strategy = provider.CreateFontSelectorStrategy(JavaUtil.ArraysAsList((String[])font)
-                            , fc, fontSet);
+                        IFontSelectorStrategy strategy = provider.CreateFontSelectorStrategy(JavaUtil.ArraysAsList<String>((String
+                            [])font), fc, fontSet);
                         IList<Tuple2<GlyphLine, PdfFont>> subTextWithFont = strategy.GetGlyphLines(strToBeConverted);
                         foreach (Tuple2<GlyphLine, PdfFont> subText in subTextWithFont) {
                             iText.Layout.Renderer.TextRenderer textRenderer = CreateCopy(subText.GetFirst(), subText.GetSecond());
@@ -1845,8 +1845,8 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
         internal override PdfFont ResolveFirstPdfFont(String[] font, FontProvider provider, FontCharacteristics fc
             , FontSet additionalFonts) {
-            IFontSelectorStrategy strategy = provider.CreateFontSelectorStrategy(JavaUtil.ArraysAsList(font), fc, additionalFonts
-                );
+            IFontSelectorStrategy strategy = provider.CreateFontSelectorStrategy(JavaUtil.ArraysAsList<String>(font), 
+                fc, additionalFonts);
             // Try to find first font that can render at least one glyph.
             IList<Tuple2<GlyphLine, PdfFont>> glyphLines = strategy.GetGlyphLines(strToBeConverted);
             if (!glyphLines.IsEmpty()) {
@@ -1900,10 +1900,10 @@ namespace iText.Layout.Renderer {
             float lineHeight = FontProgram.ConvertTextSpaceToGlyphSpace((ascender - descender) * fontSize.GetValue()) 
                 + textRise;
             if (verticalCharacterSpacing != null) {
-                lineHeight += (float)verticalCharacterSpacing;
+                lineHeight += (float)(float)verticalCharacterSpacing;
             }
             if (verticalWordSpacing != null && g != null && g.GetUnicode() == ' ') {
-                lineHeight += (float)verticalWordSpacing;
+                lineHeight += (float)(float)verticalWordSpacing;
             }
             return lineHeight;
         }
@@ -2009,7 +2009,7 @@ namespace iText.Layout.Renderer {
 
         private void DrawTextCombineUpright(PdfCanvas canvas, UnitValue fontSize, bool italicSimulation, int? textRenderingMode
             , float? strokeWidth, TransparentColor fontColor, TransparentColor strokeColor) {
-            float hScale = (float)GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
+            float hScale = (float)(float)GetPropertyAsFloat(Property.HORIZONTAL_SCALING, 1f);
             float width = 0;
             width = GetGlyphLineWidth(line, fontSize.GetValue(), hScale, 0f, 0f);
             if (italicSimulation) {
@@ -2092,7 +2092,7 @@ namespace iText.Layout.Renderer {
             , float symbolHeight, PdfFont font) {
             canvas.BeginText().SetFontAndSize(font, fontSize.GetValue());
             float[] skew = this.GetProperty<float[]>(Property.SKEW);
-            float verticalScale = (float)this.GetPropertyAsFloat(Property.VERTICAL_SCALING, 1f);
+            float verticalScale = (float)(float)this.GetPropertyAsFloat(Property.VERTICAL_SCALING, 1f);
             if (rotateGlyphInVerticalWriting) {
                 SetTextMatrixForRotatedGlyph(canvas, fontSize, italicSimulation, lineToDraw, yCoordinate, leftBBoxX, glyphWidth
                     , symbolHeight, font, skew, verticalScale);
@@ -2115,10 +2115,10 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            if (textRenderingMode != PdfCanvasConstants.TextRenderingMode.FILL) {
-                canvas.SetTextRenderingMode((int)textRenderingMode);
+            if ((int)textRenderingMode != PdfCanvasConstants.TextRenderingMode.FILL) {
+                canvas.SetTextRenderingMode((int)(int)textRenderingMode);
             }
-            if (textRenderingMode == PdfCanvasConstants.TextRenderingMode.STROKE || textRenderingMode == PdfCanvasConstants.TextRenderingMode
+            if ((int)textRenderingMode == PdfCanvasConstants.TextRenderingMode.STROKE || (int)textRenderingMode == PdfCanvasConstants.TextRenderingMode
                 .FILL_STROKE) {
                 IList<float> strokeDashPattern = this.GetProperty<IList<float>>(Property.STROKE_DASH_PATTERN);
                 if (strokeDashPattern != null && !strokeDashPattern.IsEmpty()) {
@@ -2132,8 +2132,8 @@ namespace iText.Layout.Renderer {
                 if (strokeWidth == null) {
                     strokeWidth = this.GetPropertyAsFloat(Property.STROKE_WIDTH);
                 }
-                if (strokeWidth != null && strokeWidth != 1f) {
-                    canvas.SetLineWidth((float)strokeWidth);
+                if (strokeWidth != null && (float)strokeWidth != 1f) {
+                    canvas.SetLineWidth((float)(float)strokeWidth);
                 }
                 if (strokeColor != null) {
                     canvas.SetStrokeColor(strokeColor.GetColor());
@@ -2141,15 +2141,15 @@ namespace iText.Layout.Renderer {
                 }
                 int? lineCapStyle = this.GetPropertyAsInteger(Property.LINE_CAP_STYLE);
                 if (lineCapStyle != null) {
-                    canvas.SetLineCapStyle((int)lineCapStyle);
+                    canvas.SetLineCapStyle((int)(int)lineCapStyle);
                 }
                 int? lineJoinStyle = this.GetPropertyAsInteger(Property.LINE_JOIN_STYLE);
                 if (lineJoinStyle != null) {
-                    canvas.SetLineJoinStyle((int)lineJoinStyle);
+                    canvas.SetLineJoinStyle((int)(int)lineJoinStyle);
                 }
                 float? miterLimit = this.GetPropertyAsFloat(Property.MITER_LIMIT);
                 if (miterLimit != null) {
-                    canvas.SetMiterLimit((float)miterLimit);
+                    canvas.SetMiterLimit((float)(float)miterLimit);
                 }
             }
             if (fontColor != null) {
@@ -2157,20 +2157,20 @@ namespace iText.Layout.Renderer {
                 fontColor.ApplyFillTransparency(canvas);
             }
             float? textRise = this.GetPropertyAsFloat(Property.TEXT_RISE);
-            if (!verticalWriting && textRise != null && textRise != 0) {
-                canvas.SetTextRise((float)textRise);
+            if (!verticalWriting && textRise != null && (float)textRise != 0) {
+                canvas.SetTextRise((float)(float)textRise);
             }
             float? characterSpacing = this.GetPropertyAsFloat(Property.CHARACTER_SPACING);
             if (IsTextCombineUprightAll()) {
                 canvas.SetCharacterSpacing(0).SetWordSpacing(0);
             }
             else {
-                if (characterSpacing != null && characterSpacing != 0) {
-                    canvas.SetCharacterSpacing((float)characterSpacing);
+                if (characterSpacing != null && (float)characterSpacing != 0) {
+                    canvas.SetCharacterSpacing((float)(float)characterSpacing);
                 }
             }
             float? wordSpacing = this.GetPropertyAsFloat(Property.WORD_SPACING);
-            if (wordSpacing != null && wordSpacing != 0 && !verticalWriting) {
+            if (wordSpacing != null && (float)wordSpacing != 0 && !verticalWriting) {
                 if (font is PdfType0Font) {
                     // From the spec: Word spacing is applied to every occurrence of the single-byte character code 32 in
                     // a string when using a simple font or a composite font that defines code 32 as a single-byte code.
@@ -2179,8 +2179,8 @@ namespace iText.Layout.Renderer {
                     // For PdfType0Font we must add word manually with glyph offsets
                     for (int gInd = lineToDraw.GetStart(); gInd < lineToDraw.GetEnd(); gInd++) {
                         if (iText.IO.Util.TextUtil.IsUni0020(lineToDraw.Get(gInd))) {
-                            short advance = (short)(FontProgram.ConvertGlyphSpaceToTextSpace((float)wordSpacing) / fontSize.GetValue()
-                                );
+                            short advance = (short)(FontProgram.ConvertGlyphSpaceToTextSpace((float)(float)wordSpacing) / fontSize.GetValue
+                                ());
                             Glyph copy = new Glyph(lineToDraw.Get(gInd));
                             copy.SetXAdvance(advance);
                             lineToDraw.Set(gInd, copy);
@@ -2188,12 +2188,12 @@ namespace iText.Layout.Renderer {
                     }
                 }
                 else {
-                    canvas.SetWordSpacing((float)wordSpacing);
+                    canvas.SetWordSpacing((float)(float)wordSpacing);
                 }
             }
             float? horizontalScaling = this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
-            if (horizontalScaling != null && horizontalScaling != 1) {
-                canvas.SetHorizontalScaling((float)horizontalScaling * 100);
+            if (horizontalScaling != null && (float)horizontalScaling != 1) {
+                canvas.SetHorizontalScaling((float)(float)horizontalScaling * 100);
             }
             GlyphLine.IGlyphLineFilter filter = new TextRenderer.CustomGlyphLineFilter();
             bool appearanceStreamLayout = true.Equals(GetPropertyAsBoolean(Property.APPEARANCE_STREAM_LAYOUT));
@@ -2271,18 +2271,19 @@ namespace iText.Layout.Renderer {
             if (hScale == null) {
                 hScale = 1f;
             }
-            float resultWidth = g.GetWidth() * fontSize * (float)hScale;
+            float resultWidth = g.GetWidth() * fontSize * (float)(float)hScale;
             if (characterSpacing != null) {
-                resultWidth += FontProgram.ConvertGlyphSpaceToTextSpace((float)characterSpacing * (float)hScale);
+                resultWidth += FontProgram.ConvertGlyphSpaceToTextSpace((float)(float)characterSpacing * (float)(float)hScale
+                    );
             }
             if (wordSpacing != null && g.GetUnicode() == ' ') {
-                resultWidth += FontProgram.ConvertGlyphSpaceToTextSpace((float)wordSpacing * (float)hScale);
+                resultWidth += FontProgram.ConvertGlyphSpaceToTextSpace((float)(float)wordSpacing * (float)(float)hScale);
             }
             return resultWidth;
         }
 
         private float ScaleXAdvance(float xAdvance, float fontSize, float? hScale) {
-            return xAdvance * fontSize * (float)hScale;
+            return xAdvance * fontSize * (float)(float)hScale;
         }
 
         private float GetGlyphLineWidth(GlyphLine glyphLine, float fontSize, float hScale, float? characterSpacing
@@ -2476,7 +2477,7 @@ namespace iText.Layout.Renderer {
             
             public GlyphLine.GlyphLinePart Current { get; private set; }
             
-            object IEnumerator.Current {
+            object System.Collections.IEnumerator.Current {
                 get { return Current; }
             }
         }

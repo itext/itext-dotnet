@@ -42,8 +42,9 @@ namespace iText.Layout.Renderer {
             anchor.AddStyle(new Style().SetRotationAngle(0.5f));
             IElement injectedText = LayoutAnchorAndGetInjectedAnchor(anchor);
             NUnit.Framework.Assert.AreNotSame(anchor.GetFootnoteAnchor(), injectedText);
-            NUnit.Framework.Assert.AreEqual(0.25f, injectedText.GetProperty<float?>(Property.OPACITY), 1e-10);
-            NUnit.Framework.Assert.AreEqual(0.5f, injectedText.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.25f, (float)injectedText.GetProperty<float?>(Property.OPACITY), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.5f, (float)injectedText.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10
+                );
         }
 
         [NUnit.Framework.Test]
@@ -55,8 +56,9 @@ namespace iText.Layout.Renderer {
             anchor.AddStyle(new Style().SetRotationAngle(0.75f));
             IElement injectedImage = LayoutAnchorAndGetInjectedAnchor(anchor);
             NUnit.Framework.Assert.AreNotSame(anchor.GetFootnoteAnchor(), injectedImage);
-            NUnit.Framework.Assert.AreEqual(0.7f, injectedImage.GetProperty<float?>(Property.OPACITY), 1e-10);
-            NUnit.Framework.Assert.AreEqual(0.75f, injectedImage.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.7f, (float)injectedImage.GetProperty<float?>(Property.OPACITY), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.75f, (float)injectedImage.GetProperty<float?>(Property.ROTATION_ANGLE), 
+                1e-10);
         }
 
         [NUnit.Framework.Test]
@@ -67,8 +69,9 @@ namespace iText.Layout.Renderer {
             anchor.AddStyle(new Style().SetRotationAngle(0.5f));
             LayoutAnchorAndGetInjectedAnchor(anchor);
             IElement mainTextAnchor = anchor.GetFootnoteAnchor();
-            NUnit.Framework.Assert.AreEqual(0.25f, mainTextAnchor.GetProperty<float?>(Property.OPACITY), 1e-10);
-            NUnit.Framework.Assert.AreEqual(0.5f, mainTextAnchor.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.25f, (float)mainTextAnchor.GetProperty<float?>(Property.OPACITY), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.5f, (float)mainTextAnchor.GetProperty<float?>(Property.ROTATION_ANGLE), 
+                1e-10);
         }
 
         [NUnit.Framework.Test]
@@ -80,8 +83,9 @@ namespace iText.Layout.Renderer {
             anchor.AddStyle(new Style().SetRotationAngle(0.75f));
             LayoutAnchorAndGetInjectedAnchor(anchor);
             IElement mainTextAnchor = anchor.GetFootnoteAnchor();
-            NUnit.Framework.Assert.AreEqual(0.7f, mainTextAnchor.GetProperty<float?>(Property.OPACITY), 1e-10);
-            NUnit.Framework.Assert.AreEqual(0.75f, mainTextAnchor.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.7f, (float)mainTextAnchor.GetProperty<float?>(Property.OPACITY), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.75f, (float)mainTextAnchor.GetProperty<float?>(Property.ROTATION_ANGLE), 
+                1e-10);
         }
 
         [NUnit.Framework.Test]
@@ -91,7 +95,7 @@ namespace iText.Layout.Renderer {
             FootnoteAnchor anchor = new FootnoteAnchor(anchorSymbol, footnote);
             anchor.SetOpacity(0.1f);
             IElement injectedText = LayoutAnchorAndGetInjectedAnchor(anchor);
-            NUnit.Framework.Assert.AreEqual(0.9f, injectedText.GetProperty<float?>(Property.OPACITY), 1e-10);
+            NUnit.Framework.Assert.AreEqual(0.9f, (float)injectedText.GetProperty<float?>(Property.OPACITY), 1e-10);
         }
 
         [NUnit.Framework.Test]
@@ -102,7 +106,8 @@ namespace iText.Layout.Renderer {
             FootnoteAnchor anchor = new FootnoteAnchor(anchorSymbol, footnote);
             anchor.AddStyle(new Style().SetRotationAngle(0.4f));
             IElement injectedText = LayoutAnchorAndGetInjectedAnchor(anchor);
-            NUnit.Framework.Assert.AreEqual(1.2f, injectedText.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10);
+            NUnit.Framework.Assert.AreEqual(1.2f, (float)injectedText.GetProperty<float?>(Property.ROTATION_ANGLE), 1e-10
+                );
         }
 
         private static IElement LayoutAnchorAndGetInjectedAnchor(FootnoteAnchor anchor) {

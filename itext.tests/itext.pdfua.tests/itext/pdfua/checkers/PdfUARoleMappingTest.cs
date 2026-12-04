@@ -58,7 +58,7 @@ namespace iText.Pdfua.Checkers {
             PdfUATestPdfDocument pdfDoc = new PdfUATestPdfDocument(new PdfWriter(outPdf));
             PdfPage page1 = pdfDoc.AddNewPage();
             TagTreePointer tagPointer = new TagTreePointer(pdfDoc).SetPageForTagging(page1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagPointer.AddTag("chapter"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => tagPointer.AddTag("chapter"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter"), e.Message);
         }
@@ -72,7 +72,7 @@ namespace iText.Pdfua.Checkers {
             root.AddRoleMapping("chapter", "chapterChild");
             root.AddRoleMapping("chapterChild", "chapterGrandchild");
             TagTreePointer tagPointer = new TagTreePointer(pdfDoc).SetPageForTagging(page1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagPointer.AddTag("chapter"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => tagPointer.AddTag("chapter"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter"), e.Message);
         }
@@ -86,7 +86,7 @@ namespace iText.Pdfua.Checkers {
             // Although PDF/UA defines the nomenclature for heading levels above <H6> (<Hn>), these are not standard
             // structure types and therefore <Hn> tags must be role-mapped to a standard structure type.
             // According to PDF/UA-1, PDF/UA-conforming processors are expected to ignore such mappings and respect the heading level.
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagPointer.AddTag("H7"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => tagPointer.AddTag("H7"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "H7"), e.Message);
         }
@@ -142,7 +142,7 @@ namespace iText.Pdfua.Checkers {
             root.AddRoleMapping("chapter", "chapterChild");
             root.AddRoleMapping("chapterChild", "chapter");
             TagTreePointer tagPointer = new TagTreePointer(pdfDoc).SetPageForTagging(page1);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tagPointer.AddTag("chapter"));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => tagPointer.AddTag("chapter"));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.ROLE_IS_NOT_MAPPED_TO_ANY_STANDARD_ROLE
                 , "chapter"), e.Message);
         }
@@ -163,7 +163,7 @@ namespace iText.Pdfua.Checkers {
             canvas.OpenTag(tagPointer.GetTagReference()).BeginText().SetFontAndSize(font, 12).MoveText(200, 200).ShowText
                 ("Hello World!").EndText().CloseTag();
             // VeraPdf complains about circular mapping
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.ONE_OR_MORE_STANDARD_ROLE_REMAPPED, e.Message
                 );
         }
@@ -184,7 +184,7 @@ namespace iText.Pdfua.Checkers {
             canvas.OpenTag(tagPointer.GetTagReference()).BeginText().SetFontAndSize(font, 12).MoveText(200, 200).ShowText
                 ("Hello World!").EndText().CloseTag();
             // VeraPdf doesn't complain
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.Close());
             NUnit.Framework.Assert.AreEqual(PdfUAExceptionMessageConstants.ONE_OR_MORE_STANDARD_ROLE_REMAPPED, e.Message
                 );
         }

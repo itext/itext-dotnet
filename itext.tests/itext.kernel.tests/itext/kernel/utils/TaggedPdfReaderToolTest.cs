@@ -56,7 +56,7 @@ namespace iText.Kernel.Utils {
             }
             CompareTool compareTool = new CompareTool();
             if (!compareTool.CompareXmls(outXmlPath, cmpXmlPath)) {
-                NUnit.Framework.Assert.Fail("Resultant xml is different.");
+                iText.Test.JUnitAssertions.Fail<Object>("Resultant xml is different.");
             }
         }
 
@@ -67,14 +67,13 @@ namespace iText.Kernel.Utils {
                 PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
                 TaggedPdfReaderTool tool = new TaggedPdfReaderTool(pdfDocument);
                 using (Stream outXml = FileUtil.GetFileOutputStream(outXmlPath)) {
-                    Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => tool.ConvertToXml(outXml, "UTF-8"
-                        ));
+                    Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => tool.ConvertToXml(outXml, "UTF-8"));
                     NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_DOES_NOT_CONTAIN_STRUCT_TREE_ROOT, 
                         exception.Message);
                 }
             }
             catch (System.IO.IOException) {
-                NUnit.Framework.Assert.Fail("IOException is not expected to be triggered");
+                iText.Test.JUnitAssertions.Fail<Object>("IOException is not expected to be triggered");
             }
         }
 
@@ -96,7 +95,7 @@ namespace iText.Kernel.Utils {
             }
             CompareTool compareTool = new CompareTool();
             if (!compareTool.CompareXmls(outXmlPath, cmpXmlPath)) {
-                NUnit.Framework.Assert.Fail("Resultant xml is different.");
+                iText.Test.JUnitAssertions.Fail<Object>("Resultant xml is different.");
             }
         }
     }

@@ -274,7 +274,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void NullHexWriting() {
             PdfString @string = new PdfString("hello");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => {
                 @string.EncodeBytes(null);
             }
             );

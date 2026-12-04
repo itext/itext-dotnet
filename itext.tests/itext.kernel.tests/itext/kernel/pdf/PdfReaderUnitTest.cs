@@ -34,14 +34,14 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void ReadStreamBytesRawNullStreamTest() {
             PdfReader reader = new PdfReader(SOURCE_FOLDER + "testFile.pdf");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => reader.ReadStreamBytesRaw(null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => reader.ReadStreamBytesRaw(null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNABLE_TO_READ_STREAM_BYTES, e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void ReadObjectStreamNullStreamTest() {
             PdfReader reader = new PdfReader(SOURCE_FOLDER + "testFile.pdf");
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => reader.ReadObjectStream(null));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => reader.ReadObjectStream(null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNABLE_TO_READ_OBJECT_STREAM, e.Message);
         }
 
@@ -58,7 +58,7 @@ namespace iText.Kernel.Pdf {
             ref2.refersTo = null;
             doc.GetXref().Add(ref2);
             doc.GetCatalog().GetPdfObject().Put(PdfName.StructTreeRoot, @ref);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => reader.ReadObject(@ref));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => reader.ReadObject(@ref));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_OBJECT_STREAM_NUMBER
                 , 20, 5, 0), e.Message);
         }

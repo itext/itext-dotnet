@@ -39,10 +39,10 @@ namespace iText.Layout.Renderer.Typography {
             scriptInfoData = new ScriptInfoData(80);
             //supported scripts
             ScriptRequirements marksOnly = new ScriptRequirements(JavaCollectionsUtil.EmptyList<String>(), JavaUtil.ArraysAsList
-                ("mark", "mkmk"), false);
+                <String>("mark", "mkmk"), false);
             scriptInfoData.AddRequirements(UnicodeScript.ARABIC, new ScriptRequirements(JavaCollectionsUtil.SingletonList
-                <String>("arab"), JavaUtil.ArraysAsList("init", "medi", "fina", "rlig", "rclt", "isol"), JavaUtil.ArraysAsList
-                ("mark", "mkmk"), true, true));
+                <String>("arab"), JavaUtil.ArraysAsList<String>("init", "medi", "fina", "rlig", "rclt", "isol"), JavaUtil.ArraysAsList
+                <String>("mark", "mkmk"), true, true));
             scriptInfoData.AddRequirements(UnicodeScript.ARMENIAN, marksOnly.WithOtfScriptNames("armn"));
             scriptInfoData.AddRequirements(UnicodeScript.CYRILLIC, marksOnly.WithOtfScriptNames("cyrl"));
             scriptInfoData.AddRequirements(UnicodeScript.GEORGIAN, marksOnly.WithOtfScriptNames("geor"));
@@ -50,9 +50,9 @@ namespace iText.Layout.Renderer.Typography {
             scriptInfoData.AddRequirements(UnicodeScript.LATIN, marksOnly.WithOtfScriptNames("latn"));
             scriptInfoData.AddRequirements(UnicodeScript.RUNIC, marksOnly.WithOtfScriptNames("runr"));
             scriptInfoData.AddRequirements(UnicodeScript.OGHAM, marksOnly.WithOtfScriptNames("ogam"));
-            ScriptRequirements indicReqs = new ScriptRequirements(JavaUtil.ArraysAsList("akhn", "blw", "half", "pres", 
-                "abvs", "blw", "haln", "pstf", "abvm", "calt", "hist", "psts"), JavaCollectionsUtil.EmptyList<String>(
-                ), false);
+            ScriptRequirements indicReqs = new ScriptRequirements(JavaUtil.ArraysAsList<String>("akhn", "blw", "half", 
+                "pres", "abvs", "blw", "haln", "pstf", "abvm", "calt", "hist", "psts"), JavaCollectionsUtil.EmptyList<
+                String>(), false);
             scriptInfoData.AddRequirements(UnicodeScript.DEVANAGARI, indicReqs.WithOtfScriptNames("dev2", "deva"));
             scriptInfoData.AddRequirements(UnicodeScript.TAMIL, indicReqs.WithOtfScriptNames("tml2", "taml"));
             scriptInfoData.AddRequirements(UnicodeScript.GURMUKHI, indicReqs.WithOtfScriptNames("gur2", "guru"));
@@ -66,11 +66,11 @@ namespace iText.Layout.Renderer.Typography {
             scriptInfoData.AddRequirements(UnicodeScript.KHMER, indicReqs.WithOtfScriptNames("khmr").WithIsHardcoded(true
                 ));
             scriptInfoData.AddRequirements(UnicodeScript.HEBREW, new ScriptRequirements(JavaCollectionsUtil.SingletonList
-                <String>("hebr"), JavaCollectionsUtil.EmptyList<String>(), JavaUtil.ArraysAsList("mark", "mkmk"), true
-                , true));
+                <String>("hebr"), JavaCollectionsUtil.EmptyList<String>(), JavaUtil.ArraysAsList<String>("mark", "mkmk"
+                ), true, true));
             scriptInfoData.AddRequirements(UnicodeScript.MYANMAR, new ScriptRequirements(JavaCollectionsUtil.SingletonList
-                ("mym2"), JavaUtil.ArraysAsList("locl", "ccmp", "rphf", "pref", "blwf", "pstf", "rlig", "clig"), JavaCollectionsUtil
-                .EmptyList<String>(), true, true));
+                ("mym2"), JavaUtil.ArraysAsList<String>("locl", "ccmp", "rphf", "pref", "blwf", "pstf", "rlig", "clig"
+                ), JavaCollectionsUtil.EmptyList<String>(), true, true));
             scriptInfoData.AddRequirements(UnicodeScript.THAI, new ScriptRequirements(JavaCollectionsUtil.SingletonList
                 <String>("thai"), JavaCollectionsUtil.EmptyList<String>(), JavaCollectionsUtil.EmptyList<String>(), true
                 , true));
@@ -113,7 +113,7 @@ namespace iText.Layout.Renderer.Typography {
             scriptInfoData.AddRequirements(UnicodeScript.GOTHIC, ScriptRequirements.CreateUnsupported(JavaCollectionsUtil
                 .SingletonList<String>("goth")));
             scriptInfoData.AddRequirements(UnicodeScript.HANGUL, ScriptRequirements.CreateUnsupported(JavaUtil.ArraysAsList
-                ("hang", "jamo")));
+                <String>("hang", "jamo")));
             scriptInfoData.AddRequirements(UnicodeScript.HANUNOO, ScriptRequirements.CreateUnsupported(JavaCollectionsUtil
                 .SingletonList<String>("hano")));
             scriptInfoData.AddRequirements(UnicodeScript.HIRAGANA, ScriptRequirements.CreateUnsupported(JavaCollectionsUtil

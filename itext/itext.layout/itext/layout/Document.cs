@@ -253,7 +253,8 @@ namespace iText.Layout {
         /// <returns>a <c>float</c> containing the left margin value</returns>
         public virtual float GetLeftMargin() {
             float? property = this.GetProperty<float?>(Property.MARGIN_LEFT);
-            return (float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_LEFT));
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_LEFT
+                )));
         }
 
         /// <summary>Sets the left margin, measured in points</summary>
@@ -266,7 +267,8 @@ namespace iText.Layout {
         /// <returns>a <c>float</c> containing the right margin value</returns>
         public virtual float GetRightMargin() {
             float? property = this.GetProperty<float?>(Property.MARGIN_RIGHT);
-            return (float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_RIGHT));
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_RIGHT
+                )));
         }
 
         /// <summary>Sets the right margin, measured in points</summary>
@@ -279,7 +281,8 @@ namespace iText.Layout {
         /// <returns>a <c>float</c> containing the top margin value</returns>
         public virtual float GetTopMargin() {
             float? property = this.GetProperty<float?>(Property.MARGIN_TOP);
-            return (float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_TOP));
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_TOP
+                )));
         }
 
         /// <summary>Sets the top margin, measured in points</summary>
@@ -292,7 +295,8 @@ namespace iText.Layout {
         /// <returns>a <c>float</c> containing the bottom margin value</returns>
         public virtual float GetBottomMargin() {
             float? property = this.GetProperty<float?>(Property.MARGIN_BOTTOM);
-            return (float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_BOTTOM));
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_BOTTOM
+                )));
         }
 
         /// <summary>Sets the bottom margin, measured in points</summary>

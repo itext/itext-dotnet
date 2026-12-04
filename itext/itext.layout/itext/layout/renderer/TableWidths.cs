@@ -72,7 +72,7 @@ namespace iText.Layout.Renderer {
             this.leftBorderMaxWidth = leftBorderMaxWidth;
             if (tableRenderer.bordersHandler is SeparatedTableBorders) {
                 float? horizontalSpacing = tableRenderer.GetPropertyAsFloat(Property.HORIZONTAL_BORDER_SPACING);
-                horizontalBorderSpacing = null == horizontalSpacing ? 0 : (float)horizontalSpacing;
+                horizontalBorderSpacing = null == horizontalSpacing ? 0 : (float)(float)horizontalSpacing;
             }
             else {
                 horizontalBorderSpacing = 0;
@@ -629,11 +629,11 @@ namespace iText.Layout.Renderer {
                 }
                 else {
                     if (!GetTable().IsComplete() && null != GetTable().GetWidth() && GetTable().GetWidth().IsPercentValue()) {
-                        GetTable().SetWidth((float)tableRenderer.RetrieveUnitValue(availableWidth, Property.WIDTH));
+                        GetTable().SetWidth((float)(float)tableRenderer.RetrieveUnitValue(availableWidth, Property.WIDTH));
                     }
                 }
                 fixedTableWidth = true;
-                tableWidth = (float)RetrieveTableWidth(width, availableWidth);
+                tableWidth = (float)(float)RetrieveTableWidth(width, availableWidth);
                 layoutMinWidth = width.IsPercentValue() ? 0 : tableWidth;
             }
             else {
@@ -647,7 +647,7 @@ namespace iText.Layout.Renderer {
                 else {
                     if (width != null && width.GetValue() >= 0) {
                         fixedTableWidth = true;
-                        tableWidth = (float)RetrieveTableWidth(width, availableWidth);
+                        tableWidth = (float)(float)RetrieveTableWidth(width, availableWidth);
                     }
                     else {
                         fixedTableWidth = false;
@@ -657,8 +657,8 @@ namespace iText.Layout.Renderer {
             }
             float? min = RetrieveTableWidth(tableRenderer.GetProperty<UnitValue>(Property.MIN_WIDTH), availableWidth);
             float? max = RetrieveTableWidth(tableRenderer.GetProperty<UnitValue>(Property.MAX_WIDTH), availableWidth);
-            tableMinWidth = min != null ? (float)min : layoutMinWidth;
-            tableMaxWidth = max != null ? (float)max : tableWidth;
+            tableMinWidth = min != null ? (float)(float)min : layoutMinWidth;
+            tableMaxWidth = max != null ? (float)(float)max : tableWidth;
             if (tableMinWidth > tableMaxWidth) {
                 tableMaxWidth = tableMinWidth;
             }
@@ -1024,7 +1024,7 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
             internal virtual int GetColspan() {
                 //we cannot use getModelElement().getColspan(), because it may be changed during layout.
-                return (int)cell.GetPropertyAsInteger(Property.COLSPAN);
+                return (int)(int)cell.GetPropertyAsInteger(Property.COLSPAN);
             }
 //\endcond
 
@@ -1037,7 +1037,7 @@ namespace iText.Layout.Renderer {
 //\cond DO_NOT_DOCUMENT
             internal virtual int GetRowspan() {
                 //we cannot use getModelElement().getRowspan(), because it may be changed during layout.
-                return (int)cell.GetPropertyAsInteger(Property.ROWSPAN);
+                return (int)(int)cell.GetPropertyAsInteger(Property.ROWSPAN);
             }
 //\endcond
 

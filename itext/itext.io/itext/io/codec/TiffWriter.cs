@@ -32,7 +32,7 @@ namespace iText.IO.Codec {
             );
 
         public virtual void AddField(TiffWriter.FieldBase field) {
-            ifd.Put(Convert.ToInt32(field.GetTag()), field);
+            ifd.Put((int)Convert.ToInt32(field.GetTag()), field);
         }
 
         public virtual int GetIfdSize() {

@@ -231,7 +231,7 @@ namespace iText.Kernel.Pdf {
         public virtual void GetDocumentInfoAlreadyClosedTest() {
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(SOURCE_FOLDER + "pdfWithMetadata.pdf"));
             pdfDocument.Close();
-            NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDocument.GetDocumentInfo());
+            NUnit.Framework.Assert.Catch<PdfException>(() => pdfDocument.GetDocumentInfo());
         }
 
         [NUnit.Framework.Test]
@@ -297,8 +297,7 @@ namespace iText.Kernel.Pdf {
         [NUnit.Framework.Test]
         public virtual void CannotGetTagStructureForUntaggedDocumentTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.GetTagStructureContext
-                ());
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.GetTagStructureContext());
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.MUST_BE_A_TAGGED_DOCUMENT, exception.Message
                 );
         }
@@ -308,7 +307,7 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc.AddNewPage(1);
             pdfDoc.Close();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.AddNewPage(2));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.AddNewPage(2));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DOCUMENT_CLOSED_IT_IS_IMPOSSIBLE_TO_EXECUTE_ACTION
                 , exception.Message);
         }
@@ -317,8 +316,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotMovePageToZeroPositionTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => pdfDoc.MovePage
-                (1, 0));
+            Exception exception = NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => pdfDoc.MovePage(1, 0));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.REQUESTED_PAGE_NUMBER_IS_OUT_OF_BOUNDS
                 , 0), exception.Message);
         }
@@ -327,8 +325,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotMovePageToNegativePosition() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => pdfDoc.MovePage
-                (1, -1));
+            Exception exception = NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => pdfDoc.MovePage(1, -1));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.REQUESTED_PAGE_NUMBER_IS_OUT_OF_BOUNDS
                 , -1), exception.Message);
         }
@@ -337,8 +334,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotMovePageToOneMorePositionThanPagesNumberTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc.AddNewPage();
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => pdfDoc.MovePage
-                (1, 3));
+            Exception exception = NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => pdfDoc.MovePage(1, 3));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.REQUESTED_PAGE_NUMBER_IS_OUT_OF_BOUNDS
                 , 3), exception.Message);
         }
@@ -348,8 +344,8 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc1 = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfDocument pdfDoc2 = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc1.AddNewPage(1);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc2.CheckAndAddPage(1, 
-                pdfDoc1.GetPage(1)));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc2.CheckAndAddPage(1, pdfDoc1.
+                GetPage(1)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.PAGE_CANNOT_BE_ADDED_TO_DOCUMENT_BECAUSE_IT_BELONGS_TO_ANOTHER_DOCUMENT
                 , pdfDoc1, 1, pdfDoc2), exception.Message);
         }
@@ -359,8 +355,8 @@ namespace iText.Kernel.Pdf {
             PdfDocument pdfDoc1 = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             PdfDocument pdfDoc2 = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
             pdfDoc1.AddNewPage(1);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc2.CheckAndAddPage(pdfDoc1
-                .GetPage(1)));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc2.CheckAndAddPage(pdfDoc1.GetPage
+                (1)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.PAGE_CANNOT_BE_ADDED_TO_DOCUMENT_BECAUSE_IT_BELONGS_TO_ANOTHER_DOCUMENT
                 , pdfDoc1, 1, pdfDoc2), exception.Message);
         }
@@ -369,8 +365,7 @@ namespace iText.Kernel.Pdf {
         public virtual void CannotSetEncryptedPayloadInReadingModeTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "setEncryptedPayloadInReadingModeTest.pdf"
                 ));
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.SetEncryptedPayload(
-                null));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.SetEncryptedPayload(null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_SET_ENCRYPTED_PAYLOAD_TO_DOCUMENT_OPENED_IN_READING_MODE
                 , exception.Message);
         }
@@ -382,8 +377,7 @@ namespace iText.Kernel.Pdf {
             writerProperties.SetStandardEncryption(new byte[] {  }, new byte[] {  }, 1, 1);
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream(), writerProperties));
             PdfFileSpec fs = PdfFileSpec.CreateExternalFileSpec(pdfDoc, SOURCE_FOLDER + "testPath");
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfDoc.SetEncryptedPayload(
-                fs));
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfDoc.SetEncryptedPayload(fs));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CANNOT_SET_ENCRYPTED_PAYLOAD_TO_ENCRYPTED_DOCUMENT
                 , exception.Message);
         }
@@ -412,8 +406,8 @@ namespace iText.Kernel.Pdf {
 
         [NUnit.Framework.Test]
         public virtual void DocumentInfoHelperTest() {
-            NUnit.Framework.Assert.DoesNotThrow(() => new PdfDocumentUnitTest.CheckDocumentInfoHelperPdfDocument(new PdfWriter
-                (new ByteArrayOutputStream())));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfDocumentUnitTest.CheckDocumentInfoHelperPdfDocument>(() => new 
+                PdfDocumentUnitTest.CheckDocumentInfoHelperPdfDocument(new PdfWriter(new ByteArrayOutputStream())));
         }
 
         private class CheckDocumentInfoHelperPdfDocument : PdfDocument {

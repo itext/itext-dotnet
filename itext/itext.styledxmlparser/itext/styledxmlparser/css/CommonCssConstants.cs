@@ -1111,17 +1111,18 @@ namespace iText.StyledXmlParser.Css {
 
         /// <summary>The Constant BORDER_WIDTH_VALUES.</summary>
         public static readonly ICollection<String> BORDER_WIDTH_VALUES = JavaCollectionsUtil.UnmodifiableSet(new HashSet
-            <String>(JavaUtil.ArraysAsList(new String[] { THIN, MEDIUM, THICK })));
+            <String>(JavaUtil.ArraysAsList<String>(new String[] { THIN, MEDIUM, THICK })));
 
         /// <summary>The Constant BORDER_STYLE_VALUES.</summary>
         public static readonly ICollection<String> BORDER_STYLE_VALUES = JavaCollectionsUtil.UnmodifiableSet(new HashSet
-            <String>(JavaUtil.ArraysAsList(new String[] { NONE, HIDDEN, DOTTED, DASHED, SOLID, DOUBLE, GROOVE, RIDGE
-            , INSET, OUTSET })));
+            <String>(JavaUtil.ArraysAsList<String>(new String[] { NONE, HIDDEN, DOTTED, DASHED, SOLID, DOUBLE, GROOVE
+            , RIDGE, INSET, OUTSET })));
 
         /// <summary>The Constant BLEND_MODE_VALUES.</summary>
         public static readonly ICollection<String> BLEND_MODE_VALUES = JavaCollectionsUtil.UnmodifiableSet(new HashSet
-            <String>(JavaUtil.ArraysAsList(new String[] { NORMAL, MULTIPLY, SCREEN, OVERLAY, DARKEN, LIGHTEN, COLOR_DODGE
-            , COLOR_BURN, HARD_LIGHT, SOFT_LIGHT, DIFFERENCE, EXCLUSION, HUE, SATURATION, COLOR, LUMINOSITY })));
+            <String>(JavaUtil.ArraysAsList<String>(new String[] { NORMAL, MULTIPLY, SCREEN, OVERLAY, DARKEN, LIGHTEN
+            , COLOR_DODGE, COLOR_BURN, HARD_LIGHT, SOFT_LIGHT, DIFFERENCE, EXCLUSION, HUE, SATURATION, COLOR, LUMINOSITY
+             })));
 
         /// <summary>The Constant FONT_ABSOLUTE_SIZE_KEYWORDS.</summary>
         public static readonly IDictionary<String, String> FONT_ABSOLUTE_SIZE_KEYWORDS_VALUES;

@@ -71,7 +71,7 @@ namespace iText.Signatures {
             knownCerts[3] = PemFileHelper.ReadFirstChain(CERTS_SRC + "crossSigned/ca2b.cert.pem")[0];
             knownCerts[2] = PemFileHelper.ReadFirstChain(CERTS_SRC + "crossSigned/ca3a.cert.pem")[0];
             knownCerts[1] = PemFileHelper.ReadFirstChain(CERTS_SRC + "crossSigned/ca3b.cert.pem")[0];
-            issuingCertificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList(knownCerts));
+            issuingCertificateRetriever.AddKnownCertificates(JavaUtil.ArraysAsList<IX509Certificate>(knownCerts));
             // An endless loop does not throw an exception, but it is caught the @Timeout annotation
             IX509Certificate[] result = issuingCertificateRetriever.RetrieveMissingCertificates(cert);
             NUnit.Framework.Assert.IsNotNull(result);
@@ -99,27 +99,27 @@ namespace iText.Signatures {
             IX509Certificate[] result = issuingCertificateRetriever.RetrieveMissingCertificates(intialChain);
             NUnit.Framework.Assert.IsNotNull(result);
             NUnit.Framework.Assert.AreEqual(9, result.Length);
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestSign")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestIntermediate1")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestIntermediate2") && ((IX509Certificate)c).GetIssuerDN().ToString().
-                Contains("CN=iTextTestIntermediate5")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestIntermediate2") && ((IX509Certificate)c).GetIssuerDN().ToString().
-                Contains("CN=iTextTestIntermediate3")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestIntermediate3") && ((IX509Certificate)c).GetIssuerDN().ToString().
-                Contains("CN=iTextTestIntermediate4")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestIntermediate4")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestSign")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate1")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate2") && ((IX509Certificate)c).GetIssuerDN
                 ().ToString().Contains("CN=iTextTestIntermediate5")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestRoot1")));
-            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable(result).Any((c) => ((IX509Certificate)c).GetSubjectDN
-                ().ToString().Contains("CN=iTextTestRoot2")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate2") && ((IX509Certificate)c).GetIssuerDN
+                ().ToString().Contains("CN=iTextTestIntermediate3")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate3") && ((IX509Certificate)c).GetIssuerDN
+                ().ToString().Contains("CN=iTextTestIntermediate4")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate4")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestIntermediate5")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestRoot1")));
+            NUnit.Framework.Assert.IsTrue(JavaUtil.ArraysToEnumerable<IX509Certificate>(result).Any((c) => ((IX509Certificate
+                )c).GetSubjectDN().ToString().Contains("CN=iTextTestRoot2")));
         }
 
         [NUnit.Framework.Test]

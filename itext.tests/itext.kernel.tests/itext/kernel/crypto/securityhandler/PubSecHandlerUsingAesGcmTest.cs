@@ -100,7 +100,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
         [NUnit.Framework.Test]
         public virtual void InvalidCryptFilterTest() {
             String fileName = "invalidCryptFilter.pdf";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => DecryptWithCertificate(fileName, SOURCE_FOLDER
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => DecryptWithCertificate(fileName, SOURCE_FOLDER
                 , "test.cer", "test.pem"));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_COMPATIBLE_ENCRYPTION_FOUND, e.Message);
         }
@@ -115,7 +115,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
             encMap.Put(PdfName.V, new PdfNumber(6));
             encMap.Put(PdfName.EncryptMetadata, PdfBoolean.TRUE);
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, certificateKey
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, certificateKey
                 , certificate));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.CF_NOT_FOUND_ENCRYPTION, e.Message);
         }
@@ -132,7 +132,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
             embeddedFilesDict.Put(PdfName.FlateDecode, new PdfDictionary());
             encMap.Put(PdfName.CF, embeddedFilesDict);
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, certificateKey
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, certificateKey
                 , certificate));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.DEFAULT_CRYPT_FILTER_NOT_FOUND_ENCRYPTION, 
                 e.Message);
@@ -150,7 +150,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
             embeddedFilesDict.Put(PdfName.DefaultCryptFilter, new PdfDictionary());
             encMap.Put(PdfName.CF, embeddedFilesDict);
             PdfDictionary dictionary = new PdfDictionary(encMap);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfEncryption(dictionary, certificateKey
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfEncryption(dictionary, certificateKey
                 , certificate));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.NO_COMPATIBLE_ENCRYPTION_FOUND, e.Message);
         }
@@ -188,7 +188,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
             ignored.Close();
             String errorMessage = new CompareTool().CompareByContent(outFile, cmpFile, DESTINATION_FOLDER, "diff_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

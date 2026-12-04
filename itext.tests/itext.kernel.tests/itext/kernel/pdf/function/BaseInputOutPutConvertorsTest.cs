@@ -65,8 +65,8 @@ namespace iText.Kernel.Pdf.Function {
             PdfSpecialCs.Separation sep1 = new PdfSpecialCs.Separation(new PdfName("SEP_RGB"), PdfName.DeviceRGB, fnct1
                 .GetPdfObject());
             IPdfFunction func = sep1.GetTintTransformation();
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => func.CalculateFromByteArray(original
-                , 10, original.Length, 1, 1));
+            Exception ex = NUnit.Framework.Assert.Catch<ArgumentException>(() => func.CalculateFromByteArray(original, 
+                10, original.Length, 1, 1));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.INVALID_LENGTH, ex.Message);
         }
 
@@ -83,8 +83,8 @@ namespace iText.Kernel.Pdf.Function {
             PdfSpecialCs.Separation sep1 = new PdfSpecialCs.Separation(new PdfName("SEP_RGB"), PdfName.DeviceRGB, fnct1
                 .GetPdfObject());
             IPdfFunction func = sep1.GetTintTransformation();
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => func.CalculateFromByteArray(original
-                , 0, original.Length, 11 * 8, 1));
+            Exception ex = NUnit.Framework.Assert.Catch<ArgumentException>(() => func.CalculateFromByteArray(original, 
+                0, original.Length, 11 * 8, 1));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.INVALID_LENGTH_FOR_WORDSIZE
                 , 11), ex.Message);
         }

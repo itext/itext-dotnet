@@ -167,8 +167,8 @@ namespace iText.Signatures.Verify {
             builder.SetThisUpdate(thisUpdate);
             builder.SetNextUpdate(nextUpdate);
             builder.SetProducedAt(caCert.GetNotAfter().AddDays(1));
-            NUnit.Framework.Assert.Catch(typeof(AbstractCertificateExpiredException), () => VerifyTest(builder, certsSrc
-                 + "signCertRsaWithExpiredChain.pem", caCert.GetNotAfter().AddDays(1)));
+            NUnit.Framework.Assert.Catch<AbstractCertificateExpiredException>(() => VerifyTest(builder, certsSrc + "signCertRsaWithExpiredChain.pem"
+                , caCert.GetNotAfter().AddDays(1)));
         }
 
         [NUnit.Framework.Test]
@@ -196,7 +196,7 @@ namespace iText.Signatures.Verify {
             DateTime ocspResponderCertStartDate = TimeTestUtil.TEST_DATE_TIME.AddYears(-5);
             DateTime ocspResponderCertEndDate = TimeTestUtil.TEST_DATE_TIME.AddYears(-1);
             DateTime checkDate = TimeTestUtil.TEST_DATE_TIME;
-            NUnit.Framework.Assert.Catch(typeof(AbstractCertificateExpiredException), () => VerifyAuthorizedOCSPResponderWithOCSPNoCheckTest
+            NUnit.Framework.Assert.Catch<AbstractCertificateExpiredException>(() => VerifyAuthorizedOCSPResponderWithOCSPNoCheckTest
                 (ocspResponderCertStartDate, ocspResponderCertEndDate, checkDate));
         }
 
@@ -210,7 +210,7 @@ namespace iText.Signatures.Verify {
         [NUnit.Framework.Test]
         public virtual void ExpiredResponderFromRootStoreTestAfterValidPeriod() {
             DateTime checkDate = TimeTestUtil.TEST_DATE_TIME.AddDays(365 * 100);
-            NUnit.Framework.Assert.Catch(typeof(AbstractCertificateExpiredException), () => VerifyOcspResponseWithResponderFromRootStoreTest
+            NUnit.Framework.Assert.Catch<AbstractCertificateExpiredException>(() => VerifyOcspResponseWithResponderFromRootStoreTest
                 (checkDate));
         }
 
@@ -250,8 +250,8 @@ namespace iText.Signatures.Verify {
             DateTime ocspResponderCertStartDate = TimeTestUtil.TEST_DATE_TIME;
             DateTime ocspResponderCertEndDate = ocspResponderCertStartDate.AddDays(365 * 100);
             DateTime checkDate = TimeTestUtil.TEST_DATE_TIME;
-            NUnit.Framework.Assert.Catch(typeof(VerificationException), () => VerifyAuthorizedOCSPResponderCheckRevDataTest
-                (ocspResponderCertStartDate, ocspResponderCertEndDate, checkDate));
+            NUnit.Framework.Assert.Catch<VerificationException>(() => VerifyAuthorizedOCSPResponderCheckRevDataTest(ocspResponderCertStartDate
+                , ocspResponderCertEndDate, checkDate));
         }
 
         [NUnit.Framework.Test]
@@ -276,14 +276,14 @@ namespace iText.Signatures.Verify {
         public virtual void OcspResponseCouldNotBeVerifiedTest() {
             IX509Certificate wrongCert = (IX509Certificate)PemFileHelper.ReadFirstChain(certsSrc + "intermediateExpiredCert.pem"
                 )[0];
-            NUnit.Framework.Assert.Catch(typeof(VerificationException), () => VerifyOcspResponseWithoutResponderAvailableTest
-                (new IX509Certificate[] { wrongCert }));
+            NUnit.Framework.Assert.Catch<VerificationException>(() => VerifyOcspResponseWithoutResponderAvailableTest(
+                new IX509Certificate[] { wrongCert }));
         }
 
         [NUnit.Framework.Test]
         public virtual void OcspResponseWithoutCertsCouldNotBeVerifiedTest() {
-            NUnit.Framework.Assert.Catch(typeof(VerificationException), () => VerifyOcspResponseWithoutResponderAvailableTest
-                (new IX509Certificate[0]));
+            NUnit.Framework.Assert.Catch<VerificationException>(() => VerifyOcspResponseWithoutResponderAvailableTest(
+                new IX509Certificate[0]));
         }
 
         [NUnit.Framework.Test]
@@ -297,7 +297,7 @@ namespace iText.Signatures.Verify {
             String rootCertFileName = src + "rootCertForCrlTest.pem";
             String checkCertFileName = src + "signCertForCrlTest.pem";
             String ocspResponderCertFileName = src + "ocspResponderCertForOcspTest.pem";
-            NUnit.Framework.Assert.Catch(typeof(AbstractGeneralSecurityException), () => VerifyOcspResponseWithRevocationCheckTest
+            NUnit.Framework.Assert.Catch<AbstractGeneralSecurityException>(() => VerifyOcspResponseWithRevocationCheckTest
                 (rootCertFileName, checkCertFileName, ocspResponderCertFileName, true, false));
         }
 

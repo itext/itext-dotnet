@@ -68,7 +68,7 @@ namespace iText.Pdfa {
             canvas.AddXObjectFittedIntoRectangle(imageXObject, new Rectangle(30, 300, 300, 300));
             imageXObject.Flush();
             if (imageXObject.IsFlushed()) {
-                NUnit.Framework.Assert.Fail("Flushing of unchecked objects shall be forbidden.");
+                iText.Test.JUnitAssertions.Fail<Object>("Flushing of unchecked objects shall be forbidden.");
             }
             doc.Close();
             CompareResult(outPdf, cmpPdf);
@@ -90,7 +90,7 @@ namespace iText.Pdfa {
             PdfPage lastPage = doc.GetLastPage();
             lastPage.Flush();
             if (lastPage.IsFlushed()) {
-                NUnit.Framework.Assert.Fail("Flushing of unchecked objects shall be forbidden.");
+                iText.Test.JUnitAssertions.Fail<Object>("Flushing of unchecked objects shall be forbidden.");
             }
             doc.Close();
             CompareResult(outPdf, cmpPdf);
@@ -110,7 +110,7 @@ namespace iText.Pdfa {
             PdfPage lastPage = doc.GetLastPage();
             lastPage.Flush(true);
             if (!imageXObject.IsFlushed()) {
-                NUnit.Framework.Assert.Fail("When flushing the page along with it's resources, page check should be performed also page and all resources should be flushed."
+                iText.Test.JUnitAssertions.Fail<Object>("When flushing the page along with it's resources, page check should be performed also page and all resources should be flushed."
                     );
             }
             doc.Close();
@@ -174,7 +174,7 @@ namespace iText.Pdfa {
         private void CompareResult(String outFile, String cmpFile) {
             String differences = new CompareTool().CompareByContent(outFile, cmpFile, DESTINATION_FOLDER, "diff_");
             if (differences != null) {
-                NUnit.Framework.Assert.Fail(differences);
+                iText.Test.JUnitAssertions.Fail<Object>(differences);
             }
         }
     }

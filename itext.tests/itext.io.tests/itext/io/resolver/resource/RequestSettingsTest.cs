@@ -46,7 +46,7 @@ namespace iText.IO.Resolver.Resource {
 
         [NUnit.Framework.Test]
         public virtual void SettingRedirectIterationLimitZeroFailsTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 new RequestSettings().WithRedirectIterationLimit(0);
             }
             );
@@ -83,7 +83,7 @@ namespace iText.IO.Resolver.Resource {
 
         [NUnit.Framework.Test]
         public virtual void SettingNegateReadTimeoutFailsTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 new RequestSettings().WithReadTimeout(-1);
             }
             );
@@ -91,7 +91,7 @@ namespace iText.IO.Resolver.Resource {
 
         [NUnit.Framework.Test]
         public virtual void SettingNegativeConnectTimeoutFailsTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 new RequestSettings().WithConnectTimeout(-1);
             }
             );

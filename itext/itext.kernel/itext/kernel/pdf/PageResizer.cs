@@ -233,8 +233,8 @@ namespace iText.Kernel.Pdf {
             if (daString == null || String.IsNullOrEmpty(daString.Trim()) || Math.Abs(scale - 1.0) < EPSILON) {
                 return daString;
             }
-            IList<String> tokens = new List<String>(JavaUtil.ArraysAsList(iText.Commons.Utils.StringUtil.Split(daString
-                .Trim(), "\\s+")));
+            IList<String> tokens = new List<String>(JavaUtil.ArraysAsList<String>(iText.Commons.Utils.StringUtil.Split
+                (daString.Trim(), "\\s+")));
             for (int i = 0; i < tokens.Count; i++) {
                 if (SCALABLE_DA_OPERATORS.Contains(tokens[i])) {
                     int operandIdx = i - 1;

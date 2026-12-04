@@ -102,7 +102,7 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void TSpanAbsolutePositionInvalidXTest() {
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "textspan-absolutePosition-invalidX"));
         }
 
@@ -123,7 +123,7 @@ namespace iText.Svg.Renderers.Impl {
 
         [NUnit.Framework.Test]
         public virtual void TSpanAbsolutePositionInvalidYTest() {
-            NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
+            NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => ConvertAndCompare(SOURCE_FOLDER, DESTINATION_FOLDER
                 , "textspan-absolutePosition-invalidY"));
         }
 

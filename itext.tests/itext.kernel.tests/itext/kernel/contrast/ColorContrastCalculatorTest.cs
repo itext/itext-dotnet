@@ -47,7 +47,7 @@ namespace iText.Kernel.Contrast {
         [NUnit.Framework.Test]
         public virtual void ContrastColor1NullShouldThrowException() {
             DeviceRgb color2 = new DeviceRgb(255, 255, 255);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 ColorContrastCalculator.ContrastRatio(null, color2);
             }
             );
@@ -56,7 +56,7 @@ namespace iText.Kernel.Contrast {
         [NUnit.Framework.Test]
         public virtual void ContrastColor2NullShouldThrowException() {
             DeviceRgb color1 = new DeviceRgb(0, 0, 0);
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => {
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => {
                 ColorContrastCalculator.ContrastRatio(color1, null);
             }
             );

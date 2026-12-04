@@ -140,7 +140,7 @@ namespace iText.Layout {
             doc.SetProperty(Property.FONT, "'Puritan', \"FreeSans\"");
             Text text = new Text(s).SetBackgroundColor(ColorConstants.LIGHT_GRAY);
             Paragraph paragraph = new Paragraph(text);
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(InvalidOperationException), () => {
+            Exception exception = NUnit.Framework.Assert.Catch<InvalidOperationException>(() => {
                 doc.Add(paragraph);
                 doc.Close();
                 NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, DESTINATION_FOLDER

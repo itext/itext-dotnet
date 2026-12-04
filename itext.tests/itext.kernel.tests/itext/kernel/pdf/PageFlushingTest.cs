@@ -524,7 +524,7 @@ namespace iText.Kernel.Pdf {
             }
             if (pdfDoc.GetXref().Size() != total || flushedActual != flushedExpected || notReadActual != notReadExpected
                 ) {
-                NUnit.Framework.Assert.Fail(MessageFormatUtil.Format("\nExpected total: {0}, flushed: {1}, not read: {2};"
+                iText.Test.JUnitAssertions.Fail<Object>(MessageFormatUtil.Format("\nExpected total: {0}, flushed: {1}, not read: {2};"
                      + "\nbut actual was: {3}, flushed: {4}, not read: {5}.", total, flushedExpected, notReadExpected, pdfDoc
                     .GetXref().Size(), flushedActual, notReadActual));
             }

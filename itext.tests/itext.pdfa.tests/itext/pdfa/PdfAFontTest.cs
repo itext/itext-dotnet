@@ -87,7 +87,7 @@ namespace iText.Pdfa {
             PdfCanvas canvas = new PdfCanvas(page);
             canvas.SaveState().SetFillColor(ColorConstants.GREEN).BeginText().MoveText(36, 700).SetFontAndSize(font, 36
                 ).ShowText("Hello World! Pdf/A-1B").EndText().RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ALL_THE_FONTS_MUST_BE_EMBEDDED_THIS_ONE_IS_NOT_0
                 , "FreeSans"), e.Message);
         }
@@ -123,7 +123,7 @@ namespace iText.Pdfa {
             PdfCanvas canvas = new PdfCanvas(page);
             canvas.SaveState().SetFillColor(ColorConstants.GREEN).BeginText().MoveText(36, 700).SetFontAndSize(font, 36
                 ).ShowText("Hello World! Pdf/A-1B").EndText().RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ALL_THE_FONTS_MUST_BE_EMBEDDED_THIS_ONE_IS_NOT_0
                 , "Helvetica"), e.Message);
         }
@@ -213,8 +213,8 @@ namespace iText.Pdfa {
             // encoding must not be specified
             // Here we produced valid pdfa files in the past by silently removing not valid symbols
             // But right now we check for used glyphs which don't exist in the font and throw exception
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "symbolicTtfCharEncodingsPdfA1Test01.pdf", "iTextSymbolicFont.ttf", "", PdfAConformance.PDF_A_1B));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("symbolicTtfCharEncodingsPdfA1Test01.pdf"
+                , "iTextSymbolicFont.ttf", "", PdfAConformance.PDF_A_1B));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , 'e'), e.Message);
         }
@@ -222,9 +222,8 @@ namespace iText.Pdfa {
         [NUnit.Framework.Test]
         public virtual void SymbolicTtfCharEncodingsPdfA1Test02() {
             // if you specify encoding, symbolic font is treated as non-symbolic
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "symbolicTtfCharEncodingsPdfA1Test02.pdf", "iTextSymbolicFont.ttf", PdfEncodings.MACROMAN, PdfAConformance
-                .PDF_A_1B));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("symbolicTtfCharEncodingsPdfA1Test02.pdf"
+                , "iTextSymbolicFont.ttf", PdfEncodings.MACROMAN, PdfAConformance.PDF_A_1B));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , 'e'), e.Message);
         }
@@ -232,18 +231,16 @@ namespace iText.Pdfa {
         [NUnit.Framework.Test]
         public virtual void SymbolicTtfCharEncodingsPdfA1Test03() {
             // if you specify encoding, symbolic font is treated as non-symbolic
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "symbolicTtfCharEncodingsPdfA1Test03.pdf", "iTextSymbolicFont.ttf", "ISO-8859-1", PdfAConformance.PDF_A_1B
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("symbolicTtfCharEncodingsPdfA1Test03.pdf"
+                , "iTextSymbolicFont.ttf", "ISO-8859-1", PdfAConformance.PDF_A_1B));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , 'e'), e.Message);
         }
 
         [NUnit.Framework.Test]
         public virtual void SymbolicTtfCharEncodingsPdfA1Test04() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "symbolicTtfCharEncodingsPdfA1Test04.pdf", "iTextSymbolicFont.ttf", PdfEncodings.WINANSI, PdfAConformance
-                .PDF_A_1B));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("symbolicTtfCharEncodingsPdfA1Test04.pdf"
+                , "iTextSymbolicFont.ttf", PdfEncodings.WINANSI, PdfAConformance.PDF_A_1B));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , 'e'), e.Message);
         }
@@ -253,9 +250,8 @@ namespace iText.Pdfa {
             // Identity-H behaviour should be the same as the default one, starting from 7.2
             // Here we produced valid pdfa files in the past by silently removing not valid symbols
             // But right now we check for used glyphs which don't exist in the font and throw exception
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "symbolicTtfCharEncodingsPdfA1Test05.pdf", "iTextSymbolicFont.ttf", PdfEncodings.IDENTITY_H, PdfAConformance
-                .PDF_A_1B));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("symbolicTtfCharEncodingsPdfA1Test05.pdf"
+                , "iTextSymbolicFont.ttf", PdfEncodings.IDENTITY_H, PdfAConformance.PDF_A_1B));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , 'e'), e.Message);
         }
@@ -270,8 +266,8 @@ namespace iText.Pdfa {
         [NUnit.Framework.Test]
         public virtual void NonSymbolicTtfCharEncodingsPdfA1Test02() {
             // encoding must be either winansi or macroman, by default winansi is used
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => CreateDocumentWithFont(
-                "nonSymbolicTtfCharEncodingsPdfA1Test02.pdf", "FreeSans.ttf", "ISO-8859-1", PdfAConformance.PDF_A_2B));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => CreateDocumentWithFont("nonSymbolicTtfCharEncodingsPdfA1Test02.pdf"
+                , "FreeSans.ttf", "ISO-8859-1", PdfAConformance.PDF_A_2B));
             NUnit.Framework.Assert.AreEqual(PdfaExceptionMessageConstant.ALL_NON_SYMBOLIC_TRUE_TYPE_FONT_SHALL_SPECIFY_MAC_ROMAN_ENCODING_OR_WIN_ANSI_ENCODING
                 , e.Message);
         }
@@ -287,7 +283,7 @@ namespace iText.Pdfa {
                 .PREFER_EMBEDDED);
             PdfCanvas canvas = new PdfCanvas(doc.AddNewPage());
             canvas.SaveState().BeginText().MoveText(36, 786).SetFontAndSize(font, 36);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.ShowText("\u00C5 \u1987"
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.ShowText("\u00C5 \u1987"
                 ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , "\u1987"), e.Message);
@@ -304,7 +300,7 @@ namespace iText.Pdfa {
                 .PREFER_EMBEDDED);
             PdfCanvas canvas = new PdfCanvas(doc.AddNewPage());
             canvas.SaveState().BeginText().MoveText(36, 786).SetFontAndSize(font, 36);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => canvas.ShowText("\u898B\u7A4D\u3082\u308A"
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => canvas.ShowText("\u898B\u7A4D\u3082\u308A"
                 ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , "\u898B"), e.Message);
@@ -320,7 +316,7 @@ namespace iText.Pdfa {
                 .PREFER_EMBEDDED);
             Paragraph p = new Paragraph("\u898B\u7A4D\u3082\u308A");
             p.SetFont(font);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => document.Add(p));
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => document.Add(p));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.EMBEDDED_FONTS_SHALL_DEFINE_ALL_REFERENCED_GLYPHS
                 , "\u898B"), e.Message);
         }
@@ -341,7 +337,7 @@ namespace iText.Pdfa {
             pdfArray.Add(new PdfNumber(1));
             pdfArray.Add(new PdfString("\u898B\u7A4D\u3082\u308A"));
             // PdfCanvas#showText(PdfArray) doesn't contain any checks.
-            NUnit.Framework.Assert.DoesNotThrow(() => canvas.ShowText(pdfArray));
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfCanvas>(() => canvas.ShowText(pdfArray));
         }
 
         [NUnit.Framework.Test]
@@ -406,7 +402,7 @@ namespace iText.Pdfa {
             PdfCanvas canvas = new PdfCanvas(page);
             canvas.SaveState().SetFillColor(ColorConstants.GREEN).BeginText().MoveText(36, 700).SetFontAndSize(font, 36
                 ).ShowText("Hello World! Pdf/A-4").EndText().RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ALL_THE_FONTS_MUST_BE_EMBEDDED_THIS_ONE_IS_NOT_0
                 , "FreeSans"), e.Message);
         }
@@ -446,7 +442,7 @@ namespace iText.Pdfa {
             PdfCanvas canvas = new PdfCanvas(page);
             canvas.SaveState().SetFillColor(ColorConstants.GREEN).BeginText().MoveText(36, 700).SetFontAndSize(font, 36
                 ).ShowText("Hello World! Pdf/A-4").EndText().RestoreState();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => doc.Close());
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => doc.Close());
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(PdfaExceptionMessageConstant.ALL_THE_FONTS_MUST_BE_EMBEDDED_THIS_ONE_IS_NOT_0
                 , "Helvetica"), e.Message);
         }
@@ -761,7 +757,7 @@ namespace iText.Pdfa {
             new VeraPdfValidator().ValidateWarning(outPdf, expectedVeraPdfWarning);
             String result = new CompareTool().CompareByContent(outPdf, cmpPdf, DESTINATION_FOLDER, "diff_");
             if (result != null) {
-                NUnit.Framework.Assert.Fail(result);
+                iText.Test.JUnitAssertions.Fail<Object>(result);
             }
         }
 

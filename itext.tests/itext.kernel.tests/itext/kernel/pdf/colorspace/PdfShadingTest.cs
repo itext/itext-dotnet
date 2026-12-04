@@ -35,8 +35,8 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void AxialShadingConstructorNullExtendArgumentTest() {
             bool[] extendArray = null;
             PdfDeviceCs.Rgb color = new PdfDeviceCs.Rgb();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PdfAxialShading(color, 0f, 
-                0f, new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PdfAxialShading(color, 0f, 0f, new 
+                float[] { 0f, 0f, 0f }, 0.5f, 0.5f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
             NUnit.Framework.Assert.AreEqual("extend", e.Message);
         }
 
@@ -44,8 +44,8 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void AxialShadingConstructorInvalidExtendArgumentTest() {
             bool[] extendArray = new bool[] { true };
             PdfDeviceCs.Rgb color = new PdfDeviceCs.Rgb();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PdfAxialShading(color, 0f, 
-                0f, new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PdfAxialShading(color, 0f, 0f, new 
+                float[] { 0f, 0f, 0f }, 0.5f, 0.5f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
             NUnit.Framework.Assert.AreEqual("extend", e.Message);
         }
 
@@ -53,8 +53,8 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void RadialShadingConstructorNullExtendArgumentTest() {
             bool[] extendArray = null;
             PdfDeviceCs.Rgb color = new PdfDeviceCs.Rgb();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PdfRadialShading(color, 0f
-                , 0f, 0f, new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, 10f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PdfRadialShading(color, 0f, 0f, 0f
+                , new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, 10f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
             NUnit.Framework.Assert.AreEqual("extend", e.Message);
         }
 
@@ -62,8 +62,8 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void RadialShadingConstructorInvalidExtendArgumentTest() {
             bool[] extendArray = new bool[] { true, false, false };
             PdfDeviceCs.Rgb color = new PdfDeviceCs.Rgb();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PdfRadialShading(color, 0f
-                , 0f, 0f, new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, 10f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PdfRadialShading(color, 0f, 0f, 0f
+                , new float[] { 0f, 0f, 0f }, 0.5f, 0.5f, 10f, new float[] { 0.5f, 0.5f, 0.5f }, extendArray));
             NUnit.Framework.Assert.AreEqual("extend", e.Message);
         }
 
@@ -175,8 +175,7 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void MakeShadingShouldFailOnMissingShadeType() {
             PdfDictionary shade = new PdfDictionary();
             shade.Put(PdfName.ColorSpace, new PdfArray());
-            Exception error = NUnit.Framework.Assert.Catch(typeof(PdfException), () => AbstractPdfShading.MakeShading(
-                shade));
+            Exception error = NUnit.Framework.Assert.Catch<PdfException>(() => AbstractPdfShading.MakeShading(shade));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.SHADING_TYPE_NOT_FOUND, error.Message);
         }
 
@@ -184,8 +183,7 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void MakeShadingShouldFailOnMissingColorSpace() {
             PdfDictionary shade = new PdfDictionary();
             shade.Put(PdfName.ShadingType, new PdfArray());
-            Exception error = NUnit.Framework.Assert.Catch(typeof(PdfException), () => AbstractPdfShading.MakeShading(
-                shade));
+            Exception error = NUnit.Framework.Assert.Catch<PdfException>(() => AbstractPdfShading.MakeShading(shade));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.COLOR_SPACE_NOT_FOUND, error.Message);
         }
 
@@ -196,7 +194,7 @@ namespace iText.Kernel.Pdf.Colorspace {
             IPdfFunction function = new PdfType4Function(new float[] { 0, 1000, 0, 1000 }, new float[] { 0, 1, 0, 1, 0
                 , 1 }, ps);
             PdfSpecialCs.Pattern colorSpace = new PdfSpecialCs.Pattern();
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new PdfFunctionBasedShading(colorSpace
+            Exception ex = NUnit.Framework.Assert.Catch<ArgumentException>(() => new PdfFunctionBasedShading(colorSpace
                 , function));
             NUnit.Framework.Assert.AreEqual("colorSpace", ex.Message);
         }
@@ -253,7 +251,7 @@ namespace iText.Kernel.Pdf.Colorspace {
         public virtual void MakeShadingWithInvalidShadeType() {
             float[] coordsArray = new float[] { 0f, 0f, 0f, 0.5f, 0.5f, 10f };
             PdfDictionary radialShadingDictionary = InitShadingDictionary(coordsArray, null, null, 21);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => AbstractPdfShading.MakeShading(radialShadingDictionary
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => AbstractPdfShading.MakeShading(radialShadingDictionary
                 ));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNEXPECTED_SHADING_TYPE, e.Message);
         }
@@ -501,8 +499,7 @@ namespace iText.Kernel.Pdf.Colorspace {
             PdfDictionary dict = new PdfDictionary();
             dict.Put(PdfName.ShadingType, new PdfNumber(8));
             dict.Put(PdfName.ColorSpace, PdfName.DeviceRGB);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => AbstractPdfShading.MakeShading(dict
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => AbstractPdfShading.MakeShading(dict));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.UNEXPECTED_SHADING_TYPE, e.Message);
         }
 

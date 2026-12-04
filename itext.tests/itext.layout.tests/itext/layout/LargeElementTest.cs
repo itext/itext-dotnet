@@ -146,7 +146,7 @@ namespace iText.Layout {
             table.AddCell(new Cell().Add(new Paragraph("Hello")));
             table.AddCell(new Cell().Add(new Paragraph("World")));
             table.StartNewRow();
-            NUnit.Framework.Assert.Catch(typeof(NullReferenceException), () => table.Flush());
+            NUnit.Framework.Assert.Catch<NullReferenceException>(() => table.Flush());
             table.Complete();
             doc.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, destinationFolder

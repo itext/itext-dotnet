@@ -1273,7 +1273,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
 
         [NUnit.Framework.Test]
         public virtual void HandlesControlCodeInAttributeName() {
-            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<p><a \x6=foo>One</a><a/\x6=bar><a foo\x6=bar>Two</a></p>"
+            Document doc = iText.StyledXmlParser.Jsoup.Jsoup.Parse("<p><a \u0006=foo>One</a><a/\u0006=bar><a foo\u0006=bar>Two</a></p>"
                 );
             NUnit.Framework.Assert.AreEqual("<p><a>One</a><a></a><a foo=\"bar\">Two</a></p>", doc.Body().Html());
         }

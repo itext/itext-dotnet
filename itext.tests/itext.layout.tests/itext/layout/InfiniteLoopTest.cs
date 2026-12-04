@@ -63,7 +63,7 @@ namespace iText.Layout {
             using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(outFileName), documentProperties)) {
                 using (Document document = new Document(pdfDocument)) {
                     Paragraph paragraph = new _Paragraph_77();
-                    NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(paragraph));
+                    NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(paragraph));
                 }
             }
         }
@@ -93,7 +93,7 @@ namespace iText.Layout {
                         iText.Layout.Element.Image image = new iText.Layout.Element.Image(xObject, 50);
                         container.Add(image);
                     }
-                    NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(container));
+                    NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(container));
                 }
             }
         }
@@ -114,7 +114,7 @@ namespace iText.Layout {
                         iText.Layout.Element.Image image = new iText.Layout.Element.Image(xObject, 50);
                         container.Add(image);
                     }
-                    NUnit.Framework.Assert.DoesNotThrow(() => document.Add(container));
+                    iText.Test.JUnitAssertions.DoesNotThrow<Document>(() => document.Add(container));
                 }
             }
         }
@@ -136,7 +136,7 @@ namespace iText.Layout {
                         image.SetProperty(Property.KEEP_TOGETHER, true);
                         container.Add(image);
                     }
-                    NUnit.Framework.Assert.Catch(typeof(PdfException), () => document.Add(container));
+                    NUnit.Framework.Assert.Catch<PdfException>(() => document.Add(container));
                 }
             }
         }

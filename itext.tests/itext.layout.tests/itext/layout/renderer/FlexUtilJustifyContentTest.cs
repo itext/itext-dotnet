@@ -37,7 +37,7 @@ namespace iText.Layout.Renderer {
         private const float EPS = 0.001f;
 
         public static IEnumerable<Object[]> JustifyContentAndFlexDirectionAndShiftsProperties() {
-            return JavaUtil.ArraysAsList(new Object[][] { new Object[] { JustifyContent.SPACE_AROUND, FlexDirectionPropertyValue
+            return JavaUtil.ArraysAsList<Object[]>(new Object[][] { new Object[] { JustifyContent.SPACE_AROUND, FlexDirectionPropertyValue
                 .ROW, new float[] { 1.666f, 3.333f, 3.333f, 10, 20 } }, new Object[] { JustifyContent.SPACE_BETWEEN, FlexDirectionPropertyValue
                 .ROW, new float[] { 0, 5, 5, 0, 40 } }, new Object[] { JustifyContent.SPACE_EVENLY, FlexDirectionPropertyValue
                 .ROW, new float[] { 2.5f, 2.5f, 2.5f, 13.333f, 13.333f } }, new Object[] { JustifyContent.SPACE_AROUND

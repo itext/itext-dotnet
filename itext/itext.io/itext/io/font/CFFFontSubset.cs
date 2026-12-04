@@ -336,7 +336,7 @@ namespace iText.IO.Font {
             // For each glyph used
             foreach (int? glyphsInList1 in glyphsInList) {
                 // Pop the glyphs index
-                int glyph = (int)glyphsInList1;
+                int glyph = (int)(int)glyphsInList1;
                 // Pop the glyph's FD
                 int FD = fdSelect[glyph];
                 // Put the FD index into the FDArrayUsed Map
@@ -534,7 +534,7 @@ namespace iText.IO.Font {
                 // If the dictItem is the "Subrs" then find and store offset,
                 if ("Subrs".Equals(key)) {
                     privateSubrsOffset = fonts[Font].GetPrivateSubrsOffset();
-                    privateSubrsOffset[FD] = (int)((int?)args[0]) + fonts[Font].GetFdprivateOffsets()[FD];
+                    privateSubrsOffset[FD] = (int)(int)((int)(int?)args[0]) + fonts[Font].GetFdprivateOffsets()[FD];
                     fonts[Font].SetPrivateSubrsOffset(privateSubrsOffset);
                 }
             }
@@ -564,7 +564,7 @@ namespace iText.IO.Font {
             int LBias = CalcBias(SubrOffset, Font);
             // For each glyph used find its GID, start & end pos
             foreach (int? usedGlyph in glyphsInList) {
-                int glyph = (int)usedGlyph;
+                int glyph = (int)(int)usedGlyph;
                 int start = fonts[Font].GetCharstringsOffsets()[glyph];
                 int end = fonts[Font].GetCharstringsOffsets()[glyph + 1];
                 // IF CID:
@@ -681,7 +681,7 @@ namespace iText.IO.Font {
                             // Verify that arguments are passed
                             if (NumOfArgs > 0) {
                                 // Calc the index of the Subrs
-                                int Subr = (int)((int?)TopElement) + LBias;
+                                int Subr = (int)(int)((int)(int?)TopElement) + LBias;
                                 // If the subr isn't in the Map -> Put in
                                 if (!hSubr.Contains(Subr)) {
                                     hSubr.Add(Subr);
@@ -698,7 +698,7 @@ namespace iText.IO.Font {
                             // Verify that arguments are passed
                             if (NumOfArgs > 0) {
                                 // Calc the index of the Subrs
-                                int Subr = (int)((int?)TopElement) + GBias;
+                                int Subr = (int)(int)((int)(int?)TopElement) + GBias;
                                 // If the subr isn't in the Map -> Put in
                                 if (!hGSubrsUsed.Contains(Subr)) {
                                     hGSubrsUsed.Add(Subr);
@@ -932,7 +932,7 @@ namespace iText.IO.Font {
                     case "callsubr": {
                         if (NumOfArgs > 0) {
                             System.Diagnostics.Debug.Assert(TopElement is int?);
-                            int Subr = (int)((int?)TopElement) + LBias;
+                            int Subr = (int)(int)((int)(int?)TopElement) + LBias;
                             CalcHints(LSubrsOffsets[Subr], LSubrsOffsets[Subr + 1], LBias, GBias, LSubrsOffsets);
                             Seek(pos);
                         }
@@ -943,7 +943,7 @@ namespace iText.IO.Font {
                     case "callgsubr": {
                         if (NumOfArgs > 0) {
                             System.Diagnostics.Debug.Assert(TopElement is int?);
-                            int Subr = (int)((int?)TopElement) + GBias;
+                            int Subr = (int)(int)((int)(int?)TopElement) + GBias;
                             CalcHints(gsubrOffsets[Subr], gsubrOffsets[Subr + 1], LBias, GBias, LSubrsOffsets);
                             Seek(pos);
                         }
@@ -1553,7 +1553,7 @@ namespace iText.IO.Font {
                     // use marker for offset and write operator number
                     if ("Private".Equals(key)) {
                         // Save the original length of the private dict
-                        int newSize = (int)((int?)args[0]);
+                        int newSize = (int)(int)((int)(int?)args[0]);
                         // Save the size of the offset to the subrs in that private
                         int orgSubrsOffsetSize = CalcSubrOffsetSize(fonts[Font].GetFdprivateOffsets()[k], fonts[Font].GetFdprivateLengths
                             ()[k]);

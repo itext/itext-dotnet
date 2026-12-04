@@ -85,7 +85,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         internal virtual PdfXObject GetImage(String src) {
             int? frequency = imagesFrequency.Get(src);
             if (frequency != null) {
-                imagesFrequency.Put(src, frequency + 1);
+                imagesFrequency.Put(src, (int)frequency + 1);
             }
             else {
                 imagesFrequency.Put(src, 1);
@@ -121,13 +121,13 @@ namespace iText.StyledXmlParser.Resolver.Resource {
                 // the keySet method preserves the LinkedList order.
                 foreach (String imgSrc in cache.Keys) {
                     int? imgFrequency = imagesFrequency.Get(imgSrc);
-                    if (imgFrequency == null || imgFrequency < minFrequency) {
+                    if (imgFrequency == null || (int)imgFrequency < minFrequency) {
                         mostUnpopularImg = imgSrc;
                         if (imgFrequency == null) {
                             break;
                         }
                         else {
-                            minFrequency = (int)imgFrequency;
+                            minFrequency = (int)(int)imgFrequency;
                         }
                     }
                 }

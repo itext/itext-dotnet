@@ -33,7 +33,8 @@ namespace iText.Layout.Splitting {
     /// </summary>
     public class DefaultSplitCharacters : ISplitCharacters {
         // https://www.w3.org/TR/jlreq/?lang=en#characters_not_starting_a_line
-        private static readonly ICollection<int> CHARS_NOT_STARTING_LINE = new HashSet<int>(JavaUtil.ArraysAsList(
+        private static readonly ICollection<int> CHARS_NOT_STARTING_LINE = new HashSet<int>(JavaUtil.ArraysAsList<
+            int>(
                 // https://www.w3.org/TR/jlreq/?lang=en#cl-02
                 0x2019, 0x201D, 0x0029, 0x3015, 0x005D, 0x007D, 0x3009, 0x300B, 0x300D, 0x300F, 0x3011, 0x2986, 0x3019, 0x3017
             , 0x00BB, 0x301F, 
@@ -60,7 +61,8 @@ namespace iText.Layout.Splitting {
                 0x0029, 0x3015, 0x005D));
 
         // https://www.w3.org/TR/jlreq/?lang=en#characters_not_ending_a_line
-        private static readonly ICollection<int> CHARS_NOT_ENDING_LINE = new HashSet<int>(JavaUtil.ArraysAsList(
+        private static readonly ICollection<int> CHARS_NOT_ENDING_LINE = new HashSet<int>(JavaUtil.ArraysAsList<int
+            >(
                 // https://www.w3.org/TR/jlreq/?lang=en#cl-01
                 
                 // https://www.w3.org/TR/jlreq/?lang=en#cl-28
@@ -100,7 +102,7 @@ namespace iText.Layout.Splitting {
                 }
                 // Check if current and next char are inseparable sequence
                 int? secondInseparable = CHARS_INSEPARABLE.Get(charCode);
-                if (secondInseparable != null && secondInseparable == nextCharCode) {
+                if (secondInseparable != null && (int)secondInseparable == nextCharCode) {
                     return false;
                 }
             }

@@ -64,7 +64,7 @@ namespace iText.Signatures {
 
         [NUnit.Framework.Test]
         public virtual void NullNameGetAllowedDigestTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => DigestAlgorithms.GetAllowedDigest(null));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => DigestAlgorithms.GetAllowedDigest(null));
         }
 
         [LogMessage(KernelLogMessageConstant.ALGORITHM_NOT_FROM_SPEC, Ignore = true)]

@@ -44,8 +44,8 @@ namespace iText.IO.Font {
 
         [NUnit.Framework.Test]
         public virtual void ExceptionMessageTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(System.IO.IOException), () => FontProgramFactory.CreateFont
-                (notExistingFont));
+            Exception e = NUnit.Framework.Assert.Catch<System.IO.IOException>(() => FontProgramFactory.CreateFont(notExistingFont
+                ));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.NOT_FOUND_AS_FILE_OR_RESOURCE
                 , notExistingFont), e.Message);
         }

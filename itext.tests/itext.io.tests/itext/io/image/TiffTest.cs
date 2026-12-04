@@ -118,8 +118,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void Group3CompressionEolErrorCreateTiffImageTest() {
             String sourceFile = SOURCE_FOLDER + "group3CompressionImageWithEolError.tif";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => CreateTiff(sourceFile
-                , 1, 1024D, 768D));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => CreateTiff(sourceFile, 1
+                , 1024D, 768D));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.ALL_FILL_BITS_PRECEDING_EOL_CODE_MUST_BE_0
@@ -174,9 +174,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateComp16BitMinIsBlackCreateTiffTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .CreateTiff(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsBlack.tif"), false, 1, false
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.CreateTiff
+                (UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsBlack.tif"), false, 1, false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }
@@ -184,8 +183,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateComp16BitMinIsBlackCreateImageTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .Create(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsBlack.tif")));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.Create(
+                UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsBlack.tif")));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }
@@ -193,9 +192,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateComp16BitMinIsWhiteCreateTiffTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .CreateTiff(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsWhite.tif"), false, 1, false
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.CreateTiff
+                (UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsWhite.tif"), false, 1, false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }
@@ -203,8 +201,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateComp16BitMinIsWhiteCreateImageTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .Create(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsWhite.tif")));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.Create(
+                UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitMinIsWhite.tif")));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }
@@ -212,8 +210,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateCompression16BitRgbCreateTiffTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .CreateTiff(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitRgb.tif"), false, 1, false));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.CreateTiff
+                (UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitRgb.tif"), false, 1, false));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }
@@ -221,8 +219,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void AdobeDeflateCompression16BitRgbCreateImageTest() {
             // TODO: DEVSIX-5791 (update test when support for adobeDeflate compression tiff image will be realized)
-            Exception e = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => ImageDataFactory
-                .Create(UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitRgb.tif")));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.Create(
+                UrlUtil.ToURL(SOURCE_FOLDER + "adobeDeflateCompression16BitRgb.tif")));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.CANNOT_READ_TIFF_IMAGE
                 ), e.Message);
         }

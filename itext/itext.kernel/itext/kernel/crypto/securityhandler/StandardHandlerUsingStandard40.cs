@@ -205,7 +205,7 @@ namespace iText.Kernel.Crypto.Securityhandler {
 
         private int GetKeyLength(PdfDictionary encryptionDict) {
             int? keyLength = encryptionDict.GetAsInt(PdfName.Length);
-            return keyLength != null ? (int)keyLength : DEFAULT_KEY_LENGTH;
+            return keyLength != null ? (int)(int)keyLength : DEFAULT_KEY_LENGTH;
         }
     }
 }

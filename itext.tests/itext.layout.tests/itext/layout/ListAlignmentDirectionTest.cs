@@ -163,7 +163,7 @@ namespace iText.Layout {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("Unexpected text alignment");
+                    iText.Test.JUnitAssertions.Fail<Object>("Unexpected text alignment");
                     return null;
                 }
             }
@@ -180,7 +180,7 @@ namespace iText.Layout {
                 }
 
                 default: {
-                    NUnit.Framework.Assert.Fail("Unexpected base direction");
+                    iText.Test.JUnitAssertions.Fail<Object>("Unexpected base direction");
                     return null;
                 }
             }

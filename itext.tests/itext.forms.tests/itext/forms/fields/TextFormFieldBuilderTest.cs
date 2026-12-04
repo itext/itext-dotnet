@@ -66,8 +66,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateTextWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new TextFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateText());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfTextFormField>(() => new TextFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateText());
         }
 
         [NUnit.Framework.Test]
@@ -102,8 +102,8 @@ namespace iText.Forms.Fields {
         [NUnit.Framework.Test]
         public virtual void CreateMultilineTextWithIncorrectNameTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            NUnit.Framework.Assert.DoesNotThrow(() => new TextFormFieldBuilder(pdfDoc, "incorrect.name").SetWidgetRectangle
-                (DUMMY_RECTANGLE).CreateMultilineText());
+            iText.Test.JUnitAssertions.DoesNotThrow<PdfTextFormField>(() => new TextFormFieldBuilder(pdfDoc, "incorrect.name"
+                ).SetWidgetRectangle(DUMMY_RECTANGLE).CreateMultilineText());
         }
 
         [NUnit.Framework.Test]

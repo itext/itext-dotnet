@@ -254,7 +254,7 @@ namespace iText.StyledXmlParser.Jsoup.Parser {
             if (reader.IsEmpty()) {
                 return null;
             }
-            if (additionalAllowedCharacter != null && additionalAllowedCharacter == reader.Current()) {
+            if (additionalAllowedCharacter != null && (char)additionalAllowedCharacter == reader.Current()) {
                 return null;
             }
             if (reader.MatchesAnySorted(notCharRefCharsSorted)) {

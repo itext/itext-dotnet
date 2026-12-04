@@ -78,7 +78,7 @@ namespace iText.Layout.Renderer {
             float? minCrossSize = crossSizes[1];
             float? maxCrossSize = crossSizes[2];
             float layoutBoxCrossSize = isColumnDirection ? layoutBox.GetWidth() : layoutBox.GetHeight();
-            layoutBoxCrossSize = crossSize == null ? layoutBoxCrossSize : Math.Min((float)crossSize, layoutBoxCrossSize
+            layoutBoxCrossSize = crossSize == null ? layoutBoxCrossSize : Math.Min((float)(float)crossSize, layoutBoxCrossSize
                 );
             IList<FlexUtil.FlexItemCalculationInfo> flexItemCalculationInfos = CreateFlexItemCalculationInfos(flexContainerRenderer
                 , mainSize, layoutBoxCrossSize);
@@ -86,8 +86,8 @@ namespace iText.Layout.Renderer {
                 );
             float? columnGapProp = flexContainerRenderer.GetProperty<float?>(Property.COLUMN_GAP);
             float? rowGapProp = flexContainerRenderer.GetProperty<float?>(Property.ROW_GAP);
-            float columnGap = columnGapProp == null ? 0f : (float)columnGapProp;
-            float rowGap = rowGapProp == null ? 0f : (float)rowGapProp;
+            float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
+            float rowGap = rowGapProp == null ? 0f : (float)(float)rowGapProp;
             // 9.3. Main Size Determination
             // 5. Collect flex items into flex lines:
             IList<IList<FlexUtil.FlexItemCalculationInfo>> lines = CollectFlexItemsIntoFlexLines(flexItemCalculationInfos
@@ -167,7 +167,7 @@ namespace iText.Layout.Renderer {
              renderer, float? crossSize, Rectangle layoutBox, float gap) {
             AlignContentPropertyValue alignContent = (AlignContentPropertyValue)renderer.GetProperty<AlignContentPropertyValue?
                 >(Property.ALIGN_CONTENT, AlignContentPropertyValue.NORMAL);
-            bool isFirstFlexStart = (bool)renderer.GetProperty<bool?>(Property.FLEX_FORCE_START_ON_TOP, false);
+            bool isFirstFlexStart = (bool)(bool)renderer.GetProperty<bool?>(Property.FLEX_FORCE_START_ON_TOP, false);
             if (crossSize != null) {
                 if (renderer.IsWrapReverse()) {
                     JavaCollectionsUtil.Reverse(lines);
@@ -175,10 +175,10 @@ namespace iText.Layout.Renderer {
                 float boxSize;
                 float freeSpace;
                 if (IsColumnDirection(renderer)) {
-                    boxSize = Math.Min(layoutBox.GetWidth(), (float)crossSize);
+                    boxSize = Math.Min(layoutBox.GetWidth(), (float)(float)crossSize);
                 }
                 else {
-                    boxSize = Math.Min(layoutBox.GetHeight(), (float)crossSize);
+                    boxSize = Math.Min(layoutBox.GetHeight(), (float)(float)crossSize);
                 }
                 float lineCrossSize = 0;
                 int columnsOnPage = 0;
@@ -395,14 +395,14 @@ namespace iText.Layout.Renderer {
             if (mainSize == null) {
                 mainSize = layoutBoxMainSize;
             }
-            if (minDimension != null && minDimension > mainSize) {
+            if (minDimension != null && (float)minDimension > (float)mainSize) {
                 mainSize = minDimension;
             }
-            if (maxDimension != null && (minDimension == null || maxDimension > minDimension) && maxDimension < mainSize
-                ) {
+            if (maxDimension != null && (minDimension == null || (float)maxDimension > (float)minDimension) && (float)
+                maxDimension < (float)mainSize) {
                 mainSize = maxDimension;
             }
-            return (float)mainSize;
+            return (float)(float)mainSize;
         }
 //\endcond
 
@@ -442,9 +442,9 @@ namespace iText.Layout.Renderer {
                     definiteCrossSize = isColumnDirection ? renderer.RetrieveWidth(crossSize) : renderer.RetrieveHeight();
                 }
                 if (info.flexBasisContent && definiteCrossSize != null) {
-                    float aspectRatio = (float)renderer.GetAspectRatio();
-                    info.flexBaseSize = isColumnDirection ? (float)definiteCrossSize / aspectRatio : (float)definiteCrossSize 
-                        * aspectRatio;
+                    float aspectRatio = (float)(float)renderer.GetAspectRatio();
+                    info.flexBaseSize = isColumnDirection ? (float)(float)definiteCrossSize / aspectRatio : (float)(float)definiteCrossSize
+                         * aspectRatio;
                 }
                 else {
                     // A. If the item has a definite used flex basis, that’s the flex base size.
@@ -754,7 +754,7 @@ namespace iText.Layout.Renderer {
             bool isSingleLine = lines.Count == 1;
             IList<float> lineCrossSizes = new List<float>();
             if (isSingleLine && crossSize != null) {
-                lineCrossSizes.Add((float)crossSize);
+                lineCrossSizes.Add((float)(float)crossSize);
             }
             else {
                 foreach (IList<FlexUtil.FlexItemCalculationInfo> line in lines) {
@@ -779,10 +779,10 @@ namespace iText.Layout.Renderer {
                     // within the container’s computed min and max cross sizes
                     if (isSingleLine) {
                         if (null != minCrossSize) {
-                            flexLinesCrossSize = Math.Max((float)minCrossSize, flexLinesCrossSize);
+                            flexLinesCrossSize = Math.Max((float)(float)minCrossSize, flexLinesCrossSize);
                         }
                         if (null != maxCrossSize) {
-                            flexLinesCrossSize = Math.Min((float)maxCrossSize, flexLinesCrossSize);
+                            flexLinesCrossSize = Math.Min((float)(float)maxCrossSize, flexLinesCrossSize);
                         }
                     }
                     lineCrossSizes.Add(flexLinesCrossSize);
@@ -815,8 +815,8 @@ namespace iText.Layout.Renderer {
                             flexLinesCrossSizesSum += gap;
                         }
                     }
-                    if (flexLinesCrossSizesSum < crossSize - EPSILON) {
-                        float addition = ((float)crossSize - flexLinesCrossSizesSum) / currentPageLineCrossSizes.Count;
+                    if (flexLinesCrossSizesSum < (float)crossSize - EPSILON) {
+                        float addition = ((float)(float)crossSize - flexLinesCrossSizesSum) / currentPageLineCrossSizes.Count;
                         for (int i = 0; i < currentPageLineCrossSizes.Count; i++) {
                             lineCrossSizes[i] = lineCrossSizes[i] + addition;
                         }
@@ -860,12 +860,12 @@ namespace iText.Layout.Renderer {
                         float? maxCrossSize = isColumnDirection ? infoRenderer.RetrieveMaxWidth(lineCrossSizes[i]) : infoRenderer.
                             RetrieveMaxHeight();
                         if (maxCrossSize != null) {
-                            info.crossSize = Math.Min((float)maxCrossSize, info.crossSize);
+                            info.crossSize = Math.Min((float)(float)maxCrossSize, info.crossSize);
                         }
                         float? minCrossSize = isColumnDirection ? infoRenderer.RetrieveMinWidth(lineCrossSizes[i]) : infoRenderer.
                             RetrieveMinHeight();
                         if (minCrossSize != null) {
-                            info.crossSize = Math.Max((float)minCrossSize, info.crossSize);
+                            info.crossSize = Math.Max((float)(float)minCrossSize, info.crossSize);
                         }
                     }
                     else {
@@ -957,7 +957,7 @@ namespace iText.Layout.Renderer {
 
                         case AlignmentPropertyValue.NORMAL:
                         case AlignmentPropertyValue.STRETCH: {
-                            bool isFirstFlexStart = (bool)renderer.GetProperty<bool?>(Property.FLEX_FORCE_START_ON_TOP, false);
+                            bool isFirstFlexStart = (bool)(bool)renderer.GetProperty<bool?>(Property.FLEX_FORCE_START_ON_TOP, false);
                             if (isFirstFlexStart) {
                                 break;
                             }
@@ -1123,14 +1123,15 @@ namespace iText.Layout.Renderer {
                         // taken into account.
                         float containerMainSize = IsColumnDirection(flexContainerRenderer) ? GetMainSize(flexContainerRenderer, new 
                             Rectangle(0, 0)) : flexContainerMainSize;
-                        flexBasis = (float)abstractRenderer.RetrieveUnitValue(containerMainSize, Property.FLEX_BASIS);
+                        flexBasis = (float)(float)abstractRenderer.RetrieveUnitValue(containerMainSize, Property.FLEX_BASIS);
                         if (AbstractRenderer.IsBorderBoxSizing(abstractRenderer)) {
                             flexBasis -= AbstractRenderer.CalculatePaddingBorderWidth(abstractRenderer);
                         }
                     }
                     flexBasis = Math.Max(flexBasis, 0);
-                    float flexGrow = (float)renderer.GetProperty<float?>(Property.FLEX_GROW, FLEX_GROW_INITIAL_VALUE);
-                    float flexShrink = (float)renderer.GetProperty<float?>(Property.FLEX_SHRINK, FLEX_SHRINK_INITIAL_VALUE);
+                    float flexGrow = (float)(float)renderer.GetProperty<float?>(Property.FLEX_GROW, FLEX_GROW_INITIAL_VALUE);
+                    float flexShrink = (float)(float)renderer.GetProperty<float?>(Property.FLEX_SHRINK, FLEX_SHRINK_INITIAL_VALUE
+                        );
                     FlexUtil.FlexItemCalculationInfo flexItemInfo = new FlexUtil.FlexItemCalculationInfo((AbstractRenderer)renderer
                         , flexBasis, flexGrow, flexShrink, flexContainerMainSize, flexBasisContent, IsColumnDirection(flexContainerRenderer
                         ), crossSize);
@@ -1153,8 +1154,8 @@ namespace iText.Layout.Renderer {
             float flexLinesCrossSizesSum = 0;
             for (int i = 0; i < lineCrossSizes.Count; ++i) {
                 float size = lineCrossSizes[i];
-                if (flexLinesCrossSizesSum + size > crossSize + EPSILON || lines[i][0].mainSize > layoutBox.GetHeight() + 
-                    EPSILON) {
+                if (flexLinesCrossSizesSum + size > (float)crossSize + EPSILON || lines[i][0].mainSize > layoutBox.GetHeight
+                    () + EPSILON) {
                     if (i == 0) {
                         // We should add first line anyway
                         currentPageLineCrossSizes.Add(size);
@@ -1268,12 +1269,13 @@ namespace iText.Layout.Renderer {
                 float? definiteMinContent = isColumnDirection ? RetrieveMinHeightForMainDirection(renderer) : renderer.RetrieveMinWidth
                     (areaMainSize);
                 // null means that min-width property is not set or has auto value. In both cases we should calculate it
-                this.minContent = definiteMinContent == null ? CalculateMinContentAuto(areaMainSize, crossSize) : (float)definiteMinContent;
+                this.minContent = definiteMinContent == null ? CalculateMinContentAuto(areaMainSize, crossSize) : (float)(
+                    float)definiteMinContent;
                 float? maxMainSize = isColumnDirection ? RetrieveMaxHeightForMainDirection(this.renderer) : this.renderer.
                     RetrieveMaxWidth(areaMainSize);
                 // As for now we assume that max main size should be calculated. For columnDirection relative min-height is
                 // not taken into account, so we should handle it here.
-                this.maxContent = maxMainSize == null ? AbstractRenderer.INF : Math.Max(this.minContent, (float)maxMainSize
+                this.maxContent = maxMainSize == null ? AbstractRenderer.INF : Math.Max(this.minContent, (float)(float)maxMainSize
                     );
                 if (this.flexBasisContent) {
                     this.flexBasis = DetermineFlexBaseSize(areaMainSize, isColumnDirection, crossSize);
@@ -1334,12 +1336,12 @@ namespace iText.Layout.Renderer {
                         maxMainSize = flexItemRenderer.GetMinMaxWidth().GetMaxWidth();
                     }
                     if (isColumnDirection) {
-                        maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle(0, (float)maxMainSize), false).GetHeight
-                            ();
+                        maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle(0, (float)(float)maxMainSize), false
+                            ).GetHeight();
                     }
                     else {
-                        maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle((float)maxMainSize, 0), false).GetWidth
-                            ();
+                        maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle((float)(float)maxMainSize, 0), false
+                            ).GetWidth();
                     }
                 }
                 else {
@@ -1356,8 +1358,8 @@ namespace iText.Layout.Renderer {
                             if (height == null) {
                                 height = CalculateHeight(flexItemRenderer, crossSize);
                             }
-                            maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle(0, (float)height), false).GetHeight
-                                ();
+                            maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle(0, (float)(float)height), false).
+                                GetHeight();
                         }
                         else {
                             maxMainSize = flexItemRenderer.ApplyMarginsBordersPaddings(new Rectangle(flexItemRenderer.GetMinMaxWidth()
@@ -1365,7 +1367,7 @@ namespace iText.Layout.Renderer {
                         }
                     }
                 }
-                return (float)maxMainSize;
+                return (float)(float)maxMainSize;
             }
 
             private float CalculateMinContentAuto(float flexContainerMainSize, float crossSize) {
@@ -1381,7 +1383,7 @@ namespace iText.Layout.Renderer {
                         return contentSizeSuggestion;
                     }
                     else {
-                        return Math.Min(contentSizeSuggestion, (float)transferredSizeSuggestion);
+                        return Math.Min(contentSizeSuggestion, (float)(float)transferredSizeSuggestion);
                     }
                 }
                 else {
@@ -1393,7 +1395,7 @@ namespace iText.Layout.Renderer {
                     else {
                         // In general, the content-based minimum size of a flex item is the smaller
                         // of its content size suggestion and its specified size suggestion
-                        return Math.Min(contentSizeSuggestion, (float)specifiedSizeSuggestion);
+                        return Math.Min(contentSizeSuggestion, (float)(float)specifiedSizeSuggestion);
                     }
                 }
             }
@@ -1414,8 +1416,8 @@ namespace iText.Layout.Renderer {
                 float? crossSize = isColumnDirection ? renderer.RetrieveWidth(flexContainerMainSize) : renderer.RetrieveHeight
                     ();
                 if (renderer.HasAspectRatio() && crossSize != null) {
-                    transferredSizeSuggestion = crossSize * renderer.GetAspectRatio();
-                    transferredSizeSuggestion = ClampValueByCrossSizesConvertedThroughAspectRatio((float)transferredSizeSuggestion
+                    transferredSizeSuggestion = (float)crossSize * (float)renderer.GetAspectRatio();
+                    transferredSizeSuggestion = ClampValueByCrossSizesConvertedThroughAspectRatio((float)(float)transferredSizeSuggestion
                         , flexContainerMainSize);
                 }
                 return transferredSizeSuggestion;
@@ -1463,7 +1465,7 @@ namespace iText.Layout.Renderer {
                     if (height == null) {
                         height = CalculateHeight(renderer, crossSize);
                     }
-                    minContentSize = GetInnerMainSize((float)height);
+                    minContentSize = GetInnerMainSize((float)(float)height);
                 }
                 else {
                     MinMaxWidth minMaxWidth = renderer.GetMinMaxWidth();
@@ -1479,7 +1481,7 @@ namespace iText.Layout.Renderer {
                 if (maxMainSize == null) {
                     maxMainSize = AbstractRenderer.INF;
                 }
-                return Math.Min(minContentSize, (float)maxMainSize);
+                return Math.Min(minContentSize, (float)(float)maxMainSize);
             }
 
             private float ClampValueByCrossSizesConvertedThroughAspectRatio(float value, float flexContainerMainSize) {
@@ -1495,8 +1497,8 @@ namespace iText.Layout.Renderer {
                     )) {
                     minCrossSize = 0F;
                 }
-                return Math.Min(Math.Max((float)(minCrossSize * renderer.GetAspectRatio()), value), (float)(maxCrossSize *
-                     renderer.GetAspectRatio()));
+                return Math.Min(Math.Max((float)((float)minCrossSize * (float)renderer.GetAspectRatio()), value), (float)(
+                    (float)maxCrossSize * (float)renderer.GetAspectRatio()));
             }
 
             private float DetermineFlexBaseSize(float mainSize, bool isColumnDirection, float crossSize) {

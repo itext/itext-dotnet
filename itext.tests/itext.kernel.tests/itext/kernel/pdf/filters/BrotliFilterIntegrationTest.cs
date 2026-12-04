@@ -70,7 +70,7 @@ namespace iText.Kernel.Pdf.Filters {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(src))) {
                 PdfPage page = pdfDoc.GetFirstPage();
                 PdfStream stream = page.GetContentStream(0);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => stream.GetBytes());
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => stream.GetBytes());
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.PNG_FILTER_UNKNOWN, exception.Message);
             }
         }

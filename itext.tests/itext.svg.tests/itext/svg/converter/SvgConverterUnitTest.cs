@@ -315,8 +315,8 @@ namespace iText.Svg.Converter {
 
         [NUnit.Framework.Test]
         public virtual void CheckNullTest() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => SvgConverter.DrawOnDocument
-                ("test", null, 1));
+            Exception e = NUnit.Framework.Assert.Catch<SvgProcessingException>(() => SvgConverter.DrawOnDocument("test"
+                , null, 1));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.PARAMETER_CANNOT_BE_NULL, e.Message);
         }
 
@@ -358,7 +358,7 @@ namespace iText.Svg.Converter {
         public virtual void NullBBoxInDrawTest() {
             using (PdfDocument doc = new PdfDocument(new PdfWriter(new MemoryStream()))) {
                 doc.AddNewPage();
-                NUnit.Framework.Assert.Catch(typeof(PdfException), () => {
+                NUnit.Framework.Assert.Catch<PdfException>(() => {
                     PdfFormXObject @object = SvgConverter.ConvertToXObject(content, doc);
                     ((PdfDictionary)@object.GetPdfObject()).Remove(PdfName.BBox);
                     SvgConverter.Draw(@object, new PdfCanvas(doc, 1), 0, 0);

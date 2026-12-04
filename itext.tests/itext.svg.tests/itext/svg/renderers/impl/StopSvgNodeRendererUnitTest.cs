@@ -222,7 +222,7 @@ namespace iText.Svg.Renderers.Impl {
         [NUnit.Framework.Test]
         public virtual void DoDrawTest() {
             StopSvgNodeRenderer renderer = new StopSvgNodeRenderer();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(NotSupportedException), () => renderer.DoDraw(new SvgDrawContext
+            Exception e = NUnit.Framework.Assert.Catch<NotSupportedException>(() => renderer.DoDraw(new SvgDrawContext
                 (null, null)));
             NUnit.Framework.Assert.AreEqual(SvgExceptionMessageConstant.DRAW_NO_DRAW, e.Message);
         }

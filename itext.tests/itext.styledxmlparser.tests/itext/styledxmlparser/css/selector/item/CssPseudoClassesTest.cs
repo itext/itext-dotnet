@@ -256,14 +256,14 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
 
         [NUnit.Framework.Test]
         public virtual void IsEmptyArgumentsIsInvalidTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CssSelector(":is()"));
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CssSelector(":is(   )"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CssSelector(":is()"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CssSelector(":is(   )"));
         }
 
         [NUnit.Framework.Test]
         public virtual void WhereEmptyArgumentsIsInvalidTest() {
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CssSelector(":where()"));
-            NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => new CssSelector(":where(\n\t )"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CssSelector(":where()"));
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => new CssSelector(":where(\n\t )"));
         }
 
         [NUnit.Framework.Test]

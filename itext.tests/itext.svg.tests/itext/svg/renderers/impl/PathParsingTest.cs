@@ -361,14 +361,14 @@ namespace iText.Svg.Renderers.Impl {
         public virtual void PathParsingOperatorBadOperatorTest() {
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             path.SetAttribute(SvgConstants.Attributes.D, "b 1 1");
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.ParsePathOperations());
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.ParsePathOperations());
         }
 
         [NUnit.Framework.Test]
         public virtual void PathParsingOperatorLaterBadOperatorTest() {
             PathSvgNodeRenderer path = new PathSvgNodeRenderer();
             path.SetAttribute(SvgConstants.Attributes.D, "m 200 100 l 50 50 x");
-            NUnit.Framework.Assert.Catch(typeof(SvgProcessingException), () => path.ParsePathOperations());
+            NUnit.Framework.Assert.Catch<SvgProcessingException>(() => path.ParsePathOperations());
         }
 
         [NUnit.Framework.Test]

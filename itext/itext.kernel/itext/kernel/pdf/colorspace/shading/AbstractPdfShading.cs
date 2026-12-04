@@ -171,7 +171,7 @@ namespace iText.Kernel.Pdf.Colorspace.Shading {
         /// <see cref="iText.Kernel.Pdf.PdfName.ShadingType"/>
         /// </returns>
         public virtual int GetShadingType() {
-            return (int)GetPdfObject().GetAsInt(PdfName.ShadingType);
+            return (int)(int)GetPdfObject().GetAsInt(PdfName.ShadingType);
         }
 
         /// <summary>Gets the color space in which colour values shall be expressed.</summary>

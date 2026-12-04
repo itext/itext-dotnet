@@ -471,7 +471,8 @@ namespace iText.Signatures.Validation.Lotl {
                                         }
                                     }
                                     else {
-                                        NUnit.Framework.Assert.Fail("Unexpected Criteria type: " + originalInnerCriteria.GetType().Name);
+                                        iText.Test.JUnitAssertions.Fail<Object>("Unexpected Criteria type: " + originalInnerCriteria.GetType().Name
+                                            );
                                     }
                                 }
                             }

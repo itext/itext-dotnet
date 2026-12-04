@@ -209,7 +209,7 @@ namespace iText.Kernel.XMP.Options {
             if (optionsNames.Contains(key)) {
                 result = DefineOptionName(option);
                 if (result != null) {
-                    optionsNames.Put(key, result);
+                    optionsNames.Put((int)key, result);
                 }
                 else {
                     result = "<option name not defined>";

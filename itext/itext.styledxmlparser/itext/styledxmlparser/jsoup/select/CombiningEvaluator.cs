@@ -63,7 +63,7 @@ namespace iText.StyledXmlParser.Jsoup.Select {
 
 //\cond DO_NOT_DOCUMENT
             internal And(params Evaluator[] evaluators)
-                : this(JavaUtil.ArraysAsList(evaluators)) {
+                : this(JavaUtil.ArraysAsList<Evaluator>(evaluators)) {
             }
 //\endcond
 
@@ -107,7 +107,7 @@ namespace iText.StyledXmlParser.Jsoup.Select {
 
 //\cond DO_NOT_DOCUMENT
             internal OR(params Evaluator[] evaluators)
-                : this(JavaUtil.ArraysAsList(evaluators)) {
+                : this(JavaUtil.ArraysAsList<Evaluator>(evaluators)) {
             }
 //\endcond
 

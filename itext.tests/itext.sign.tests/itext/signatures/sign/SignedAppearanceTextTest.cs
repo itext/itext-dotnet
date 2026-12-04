@@ -134,7 +134,7 @@ namespace iText.Signatures.Sign {
                 (new SignedAppearanceText().SetSignedBy("Test").SetSignDate(DateTimeUtil.GetCurrentTime()).SetLocationLine
                 ("Test City"));
             String outPdf = DESTINATION_FOLDER + "signPDFADocumentWithoutSettingFont.pdf";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(Exception), () => {
+            Exception e = NUnit.Framework.Assert.Catch<Exception>(() => {
                 Sign(srcFile, fieldName, outPdf, "Test 1", "TestCity 1", rect, appearance);
             }
             );
@@ -151,7 +151,7 @@ namespace iText.Signatures.Sign {
                 .CreateFont(StandardFonts.COURIER)).SetContent(new SignedAppearanceText().SetSignedBy("Test").SetSignDate
                 (DateTimeUtil.GetCurrentTime()).SetLocationLine("Test City"));
             String outPdf = DESTINATION_FOLDER + "signPDFADocumentBadFont.pdf";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfAConformanceException), () => {
+            Exception e = NUnit.Framework.Assert.Catch<PdfAConformanceException>(() => {
                 Sign(srcFile, fieldName, outPdf, "Test 1", "TestCity 1", rect, appearance);
             }
             );

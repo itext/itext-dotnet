@@ -148,8 +148,7 @@ namespace iText.Kernel.Pdf.Action {
                 document.AddNewPage();
                 PdfFileAttachmentAnnotation annotation = new PdfFileAttachmentAnnotation(new Rectangle(0, 0, 20, 20));
                 PdfTarget target = PdfTarget.Create(new PdfDictionary());
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => target.SetAnnotation(annotation, document
-                    ));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => target.SetAnnotation(annotation, document));
                 NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ANNOTATION_SHALL_HAVE_REFERENCE_TO_PAGE, e.
                     Message);
             }
@@ -236,7 +235,7 @@ namespace iText.Kernel.Pdf.Action {
         public virtual void NoAnnotationPageReferenceTest() {
             PdfFileAttachmentAnnotation pdfAnnotation = new PdfFileAttachmentAnnotation(new Rectangle(100, 100));
             PdfTarget pdfTarget = PdfTarget.Create(new PdfDictionary());
-            Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => pdfTarget.SetAnnotation(pdfAnnotation
+            Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => pdfTarget.SetAnnotation(pdfAnnotation
                 , null));
             NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.ANNOTATION_SHALL_HAVE_REFERENCE_TO_PAGE, exception
                 .Message);

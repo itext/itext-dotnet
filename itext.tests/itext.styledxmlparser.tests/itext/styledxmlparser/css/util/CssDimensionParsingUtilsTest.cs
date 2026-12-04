@@ -68,8 +68,8 @@ namespace iText.StyledXmlParser.Css.Util {
 
         [NUnit.Framework.Test]
         public virtual void ParseResolutionInvalidUnit() {
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssDimensionParsingUtils
-                .ParseResolution("10incorrectUnit"));
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssDimensionParsingUtils.ParseResolution
+                ("10incorrectUnit"));
             NUnit.Framework.Assert.AreEqual(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.INCORRECT_RESOLUTION_UNIT_VALUE
                 , e.Message);
         }
@@ -93,7 +93,7 @@ namespace iText.StyledXmlParser.Css.Util {
                 NUnit.Framework.Assert.IsNull(CssDimensionParsingUtils.ParseFloat(value));
             }
             catch (Exception) {
-                NUnit.Framework.Assert.Fail();
+                iText.Test.JUnitAssertions.Fail<Object>();
             }
         }
 
@@ -157,8 +157,8 @@ namespace iText.StyledXmlParser.Css.Util {
         [NUnit.Framework.Test]
         public virtual void ParseAbsoluteLengthFromNAN() {
             String value = "Definitely not a number";
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssDimensionParsingUtils
-                .ParseAbsoluteLength(value));
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssDimensionParsingUtils.ParseAbsoluteLength
+                (value));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "Definitely not a number"
                 ), e.Message);
         }
@@ -166,8 +166,8 @@ namespace iText.StyledXmlParser.Css.Util {
         [NUnit.Framework.Test]
         public virtual void ParseAbsoluteLengthFromNull() {
             String value = null;
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssDimensionParsingUtils
-                .ParseAbsoluteLength(value));
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssDimensionParsingUtils.ParseAbsoluteLength
+                (value));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "null"), e.Message);
         }
 
@@ -216,8 +216,8 @@ namespace iText.StyledXmlParser.Css.Util {
             float expected = 7.5f;
             float actual = CssDimensionParsingUtils.ParseAbsoluteLength("10px", CommonCssConstants.PX);
             NUnit.Framework.Assert.AreEqual(expected, actual, 0.01f);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssDimensionParsingUtils
-                .ParseAbsoluteLength("10.+++1.2px", CommonCssConstants.PX));
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssDimensionParsingUtils.ParseAbsoluteLength
+                ("10.+++1.2px", CommonCssConstants.PX));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "10.+++1.2px"), e.Message
                 );
         }
@@ -337,9 +337,9 @@ namespace iText.StyledXmlParser.Css.Util {
 
         [NUnit.Framework.Test]
         public virtual void ParseFlexTest() {
-            NUnit.Framework.Assert.AreEqual(13.3f, CssDimensionParsingUtils.ParseFlex("13.3fr"), 0.0001);
-            NUnit.Framework.Assert.AreEqual(13.3f, CssDimensionParsingUtils.ParseFlex("13.3fr "), 0.0001);
-            NUnit.Framework.Assert.AreEqual(13.3f, CssDimensionParsingUtils.ParseFlex(" 13.3fr "), 0.0001);
+            NUnit.Framework.Assert.AreEqual(13.3f, (float)CssDimensionParsingUtils.ParseFlex("13.3fr"), 0.0001);
+            NUnit.Framework.Assert.AreEqual(13.3f, (float)CssDimensionParsingUtils.ParseFlex("13.3fr "), 0.0001);
+            NUnit.Framework.Assert.AreEqual(13.3f, (float)CssDimensionParsingUtils.ParseFlex(" 13.3fr "), 0.0001);
             NUnit.Framework.Assert.IsNull(CssDimensionParsingUtils.ParseFlex("13.3 fr"));
             NUnit.Framework.Assert.IsNull(CssDimensionParsingUtils.ParseFlex("13.3f"));
             NUnit.Framework.Assert.IsNull(CssDimensionParsingUtils.ParseFlex("13.3"));
@@ -360,8 +360,8 @@ namespace iText.StyledXmlParser.Css.Util {
             float expected = 4.71f;
             float actual = CssDimensionParsingUtils.ParseAngle("270deg", CommonCssConstants.DEG);
             NUnit.Framework.Assert.AreEqual(expected, actual, 0.01f);
-            Exception e = NUnit.Framework.Assert.Catch(typeof(StyledXMLParserException), () => CssDimensionParsingUtils
-                .ParseAngle("2...51deg", CommonCssConstants.DEG));
+            Exception e = NUnit.Framework.Assert.Catch<StyledXMLParserException>(() => CssDimensionParsingUtils.ParseAngle
+                ("2...51deg", CommonCssConstants.DEG));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(StyledXMLParserException.NAN, "2...51deg"), e.Message
                 );
         }

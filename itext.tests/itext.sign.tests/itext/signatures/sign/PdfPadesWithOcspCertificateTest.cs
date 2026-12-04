@@ -74,7 +74,8 @@ namespace iText.Signatures.Sign {
             IX509Certificate ocspCert = (IX509Certificate)PemFileHelper.ReadFirstChain(ocspCertFileName)[0];
             IPrivateKey ocspPrivateKey = PemFileHelper.ReadFirstKey(ocspCertFileName, PASSWORD);
             SignerProperties signerProperties = CreateSignerProperties();
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             AdvancedTestOcspClient ocspClient = new AdvancedTestOcspClient();
             ocspClient.AddBuilderForCertIssuer(signRsaCert, ocspCert, ocspPrivateKey);
             ocspClient.AddBuilderForCertIssuer(ocspCert, ocspCert, ocspPrivateKey);
@@ -113,7 +114,8 @@ namespace iText.Signatures.Sign {
             IX509Certificate ocspCert = PemFileHelper.ReadFirstChain(ocspCertFileName)[0];
             IPrivateKey ocspPrivateKey = PemFileHelper.ReadFirstKey(ocspCertFileName, PASSWORD);
             SignerProperties signerProperties = CreateSignerProperties();
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             AdvancedTestOcspClient ocspClient = new AdvancedTestOcspClient();
             ocspClient.AddBuilderForCertIssuer((IX509Certificate)signRsaCert, (IX509Certificate)ocspCert, ocspPrivateKey
                 );
@@ -121,7 +123,7 @@ namespace iText.Signatures.Sign {
             using (Stream outputStream = new MemoryStream()) {
                 PdfPadesSigner padesSigner = CreatePdfPadesSigner(srcFileName, outputStream);
                 padesSigner.SetOcspClient(ocspClient);
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => padesSigner.SignWithBaselineLTProfile
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => padesSigner.SignWithBaselineLTProfile
                     (signerProperties, signRsaChain, signRsaPrivateKey, testTsa));
                 NUnit.Framework.Assert.AreEqual(SignExceptionMessageConstant.NO_REVOCATION_DATA_FOR_SIGNING_CERTIFICATE, exception
                     .Message);
@@ -140,7 +142,8 @@ namespace iText.Signatures.Sign {
             IX509Certificate[] tsaChain = PemFileHelper.ReadFirstChain(tsaCertFileName);
             IPrivateKey tsaPrivateKey = PemFileHelper.ReadFirstKey(tsaCertFileName, PASSWORD);
             SignerProperties signerProperties = CreateSignerProperties();
-            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList(tsaChain), tsaPrivateKey);
+            TestTsaClient testTsa = new TestTsaClient(JavaUtil.ArraysAsList<IX509Certificate>(tsaChain), tsaPrivateKey
+                );
             AdvancedTestOcspClient ocspClient = new AdvancedTestOcspClient();
             ocspClient.AddBuilderForCertIssuer(signRsaCert, signRsaCert, signRsaPrivateKey);
             MemoryStream outputStream = new MemoryStream();

@@ -303,7 +303,7 @@ namespace iText.Kernel.Pdf {
         public virtual void ReadPdfWithNoIdAndConservativeReadingTest() {
             using (PdfReader reader = new PdfReader(sourceFolder + "pdfWithNoId.pdf").SetStrictnessLevel(PdfReader.StrictnessLevel
                 .CONSERVATIVE)) {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => new PdfDocument(reader));
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => new PdfDocument(reader));
                 NUnit.Framework.Assert.AreEqual(iText.IO.Logs.IoLogMessageConstant.DOCUMENT_IDS_ARE_CORRUPTED, e.Message);
             }
         }

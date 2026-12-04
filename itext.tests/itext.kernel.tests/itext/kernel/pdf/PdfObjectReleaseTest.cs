@@ -129,7 +129,7 @@ namespace iText.Kernel.Pdf {
                 doc.GetCatalog().Put(PdfName.Outlines, releasedObj);
             }
             finally {
-                Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => doc.Close());
+                Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => doc.Close());
                 NUnit.Framework.Assert.AreEqual("Cannot write object after it was released." + " In normal situation the object must be read once again before being written."
                     , e.Message);
             }

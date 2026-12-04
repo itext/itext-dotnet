@@ -36,10 +36,10 @@ namespace iText.IO.Font {
             glyphDataMap = new Dictionary<int, byte[]>(glyphs.Count);
             IList<int> usedGlyphs = parser.GetFlatGlyphs(glyphs);
             foreach (int? glyph in usedGlyphs) {
-                byte[] glyphData = parser.GetGlyphDataForGid((int)glyph);
-                glyphDataMap.Put((int)glyph, glyphData);
-                byte[] glyphMetric = parser.GetHorizontalMetricForGid((int)glyph);
-                horizontalMetricMap.Put((int)glyph, glyphMetric);
+                byte[] glyphData = parser.GetGlyphDataForGid((int)(int)glyph);
+                glyphDataMap.Put((int)(int)glyph, glyphData);
+                byte[] glyphMetric = parser.GetHorizontalMetricForGid((int)(int)glyph);
+                horizontalMetricMap.Put((int)(int)glyph, glyphMetric);
             }
             this.raf = parser.raf.CreateView();
             this.directoryOffset = parser.directoryOffset;

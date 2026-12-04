@@ -90,14 +90,14 @@ namespace iText.Kernel.Pdf {
         public virtual void BlackPointCompensationTest1() {
             PdfExtGState pdfExtGState = new PdfExtGState();
             pdfExtGState.SetUseBlackPointCompensation(true);
-            NUnit.Framework.Assert.IsTrue(pdfExtGState.IsBlackPointCompensationUsed());
+            NUnit.Framework.Assert.IsTrue((bool)pdfExtGState.IsBlackPointCompensationUsed());
         }
 
         [NUnit.Framework.Test]
         public virtual void BlackPointCompensationTest2() {
             PdfExtGState pdfExtGState = new PdfExtGState();
             pdfExtGState.SetUseBlackPointCompensation(false);
-            NUnit.Framework.Assert.IsFalse(pdfExtGState.IsBlackPointCompensationUsed());
+            NUnit.Framework.Assert.IsFalse((bool)pdfExtGState.IsBlackPointCompensationUsed());
         }
 
         [NUnit.Framework.Test]
@@ -112,7 +112,7 @@ namespace iText.Kernel.Pdf {
             PdfExtGState pdfExtGState = new PdfExtGState();
             PdfDictionary pdfExtGStateObj = pdfExtGState.GetPdfObject();
             pdfExtGStateObj.Put(PdfName.UseBlackPtComp, PdfName.ON);
-            NUnit.Framework.Assert.IsTrue(pdfExtGState.IsBlackPointCompensationUsed());
+            NUnit.Framework.Assert.IsTrue((bool)pdfExtGState.IsBlackPointCompensationUsed());
         }
 
         [NUnit.Framework.Test]
@@ -120,7 +120,7 @@ namespace iText.Kernel.Pdf {
             PdfExtGState pdfExtGState = new PdfExtGState();
             PdfDictionary pdfExtGStateObj = pdfExtGState.GetPdfObject();
             pdfExtGStateObj.Put(PdfName.UseBlackPtComp, PdfName.OFF);
-            NUnit.Framework.Assert.IsFalse(pdfExtGState.IsBlackPointCompensationUsed());
+            NUnit.Framework.Assert.IsFalse((bool)pdfExtGState.IsBlackPointCompensationUsed());
         }
 
         [NUnit.Framework.Test]
