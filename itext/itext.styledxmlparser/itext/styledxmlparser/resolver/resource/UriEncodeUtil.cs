@@ -115,7 +115,7 @@ namespace iText.StyledXmlParser.Resolver.Resource
             bool needToChange = false;
             StringBuilder @out = new StringBuilder(s.Length);
             Encoding charset;
-            BinaryWriter charArrayWriter = new BinaryWriter(new MemoryStream());
+            StringBuilder charArrayWriter = new StringBuilder();
             if (enc == null)
             {
                 throw new StyledXMLParserException(StyledXMLParserException.UnsupportedEncodingException);
@@ -160,7 +160,7 @@ namespace iText.StyledXmlParser.Resolver.Resource
                 }
                 else if ('#' == c)
                 {
-                    // we want only the first hash to be left without percent encoding because C# encodes this way
+                    // Only the first '#' is kept as is, because it starts the fragment. Later '#' characters are encoded as %23.
                     if (firstHash)
                     {
                         @out.Append((char)c);
@@ -181,54 +181,31 @@ namespace iText.StyledXmlParser.Resolver.Resource
                 }
                 else
                 {
-                    int numOfChars = 0;
-                    charArrayWriter.BaseStream.Position = 0;
+                    charArrayWriter.Length = 0;
                     do
                     {
                         // convert to external encoding before hex conversion
-                        charArrayWriter.Write((char)c);
-                        numOfChars++;
-                        /*
-                        * If this character represents the start of a Unicode
-                        * surrogate pair, then pass in two characters. It's not
-                        * clear what should be done if a bytes reserved in the
-                        * surrogate pairs range occurs outside of a legal
-                        * surrogate pair. For now, just treat it as if it were
-                        * any other character.
-                        */
+                        charArrayWriter.Append((char)c);
+                        // If c is a high surrogate followed by a low surrogate, both characters
+                        // are appended so that the pair is encoded as one code point.
+                        // An unpaired surrogate is appended alone. String.GetBytes then encodes it as U+FFFD (EF BF BD)
+                        // on .NET, whereas Java substitutes '?', so the output differs from Java for malformed input.
                         if (c >= 0xD800 && c <= 0xDBFF)
                         {
-                            /*
-                            System.out.println(Integer.toHexString(c)
-                            + " is high surrogate");
-                            */
                             if ((i + 1) < s.Length)
                             {
                                 int d = (int)s[i + 1];
-                                /*
-                                System.out.println("\tExamining "
-                                + Integer.toHexString(d));
-                                */
                                 if (d >= 0xDC00 && d <= 0xDFFF)
                                 {
-                                    /*
-                                    System.out.println("\t"
-                                    + Integer.toHexString(d)
-                                    + " is low surrogate");
-                                    */
-                                    charArrayWriter.Write(d);
+                                    charArrayWriter.Append((char)d);
                                     i++;
-                                    numOfChars++;
                                 }
                             }
                         }
                         i++;
                     }
                     while (i < strLength && ((c = (int)s[i]) >= unreservedAndReserved.Length || !unreservedAndReserved.Get(c)));
-                    BinaryReader binReader = new BinaryReader(charArrayWriter.BaseStream);
-                    binReader.BaseStream.Position = 0;
-                    char[] chars = binReader.ReadChars(numOfChars);
-                    String str = new String(chars);
+                    String str = charArrayWriter.ToString();
                     byte[] ba = str.GetBytes(charset);
                     for (int j = 0; j < ba.Length; j++)
                     {
@@ -248,7 +225,6 @@ namespace iText.StyledXmlParser.Resolver.Resource
                         }
                         @out.Append(ch);
                     }
-                    charArrayWriter.Flush();
                     needToChange = true;
                 }
             }
