@@ -1072,6 +1072,38 @@ namespace iText.Signatures.Validation.V1 {
 
         private bool CompareStructTreeElementKids(PdfDictionary previousStructElement, PdfDictionary currentStructElement
             , ValidationReport report) {
+            return CompareStructTreeElementKids(previousStructElement, currentStructElement, report, new HashSet<PdfDictionary
+                >(), new HashSet<PdfDictionary>());
+        }
+
+        private bool CompareStructTreeElementKids(PdfDictionary previousStructElement, PdfDictionary currentStructElement
+            , ValidationReport report, ICollection<PdfDictionary> previousStructElementsInComparison, ICollection<
+            PdfDictionary> currentStructElementsInComparison) {
+            if (previousStructElementsInComparison.Contains(previousStructElement) || currentStructElementsInComparison
+                .Contains(currentStructElement)) {
+                // Structure element is its own descendant. It is already being compared,
+                // the result is going to be calculated there.
+                return true;
+            }
+            if (previousStructElement != DUMMY_STRUCT_TREE_ELEMENT) {
+                previousStructElementsInComparison.Add(previousStructElement);
+            }
+            if (currentStructElement != DUMMY_STRUCT_TREE_ELEMENT) {
+                currentStructElementsInComparison.Add(currentStructElement);
+            }
+            try {
+                return CompareStructTreeElementKidsNotInComparison(previousStructElement, currentStructElement, report, previousStructElementsInComparison
+                    , currentStructElementsInComparison);
+            }
+            finally {
+                previousStructElementsInComparison.Remove(previousStructElement);
+                currentStructElementsInComparison.Remove(currentStructElement);
+            }
+        }
+
+        private bool CompareStructTreeElementKidsNotInComparison(PdfDictionary previousStructElement, PdfDictionary
+             currentStructElement, ValidationReport report, ICollection<PdfDictionary> previousStructElementsInComparison
+            , ICollection<PdfDictionary> currentStructElementsInComparison) {
             PdfArray previousKids;
             if (previousStructElement.Get(PdfName.K) is PdfArray) {
                 previousKids = previousStructElement.GetAsArray(PdfName.K);
@@ -1108,7 +1140,7 @@ namespace iText.Signatures.Validation.V1 {
                 }
                 if (IsStructTreeElement(previousKid) && IsStructTreeElement(currentKid)) {
                     bool kidsComparisonResult = CompareStructTreeElementKids((PdfDictionary)previousKid, (PdfDictionary)currentKid
-                        , report);
+                        , report, previousStructElementsInComparison, currentStructElementsInComparison);
                     if (removedTaggedObjects.Contains(previousKid)) {
                         i++;
                         continue;
@@ -1132,7 +1164,8 @@ namespace iText.Signatures.Validation.V1 {
                     }
                     else {
                         if (IsStructTreeElement(previousKid)) {
-                            CompareStructTreeElementKids((PdfDictionary)previousKid, DUMMY_STRUCT_TREE_ELEMENT, report);
+                            CompareStructTreeElementKids((PdfDictionary)previousKid, DUMMY_STRUCT_TREE_ELEMENT, report, previousStructElementsInComparison
+                                , currentStructElementsInComparison);
                             if (removedTaggedObjects.Contains(previousKid)) {
                                 i++;
                                 continue;
@@ -1140,7 +1173,8 @@ namespace iText.Signatures.Validation.V1 {
                             return false;
                         }
                         else {
-                            CompareStructTreeElementKids(DUMMY_STRUCT_TREE_ELEMENT, (PdfDictionary)currentKid, report);
+                            CompareStructTreeElementKids(DUMMY_STRUCT_TREE_ELEMENT, (PdfDictionary)currentKid, report, previousStructElementsInComparison
+                                , currentStructElementsInComparison);
                             if (addedTaggedObjects.Contains(currentKid)) {
                                 j++;
                                 continue;
@@ -2300,6 +2334,11 @@ namespace iText.Signatures.Validation.V1 {
             > allowedReferences) {
             foreach (PdfObject kid in structTreeRootKids) {
                 if (kid != null) {
+                    if (kid.GetIndirectReference() != null && allowedReferences.Any((reference) => IsSameReference(reference, 
+                        kid.GetIndirectReference()))) {
+                        // Required to not end up in an infinite loop.
+                        continue;
+                    }
                     allowedReferences.Add(kid.GetIndirectReference());
                     if (IsStructTreeElement(kid)) {
                         PdfDictionary structTreeElementCopy = new PdfDictionary((PdfDictionary)kid);
