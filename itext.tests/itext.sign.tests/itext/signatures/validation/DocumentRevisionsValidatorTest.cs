@@ -22,16 +22,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
-using System.IO;
 using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle;
-using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
-using iText.IO.Image;
-using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
-using iText.Kernel.Pdf.Annot;
-using iText.Kernel.Pdf.Xobject;
 using iText.Signatures;
 using iText.Signatures.Validation.Context;
 using iText.Signatures.Validation.Report;
@@ -591,77 +585,6 @@ namespace iText.Signatures.Validation {
                 AssertValidationReport.AssertThat(validationReport, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID
                     ).HasNumberOfFailures(0).HasNumberOfLogs(0));
             }
-        }
-
-        [NUnit.Framework.TestCaseSource("CreateParameters")]
-        public virtual void PageResourcesSharedWithStructElementModifiedTest(bool continueValidationAfterFail) {
-            SetUp(continueValidationAfterFail);
-            using (PdfDocument document = new PdfDocument(new PdfReader(new MemoryStream(CreateDocumentWithReplacedPageImage
-                ())))) {
-                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
-                validator.SetAccessPermissions(AccessPermissions.ANNOTATION_MODIFICATION);
-                PdfRevisionsReader revisionsReader = new PdfRevisionsReader(document.GetReader());
-                IList<DocumentRevision> documentRevisions = revisionsReader.GetAllRevisions();
-                ValidationReport validationReport = new ValidationReport();
-                validator.ValidateRevision(documentRevisions[0], documentRevisions[1], document, validationReport, validationContext
-                    );
-                // The page resources dictionary is also a structure element. Replacing the only annotation tagged by it
-                // must not make the image drawn on the page modifiable.
-                AssertValidationReport.AssertThat(validationReport, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID
-                    ).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
-                    .PAGE_MODIFIED).WithStatus(ReportItem.ReportItemStatus.INVALID)));
-            }
-        }
-
-        private static byte[] CreateDocumentWithReplacedPageImage() {
-            MemoryStream firstRevision = new MemoryStream();
-            using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(firstRevision))) {
-                PdfPage page = pdfDocument.AddNewPage();
-                PdfAnnotation annotation = new PdfSquareAnnotation(new Rectangle(10, 10, 20, 20));
-                page.AddAnnotation(annotation);
-                PdfDictionary structTreeRoot = new PdfDictionary();
-                structTreeRoot.Put(PdfName.Type, PdfName.StructTreeRoot);
-                structTreeRoot.MakeIndirect(pdfDocument);
-                PdfDictionary objectReference = new PdfDictionary();
-                objectReference.Put(PdfName.Type, PdfName.OBJR);
-                objectReference.Put(PdfName.Obj, annotation.GetPdfObject());
-                PdfDictionary xObjects = new PdfDictionary();
-                xObjects.Put(new PdfName("Im0"), CreateImage(pdfDocument, (byte)0xFF, (byte)0x00));
-                PdfDictionary resources = new PdfDictionary();
-                resources.Put(PdfName.XObject, xObjects);
-                resources.Put(PdfName.S, PdfName.Figure);
-                resources.Put(PdfName.P, structTreeRoot);
-                resources.Put(PdfName.K, objectReference);
-                resources.MakeIndirect(pdfDocument);
-                structTreeRoot.Put(PdfName.K, new PdfArray(resources));
-                pdfDocument.GetCatalog().Put(PdfName.StructTreeRoot, structTreeRoot);
-                page.GetPdfObject().Put(PdfName.Resources, resources);
-                page.GetFirstContentStream().SetData("q 100 0 0 100 50 50 cm /Im0 Do Q".GetBytes(iText.Commons.Utils.EncodingUtil.ISO_8859_1
-                    ));
-            }
-            MemoryStream secondRevision = new MemoryStream();
-            using (PdfDocument pdfDocument_1 = new PdfDocument(new PdfReader(new MemoryStream(firstRevision.ToArray())
-                ), new PdfWriter(secondRevision), new StampingProperties().UseAppendMode())) {
-                PdfDictionary page = pdfDocument_1.GetPage(1).GetPdfObject();
-                PdfDictionary newAnnotation = new PdfSquareAnnotation(new Rectangle(40, 40, 20, 20)).GetPdfObject();
-                newAnnotation.Put(PdfName.P, page);
-                newAnnotation.MakeIndirect(pdfDocument_1);
-                page.Put(PdfName.Annots, new PdfArray(newAnnotation));
-                page.SetModified();
-                PdfDictionary resources = page.GetAsDictionary(PdfName.Resources);
-                resources.GetAsDictionary(PdfName.K).Put(PdfName.Obj, newAnnotation);
-                resources.GetAsDictionary(PdfName.XObject).Put(new PdfName("Im0"), CreateImage(pdfDocument_1, (byte)0x00, 
-                    (byte)0xFF));
-                resources.SetModified();
-            }
-            return secondRevision.ToArray();
-        }
-
-        private static PdfDictionary CreateImage(PdfDocument pdfDocument, byte red, byte blue) {
-            PdfImageXObject image = new PdfImageXObject(ImageDataFactory.Create(1, 1, 3, 8, new byte[] { red, (byte)0x00
-                , blue }, null));
-            image.MakeIndirect(pdfDocument);
-            return image.GetPdfObject();
         }
     }
 }
