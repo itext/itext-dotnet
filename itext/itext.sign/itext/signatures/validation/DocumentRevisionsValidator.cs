@@ -285,6 +285,8 @@ namespace iText.Signatures.Validation {
 
         private Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>> usuallyModifiedObjects;
 
+        private Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>> usuallyModifiedPageTreeObjects;
+
         /// <summary>
         /// Creates new instance of
         /// <see cref="DocumentRevisionsValidator"/>.
@@ -610,8 +612,11 @@ namespace iText.Signatures.Validation {
         private bool ValidateRevision(ValidationReport validationReport, ValidationContext context, PdfDocument documentWithoutRevision
             , PdfDocument documentWithRevision, DocumentRevision currentRevision) {
             usuallyModifiedObjects = new Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>>(
-                CreateUsuallyModifiedObjectsSet(documentWithoutRevision), CreateUsuallyModifiedObjectsSet(documentWithRevision
-                ));
+                CreateUsuallyModifiedObjectsSet(documentWithoutRevision, true), CreateUsuallyModifiedObjectsSet(documentWithRevision
+                , true));
+            usuallyModifiedPageTreeObjects = new Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference
+                >>(CreateUsuallyModifiedObjectsSet(documentWithoutRevision, false), CreateUsuallyModifiedObjectsSet(documentWithRevision
+                , false));
             if (!CompareCatalogs(documentWithoutRevision, documentWithRevision, validationReport, context)) {
                 return false;
             }
@@ -1744,7 +1749,9 @@ namespace iText.Signatures.Validation {
             PdfDictionary currentPagesCopy = new PdfDictionary(currPages);
             currentPagesCopy.Remove(PdfName.Kids);
             currentPagesCopy.Remove(PdfName.Parent);
-            if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPagesCopy, currentPagesCopy, usuallyModifiedObjects
+            // Structure elements are compared separately and may be removed and re-added, so page tree entries
+            // referring to them (e.g. resources shared with a structure element) are compared by value here.
+            if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPagesCopy, currentPagesCopy, usuallyModifiedPageTreeObjects
                 ) || !CompareIndirectReferencesObjNums(prevPages.Get(PdfName.Parent), currPages.Get(PdfName.Parent), report
                 , "Page tree node parent")) {
                 report.AddReportItem(new ReportItem(DOC_MDP_CHECK, PAGES_MODIFIED, ReportItem.ReportItemStatus.INVALID));
@@ -1777,7 +1784,7 @@ namespace iText.Signatures.Validation {
                     currentPageCopy.Remove(PdfName.Parent);
                     currentPageCopy.Remove(PdfName.StructParents);
                     currentPageCopy.Remove(PdfName.Tabs);
-                    if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPageCopy, currentPageCopy, usuallyModifiedObjects
+                    if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPageCopy, currentPageCopy, usuallyModifiedPageTreeObjects
                         ) || !CompareIndirectReferencesObjNums(previousKid.Get(PdfName.Parent), currentKid.Get(PdfName.Parent)
                         , report, "Page parent")) {
                         report.AddReportItem(new ReportItem(DOC_MDP_CHECK, PAGE_MODIFIED, ReportItem.ReportItemStatus.INVALID));
@@ -2029,7 +2036,8 @@ namespace iText.Signatures.Validation {
         // Allowed references section:
         //
         //
-        private ICollection<PdfIndirectReference> CreateUsuallyModifiedObjectsSet(PdfDocument document) {
+        private ICollection<PdfIndirectReference> CreateUsuallyModifiedObjectsSet(PdfDocument document, bool includeStructTree
+            ) {
             ICollection<PdfIndirectReference> usuallyModifiedObjectsSet = new HashSet<PdfIndirectReference>();
             usuallyModifiedObjectsSet.Add(document.GetCatalog().GetPdfObject().GetIndirectReference());
             PdfDictionary catalog = document.GetCatalog().GetPdfObject();
@@ -2039,7 +2047,7 @@ namespace iText.Signatures.Validation {
                     AddPageEntriesToSet(catalog.GetAsDictionary(PdfName.Pages), usuallyModifiedObjectsSet);
                 }
             }
-            if (catalog.Get(PdfName.StructTreeRoot) != null) {
+            if (includeStructTree && catalog.Get(PdfName.StructTreeRoot) != null) {
                 usuallyModifiedObjectsSet.Add(catalog.Get(PdfName.StructTreeRoot).GetIndirectReference());
                 if (catalog.GetAsDictionary(PdfName.StructTreeRoot) != null && catalog.GetAsDictionary(PdfName.StructTreeRoot
                     ).Get(PdfName.K) != null) {
