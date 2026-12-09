@@ -164,14 +164,14 @@ namespace iText.Layout {
                 using (PdfDocument pdfDocument = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
                     using (Document document = new Document(pdfDocument)) {
                         FontProvider provider = new FontProvider();
-                        // This font only contains latin script
-                        provider.GetFontSet().AddFont(FONTS + "NotoSansCJKjp-Regular.otf", null, "NotoSansCJK");
-                        // This font does contains Cyrillic script
+                        // This font only contains Latin script
+                        provider.GetFontSet().AddFont(FONTS + "Lato-Regular.ttf", null, "Lato");
+                        // This font does contain Cyrillic script
                         provider.GetFontSet().AddFont(FONTS + "NotoSans-Regular.ttf", null, "NotoSans");
                         Footnote footnote = new Footnote("Footnote text");
                         footnote.SetBackgroundColor(ColorConstants.CYAN);
-                        FootnoteAnchor anchor = new FootnoteAnchor("Д H", footnote);
-                        anchor.SetProperty(Property.FONT, new String[] { "NotoSansCJK", "NotoSans" });
+                        FootnoteAnchor anchor = new FootnoteAnchor("Latin, кириллица", footnote);
+                        anchor.SetProperty(Property.FONT, new String[] { "Lato", "NotoSans" });
                         anchor.SetProperty(Property.FONT_PROVIDER, provider);
                         Paragraph p = new Paragraph(TestResourceUtil.GetByronStanza());
                         p.Add(anchor);

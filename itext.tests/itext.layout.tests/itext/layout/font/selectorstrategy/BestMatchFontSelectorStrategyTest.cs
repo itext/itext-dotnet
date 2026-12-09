@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using System.Text;
 using iText.Commons.Datastructures;
 using iText.IO.Font.Otf;
 using iText.Kernel.Font;
@@ -60,12 +61,8 @@ namespace iText.Layout.Font.Selectorstrategy {
             IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithTNR(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
                 ());
             IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines("L with accent: \u004f\u0302 abc");
-            NUnit.Framework.Assert.AreEqual(3, result.Count);
-            NUnit.Framework.Assert.AreEqual("L with accent: \u004f", result[0].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual("", result[1].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual(" abc", result[2].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual(result[0].GetSecond(), result[2].GetSecond());
-            NUnit.Framework.Assert.AreEqual(result[0].GetSecond(), result[1].GetSecond());
+            NUnit.Framework.Assert.AreEqual(1, result.Count);
+            NUnit.Framework.Assert.AreEqual("L with accent: \u004f abc", result[0].GetFirst().ToString());
         }
 
         [NUnit.Framework.Test]
@@ -73,15 +70,13 @@ namespace iText.Layout.Font.Selectorstrategy {
             IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithNotoSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
                 ());
             IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines("Ми\u0301ръ (mírə)");
-            NUnit.Framework.Assert.AreEqual(6, result.Count);
+            NUnit.Framework.Assert.AreEqual(5, result.Count);
             NUnit.Framework.Assert.AreEqual("Ми", result[0].GetFirst().ToString());
             NUnit.Framework.Assert.AreEqual("\u0301", result[1].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual("ръ (", result[2].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual("mír", result[3].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual("ə", result[4].GetFirst().ToString());
-            NUnit.Framework.Assert.AreEqual(")", result[5].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("ръ (mír", result[2].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("ə", result[3].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual(")", result[4].GetFirst().ToString());
             NUnit.Framework.Assert.AreEqual(result[0].GetSecond(), result[2].GetSecond());
-            NUnit.Framework.Assert.AreEqual(result[2].GetSecond(), result[3].GetSecond());
         }
 
         [NUnit.Framework.Test]
@@ -141,6 +136,16 @@ namespace iText.Layout.Font.Selectorstrategy {
         }
 
         [NUnit.Framework.Test]
+        public virtual void WindowsLineEndings2Test() {
+            String text = "Hello\r\n   World!\r\n ";
+            foreach (IFontSelectorStrategy strategy in CreateFreeSansAndCjkStrategies()) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(text);
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                NUnit.Framework.Assert.AreEqual(text, result[0].GetFirst().ToString());
+            }
+        }
+
+        [NUnit.Framework.Test]
         public virtual void ChineseNotSymbolTest() {
             IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithSymbolFont(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
                 ());
@@ -154,46 +159,194 @@ namespace iText.Layout.Font.Selectorstrategy {
 
         [NUnit.Framework.Test]
         public virtual void NonSignificantRequiresFontChangeToRightTest() {
-            IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithNotoSansCJKAndFreeSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
-                ());
-            IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
-                        // u3000 is ideographicSpace from CJK, the same as u5F53 and u65B9
-                        "EC50:\u3000\u5F53\u65B9");
-            NUnit.Framework.Assert.AreEqual(2, result.Count);
-            NUnit.Framework.Assert.AreEqual("\u3000\u5F53\u65B9", result[1].GetFirst().ToString());
+            IList<IFontSelectorStrategy> strategies = CreateFreeSansAndCjkStrategies();
+            for (int i = 0; i < strategies.Count; i++) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategies[i].GetGlyphLines(
+                                // u3000 is ideographicSpace from CJK, the same as u5F53 and u65B9
+                                "EC50:\u3000\u5F53\u65B9");
+                if (i == 0) {
+                    NUnit.Framework.Assert.AreEqual(2, result.Count);
+                    NUnit.Framework.Assert.AreEqual("EC50:", result[0].GetFirst().ToString());
+                    NUnit.Framework.Assert.AreEqual("\u3000\u5F53\u65B9", result[1].GetFirst().ToString());
+                }
+                else {
+                    NUnit.Framework.Assert.AreEqual(1, result.Count);
+                    NUnit.Framework.Assert.AreEqual("EC50:\u3000\u5F53\u65B9", result[0].GetFirst().ToString());
+                }
+            }
         }
 
         [NUnit.Framework.Test]
         public virtual void NonSignificantRequiresFontChangeToLeftTest() {
-            IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithNotoSansCJKAndFreeSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
-                ());
-            IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
-                        // u3000 is ideographicSpace from CJK, the same as u5F53 and u65B9
-                        "\u5F53\u65B9\u3000:EC50");
-            NUnit.Framework.Assert.AreEqual(2, result.Count);
-            NUnit.Framework.Assert.AreEqual(":EC50", result[1].GetFirst().ToString());
+            IList<IFontSelectorStrategy> strategies = CreateFreeSansAndCjkStrategies();
+            for (int i = 0; i < strategies.Count; i++) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategies[i].GetGlyphLines(
+                                // u3000 is ideographicSpace from CJK, the same as u5F53 and u65B9
+                                "\u5F53\u65B9\u3000:EC50");
+                if (i == 0) {
+                    NUnit.Framework.Assert.AreEqual(2, result.Count);
+                    NUnit.Framework.Assert.AreEqual("\u5F53\u65B9\u3000", result[0].GetFirst().ToString());
+                    NUnit.Framework.Assert.AreEqual(":EC50", result[1].GetFirst().ToString());
+                }
+                else {
+                    NUnit.Framework.Assert.AreEqual(1, result.Count);
+                    NUnit.Framework.Assert.AreEqual("\u5F53\u65B9\u3000:EC50", result[0].GetFirst().ToString());
+                }
+            }
         }
 
         [NUnit.Framework.Test]
         public virtual void NonSignificantRequiresFontChangeBetweenSameFontsTest() {
-            IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithNotoSansCJKAndFreeSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
+            IList<IFontSelectorStrategy> strategies = CreateFreeSansAndCjkStrategies();
+            for (int i = 0; i < strategies.Count; i++) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategies[i].GetGlyphLines(
+                                // u3000 is ideographicSpace from CJK
+                                "EC50:\u3000:EC50");
+                if (i == 0) {
+                    NUnit.Framework.Assert.AreEqual(3, result.Count);
+                    NUnit.Framework.Assert.AreEqual("EC50:", result[0].GetFirst().ToString());
+                    NUnit.Framework.Assert.AreEqual("\u3000", result[1].GetFirst().ToString());
+                    NUnit.Framework.Assert.AreEqual(":EC50", result[2].GetFirst().ToString());
+                }
+                else {
+                    NUnit.Framework.Assert.AreEqual(1, result.Count);
+                    NUnit.Framework.Assert.AreEqual("EC50:\u3000:EC50", result[0].GetFirst().ToString());
+                }
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NonSignificantAtStartRequiresFontChangeTest() {
+            IList<IFontSelectorStrategy> strategies = CreateFreeSansAndCjkStrategies();
+            for (int i = 0; i < strategies.Count; i++) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategies[i].GetGlyphLines(
+                                // u3000 is ideographicSpace from CJK
+                                "\u3000\u3000:EC50");
+                if (i == 0) {
+                    NUnit.Framework.Assert.AreEqual(2, result.Count);
+                    NUnit.Framework.Assert.AreEqual("\u3000\u3000", result[0].GetFirst().ToString());
+                    NUnit.Framework.Assert.AreEqual(":EC50", result[1].GetFirst().ToString());
+                }
+                else {
+                    NUnit.Framework.Assert.AreEqual(1, result.Count);
+                    NUnit.Framework.Assert.AreEqual("\u3000\u3000:EC50", result[0].GetFirst().ToString());
+                }
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LineEndDoesNotRequireFontChangeBetweenSameFontsTest() {
+            foreach (IFontSelectorStrategy strategy in CreateFreeSansAndCjkStrategies()) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines("EC50:\n:EC50");
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                NUnit.Framework.Assert.AreEqual("EC50:\n:EC50", result[0].GetFirst().ToString());
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ZeroWidthJoinerDoesNotRequireFontChangeTest() {
+            IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithTNRAndNotoSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
                 ());
             IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
-                        // u3000 is ideographicSpace from CJK
-                        "EC50:\u3000:EC50");
+                        // u200D (zero width joiner) is invisible, so no other font is required for it
+                        "EC50:\u200D:EC50");
             NUnit.Framework.Assert.AreEqual(1, result.Count);
-            NUnit.Framework.Assert.AreEqual("EC50:\u3000:EC50", result[0].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("EC50:\u200D:EC50", result[0].GetFirst().ToString());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void EmulatedSpaceDoesNotRequireFontChangeTest() {
+            IList<IFontSelectorStrategy> strategies = CreateFreeSansAndCjkStrategies();
+            for (int i = 0; i < strategies.Count; i++) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategies[i].GetGlyphLines(
+                                // u2002 (en space) is absent in FreeSans, but present in CJK. It is emulated by the regular space
+                                
+                                // glyph, so no font change is required
+                                "EC50:\u2002:EC50");
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                if (i == 0) {
+                    NUnit.Framework.Assert.AreEqual("EC50: :EC50", result[0].GetFirst().ToString());
+                }
+                else {
+                    NUnit.Framework.Assert.AreEqual("EC50:\u2002:EC50", result[0].GetFirst().ToString());
+                }
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void NonSignificantScriptAtStartDoesNotSplitTextTest() {
+            foreach (IFontSelectorStrategy strategy in CreateFreeSansAndCjkStrategies()) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
+                                // u1680 (ogham space mark) is whitespace, its script must not split the text
+                                "\u1680EC50 here");
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                NUnit.Framework.Assert.AreEqual("\u1680EC50 here", result[0].GetFirst().ToString());
+            }
         }
 
         [NUnit.Framework.Test]
         public virtual void NonSignificantRequiresFontChangeToNullFontTest() {
+            foreach (IFontSelectorStrategy strategy in CreateFreeSansAndCjkStrategies()) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
+                                // u3000 is ideographicSpace from CJK, uD800 + uDF10 is surrogate pair with no font
+                                "EC50:\u3000\uD800\uDF10");
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                NUnit.Framework.Assert.AreEqual("EC50:\u3000\uD800\uDF10", result[0].GetFirst().ToString());
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LeadingSpaceBeforeIdeographicSpaceIsWrittenByNextFontTest() {
+            // CJK is the first font (contains the space and u3000), FreeSans (hebrew) doesn't contain u3000
             IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithNotoSansCJKAndFreeSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
                 ());
-            IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(
-                        // u3000 is ideographicSpace from CJK, uD800 + uDF10 is surrogate pair with no font
-                        "EC50:\u3000\uD800\uDF10");
+            // u05D0 is hebrew letter, u3000 is ideographicSpace from CJK
+            String text = "\u05D0 \u3000\u05D0";
+            IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines(text);
+            StringBuilder resultText = new StringBuilder();
+            foreach (Tuple2<GlyphLine, PdfFont> line in result) {
+                resultText.Append(line.GetFirst().ToString());
+            }
+            NUnit.Framework.Assert.AreEqual(text, resultText.ToString());
+            // The space and u3000 must be written by the font which contains them
+            NUnit.Framework.Assert.AreEqual(3, result.Count);
+            NUnit.Framework.Assert.AreEqual("\u05D0", result[0].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual(" \u3000", result[1].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("\u05D0", result[2].GetFirst().ToString());
+            NUnit.Framework.Assert.AreNotEqual(result[0].GetSecond(), result[1].GetSecond());
+            NUnit.Framework.Assert.AreEqual(result[0].GetSecond(), result[2].GetSecond());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void IdeographicSpaceAtTextEndRequiresFontChangeTest() {
+            // FreeSans is the best match font, but it doesn't contain u3000 (ideographicSpace from CJK)
+            IFontSelectorStrategy strategy = FontSelectorTestsUtil.CreateStrategyWithFreeSansAndNotoSansCJK(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
+                ());
+            IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines("EC50:\u3000");
             NUnit.Framework.Assert.AreEqual(2, result.Count);
-            NUnit.Framework.Assert.AreEqual("\u3000\uD800\uDF10", result[1].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("EC50:", result[0].GetFirst().ToString());
+            NUnit.Framework.Assert.AreEqual("\u3000", result[1].GetFirst().ToString());
+            NUnit.Framework.Assert.AreNotEqual(result[0].GetSecond(), result[1].GetSecond());
+            NUnit.Framework.Assert.IsTrue(result[1].GetSecond().ContainsGlyph(0x3000));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void OnlyIdeographicSpaceRequiresFontChangeTest() {
+            foreach (IFontSelectorStrategy strategy in CreateFreeSansAndCjkStrategies()) {
+                IList<Tuple2<GlyphLine, PdfFont>> result = strategy.GetGlyphLines("\u3000");
+                NUnit.Framework.Assert.AreEqual(1, result.Count);
+                NUnit.Framework.Assert.AreEqual("\u3000", result[0].GetFirst().ToString());
+                NUnit.Framework.Assert.IsTrue(result[0].GetSecond().ContainsGlyph(0x3000));
+            }
+        }
+
+        private static IList<IFontSelectorStrategy> CreateFreeSansAndCjkStrategies() {
+            IList<IFontSelectorStrategy> strategies = new List<IFontSelectorStrategy>();
+            strategies.Add(FontSelectorTestsUtil.CreateStrategyWithFreeSansAndNotoSansCJK(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
+                ()));
+            strategies.Add(FontSelectorTestsUtil.CreateStrategyWithNotoSansCJKAndFreeSans(new BestMatchFontSelectorStrategy.BestMatchFontSelectorStrategyFactory
+                ()));
+            return strategies;
         }
     }
 }

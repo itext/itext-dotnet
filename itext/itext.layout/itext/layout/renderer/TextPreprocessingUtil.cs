@@ -20,12 +20,19 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using System;
+using System.Collections.Generic;
+using iText.Commons.Utils;
 using iText.IO.Font;
 using iText.IO.Font.Otf;
 using iText.Kernel.Font;
 
 namespace iText.Layout.Renderer {
     public sealed class TextPreprocessingUtil {
+        // The single list of special whitespaces: ensp, emsp, thinsp and tab
+        private static readonly ICollection<int> EMULATED_WHITESPACES = new HashSet<int>(JavaUtil.ArraysAsList<int
+            >((int)'\u2002', (int)'\u2003', (int)'\u2009', (int)'\t'));
+
         private TextPreprocessingUtil() {
         }
 
@@ -45,17 +52,34 @@ namespace iText.Layout.Renderer {
                 int lineSize = line.Size();
                 for (int i = 0; i < lineSize; i++) {
                     Glyph glyph = line.Get(i);
-                    int? xAdvance = CalculateXAdvancement(spaceWidth, isMonospaceFont, glyph);
-                    bool isSpecialWhitespaceGlyph = xAdvance != null;
+                    // Only glyphs which are absent in the font (code <= 0) are replaced
+                    bool isSpecialWhitespaceGlyph = glyph.GetCode() <= 0 && IsEmulatedWhitespace(glyph.GetUnicode());
                     if (isSpecialWhitespaceGlyph) {
+                        int xAdvance = CalculateXAdvancement(spaceWidth, isMonospaceFont, glyph.GetUnicode());
                         Glyph newGlyph = new Glyph(space);
-                        System.Diagnostics.Debug.Assert((int)xAdvance <= short.MaxValue && (int)xAdvance >= short.MinValue);
-                        newGlyph.SetXAdvance((short)(int)(int)xAdvance);
+                        System.Diagnostics.Debug.Assert(xAdvance <= short.MaxValue && xAdvance >= short.MinValue);
+                        newGlyph.SetXAdvance((short)xAdvance);
                         line.Set(i, newGlyph);
                     }
                 }
             }
             return line;
+        }
+
+        /// <summary>
+        /// Checks whether the symbol can be emulated by the regular whitespace '\u0020' glyph with custom width in case
+        /// the font doesn't contain a glyph for it.
+        /// </summary>
+        /// <param name="unicode">the symbol to check</param>
+        /// <returns>
+        /// 
+        /// <see langword="true"/>
+        /// if the symbol is a whitespace to be emulated with a usual whitespace glyph,
+        /// <see langword="false"/>
+        /// otherwise
+        /// </returns>
+        public static bool IsEmulatedWhitespace(int unicode) {
+            return EMULATED_WHITESPACES.Contains(unicode);
         }
 
 //\cond DO_NOT_DOCUMENT
@@ -70,39 +94,32 @@ namespace iText.Layout.Renderer {
         internal const int AMOUNT_OF_SPACE_IN_TAB = 3;
 //\endcond
 
-        private static int? CalculateXAdvancement(int spaceWidth, bool isMonospaceFont, Glyph glyph) {
-            int? xAdvance = null;
-            if (glyph.GetCode() <= 0) {
-                switch (glyph.GetUnicode()) {
-                    // ensp
-                    case '\u2002': {
-                        xAdvance = isMonospaceFont ? 0 : (NON_MONO_SPACE_ENSP_WIDTH - spaceWidth);
-                        break;
-                    }
+        private static int CalculateXAdvancement(int spaceWidth, bool isMonospaceFont, int unicode) {
+            switch (unicode) {
+                // ensp
+                case '\u2002': {
+                    return isMonospaceFont ? 0 : (NON_MONO_SPACE_ENSP_WIDTH - spaceWidth);
+                }
 
-                    // emsp
-                    case '\u2003': {
-                        xAdvance = isMonospaceFont ? 0 : (FontProgram.UNITS_NORMALIZATION - spaceWidth);
-                        break;
-                    }
+                // emsp
+                case '\u2003': {
+                    return isMonospaceFont ? 0 : (FontProgram.UNITS_NORMALIZATION - spaceWidth);
+                }
 
-                    // thinsp
-                    case '\u2009': {
-                        xAdvance = isMonospaceFont ? 0 : (NON_MONO_SPACE_THINSP_WIDTH - spaceWidth);
-                        break;
-                    }
+                // thinsp
+                case '\u2009': {
+                    return isMonospaceFont ? 0 : (NON_MONO_SPACE_THINSP_WIDTH - spaceWidth);
+                }
 
-                    case '\t': {
-                        xAdvance = AMOUNT_OF_SPACE_IN_TAB * spaceWidth;
-                        break;
-                    }
+                case '\t': {
+                    return AMOUNT_OF_SPACE_IN_TAB * spaceWidth;
+                }
 
-                    default: {
-                        return xAdvance;
-                    }
+                default: {
+                    // Every symbol from EMULATED_WHITESPACES must be handled above
+                    throw new InvalidOperationException("Unhandled special whitespace: " + unicode);
                 }
             }
-            return xAdvance;
         }
     }
 }

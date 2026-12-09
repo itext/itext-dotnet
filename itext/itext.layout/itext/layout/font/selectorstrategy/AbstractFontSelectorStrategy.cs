@@ -41,7 +41,8 @@ namespace iText.Layout.Font.Selectorstrategy {
     /// The class defines complex implementation of
     /// <see cref="IFontSelectorStrategy"/>
     /// which based on the following algorithm:
-    /// 1. Find first significant symbol (not whitespace or special).
+    /// 1. Find first significant symbol (not whitespace or special). Though, a visible whitespace (e.g. u3000) is considered
+    /// significant if it is not contained in the current font.
     /// 2. Find font which matches symbol according to passed
     /// <see cref="iText.Layout.Font.FontSelector"/>.
     /// 3. Try to append as many symbols as possible using the current font.
@@ -94,7 +95,13 @@ namespace iText.Layout.Font.Selectorstrategy {
             while (index < text.Length) {
                 // Find the best font for first significant symbol
                 PdfFont currentFont = null;
-                int indexSignificant = NextSignificantIndex(index, text);
+                int indexSignificant = NextSignificantIndex(index, text, null);
+                if (indexSignificant == text.Length) {
+                    // Only non-significant symbols are left. A visible one (e.g. u3000) may still require a font
+                    // which contains it, so check them against the font which is used as a fallback.
+                    indexSignificant = NextSignificantIndex(index, text, GetPdfFont(fontSelector.BestMatch(), fontProvider, additionalFonts
+                        ));
+                }
                 if (indexSignificant < text.Length) {
                     int codePoint = ExtractCodePoint(text, indexDiacritic == -1 ? indexSignificant : indexDiacritic);
                     currentFont = MatchFont(codePoint, fontSelector, fontProvider, additionalFonts);
@@ -103,16 +110,16 @@ namespace iText.Layout.Font.Selectorstrategy {
                 // Try to append as many symbols as possible to the current font
                 if (currentFont != null) {
                     UnicodeScript? firstScript = null;
-                    int to = indexSignificant;
+                    int to = index;
                     bool breakRequested = false;
-                    for (int i = indexSignificant; i < text.Length; i++) {
+                    for (int i = index; i < text.Length; i++) {
                         int codePoint = ExtractCodePoint(text, i);
                         if (codePoint > 0xFFFF) {
                             i++;
                         }
                         if (IsCurrentFontCheckRequired() && (i != indexDiacritic - 1)) {
                             PdfFont pdfFont = MatchFont(codePoint, fontSelector, fontProvider, additionalFonts);
-                            int nextSignificant = NextSignificantIndex(i, text);
+                            int nextSignificant = NextSignificantIndex(i, text, currentFont);
                             // if below describes the case when non-significant (e.g. whitespace, soft-hyphen)
                             // symbol is surrounded by significant symbols
                             if (nextSignificant != i && nextSignificant < text.Length) {
@@ -122,14 +129,29 @@ namespace iText.Layout.Font.Selectorstrategy {
                                 // pdfFont - font of the non-significant symbol
                                 // nextFont - font to the right of current non-significant symbol
                                 if (currentFont != pdfFont && nextFont != currentFont) {
-                                    // In this case it means that non-significant symbol will be written by nextFont
-                                    // (after break currentFont will be selected based on nextSignificantIndex(index, text))
-                                    breakRequested = true;
+                                    if (i == index && nextFont != null) {
+                                        // The very first symbol is non-significant for the font selected for
+                                        // the next significant symbol, so it will be written by nextFont.
+                                        currentFont = nextFont;
+                                    }
+                                    else {
+                                        // In this case it means that non-significant symbol will be written by nextFont
+                                        // (after break currentFont will be selected based on
+                                        // nextSignificantIndex(index, text, currentFont))
+                                        breakRequested = true;
+                                    }
                                 }
                             }
                             else {
                                 if (pdfFont != null && currentFont != pdfFont) {
-                                    breakRequested = true;
+                                    if (i == index) {
+                                        // The very first symbol is not contained in the font selected for
+                                        // the next significant symbol, so choose the font which contains it
+                                        currentFont = pdfFont;
+                                    }
+                                    else {
+                                        breakRequested = true;
+                                    }
                                 }
                             }
                         }
@@ -159,7 +181,8 @@ namespace iText.Layout.Font.Selectorstrategy {
                             }
                         }
                         UnicodeScript? currScript = UnicodeScriptUtil.Of(codePoint);
-                        if (IsSignificantUnicodeScript(currScript)) {
+                        // Leading non-significant symbols must not affect the script based splitting
+                        if (i >= indexSignificant && IsSignificantUnicodeScript(currScript)) {
                             if (firstScript == null) {
                                 firstScript = currScript;
                             }
@@ -193,7 +216,15 @@ namespace iText.Layout.Font.Selectorstrategy {
                 GlyphLine tempGlyphLine = new GlyphLine(resolvedGlyphs);
                 GlyphLine finalGlyphLine = TextPreprocessingUtil.ReplaceSpecialWhitespaceGlyphs(tempGlyphLine, currentFont
                     );
-                result.Add(new Tuple2<GlyphLine, PdfFont>(finalGlyphLine, currentFont));
+                // Unite runs with the same font to avoid unnecessary font switches
+                if (result.Count > 0 && result[result.Count - 1].GetSecond() == currentFont) {
+                    GlyphLine previousGlyphLine = result[result.Count - 1].GetFirst();
+                    previousGlyphLine.Add(finalGlyphLine);
+                    previousGlyphLine.SetEnd(previousGlyphLine.Size());
+                }
+                else {
+                    result.Add(new Tuple2<GlyphLine, PdfFont>(finalGlyphLine, currentFont));
+                }
             }
             return result;
         }
@@ -219,14 +250,30 @@ namespace iText.Layout.Font.Selectorstrategy {
             return matchedFont;
         }
 
-        private static int NextSignificantIndex(int startIndex, String text) {
+        private int NextSignificantIndex(int startIndex, String text, PdfFont currentFont) {
             int nextValidChar = startIndex;
             for (; nextValidChar < text.Length; nextValidChar++) {
-                if (!iText.IO.Util.TextUtil.IsWhitespaceOrNonPrintable(text[nextValidChar])) {
+                char ch = text[nextValidChar];
+                if (!iText.IO.Util.TextUtil.IsWhitespaceOrNonPrintable(ch) || 
+                                // Only visible spaces (e.g. u3000) require a font which contains them. Control and format
+                                
+                                // symbols (line breaks, zero width joiner, etc.) have no visible glyph, so they never
+                                
+                                // require a font change.
+                                
+                                // Special spaces (u2002, u2003, u2009, etc.) are emulated by the regular space glyph
+                                
+                                // (see TextPreprocessingUtil), so they don't require a font change either.
+                                (currentFont != null && IsVisibleWhitespace(ch) && !TextPreprocessingUtil.IsEmulatedWhitespace(ch) && !currentFont
+                    .ContainsGlyph(ch) && MatchFont(ch, fontSelector, fontProvider, additionalFonts) != null)) {
                     break;
                 }
             }
             return nextValidChar;
+        }
+
+        private static bool IsVisibleWhitespace(char ch) {
+            return System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch) == System.Globalization.UnicodeCategory.SpaceSeparator;
         }
 
         private static bool IsSignificantUnicodeScript(UnicodeScript? unicodeScript) {

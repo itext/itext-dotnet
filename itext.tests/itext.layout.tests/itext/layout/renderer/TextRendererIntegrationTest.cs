@@ -572,7 +572,7 @@ namespace iText.Layout.Renderer {
         }
 
         [NUnit.Framework.Test]
-        [LogMessage(iText.IO.Logs.IoLogMessageConstant.CREATE_COPY_SHOULD_BE_OVERRIDDEN, Count = 8)]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.CREATE_COPY_SHOULD_BE_OVERRIDDEN, Count = 1)]
         public virtual void CustomTextRendererShouldOverrideCreateCopyTest() {
             String outFileName = destinationFolder + "customTextRendererShouldOverrideCreateCopyTest.pdf";
             String cmpFileName = sourceFolder + "cmp_customTextRendererShouldOverrideCreateCopyTest.pdf";

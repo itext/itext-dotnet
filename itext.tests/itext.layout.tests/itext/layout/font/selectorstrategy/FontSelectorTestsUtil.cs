@@ -101,11 +101,34 @@ namespace iText.Layout.Font.Selectorstrategy {
             return fontProvider.CreateFontSelectorStrategy(fontFamilies, new FontCharacteristics(), null);
         }
 
-        public static IFontSelectorStrategy CreateStrategyWithNotoSansCJKAndFreeSans(IFontSelectorStrategyFactory 
+        public static IFontSelectorStrategy CreateStrategyWithFreeSansAndNotoSansCJK(IFontSelectorStrategyFactory 
             factory) {
             FontSet fs = new FontSet();
             fs.AddFont(FONTS_FOLDER + "FreeSans.ttf");
             fs.AddFont(FONTS_FOLDER + "NotoSansCJKjp-Regular.otf");
+            FontProvider fontProvider = new FontProvider(fs, StandardFontFamilies.TIMES);
+            fontProvider.SetFontSelectorStrategyFactory(factory);
+            IList<String> fontFamilies = new List<String>();
+            fontFamilies.Add("random");
+            return fontProvider.CreateFontSelectorStrategy(fontFamilies, new FontCharacteristics(), null);
+        }
+
+        public static IFontSelectorStrategy CreateStrategyWithNotoSansCJKAndFreeSans(IFontSelectorStrategyFactory 
+            factory) {
+            FontSet fs = new FontSet();
+            fs.AddFont(FONTS_FOLDER + "NotoSansCJKjp-Regular.otf");
+            fs.AddFont(FONTS_FOLDER + "FreeSans.ttf");
+            FontProvider fontProvider = new FontProvider(fs, StandardFontFamilies.TIMES);
+            fontProvider.SetFontSelectorStrategyFactory(factory);
+            IList<String> fontFamilies = new List<String>();
+            fontFamilies.Add("random");
+            return fontProvider.CreateFontSelectorStrategy(fontFamilies, new FontCharacteristics(), null);
+        }
+
+        public static IFontSelectorStrategy CreateStrategyWithTNRAndNotoSans(IFontSelectorStrategyFactory factory) {
+            FontSet fs = new FontSet();
+            fs.AddFont(StandardFonts.TIMES_ROMAN);
+            fs.AddFont(FONTS_FOLDER + "NotoSans-Regular.ttf");
             FontProvider fontProvider = new FontProvider(fs, StandardFontFamilies.TIMES);
             fontProvider.SetFontSelectorStrategyFactory(factory);
             IList<String> fontFamilies = new List<String>();
