@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -82,7 +82,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":contains(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":contains(%s)", searchText);
             }
         }
 //\endcond
@@ -125,7 +125,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":matches(%s)", pattern);
+                return iText.Sharpen.Runtime.JavaString.Format(":matches(%s)", pattern);
             }
         }
 //\endcond

@@ -1,12 +1,12 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Text;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>A single key + value attribute.</summary>
@@ -47,7 +47,7 @@ namespace Org.Jsoup.Nodes {
         /// <seealso cref="CreateFromEncoded(System.String, System.String)"/>
         public Attribute(String key, String val, Org.Jsoup.Nodes.Attributes parent) {
             Validate.NotNull(key);
-            key = SharpenRuntime.JavaString.Trim(key);
+            key = iText.Sharpen.Runtime.JavaString.Trim(key);
             Validate.NotEmpty((String)key);
             // trimming could potentially make empty, so validate here
             this.key = key;
@@ -67,7 +67,7 @@ namespace Org.Jsoup.Nodes {
         /// <param name="key">the new key; must not be null</param>
         public virtual void SetKey(String key) {
             Validate.NotNull(key);
-            key = SharpenRuntime.JavaString.Trim(key);
+            key = iText.Sharpen.Runtime.JavaString.Trim(key);
             Validate.NotEmpty((String)key);
             // trimming could potentially make empty, so validate here
             if (parent != null) {
@@ -131,7 +131,7 @@ namespace Org.Jsoup.Nodes {
                 return "";
             }
             else {
-                return SharpenRuntime.JavaString.SubString(key, 0, pos);
+                return iText.Sharpen.Runtime.JavaString.SubString(key, 0, pos);
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Jsoup.Nodes {
                 return key;
             }
             else {
-                return SharpenRuntime.JavaString.SubString(key, pos + 1);
+                return iText.Sharpen.Runtime.JavaString.SubString(key, pos + 1);
             }
         }
 
@@ -251,10 +251,10 @@ namespace Org.Jsoup.Nodes {
         }
 //\endcond
 
-        private static readonly System.Text.RegularExpressions.Regex xmlKeyReplace = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex xmlKeyReplace = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("[^-a-zA-Z0-9_:.]+");
 
-        private static readonly System.Text.RegularExpressions.Regex htmlKeyReplace = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex htmlKeyReplace = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("[\\x00-\\x1f\\x7f-\\x9f \"'/=]+");
 
         /// <summary>Get a valid key for the output syntax.</summary>
@@ -273,14 +273,14 @@ namespace Org.Jsoup.Nodes {
                 return "_";
             }
             if (syntax == Document.OutputSettings.Syntax.xml && !IsValidXmlKey(key)) {
-                key = SharpenRuntime.Regex.Matcher.Match(xmlKeyReplace, key).ReplaceAll("_");
+                key = iText.Sharpen.Runtime.Regex.Matcher.Match(xmlKeyReplace, key).ReplaceAll("_");
                 if (!IsValidXmlKeyStart(key[0])) {
                     key = StringUtil.Concat('_', key);
                 }
             }
             else {
                 if (syntax == Document.OutputSettings.Syntax.html && !IsValidHtmlKey(key)) {
-                    key = SharpenRuntime.Regex.Matcher.Match(htmlKeyReplace, key).ReplaceAll("_");
+                    key = iText.Sharpen.Runtime.Regex.Matcher.Match(htmlKeyReplace, key).ReplaceAll("_");
                 }
             }
             return key;
@@ -369,7 +369,7 @@ namespace Org.Jsoup.Nodes {
         protected internal static bool ShouldCollapseAttribute(String key, String val, Document.OutputSettings @out
             ) {
             return (@out.GetSyntax() == Document.OutputSettings.Syntax.html && (val == null || (String.IsNullOrEmpty(val
-                ) || SharpenRuntime.JavaString.EqualsIgnoreCase(val, key)) && Org.Jsoup.Nodes.Attribute.IsBooleanAttribute
+                ) || iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(val, key)) && Org.Jsoup.Nodes.Attribute.IsBooleanAttribute
                 (key)));
         }
 
@@ -387,24 +387,19 @@ namespace Org.Jsoup.Nodes {
                 return false;
             }
             Org.Jsoup.Nodes.Attribute attribute = (Org.Jsoup.Nodes.Attribute)o;
-            return SharpenRuntime.JavaObjects.Equals(key, attribute.key) && SharpenRuntime.JavaObjects.Equals(val, attribute
-                .val);
+            return iText.Sharpen.Runtime.JavaObjects.Equals(key, attribute.key) && iText.Sharpen.Runtime.JavaObjects.Equals
+                (val, attribute.val);
         }
 
         public override int GetHashCode() {
             // note parent not considered
-            return SharpenRuntime.JavaObjects.Hash(key, val);
+            return iText.Sharpen.Runtime.JavaObjects.Hash(key, val);
         }
 
         public virtual Org.Jsoup.Nodes.Attribute Clone() {
             return (Org.Jsoup.Nodes.Attribute)MemberwiseClone();
         }
 
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
 
         /// <summary>This attribute as a map entry, which java.util.Map.Entry is in C#.</summary>
         public static implicit operator System.Collections.Generic.KeyValuePair<String, String>(
@@ -412,5 +407,11 @@ namespace Org.Jsoup.Nodes {
             return new System.Collections.Generic.KeyValuePair<String, String>(attribute.Key, attribute.Value);
         }
 
+
+#if !NETSTANDARD2_0
+        object System.ICloneable.Clone() {
+            return Clone();
+        }
+#endif
     }
 }

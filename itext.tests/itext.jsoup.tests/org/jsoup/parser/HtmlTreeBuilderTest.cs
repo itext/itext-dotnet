@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -100,8 +100,8 @@ namespace Org.Jsoup.Parser {
                 Element foreignOption = new Element(new Org.Jsoup.Parser.Tag("option", @namespace), "");
                 Element htmlOption = new Element(new Org.Jsoup.Parser.Tag("option", Org.Jsoup.Parser.Parser.NamespaceHtml)
                     , "");
-                SharpenRuntime.JavaList.Add(treeBuilder.stack, foreignOption);
-                SharpenRuntime.JavaList.Add(treeBuilder.stack, htmlOption);
+                iText.Sharpen.Runtime.JavaList.Add(treeBuilder.stack, foreignOption);
+                iText.Sharpen.Runtime.JavaList.Add(treeBuilder.stack, htmlOption);
                 treeBuilder.GenerateImpliedEndTags("p");
                 NUnit.Framework.Assert.AreEqual(1, treeBuilder.stack.Count, @namespace);
                 NUnit.Framework.Assert.AreSame(foreignOption, treeBuilder.CurrentElement(), @namespace);
@@ -119,17 +119,17 @@ namespace Org.Jsoup.Parser {
             x.Set(Org.Jsoup.Parser.Tag.RcData);
             Document doc = Org.Jsoup.Jsoup.Parse(html, Org.Jsoup.Parser.Parser.HtmlParser().TagSet(custom));
             Element xEl = doc.ExpectFirst("x");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(x, xEl.Tag(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(innerText, xEl.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(x, xEl.Tag(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(innerText, xEl.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // <foo> is text no el
             // fragment parse context
             Element x2 = doc.ExpectFirst("#2");
             x2.Html(inner);
             // <foo> will be text not el, via custom fragment context element
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(innerText, x2.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(innerText, x2.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -142,16 +142,16 @@ namespace Org.Jsoup.Parser {
             x.Set(Org.Jsoup.Parser.Tag.Data);
             Document doc = Org.Jsoup.Jsoup.Parse(html, Org.Jsoup.Parser.Parser.HtmlParser().TagSet(custom));
             Element xEl = doc.ExpectFirst("x");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(x, xEl.Tag(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(inner, xEl.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(x, xEl.Tag(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(inner, xEl.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // fragment parse context
             Element x2 = doc.ExpectFirst("#2");
             x2.Html(inner);
             // <foo> will be text not el, via custom fragment context element
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(inner, xEl.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(inner, xEl.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
     }
 }

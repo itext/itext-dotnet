@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -44,7 +44,8 @@ namespace Org.Jsoup.Select {
 //\cond DO_NOT_DOCUMENT
         internal class ThreadCatcher {
 //\cond DO_NOT_DOCUMENT
-            internal SharpenRuntime.JavaAtomicInteger exceptionCount = new SharpenRuntime.JavaAtomicInteger();
+            internal iText.Sharpen.Runtime.JavaAtomicInteger exceptionCount = new iText.Sharpen.Runtime.JavaAtomicInteger
+                ();
 //\endcond
 
             public virtual void UncaughtException(Thread t, Exception e) {

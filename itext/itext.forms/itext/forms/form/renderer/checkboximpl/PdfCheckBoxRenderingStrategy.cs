@@ -67,10 +67,10 @@ namespace iText.Forms.Form.Renderer.Checkboximpl {
             if (!checkBoxRenderer.IsBoxChecked()) {
                 return;
             }
-            Border borderTop = ((Border)checkBoxRenderer.GetProperty<Border>(Property.BORDER_TOP));
-            Border borderRight = ((Border)checkBoxRenderer.GetProperty<Border>(Property.BORDER_RIGHT));
-            Border borderBottom = ((Border)checkBoxRenderer.GetProperty<Border>(Property.BORDER_BOTTOM));
-            Border borderLeft = ((Border)checkBoxRenderer.GetProperty<Border>(Property.BORDER_LEFT));
+            Border borderTop = checkBoxRenderer.GetProperty<Border>(Property.BORDER_TOP);
+            Border borderRight = checkBoxRenderer.GetProperty<Border>(Property.BORDER_RIGHT);
+            Border borderBottom = checkBoxRenderer.GetProperty<Border>(Property.BORDER_BOTTOM);
+            Border borderLeft = checkBoxRenderer.GetProperty<Border>(Property.BORDER_LEFT);
             rectangle.ApplyMargins(borderTop == null ? 0 : borderTop.GetWidth(), borderRight == null ? 0 : borderRight
                 .GetWidth(), borderBottom == null ? 0 : borderBottom.GetWidth(), borderLeft == null ? 0 : borderLeft.GetWidth
                 (), true);

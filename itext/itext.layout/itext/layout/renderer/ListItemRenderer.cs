@@ -82,8 +82,7 @@ namespace iText.Layout.Renderer {
                 return;
             }
             if (drawContext.IsTaggingEnabled()) {
-                LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                    ));
+                LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper != null) {
                     if (symbolRenderer != null) {
                         LayoutTaggingHelper.AddTreeHints(taggingHelper, symbolRenderer);
@@ -112,8 +111,7 @@ namespace iText.Layout.Renderer {
             base.Draw(drawContext);
             // It will be null in case of overflow (only the "split" part will contain symbol renderer).
             if (symbolRenderer != null && !symbolAddedInside) {
-                bool isRtl = BaseDirection.RIGHT_TO_LEFT == ((BaseDirection?)this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION
-                    ));
+                bool isRtl = BaseDirection.RIGHT_TO_LEFT == this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION);
                 symbolRenderer.SetParent(this);
                 float x = isRtl ? occupiedArea.GetBBox().GetRight() : occupiedArea.GetBBox().GetLeft();
                 ListSymbolPosition symbolPosition = (ListSymbolPosition)ListRenderer.GetListItemOrListProperty(this, parent
@@ -283,8 +281,7 @@ namespace iText.Layout.Renderer {
         }
 
         private void InjectSymbolRendererIntoParagraphRenderer(ParagraphRenderer paragraphRenderer) {
-            bool isRtl = BaseDirection.RIGHT_TO_LEFT.Equals(((BaseDirection?)this.GetProperty<BaseDirection?>(Property
-                .BASE_DIRECTION)));
+            bool isRtl = BaseDirection.RIGHT_TO_LEFT.Equals(this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION));
             // TODO DEVSIX-6876 LIST_SYMBOL_INDENT is not inherited
             float? symbolIndent = this.GetPropertyAsFloat(Property.LIST_SYMBOL_INDENT);
             if (symbolRenderer is LineRenderer) {

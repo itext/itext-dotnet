@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System.Text;
@@ -19,8 +19,8 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("script");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("//<![CDATA[\nscript && <> data]]>", accum.ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("//<![CDATA[\nscript && <> data]]>", accum.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -29,8 +29,8 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("script");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("//<![CDATA[\nscript && <> data\n//]]>", accum.ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("//<![CDATA[\nscript && <> data\n//]]>", accum.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -39,8 +39,8 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("style");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/*<![CDATA[*/\nstyle && <> data]]>", accum.ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/*<![CDATA[*/\nstyle && <> data]]>", accum.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -49,8 +49,9 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("style");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/*<![CDATA[*/\nstyle && <> data\n/*]]>*/", accum.ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/*<![CDATA[*/\nstyle && <> data\n/*]]>*/", accum
+                .ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -59,8 +60,8 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("other");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -69,8 +70,8 @@ namespace Org.Jsoup.Nodes {
             node.parentNode = (Element)new Element("other");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -78,8 +79,8 @@ namespace Org.Jsoup.Nodes {
             DataNode node = new DataNode("other && <> data");
             QuietAppendable accum = Appendable();
             node.OuterHtmlHead(accum, new Document.OutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<![CDATA[other && <> data]]>", accum.ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
     }
 }

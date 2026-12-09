@@ -239,16 +239,15 @@ namespace iText.Layout.Renderer {
             bool isVerticalWriting = IsVerticalWriting();
             OverflowPropertyValue? overflow = isVerticalWriting ? this.parent.GetProperty<OverflowPropertyValue?>(Property
                 .OVERFLOW_Y) : this.parent.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X);
-            OverflowWrapPropertyValue? overflowWrap = ((OverflowWrapPropertyValue?)this.GetProperty<OverflowWrapPropertyValue?
-                >(Property.OVERFLOW_WRAP));
+            OverflowWrapPropertyValue? overflowWrap = this.GetProperty<OverflowWrapPropertyValue?>(Property.OVERFLOW_WRAP
+                );
             bool overflowWrapNotNormal = overflowWrap == OverflowWrapPropertyValue.ANYWHERE || overflowWrap == OverflowWrapPropertyValue
                 .BREAK_WORD;
             if (overflowWrapNotNormal) {
                 overflow = OverflowPropertyValue.FIT;
             }
             IList<Rectangle> floatRendererAreas = layoutContext.GetFloatRendererAreas();
-            FloatPropertyValue? floatPropertyValue = ((FloatPropertyValue?)this.GetProperty<FloatPropertyValue?>(Property
-                .FLOAT));
+            FloatPropertyValue? floatPropertyValue = this.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             if (FloatingHelper.IsRendererFloating(this, floatPropertyValue)) {
                 FloatingHelper.AdjustFloatedBlockLayoutBox(this, layoutBox, null, floatRendererAreas, floatPropertyValue, 
                     overflow);
@@ -306,8 +305,7 @@ namespace iText.Layout.Renderer {
                 verticalWordSpacing = 0F;
                 hScale = (float)(float)this.GetProperty(Property.HORIZONTAL_SCALING, (float?)1F);
             }
-            ISplitCharacters splitCharacters = ((ISplitCharacters)this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS
-                ));
+            ISplitCharacters splitCharacters = this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS);
             float italicSkewAddition = true.Equals(GetPropertyAsBoolean(Property.ITALIC_SIMULATION)) ? ITALIC_ANGLE * 
                 fontSize.GetValue() : 0;
             float boldSimulationAddition = true.Equals(GetPropertyAsBoolean(Property.BOLD_SIMULATION)) ? BOLD_SIMULATION_STROKE_COEFF
@@ -328,7 +326,7 @@ namespace iText.Layout.Renderer {
             int initialLineTextPos = currentTextPos;
             float currentLineWidth = 0;
             int previousCharPos = -1;
-            RenderingMode? mode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
+            RenderingMode? mode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
             float[] ascenderDescender = CalculateAscenderDescender(font, mode);
             ascender = combinedText == null ? ascenderDescender[0] : combinedText.GetAscender();
             descender = combinedText == null ? ascenderDescender[1] : combinedText.GetDescender();
@@ -340,7 +338,7 @@ namespace iText.Layout.Renderer {
             }
             savedWordBreakAtLineEnding = null;
             Glyph wordBreakGlyphAtLineEnding = null;
-            char? tabAnchorCharacter = ((char?)this.GetProperty<char?>(Property.TAB_ANCHOR));
+            char? tabAnchorCharacter = this.GetProperty<char?>(Property.TAB_ANCHOR);
             TextLayoutResult result = null;
             OverflowPropertyValue? overflowY = !layoutContext.IsClippedHeight() ? OverflowPropertyValue.FIT : this.parent
                 .GetProperty<OverflowPropertyValue?>(isVerticalWriting ? Property.OVERFLOW_X : Property.OVERFLOW_Y);
@@ -353,8 +351,7 @@ namespace iText.Layout.Renderer {
             // true when \r\n are found
             bool crlf = false;
             bool containsPossibleBreak = false;
-            HyphenationConfig hyphenationConfig = ((HyphenationConfig)this.GetProperty<HyphenationConfig>(Property.HYPHENATION
-                ));
+            HyphenationConfig hyphenationConfig = this.GetProperty<HyphenationConfig>(Property.HYPHENATION);
             // For example, if a first character is an RTL mark (U+200F), and the second is a newline, we need to break anyway
             int firstPrintPos = currentTextPos;
             while (firstPrintPos < text.GetEnd() && NoPrint(text.Get(firstPrintPos))) {
@@ -850,12 +847,11 @@ namespace iText.Layout.Renderer {
         public virtual void ApplyOtf() {
             AbstractTypographyApplier typographyApplier = TypographyUtils.GetApplierInstance(IsVerticalWriting());
             UpdateFontAndText();
-            UnicodeScript? script = ((UnicodeScript?)this.GetProperty<UnicodeScript?>(Property.FONT_SCRIPT));
+            UnicodeScript? script = this.GetProperty<UnicodeScript?>(Property.FONT_SCRIPT);
             if (!otfFeaturesApplied && text.GetStart() < text.GetEnd()) {
                 PdfDocument pdfDocument = GetPdfDocument();
                 SequenceId sequenceId = pdfDocument == null ? null : pdfDocument.GetDocumentIdWrapper();
-                MetaInfoContainer metaInfoContainer = ((MetaInfoContainer)this.GetProperty<MetaInfoContainer>(Property.META_INFO
-                    ));
+                MetaInfoContainer metaInfoContainer = this.GetProperty<MetaInfoContainer>(Property.META_INFO);
                 IMetaInfo metaInfo = metaInfoContainer == null ? null : metaInfoContainer.GetMetaInfo();
                 if (HasOtfFont()) {
                     Object typographyConfig = this.GetProperty<Object>(Property.TYPOGRAPHY_CONFIG);
@@ -944,7 +940,7 @@ namespace iText.Layout.Renderer {
             bool isArtifact = false;
             TagTreePointer tagPointer = null;
             if (isTagged) {
-                taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER));
+                taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper == null) {
                     isArtifact = true;
                 }
@@ -971,7 +967,7 @@ namespace iText.Layout.Renderer {
                         , Property.FONT_SIZE));
                 }
                 TransparentColor fontColor = GetPropertyAsTransparentColor(Property.FONT_COLOR);
-                int? textRenderingMode = ((int?)this.GetProperty<int?>(Property.TEXT_RENDERING_MODE));
+                int? textRenderingMode = this.GetProperty<int?>(Property.TEXT_RENDERING_MODE);
                 bool italicSimulation = true.Equals(GetPropertyAsBoolean(Property.ITALIC_SIMULATION));
                 bool boldSimulation = true.Equals(GetPropertyAsBoolean(Property.BOLD_SIMULATION));
                 float? strokeWidth = null;
@@ -1020,8 +1016,8 @@ namespace iText.Layout.Renderer {
                 else {
                     DrawText(canvas, fontSize, italicSimulation, textRenderingMode, strokeWidth, fontColor, strokeColor);
                 }
-                IBeforeTextRestoreExecutor beforeTextRestoreExecutor = ((IBeforeTextRestoreExecutor)this.GetProperty<IBeforeTextRestoreExecutor
-                    >(Property.BEFORE_TEXT_RESTORE_EXECUTOR));
+                IBeforeTextRestoreExecutor beforeTextRestoreExecutor = this.GetProperty<IBeforeTextRestoreExecutor>(Property
+                    .BEFORE_TEXT_RESTORE_EXECUTOR);
                 if (beforeTextRestoreExecutor != null) {
                     beforeTextRestoreExecutor.Execute();
                 }
@@ -1115,7 +1111,7 @@ namespace iText.Layout.Renderer {
                     (), hScale, characterSpacing, wordSpacing));
                 float xAdvance = firstNonSpaceCharIndex > line.GetStart() ? FontProgram.ConvertTextSpaceToGlyphSpace(ScaleXAdvance
                     (line.Get(firstNonSpaceCharIndex - 1).GetXAdvance(), fontSize.GetValue(), hScale)) : 0;
-                RenderingMode? mode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
+                RenderingMode? mode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
                 float[] ascenderDescender = CalculateAscenderDescender(font, mode);
                 float glyphHeight = CalculateGlyphMainAxisAdvance(ascenderDescender[0], ascenderDescender[1], fontSize, isVerticalWriting
                      ? 0 : (float)(float)this.GetPropertyAsFloat(Property.TEXT_RISE), characterSpacing, wordSpacing, currentGlyph
@@ -1387,8 +1383,7 @@ namespace iText.Layout.Renderer {
             if (analyzeSpecialScriptsWordBreakPointsOnly) {
                 return false;
             }
-            ISplitCharacters splitCharacters = ((ISplitCharacters)this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS
-                ));
+            ISplitCharacters splitCharacters = this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS);
             if (splitCharacters is BreakAllSplitCharacters) {
                 specialScriptsWordBreakPoints = new List<int>();
             }
@@ -1527,8 +1522,8 @@ namespace iText.Layout.Renderer {
             // Remove right/bottom side properties from split renderer to mimic CSS behavior
             // of not having margins/paddings/borders on the side of the split text
             // Don't do it for pure layout yet as it might be a behavior change
-            bool isFragmented = RenderingMode.HTML_MODE == ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.
-                RENDERING_MODE)) && initialOverflowTextPos > text.GetStart() && initialOverflowTextPos < text.GetEnd();
+            bool isFragmented = RenderingMode.HTML_MODE == this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) &&
+                 initialOverflowTextPos > text.GetStart() && initialOverflowTextPos < text.GetEnd();
             if (isFragmented) {
                 if (IsVerticalWriting()) {
                     UnitValue[] vMargins = GetMargins();
@@ -1640,9 +1635,9 @@ namespace iText.Layout.Renderer {
                 (), underline.GetOpacity()) : null;
             TransparentColor underlineStrokeColor = underline.GetStrokeColor();
             bool doStroke = underlineStrokeColor != null;
-            bool isClippingMode = (int)((int?)this.GetProperty<int?>(Property.TEXT_RENDERING_MODE)) > PdfCanvasConstants.TextRenderingMode
+            bool isClippingMode = (int)this.GetProperty<int?>(Property.TEXT_RENDERING_MODE) > PdfCanvasConstants.TextRenderingMode
                 .INVISIBLE;
-            RenderingMode? renderingMode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
+            RenderingMode? renderingMode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
             // In SVG renderingMode we should always use underline color, it is not related to the font color of the current text,
             // but to the font color of the text element where text-decoration has been declared. In case of none value
             // for fill and stroke in SVG renderingMode, underline shouldn't be drawn at all.
@@ -1720,8 +1715,8 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            IBeforeTextRestoreExecutor beforeTextRestoreExecutor = ((IBeforeTextRestoreExecutor)this.GetProperty<IBeforeTextRestoreExecutor
-                >(Property.BEFORE_TEXT_RESTORE_EXECUTOR));
+            IBeforeTextRestoreExecutor beforeTextRestoreExecutor = this.GetProperty<IBeforeTextRestoreExecutor>(Property
+                .BEFORE_TEXT_RESTORE_EXECUTOR);
             if (beforeTextRestoreExecutor != null) {
                 beforeTextRestoreExecutor.Execute();
             }
@@ -1758,8 +1753,8 @@ namespace iText.Layout.Renderer {
             }
             else {
                 if (font is String[]) {
-                    FontProvider provider = ((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER));
-                    FontSet fontSet = ((FontSet)this.GetProperty<FontSet>(Property.FONT_SET));
+                    FontProvider provider = this.GetProperty<FontProvider>(Property.FONT_PROVIDER);
+                    FontSet fontSet = this.GetProperty<FontSet>(Property.FONT_SET);
                     if (provider.GetFontSet().IsEmpty() && (fontSet == null || fontSet.IsEmpty())) {
                         throw new InvalidOperationException(LayoutExceptionMessageConstant.FONT_PROVIDER_NOT_SET_FONT_FAMILY_NOT_RESOLVED
                             );
@@ -2060,8 +2055,8 @@ namespace iText.Layout.Renderer {
         }
 
         private bool IsTextCombineUprightAll() {
-            return IsVerticalWriting() && ((TextCombineUpright)this.GetProperty<TextCombineUpright?>(Property.TEXT_COMBINE_UPRIGHT
-                )) == TextCombineUpright.ALL;
+            return IsVerticalWriting() && this.GetProperty<TextCombineUpright?>(Property.TEXT_COMBINE_UPRIGHT) == TextCombineUpright
+                .ALL;
         }
 
         private TextCombineUprightGlyphLine CreateTextCombineUprightGlyphLine() {
@@ -2069,8 +2064,8 @@ namespace iText.Layout.Renderer {
             while (newLinePos < text.GetEnd() && !iText.IO.Util.TextUtil.IsNewLine(text.Get(newLinePos))) {
                 ++newLinePos;
             }
-            float[] metrics = CalculateAscenderDescender(font, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                .RENDERING_MODE)));
+            float[] metrics = CalculateAscenderDescender(font, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ));
             return new TextCombineUprightGlyphLine(text, metrics[0], metrics[1]);
         }
 
@@ -2097,7 +2092,7 @@ namespace iText.Layout.Renderer {
 
         private void DrawVerticalText(PdfCanvas canvas, UnitValue fontSize, bool italicSimulation, int? textRenderingMode
             , float? strokeWidth, TransparentColor fontColor, TransparentColor strokeColor) {
-            RenderingMode? mode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
+            RenderingMode? mode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
             float[] ascenderDescender = CalculateAscenderDescender(font, mode);
             float ascender = ascenderDescender[0];
             float descender = ascenderDescender[1];
@@ -2158,7 +2153,7 @@ namespace iText.Layout.Renderer {
              yCoordinate, float leftBBoxX, bool verticalWriting, bool rotateGlyphInVerticalWriting, float glyphWidth
             , float symbolHeight, PdfFont font) {
             canvas.BeginText().SetFontAndSize(font, fontSize.GetValue());
-            float[] skew = ((float[])this.GetProperty<float[]>(Property.SKEW));
+            float[] skew = this.GetProperty<float[]>(Property.SKEW);
             float verticalScale = (float)(float)this.GetPropertyAsFloat(Property.VERTICAL_SCALING, 1f);
             if (rotateGlyphInVerticalWriting) {
                 SetTextMatrixForRotatedGlyph(canvas, fontSize, italicSimulation, lineToDraw, yCoordinate, leftBBoxX, glyphWidth
@@ -2187,8 +2182,7 @@ namespace iText.Layout.Renderer {
             }
             if ((int)textRenderingMode == PdfCanvasConstants.TextRenderingMode.STROKE || (int)textRenderingMode == PdfCanvasConstants.TextRenderingMode
                 .FILL_STROKE) {
-                IList<float> strokeDashPattern = ((IList<float>)this.GetProperty<IList<float>>(Property.STROKE_DASH_PATTERN
-                    ));
+                IList<float> strokeDashPattern = this.GetProperty<IList<float>>(Property.STROKE_DASH_PATTERN);
                 if (strokeDashPattern != null && !strokeDashPattern.IsEmpty()) {
                     float[] dashArray = new float[strokeDashPattern.Count - 1];
                     for (int i = 0; i < strokeDashPattern.Count - 1; ++i) {
@@ -2259,7 +2253,7 @@ namespace iText.Layout.Renderer {
                     canvas.SetWordSpacing((float)(float)wordSpacing);
                 }
             }
-            float? horizontalScaling = ((float?)this.GetProperty<float?>(Property.HORIZONTAL_SCALING));
+            float? horizontalScaling = this.GetProperty<float?>(Property.HORIZONTAL_SCALING);
             if (horizontalScaling != null && (float)horizontalScaling != 1) {
                 canvas.SetHorizontalScaling((float)(float)horizontalScaling * 100);
             }
@@ -2312,8 +2306,8 @@ namespace iText.Layout.Renderer {
              lineToDraw, float yCoordinate, float leftBBoxX, float glyphWidth, float symbolHeight, PdfFont font, float
             [] skew, float verticalScale) {
             Glyph glyph = lineToDraw.Get(lineToDraw.GetStart());
-            float[] metrics = CalculateAscenderDescender(font, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                .RENDERING_MODE)));
+            float[] metrics = CalculateAscenderDescender(font, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ));
             float ascender = FontProgram.ConvertTextSpaceToGlyphSpace(metrics[0] * fontSize.GetValue());
             float descender = FontProgram.ConvertTextSpaceToGlyphSpace(metrics[1] * fontSize.GetValue());
             float slotCenterX = leftBBoxX + symbolHeight / 2;

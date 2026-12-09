@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -102,7 +102,7 @@ namespace Org.Jsoup.Safety {
             Validate.NotNull(dirtyDocument);
             Document clean = Document.CreateShell(dirtyDocument.BaseUri());
             int numDiscarded = CopySafeNodes(dirtyDocument.Body(), clean.Body());
-            return numDiscarded == 0 && SharpenRuntime.JavaList.IsEmpty(dirtyDocument.Head().ChildNodes());
+            return numDiscarded == 0 && iText.Sharpen.Runtime.JavaList.IsEmpty(dirtyDocument.Head().ChildNodes());
         }
 
         // because we only look at the body, but we start from a shell, make sure there's nothing in the head
@@ -140,7 +140,7 @@ namespace Org.Jsoup.Safety {
             IList<Node> nodes = Org.Jsoup.Parser.Parser.ParseFragment(bodyHtml, dirty.Body(), baseUri, errorList);
             dirty.Body().InsertChildren(0, nodes);
             int numDiscarded = CopySafeNodes(dirty.Body(), clean.Body());
-            return numDiscarded == 0 && SharpenRuntime.JavaList.IsEmpty(errorList);
+            return numDiscarded == 0 && iText.Sharpen.Runtime.JavaList.IsEmpty(errorList);
         }
 
         /// <summary>Iterates the input and copies trusted nodes (tags, attributes, text) into the destination.</summary>
@@ -255,7 +255,8 @@ namespace Org.Jsoup.Safety {
                         Uri baseUrl = new Uri(sourceEl.BaseUri());
                         Uri linkUrl = new Uri(href);
                         String baseHost = baseUrl.Host;
-                        if (!String.IsNullOrEmpty(baseHost) && SharpenRuntime.JavaString.EqualsIgnoreCase(baseHost, linkUrl.Host)) {
+                        if (!String.IsNullOrEmpty(baseHost) && iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(baseHost, linkUrl
+                            .Host)) {
                             // same site, so don't set the nofollow
                             enforcedAttrs.Remove("rel");
                         }

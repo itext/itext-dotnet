@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -61,8 +61,8 @@ namespace Org.Jsoup.Nodes {
             String text = CoreValue();
             Validate.IsTrue(offset >= 0, "Split offset must be not be negative");
             Validate.IsTrue(offset < text.Length, "Split offset must not be greater than current text length");
-            String head = SharpenRuntime.JavaString.SubString(text, 0, offset);
-            String tail = SharpenRuntime.JavaString.SubString(text, offset);
+            String head = iText.Sharpen.Runtime.JavaString.SubString(text, 0, offset);
+            String tail = iText.Sharpen.Runtime.JavaString.SubString(text, offset);
             Text(head);
             Org.Jsoup.Nodes.TextNode tailNode = new Org.Jsoup.Nodes.TextNode(tail);
             if (parentNode != null) {
@@ -110,7 +110,7 @@ namespace Org.Jsoup.Nodes {
 
 //\cond DO_NOT_DOCUMENT
         internal static String StripLeadingWhitespace(String text) {
-            return SharpenRuntime.JavaString.ReplaceFirst(text, "^\\s+", "");
+            return iText.Sharpen.Runtime.JavaString.ReplaceFirst(text, "^\\s+", "");
         }
 //\endcond
 

@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -8,7 +8,7 @@ using System.Text;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Parser;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>The attributes of an Element.</summary>
@@ -133,7 +133,7 @@ namespace Org.Jsoup.Nodes {
         private int IndexOfKeyIgnoreCase(String key) {
             Validate.NotNull(key);
             for (int i = 0; i < size; i++) {
-                if (SharpenRuntime.JavaString.EqualsIgnoreCase(key, keys[i])) {
+                if (iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(key, keys[i])) {
                     return i;
                 }
             }
@@ -259,7 +259,7 @@ namespace Org.Jsoup.Nodes {
             }
             // no user data exists
             IDictionary<String, Object> userData = UserData();
-            return SharpenRuntime.JavaMap.Get(userData, key);
+            return iText.Sharpen.Runtime.JavaMap.Get(userData, key);
         }
 
         /// <summary>Set an arbitrary user-data object by key.</summary>
@@ -282,10 +282,10 @@ namespace Org.Jsoup.Nodes {
             // no user data exists, so short-circuit
             IDictionary<String, Object> userData = UserData();
             if (value == null) {
-                SharpenRuntime.JavaMap.Remove(userData, key);
+                iText.Sharpen.Runtime.JavaMap.Remove(userData, key);
             }
             else {
-                SharpenRuntime.JavaMap.Put(userData, key, value);
+                iText.Sharpen.Runtime.JavaMap.Put(userData, key, value);
             }
             return this;
         }
@@ -444,7 +444,7 @@ namespace Org.Jsoup.Nodes {
         /// ,
         /// <see cref="AsList()"/>
         /// , and
-        /// <see cref="SharpenRuntime.JavaCollections.Iterator()"/>
+        /// <see cref="iText.Sharpen.Runtime.JavaCollections.Iterator()"/>
         /// methods.
         /// </remarks>
         /// <returns>size</returns>
@@ -542,11 +542,11 @@ namespace Org.Jsoup.Nodes {
 
         public virtual JavaIterator<Org.Jsoup.Nodes.Attribute> Iterator() {
             //noinspection ReturnOfInnerClass
-            return new _JavaIterator_488(this);
+            return new _JavaIterator_492(this);
         }
 
-        private sealed class _JavaIterator_488 : JavaIterator<Org.Jsoup.Nodes.Attribute> {
-            public _JavaIterator_488(Attributes _enclosing) {
+        private sealed class _JavaIterator_492 : JavaIterator<Org.Jsoup.Nodes.Attribute> {
+            public _JavaIterator_492(Attributes _enclosing) {
                 this._enclosing = _enclosing;
                 this.expectedSize = this._enclosing.size;
                 this.i = 0;
@@ -639,9 +639,9 @@ namespace Org.Jsoup.Nodes {
                 }
                 // skip internal keys
                 Org.Jsoup.Nodes.Attribute attr = new Org.Jsoup.Nodes.Attribute(key, (String)vals[i], this);
-                SharpenRuntime.JavaList.Add(list, attr);
+                iText.Sharpen.Runtime.JavaList.Add(list, attr);
             }
-            return SharpenRuntime.JavaCollections.UnmodifiableList(list);
+            return iText.Sharpen.Runtime.JavaCollections.UnmodifiableList(list);
         }
 
         /// <summary>
@@ -682,7 +682,7 @@ namespace Org.Jsoup.Nodes {
                     }
                     // valid source names win regardless of attribute order
                     // preserve repaired attributes without outputting duplicate names
-                    while (!SharpenRuntime.JavaSet.Add(usedKeys, ComparisonKey(validated, syntax))) {
+                    while (!iText.Sharpen.Runtime.JavaSet.Add(usedKeys, ComparisonKey(validated, syntax))) {
                         validated = StringUtil.Concat('_', validated);
                     }
                 }
@@ -698,7 +698,7 @@ namespace Org.Jsoup.Nodes {
                 String key = keys[i];
                 System.Diagnostics.Debug.Assert(key != null);
                 if (!IsInternalKey(key)) {
-                    SharpenRuntime.JavaSet.Add(sourceKeys, ComparisonKey(key, syntax));
+                    iText.Sharpen.Runtime.JavaSet.Add(sourceKeys, ComparisonKey(key, syntax));
                 }
             }
             return sourceKeys;
@@ -711,7 +711,8 @@ namespace Org.Jsoup.Nodes {
 
         /// <summary>Compares keys with the requested case sensitivity.</summary>
         private static bool KeysEqual(String first, String second, bool caseSensitive) {
-            return caseSensitive ? first.Equals(second) : SharpenRuntime.JavaString.EqualsIgnoreCase(first, second);
+            return caseSensitive ? first.Equals(second) : iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(first, second
+                );
         }
 
         public override String ToString() {
@@ -740,7 +741,7 @@ namespace Org.Jsoup.Nodes {
                 String key = keys[i];
                 System.Diagnostics.Debug.Assert(key != null);
                 int thatI = that.IndexOfKey(key);
-                if (thatI == NotFound || !SharpenRuntime.JavaObjects.Equals(vals[i], that.vals[thatI])) {
+                if (thatI == NotFound || !iText.Sharpen.Runtime.JavaObjects.Equals(vals[i], that.vals[thatI])) {
                     return false;
                 }
             }
@@ -756,12 +757,6 @@ namespace Org.Jsoup.Nodes {
             result = 31 * result + JavaArrays.HashCode((Object[])vals);
             return result;
         }
-
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
 
         public virtual Org.Jsoup.Nodes.Attributes Clone() {
             Org.Jsoup.Nodes.Attributes clone = (Org.Jsoup.Nodes.Attributes)MemberwiseClone();
@@ -879,7 +874,7 @@ namespace Org.Jsoup.Nodes {
                 }
 
                 public virtual KeyValuePair<String, String> Next() {
-                    return new Org.Jsoup.Nodes.Attribute(SharpenRuntime.JavaString.SubString(this.attr.Key, Org.Jsoup.Nodes.Attributes
+                    return new Org.Jsoup.Nodes.Attribute(iText.Sharpen.Runtime.JavaString.SubString(this.attr.Key, Org.Jsoup.Nodes.Attributes
                         .dataPrefix.Length), this.attr.Value);
                 }
 
@@ -912,7 +907,7 @@ namespace Org.Jsoup.Nodes {
 
                 internal DatasetIterator(Dataset _enclosing) {
                     this._enclosing = _enclosing;
-                    this.attrIter = SharpenRuntime.JavaCollections.Iterator(this._enclosing.attributes);
+                    this.attrIter = iText.Sharpen.Runtime.JavaCollections.Iterator(this._enclosing.attributes);
                 }
 
                 private readonly Dataset _enclosing;
@@ -942,5 +937,11 @@ namespace Org.Jsoup.Nodes {
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
             return GetEnumerator();
         }
+
+#if !NETSTANDARD2_0
+        object System.ICloneable.Clone() {
+            return Clone();
+        }
+#endif
     }
 }

@@ -1,12 +1,12 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     /// <summary>Parse tokens for the Tokeniser.</summary>
@@ -271,7 +271,7 @@ namespace Org.Jsoup.Parser {
                 if (attrName.HasData() && attributes.Size() < MaxAttributes) {
                     // the tokeniser has skipped whitespace control chars, but trimming could collapse to empty for other control codes, so verify here
                     String name = attrName.Value();
-                    name = SharpenRuntime.JavaString.Trim(name);
+                    name = iText.Sharpen.Runtime.JavaString.Trim(name);
                     if (!String.IsNullOrEmpty(name)) {
                         String value;
                         if (attrValue.HasData()) {
@@ -345,7 +345,7 @@ namespace Org.Jsoup.Parser {
                 int count = attrRangeCount;
                 attrRangeCount = 0;
                 for (int i = 0; i < count; i++) {
-                    String stagedName = SharpenRuntime.JavaObjects.RequireNonNull(attrRangeNames[i]);
+                    String stagedName = iText.Sharpen.Runtime.JavaObjects.RequireNonNull(attrRangeNames[i]);
                     String rangeName = settings.NormalizeAttribute(stagedName);
                     Org.Jsoup.Nodes.Range.AttributeRange existing = attributes.SourceRange(rangeName);
                     if (!existing.IsTracked()) {

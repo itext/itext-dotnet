@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -39,8 +39,8 @@ namespace Org.Jsoup.Safety {
             Safelist safelist2 = new Safelist(safelist1);
             safelist1.AddEnforcedAttribute(TEST_TAG, TEST_ATTRIBUTE, "invalidValue");
             foreach (Org.Jsoup.Nodes.Attribute enforcedAttribute in safelist2.GetEnforcedAttributes(TEST_TAG)) {
-                SharpenRuntime.Testing.JavaAssertions.AssertNotEquals("invalidValue", enforcedAttribute.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals("invalidValue", enforcedAttribute.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
         }
 
@@ -66,10 +66,10 @@ namespace Org.Jsoup.Safety {
             Org.Jsoup.Nodes.Attribute href = link.Attributes().Attribute("href");
             NUnit.Framework.Assert.IsNotNull(href);
             NUnit.Framework.Assert.IsTrue(Safelist.Basic().IsSafeAttribute("a", link, href));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/foo", href.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/foo", link.Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/foo", href.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/foo", link.Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -92,8 +92,8 @@ namespace Org.Jsoup.Safety {
                 NUnit.Framework.Assert.IsTrue(validationException.Message.Contains("unsupported"));
             }
             NUnit.Framework.Assert.IsTrue(threw);
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(safelist, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(safelist, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
     }
 }

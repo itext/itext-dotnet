@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.IO;
 using System.Text;
 using Org.Jsoup.Integration;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     /// <summary>Test suite for character reader.</summary>
@@ -64,7 +64,7 @@ namespace Org.Jsoup.Parser {
             for (int i = 0; i < 4; i++) {
                 r.Unconsume();
             }
-            NUnit.Framework.Assert.Catch<SharpenRuntime.JavaUncheckedIOException>(() => r.Unconsume());
+            NUnit.Framework.Assert.Catch<iText.Sharpen.Runtime.JavaUncheckedIOException>(() => r.Unconsume());
         }
 
         [NUnit.Framework.Test]
@@ -87,7 +87,7 @@ namespace Org.Jsoup.Parser {
         public virtual void RewindToMark() {
             CharacterReader r = new CharacterReader("nothing");
             // marking should be invalid
-            NUnit.Framework.Assert.Catch<SharpenRuntime.JavaUncheckedIOException>(() => r.RewindToMark());
+            NUnit.Framework.Assert.Catch<iText.Sharpen.Runtime.JavaUncheckedIOException>(() => r.RewindToMark());
         }
 
         [NUnit.Framework.Test]
@@ -95,8 +95,8 @@ namespace Org.Jsoup.Parser {
             String @in = "one two three";
             CharacterReader r = new CharacterReader(@in);
             String toEnd = r.ConsumeToEnd();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(@in, toEnd, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(@in, toEnd, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(r.IsEmpty());
         }
 
@@ -107,12 +107,12 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(-1, r.NextIndexOf('x'));
             NUnit.Framework.Assert.AreEqual(3, r.NextIndexOf('h'));
             String pull = r.ConsumeTo('h');
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bla", pull, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bla", pull, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             r.Consume();
             NUnit.Framework.Assert.AreEqual(2, r.NextIndexOf('l'));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" blah", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" blah", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(-1, r.NextIndexOf('x'));
         }
 
@@ -122,11 +122,11 @@ namespace Org.Jsoup.Parser {
             CharacterReader r = new CharacterReader(@in);
             NUnit.Framework.Assert.AreEqual(-1, r.NextIndexOf("Foo"));
             NUnit.Framework.Assert.AreEqual(4, r.NextIndexOf("Two"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One Two ", r.ConsumeTo("something"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One Two ", r.ConsumeTo("something"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(10, r.NextIndexOf("Two"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("something Two Three Four", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("something Two Three Four", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(-1, r.NextIndexOf("Two"));
         }
 
@@ -139,28 +139,28 @@ namespace Org.Jsoup.Parser {
         [NUnit.Framework.Test]
         public virtual void ConsumeToChar() {
             CharacterReader r = new CharacterReader("One Two Three");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeTo('T'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", r.ConsumeTo('T'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeTo('T'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", r.ConsumeTo('T'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // on Two
             NUnit.Framework.Assert.AreEqual('T', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("wo ", r.ConsumeTo('T'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("wo ", r.ConsumeTo('T'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('T', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("hree", r.ConsumeTo('T'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("hree", r.ConsumeTo('T'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // consume to end
         [NUnit.Framework.Test]
         public virtual void ConsumeToString() {
             CharacterReader r = new CharacterReader("One Two Two Four");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeTo("Two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeTo("Two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('T', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("wo ", r.ConsumeTo("Two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("wo ", r.ConsumeTo("Two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('T', r.Consume());
             // To handle strings straddling across buffers, consumeTo() may return the
             // data in multiple pieces near EOF.
@@ -171,8 +171,8 @@ namespace Org.Jsoup.Parser {
                 builder.Append(part);
             }
             while (!String.IsNullOrEmpty(part));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("wo Four", builder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("wo Four", builder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -186,42 +186,42 @@ namespace Org.Jsoup.Parser {
         [NUnit.Framework.Test]
         public virtual void ConsumeToAny() {
             CharacterReader r = new CharacterReader("One &bar; qux");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeToAny('&', ';'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One ", r.ConsumeToAny('&', ';'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(r.Matches('&'));
             NUnit.Framework.Assert.IsTrue(r.Matches("&bar;"));
             NUnit.Framework.Assert.AreEqual('&', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar", r.ConsumeToAny('&', ';'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar", r.ConsumeToAny('&', ';'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(';', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" qux", r.ConsumeToAny('&', ';'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" qux", r.ConsumeToAny('&', ';'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConsumeLetterSequenceInAscii() {
             CharacterReader r = new CharacterReader("Oneã &bar; qux");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", r.ConsumeLetterSequence(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", r.ConsumeLetterSequence(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('ã', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" &", r.ConsumeTo("bar;"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar", r.ConsumeLetterSequence(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("; qux", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" &", r.ConsumeTo("bar;"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar", r.ConsumeLetterSequence(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("; qux", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConsumeLetterThenDigitSequence() {
             CharacterReader r = new CharacterReader("One12 Two &bar; qux");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One12", r.ConsumeLetterThenDigitSequence(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One12", r.ConsumeLetterThenDigitSequence(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(' ', r.Consume());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two", r.ConsumeLetterThenDigitSequence(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" &bar; qux", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two", r.ConsumeLetterThenDigitSequence(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" &bar; qux", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -235,8 +235,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.IsFalse(r.Matches("One"));
             NUnit.Framework.Assert.IsTrue(r.Matches("ne Two Three"));
             NUnit.Framework.Assert.IsFalse(r.Matches("ne Two Three Four"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("ne Two Three", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("ne Two Three", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(r.Matches("ne"));
             NUnit.Framework.Assert.IsTrue(r.IsEmpty());
         }
@@ -256,8 +256,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.IsFalse(r.MatchesIgnoreCase("One"));
             NUnit.Framework.Assert.IsTrue(r.MatchesIgnoreCase("NE Two Three"));
             NUnit.Framework.Assert.IsFalse(r.MatchesIgnoreCase("ne Two Three Four"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("ne Two Three", r.ConsumeToEnd(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("ne Two Three", r.ConsumeToEnd(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(r.MatchesIgnoreCase("ne"));
         }
 
@@ -266,8 +266,8 @@ namespace Org.Jsoup.Parser {
             char[] scan = new char[] { ' ', '\n', '\t' };
             CharacterReader r = new CharacterReader("One\nTwo\tThree");
             NUnit.Framework.Assert.IsFalse(r.MatchesAny(scan));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", r.ConsumeToAny(scan), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", r.ConsumeToAny(scan), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(r.MatchesAny(scan));
             NUnit.Framework.Assert.AreEqual('\n', r.Consume());
             NUnit.Framework.Assert.IsFalse(r.MatchesAny(scan));
@@ -301,24 +301,24 @@ namespace Org.Jsoup.Parser {
             String four = r.ConsumeTo('\t');
             r.Consume();
             String five = r.ConsumeTo('\t');
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Check", one, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Check", two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Check", three, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("CHOKE", four, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(one, two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(two, three, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(three, four, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(four, five, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(five, "A string that is longer than 16 chars", failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Check", one, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Check", two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Check", three, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("CHOKE", four, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(one, two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(two, three, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(three, four, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(four, five, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(five, "A string that is longer than 16 chars", _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -342,8 +342,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.IsTrue(r.IsEmpty());
             r = new CharacterReader("Two");
             String two = r.ConsumeToEnd();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two", two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two", two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -352,8 +352,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.IsTrue(r.MatchConsume("<!"));
             NUnit.Framework.Assert.IsTrue(r.IsEmpty());
             String after = r.ConsumeTo('>');
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", after, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", after, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(r.IsEmpty());
         }
 
@@ -394,8 +394,8 @@ namespace Org.Jsoup.Parser {
             CharacterReader r = new CharacterReader(br);
             for (int i = 0; i < loopCount; i++) {
                 String pull = r.ConsumeTo('!');
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(note, pull, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(note, pull, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
                 NUnit.Framework.Assert.AreEqual('!', r.Current());
                 r.Advance();
             }
@@ -434,8 +434,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(12, noTrack.Pos());
             NUnit.Framework.Assert.AreEqual(1, noTrack.LineNumber());
             NUnit.Framework.Assert.AreEqual(13, noTrack.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1:13", noTrack.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1:13", noTrack.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // get over the buffer
             while (!noTrack.Matches("[foo]")) {
                 noTrack.ConsumeTo("[foo]");
@@ -443,8 +443,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(2090, noTrack.Pos());
             NUnit.Framework.Assert.AreEqual(1, noTrack.LineNumber());
             NUnit.Framework.Assert.AreEqual(noTrack.Pos() + 1, noTrack.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1:2091", noTrack.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1:2091", noTrack.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // and the line numbers: "<foo>\n<bar>\n<qux>\n"
             NUnit.Framework.Assert.AreEqual(0, track.Pos());
             NUnit.Framework.Assert.AreEqual(1, track.LineNumber());
@@ -455,21 +455,21 @@ namespace Org.Jsoup.Parser {
             track.Consume();
             NUnit.Framework.Assert.AreEqual(2, track.LineNumber());
             NUnit.Framework.Assert.AreEqual(1, track.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<bar>", track.ConsumeTo('\n'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<bar>", track.ConsumeTo('\n'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(2, track.LineNumber());
             NUnit.Framework.Assert.AreEqual(6, track.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\n", track.ConsumeTo("<qux>"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\n", track.ConsumeTo("<qux>"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(12, track.Pos());
             NUnit.Framework.Assert.AreEqual(3, track.LineNumber());
             NUnit.Framework.Assert.AreEqual(1, track.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3:1", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<qux>", track.ConsumeTo('\n'), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3:6", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3:1", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<qux>", track.ConsumeTo('\n'), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3:6", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // get over the buffer
             while (!track.Matches("[foo]")) {
                 track.ConsumeTo("[foo]");
@@ -477,18 +477,18 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(2090, track.Pos());
             NUnit.Framework.Assert.AreEqual(4, track.LineNumber());
             NUnit.Framework.Assert.AreEqual(2073, track.ColumnNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("4:2073", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("4:2073", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             track.ConsumeTo('\n');
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("4:2078", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("4:2078", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             track.ConsumeTo("[bar]");
             NUnit.Framework.Assert.AreEqual(5, track.LineNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5:1", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5:1", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             track.ConsumeToEnd();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5:6", track.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5:6", track.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -500,14 +500,14 @@ namespace Org.Jsoup.Parser {
             String content = builder.ToString();
             CharacterReader reader = new CharacterReader(content);
             reader.TrackNewlines(true);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1:1", reader.PosLineCol(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1:1", reader.PosLineCol(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             StringBuilder seen = new StringBuilder();
             while (!reader.IsEmpty()) {
                 seen.Append(reader.Consume());
             }
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(content, seen.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(content, seen.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(content.Length, reader.Pos());
             NUnit.Framework.Assert.AreEqual(reader.Pos() + 1, reader.ColumnNumber());
             NUnit.Framework.Assert.AreEqual(1, reader.LineNumber());
@@ -536,8 +536,8 @@ namespace Org.Jsoup.Parser {
         public virtual void ConsumeDoubleQuotedAttributeConsumesThruSingleQuote() {
             String html = "He'llo\" >";
             CharacterReader r = new CharacterReader(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("He'llo", r.ConsumeAttributeQuoted(false), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("He'llo", r.ConsumeAttributeQuoted(false), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('"', r.Consume());
         }
 
@@ -545,8 +545,8 @@ namespace Org.Jsoup.Parser {
         public virtual void ConsumeSingleQuotedAttributeConsumesThruDoubleQuote() {
             String html = "He\"llo' >";
             CharacterReader r = new CharacterReader(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("He\"llo", r.ConsumeAttributeQuoted(true), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("He\"llo", r.ConsumeAttributeQuoted(true), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('\'', r.Consume());
         }
 
@@ -554,8 +554,8 @@ namespace Org.Jsoup.Parser {
         public virtual void ConsumeDoubleQuotedAttributeConsumesThruSingleQuoteToAmp() {
             String html = "He'llo &copy;\" >";
             CharacterReader r = new CharacterReader(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("He'llo ", r.ConsumeAttributeQuoted(false), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("He'llo ", r.ConsumeAttributeQuoted(false), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('&', r.Consume());
         }
 
@@ -563,8 +563,8 @@ namespace Org.Jsoup.Parser {
         public virtual void ConsumeSingleQuotedAttributeConsumesThruDoubleQuoteToAmp() {
             String html = "He\"llo &copy;' >";
             CharacterReader r = new CharacterReader(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("He\"llo ", r.ConsumeAttributeQuoted(true), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("He\"llo ", r.ConsumeAttributeQuoted(true), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual('&', r.Consume());
         }
     }

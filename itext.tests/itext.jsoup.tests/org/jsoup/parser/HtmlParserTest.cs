@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -24,13 +24,13 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             // need a better way to verify these:
             Element p = doc.Body().Child(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("p", p.TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("p", p.TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element img = p.Child(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo.png", img.Attr("src"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("img", img.TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo.png", img.Attr("src"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("img", img.TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -39,10 +39,10 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             // need a better way to verify these:
             Element p = doc.Body().Child(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("p", p.TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo > bar", p.Attr("class"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("p", p.TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo > bar", p.Attr("class"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.TestCaseSource("DupeAttributeData")]
@@ -50,20 +50,20 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser().SetTrackErrors(10);
             Document doc = parser.ParseInput(html, "");
             Element el = doc.ExpectFirst("body > *");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expected, el.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expected, el.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // normalized names due to lower casing
             String tag = el.NormalName();
             NUnit.Framework.Assert.AreEqual(1, parser.GetErrors().Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Dropped duplicate attribute(s) in tag [" + tag + "]", 
-                parser.GetErrors()[0].GetErrorMessage(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Dropped duplicate attribute(s) in tag [" + tag 
+                + "]", parser.GetErrors()[0].GetErrorMessage(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         private static IEnumerable<object[]> DupeAttributeData() {
-            return SharpenRuntime.JavaStreams.Of(SharpenRuntime.Testing.JavaArguments.Of("<p One=One ONE=Two Two=two one=Three One=Four two=Five>Text</p>"
-                , "<p one=\"One\" two=\"two\">Text</p>"), SharpenRuntime.Testing.JavaArguments.Of("<img One=One ONE=Two Two=two one=Three One=Four two=Five>"
-                , "<img one=\"One\" two=\"two\">"), SharpenRuntime.Testing.JavaArguments.Of("<form One=One ONE=Two Two=two one=Three One=Four two=Five></form>"
+            return iText.Sharpen.Runtime.JavaStreams.Of(iText.Sharpen.Runtime.Testing.JavaArguments.Of("<p One=One ONE=Two Two=two one=Three One=Four two=Five>Text</p>"
+                , "<p one=\"One\" two=\"two\">Text</p>"), iText.Sharpen.Runtime.Testing.JavaArguments.Of("<img One=One ONE=Two Two=two one=Three One=Four two=Five>"
+                , "<img one=\"One\" two=\"two\">"), iText.Sharpen.Runtime.Testing.JavaArguments.Of("<form One=One ONE=Two Two=two one=Three One=Four two=Five></form>"
                 , "<form one=\"One\" two=\"two\"></form>"));
         }
 
@@ -72,9 +72,9 @@ namespace Org.Jsoup.Parser {
             String html = "<p One=One One=Two one=Three two=Four two=Five Two=Six>Text</p>";
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser().Settings(ParseSettings.preserveCase);
             Document doc = parser.ParseInput(html, "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p One=\"One\" one=\"Three\" two=\"Four\" Two=\"Six\">Text</p>"
-                , doc.SelectFirst("p").OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p One=\"One\" one=\"Three\" two=\"Four\" Two=\"Six\">Text</p>"
+                , doc.SelectFirst("p").OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -83,14 +83,14 @@ namespace Org.Jsoup.Parser {
             // this gets a <p> with attr '=a' and an <a tag with an attribute named '<p'; and then auto-recreated
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             // =a is output as _a
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p _a>One<a <p>Something</a></p><a <p>Else</a>", TextUtil
-                .StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p _a>One<a <p>Something</a></p><a <p>Else</a>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element p = doc.ExpectFirst("p");
             NUnit.Framework.Assert.IsNotNull(p.Attribute("=a"));
             doc = Org.Jsoup.Jsoup.Parse("<p .....>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p .....></p>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p .....></p>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -100,12 +100,12 @@ namespace Org.Jsoup.Parser {
             Element body = doc.Body();
             Comment comment = (Comment)body.ChildNode(1);
             // comment should not be sub of img, as it's an empty tag
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" <table><tr><td></table> ", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" <table><tr><td></table> ", comment.GetData(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Element p = body.Child(1);
             TextNode text = (TextNode)p.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", text.GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", text.GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -113,14 +113,14 @@ namespace Org.Jsoup.Parser {
             String html = "<p>Hello<!-- <tr><td>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element p = doc.GetElementsByTag("p")[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", p.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", p.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             TextNode text = (TextNode)p.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", text.GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", text.GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Comment comment = (Comment)p.ChildNode(1);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" <tr><td>", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" <tr><td>", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -131,8 +131,8 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser().SetTrackErrors(10);
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             Comment comment = (Comment)doc.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("--", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("--", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(0, parser.GetErrors().Count);
         }
 
@@ -142,12 +142,12 @@ namespace Org.Jsoup.Parser {
             String h1 = "<p";
             Document doc = Org.Jsoup.Jsoup.Parse(h1);
             NUnit.Framework.Assert.AreEqual(0, doc.GetElementsByTag("p").Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             String h2 = "<div id=1<p id='2'";
             doc = Org.Jsoup.Jsoup.Parse(h2);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -155,16 +155,16 @@ namespace Org.Jsoup.Parser {
             // jsoup used to parse this to <p id="foo">, but whatwg, webkit will drop.
             String h1 = "<p id=\"foo";
             Document doc = Org.Jsoup.Jsoup.Parse(h1);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesUnterminatedTextarea() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><p><textarea>one<p>two");
             Element t = doc.Select("textarea").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("one<p>two", t.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("one<p>two", t.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(1, doc.Select("p").Count);
         }
 
@@ -174,10 +174,10 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><p><select><option>One<option>Two</p><p>Three</p>");
             Elements options = doc.Select("option");
             NUnit.Framework.Assert.AreEqual(2, options.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", options.First().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("TwoThree", options.Last().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", options.First().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("TwoThree", options.Last().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -191,9 +191,9 @@ namespace Org.Jsoup.Parser {
         [NUnit.Framework.Test]
         public virtual void TestSpaceAfterTag() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div > <a name=\"top\"></a ><p id=1 >Hello</p></div>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><a name=\"top\"></a><p id=\"1\">Hello</p></div>", 
-                TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><a name=\"top\"></a><p id=\"1\">Hello</p></div>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -208,15 +208,16 @@ namespace Org.Jsoup.Parser {
             // html node: head and body
             NUnit.Framework.Assert.AreEqual(3, head.Children().Count);
             NUnit.Framework.Assert.AreEqual(1, body.Children().Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("keywords", head.GetElementsByTag("meta")[0].Attr("name"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("keywords", head.GetElementsByTag("meta")[0].Attr
+                ("name"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             NUnit.Framework.Assert.AreEqual(0, body.GetElementsByTag("meta").Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("jsoup", doc.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello world", body.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello world", body.Children()[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("jsoup", doc.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello world", body.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello world", body.Children()[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -225,8 +226,8 @@ namespace Org.Jsoup.Parser {
             // needs to move into the start of the body
             String html = "foo <b>bar</b> baz";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo bar baz", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo bar baz", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -234,45 +235,45 @@ namespace Org.Jsoup.Parser {
             String html = "<div title='Surf &amp; Turf'>Reef &amp; Beef</div>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element div = doc.GetElementsByTag("div")[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Surf & Turf", div.Attr("title"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Reef & Beef", div.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Surf & Turf", div.Attr("title"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Reef & Beef", div.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesDataOnlyTags() {
             String t = "<style>font-family: bold</style>";
             IList<Element> tels = Org.Jsoup.Jsoup.Parse(t).GetElementsByTag("style");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("font-family: bold", tels[0].Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", tels[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("font-family: bold", tels[0].Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", tels[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             String s = "<p>Hello</p><script>obj.insert('<a rel=\"none\" />');\ni++;</script><p>There</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(s);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello There", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("obj.insert('<a rel=\"none\" />');\ni++;", doc.Data(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello There", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("obj.insert('<a rel=\"none\" />');\ni++;", doc.Data
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesTextAfterData() {
             String h = "<html><body>pre <script>inner</script> aft</body></html>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body>pre<script>inner</script>aft</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body>pre<script>inner</script>aft</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesTextArea() {
             Document doc = Org.Jsoup.Jsoup.Parse("<textarea>Hello</textarea>");
             Elements els = doc.Select("textarea");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", els.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", els.Val(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", els.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", els.Val(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -282,14 +283,15 @@ namespace Org.Jsoup.Parser {
             String expect = "One\n\tTwo\n\tThree";
             // the leading and trailing spaces are dropped as a convenience to authors
             Element el = doc.ExpectFirst("textarea");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expect, el.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expect, el.Val(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expect, el.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<textarea>\n\t" + expect + "\n</textarea>", el.OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expect, el.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expect, el.Val(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expect, el.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<textarea>\n\t" + expect + "\n</textarea>", el.
+                OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         // but preserved in round-trip html
@@ -299,12 +301,12 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<script>\nOne\n\tTwo\n\tThree\n</script>");
             String expect = "\nOne\n\tTwo\n\tThree\n";
             Element el = doc.Select("script").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expect, el.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One\n\tTwo\n\tThree", el.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<script>" + expect + "</script>", el.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expect, el.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One\n\tTwo\n\tThree", el.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<script>" + expect + "</script>", el.OuterHtml(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -317,8 +319,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(0, ol.Count);
             Elements lis = doc.Select("li");
             NUnit.Framework.Assert.AreEqual(2, lis.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("body", ((Element)lis.First().Parent()).TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("body", ((Element)lis.First().Parent()).TagName(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             // no fiddling with non-implicit lists
             String h2 = "<ol><li><p>Point the first<li><p>Point the second";
             Document doc2 = Org.Jsoup.Jsoup.Parse(h2);
@@ -335,8 +337,8 @@ namespace Org.Jsoup.Parser {
             // jsoup used to make this into an implicit table; but browsers make it into a text run
             String h = "<td>Hello<td><p>There<p>now";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello<p>There</p><p>now</p>", TextUtil.StripNewlines(doc
-                .Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello<p>There</p><p>now</p>", TextUtil.StripNewlines
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -345,9 +347,9 @@ namespace Org.Jsoup.Parser {
         public virtual void HandlesNestedImplicitTable() {
             Document doc = Org.Jsoup.Jsoup.Parse("<table><td>1</td></tr> <td>2</td></tr> <td> <table><td>3</td> <td>4</td></table> <tr><td>5</table>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td><table><tbody><tr><td>3</td><td>4</td></tr></tbody></table></td></tr><tr><td>5</td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td><table><tbody><tr><td>3</td><td>4</td></tr></tbody></table></td></tr><tr><td>5</td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -355,34 +357,34 @@ namespace Org.Jsoup.Parser {
             // http://www.whatwg.org/specs/web-apps/current-work/multipage/tabular-data.html#examples-0
             Document doc = Org.Jsoup.Jsoup.Parse("<table> <colgroup> <col> <colgroup> <col> <col> <col> <thead> <tr> <th> <th>2008 <th>2007 <th>2006 <tbody> <tr> <th scope=rowgroup> Research and development <td> $ 1,109 <td> $ 782 <td> $ 712 <tr> <th scope=row> Percentage of net sales <td> 3.4% <td> 3.3% <td> 3.7% <tbody> <tr> <th scope=rowgroup> Selling, general, and administrative <td> $ 3,761 <td> $ 2,963 <td> $ 2,433 <tr> <th scope=row> Percentage of net sales <td> 11.6% <td> 12.3% <td> 12.6% </table>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><colgroup><col></colgroup><colgroup><col><col><col></colgroup><thead><tr><th></th><th>2008</th><th>2007</th><th>2006</th></tr></thead><tbody><tr><th scope=\"rowgroup\">Research and development</th><td>$ 1,109</td><td>$ 782</td><td>$ 712</td></tr><tr><th scope=\"row\">Percentage of net sales</th><td>3.4%</td><td>3.3%</td><td>3.7%</td></tr></tbody><tbody><tr><th scope=\"rowgroup\">Selling, general, and administrative</th><td>$ 3,761</td><td>$ 2,963</td><td>$ 2,433</td></tr><tr><th scope=\"row\">Percentage of net sales</th><td>11.6%</td><td>12.3%</td><td>12.6%</td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><colgroup><col></colgroup><colgroup><col><col><col></colgroup><thead><tr><th></th><th>2008</th><th>2007</th><th>2006</th></tr></thead><tbody><tr><th scope=\"rowgroup\">Research and development</th><td>$ 1,109</td><td>$ 782</td><td>$ 712</td></tr><tr><th scope=\"row\">Percentage of net sales</th><td>3.4%</td><td>3.3%</td><td>3.7%</td></tr></tbody><tbody><tr><th scope=\"rowgroup\">Selling, general, and administrative</th><td>$ 3,761</td><td>$ 2,963</td><td>$ 2,433</td></tr><tr><th scope=\"row\">Percentage of net sales</th><td>11.6%</td><td>12.3%</td><td>12.6%</td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesTbodyTable() {
             Document doc = Org.Jsoup.Jsoup.Parse("<html><head></head><body><table><tbody><tr><td>aaa</td><td>bbb</td></tr></tbody></table></body></html>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>aaa</td><td>bbb</td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>aaa</td><td>bbb</td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesImplicitCaptionClose() {
             Document doc = Org.Jsoup.Jsoup.Parse("<table><caption>A caption<td>One<td>Two");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><caption>A caption</caption><tbody><tr><td>One</td><td>Two</td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><caption>A caption</caption><tbody><tr><td>One</td><td>Two</td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoTableDirectInTable() {
             Document doc = Org.Jsoup.Jsoup.Parse("<table> <td>One <td><table><td>Two</table> <table><td>Three");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>One</td><td><table><tbody><tr><td>Two</td></tr></tbody></table><table><tbody><tr><td>Three</td></tr></tbody></table></td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>One</td><td><table><tbody><tr><td>Two</td></tr></tbody></table><table><tbody><tr><td>Three</td></tr></tbody></table></td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -390,9 +392,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<table><tr><td>One</td><td><table><tr><td>Two</td></tr></tr></table></td><td>Three</td></tr></table>"
                 );
             // two </tr></tr>, must ignore or will close table
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>One</td><td><table><tbody><tr><td>Two</td></tr></tbody></table></td><td>Three</td></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><td>One</td><td><table><tbody><tr><td>Two</td></tr></tbody></table></td><td>Three</td></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -400,23 +402,23 @@ namespace Org.Jsoup.Parser {
             // only listen to the first base href
             String h = "<a href=1>#</a><base href='/2/'><a href='3'>#</a><base href='http://bar'><a href=/4>#</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(h, "http://foo/");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/", doc.BaseUri(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/", doc.BaseUri(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // gets set once, so doc and descendants have first only
             Elements anchors = doc.GetElementsByTag("a");
             NUnit.Framework.Assert.AreEqual(3, anchors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[0].BaseUri(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[1].BaseUri(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[2].BaseUri(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/1", anchors[0].AbsUrl("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/2/3", anchors[1].AbsUrl("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://foo/4", anchors[2].AbsUrl("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[0].BaseUri(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[1].BaseUri(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/", anchors[2].BaseUri(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/1", anchors[0].AbsUrl("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/2/3", anchors[1].AbsUrl("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://foo/4", anchors[2].AbsUrl("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -425,8 +427,8 @@ namespace Org.Jsoup.Parser {
             String html = "<img src='//example.net/img.jpg'>";
             Document doc = Org.Jsoup.Jsoup.Parse(html, @base);
             Element el = doc.Select("img").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.net/img.jpg", el.AbsUrl("src"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.net/img.jpg", el.AbsUrl("src"), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -435,21 +437,21 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser().SetTrackErrors(1);
             Document doc = Org.Jsoup.Jsoup.Parse(h, "", parser);
             Element div = doc.ExpectFirst("#1");
-            Comment comment = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(div.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[<html", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Comment comment = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(div.ChildNode(0), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[<html", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // closes at the first '>'
             Element foo = div.ExpectFirst("foo");
             // remaining source continues as HTML
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<&]]>", foo.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<&]]>", foo.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // reports after the recognized CDATA opener
             NUnit.Framework.Assert.AreEqual(1, parser.GetErrors().Count);
             ParseError error = parser.GetErrors()[0];
             NUnit.Framework.Assert.AreEqual(h.IndexOf("<html>", StringComparison.Ordinal), error.GetPosition());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1:20", error.GetCursorPos(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1:20", error.GetCursorPos(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -460,59 +462,63 @@ namespace Org.Jsoup.Parser {
             Document html = Org.Jsoup.Jsoup.Parse(htmlInput);
             // in the HTML namespace this is a bogus comment, which closes at the first '>'
             Element div = html.ExpectFirst("#html");
-            Comment comment = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(div.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[Html ", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" tail]]>", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <TextNode>(div.ChildNode(1), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            Comment comment = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(div.ChildNode(0), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[Html ", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" tail]]>", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <TextNode>(div.ChildNode(1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)).GetWholeText
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             // foreign content recognizes CDATA, including after returning from an HTML integration point
             Element svg = html.ExpectFirst("svg");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Svg > data", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(svg.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Svg > data", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(svg.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)).
+                GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             Element nestedSvg = svg.ExpectFirst("g");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, nestedSvg.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Nested SVG > data", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(nestedSvg.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                ).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, nestedSvg.
+                Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Nested SVG > data", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(nestedSvg.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)
+                ).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Element math = html.ExpectFirst("math");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, math.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Math > data", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(math.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, math.Tag
+                ().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Math > data", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(math.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message))
+                .GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // direct content uses the SVG namespace, while HTML children return to bogus comment parsing
             Element foreignObject = svg.ExpectFirst("foreignObject");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Integrated SVG > data", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(foreignObject.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                ).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Integrated SVG > data", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(foreignObject.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)
+                ).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Element foreignHtml = foreignObject.ExpectFirst("p");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, foreignHtml.Tag(
-                ).Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, foreignHtml
+                .Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            Comment foreignComment = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(foreignHtml.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[Foreign HTML ", foreignComment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" tail]]>", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <TextNode>(foreignHtml.ChildNode(1), failure => new NUnit.Framework.AssertionException(failure.Message)
-                ).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            Comment foreignComment = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(foreignHtml
+                .ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[Foreign HTML ", foreignComment.GetData()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" tail]]>", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <TextNode>(foreignHtml.ChildNode(1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)
+                ).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             // the XML parser recognizes CDATA even when the element is in the HTML namespace
-            String xmlInput = SharpenRuntime.JavaString.Format("<p xmlns='%s'><![CDATA[Nine > Ten]]></p>", Org.Jsoup.Parser.Parser
+            String xmlInput = iText.Sharpen.Runtime.JavaString.Format("<p xmlns='%s'><![CDATA[Nine > Ten]]></p>", Org.Jsoup.Parser.Parser
                 .NamespaceHtml);
             Document xml = Org.Jsoup.Jsoup.Parse(xmlInput, "", Org.Jsoup.Parser.Parser.XmlParser());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, xml.ExpectFirst(
-                "p").Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, xml.ExpectFirst
+                ("p").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Nine > Ten", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(xml.ExpectFirst("p").ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                ).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Nine > Ten", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(xml.ExpectFirst("p").ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)
+                ).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -521,43 +527,47 @@ namespace Org.Jsoup.Parser {
             String fragment = "<![CDATA[One > Two]]><child />";
             Element html = Org.Jsoup.Jsoup.Parse("<div></div>").ExpectFirst("div");
             html.Html(fragment);
-            Comment comment = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(html.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
+            Comment comment = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(html.ChildNode(0)
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[One ", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" Two]]>", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <TextNode>(html.ChildNode(1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)).
+                GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[One ", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" Two]]>", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <TextNode>(html.ChildNode(1), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, html.ExpectFirst
-                ("child").Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, html.ExpectFirst
+                ("child").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(3, html.ChildNodeSize());
             Element svg = Org.Jsoup.Jsoup.Parse("<svg></svg>").ExpectFirst("svg");
             svg.Html(fragment);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One > Two", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(svg.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svg.ExpectFirst("child"
-                ).Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One > Two", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(svg.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)).
+                GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svg.ExpectFirst
+                ("child").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(2, svg.ChildNodeSize());
             Element math = Org.Jsoup.Jsoup.Parse("<math></math>").ExpectFirst("math");
             math.Html(fragment);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One > Two", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(math.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, math.ExpectFirst
-                ("child").Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One > Two", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(math.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message))
+                .GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, math.ExpectFirst
+                ("child").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(2, math.ChildNodeSize());
             Document xmlDoc = Org.Jsoup.Jsoup.Parse("<root />", "", Org.Jsoup.Parser.Parser.XmlParser());
             Element xml = xmlDoc.ExpectFirst("root");
             xml.Html(fragment);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One > Two", SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf
-                <CDataNode>(xml.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)).GetWholeText
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceXml, xml.ExpectFirst("child"
-                ).Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One > Two", iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf
+                <CDataNode>(xml.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)).
+                GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceXml, xml.ExpectFirst
+                ("child").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(2, xml.ChildNodeSize());
         }
@@ -569,15 +579,15 @@ namespace Org.Jsoup.Parser {
             Element foreignObject = doc.ExpectFirst("foreignObject");
             foreignObject.Html("<section />");
             NUnit.Framework.Assert.AreEqual(1, foreignObject.ChildNodeSize());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, foreignObject.ExpectFirst
-                ("section").Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, foreignObject
+                .ExpectFirst("section").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element annotation = doc.ExpectFirst("annotation-xml");
             annotation.Html("<section />");
             NUnit.Framework.Assert.AreEqual(1, annotation.ChildNodeSize());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, annotation.ExpectFirst
-                ("section").Tag().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, annotation
+                .ExpectFirst("section").Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -586,42 +596,42 @@ namespace Org.Jsoup.Parser {
                  + "<math><script id=s></script></math>");
             Element svgNoscript = doc.ExpectFirst("#n");
             svgNoscript.Html("<child></child>");
-            Element noscriptChild = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgNoscript.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, noscriptChild.Tag
-                ().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            Element noscriptChild = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgNoscript
+                .ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, noscriptChild
+                .Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(1, svgNoscript.ChildNodeSize());
             Element svgPlaintext = doc.ExpectFirst("#p");
             svgPlaintext.Html("<child></child>");
-            Element plaintextChild = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgPlaintext.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, plaintextChild.Tag
-                ().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            Element plaintextChild = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgPlaintext
+                .ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, plaintextChild
+                .Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(1, svgPlaintext.ChildNodeSize());
             Element svgScript = doc.ExpectFirst("#ss");
             svgScript.Html("<child></child>");
-            Element svgScriptChild = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgScript.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svgScriptChild.Tag
-                ().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            Element svgScriptChild = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Element>(svgScript.
+                ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svgScriptChild
+                .Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(1, svgScript.ChildNodeSize());
             Element mathScript = doc.ExpectFirst("#s");
             mathScript.Html("<child></child>");
-            Element scriptChild = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Element>(mathScript.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, scriptChild.Tag
-                ().Namespace(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            Element scriptChild = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Element>(mathScript.ChildNode
+                (0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, scriptChild
+                .Tag().Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             NUnit.Framework.Assert.AreEqual(1, mathScript.ChildNodeSize());
             Element htmlScript = Org.Jsoup.Jsoup.Parse("<script></script>").ExpectFirst("script");
             htmlScript.Html("<child></child>");
-            DataNode scriptData = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<DataNode>(htmlScript.ChildNode
-                (0), failure => new NUnit.Framework.AssertionException(failure.Message));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<child></child>", scriptData.GetWholeData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            DataNode scriptData = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<DataNode>(htmlScript.ChildNode
+                (0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<child></child>", scriptData.GetWholeData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(1, htmlScript.ChildNodeSize());
         }
 
@@ -630,18 +640,18 @@ namespace Org.Jsoup.Parser {
             String h = "<svg id=1><![CDATA[\n<html>\n <foo><&amp;]]></svg>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element svg = doc.ExpectFirst("#1");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html>\n <foo><&amp;", svg.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html>\n <foo><&amp;", svg.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(0, svg.Children().Count);
             NUnit.Framework.Assert.AreEqual(1, svg.ChildNodeSize());
             // no elements, one text node
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg id=\"1\"><![CDATA[\n<html>\n <foo><&amp;]]></svg>"
-                , svg.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg id=\"1\"><![CDATA[\n<html>\n <foo><&amp;]]></svg>"
+                , svg.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            CDataNode cdata = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<CDataNode>(svg.TextNodes()[0], failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\n<html>\n <foo><&amp;", cdata.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            CDataNode cdata = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<CDataNode>(svg.TextNodes()
+                [0], _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\n<html>\n <foo><&amp;", cdata.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -654,10 +664,10 @@ namespace Org.Jsoup.Parser {
             String h = "<svg><![CDATA[" + cdata + "]]></svg>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element svg = doc.ExpectFirst("svg");
-            CDataNode node = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<CDataNode>(svg.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(cdata, node.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            CDataNode node = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<CDataNode>(svg.ChildNode(0)
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(cdata, node.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -666,16 +676,16 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             String data = "//<![CDATA[\n\n  foo();\n//]]>";
             Element script = doc.SelectFirst("script");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", script.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", script.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // won't be parsed as cdata because in script data section
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(data, script.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, script.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(data, script.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, script.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             DataNode dataNode = (DataNode)script.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(data, dataNode.GetWholeData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(data, dataNode.GetWholeData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // see - not a cdata node, because in script. contrast with XmlTreeBuilder - will be cdata.
@@ -684,10 +694,10 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/349 would crash, as character reader would try to seek past EOF
             String h = "<![CDATA[]]";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            Comment comment = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[]]", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Comment comment = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(0), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[]]", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -696,16 +706,17 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element text = doc.ExpectFirst("text");
             IList<Node> nodes = text.ChildNodes();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One ", ((TextNode)nodes[0]).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two <&", ((TextNode)nodes[1]).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two <&", ((CDataNode)nodes[1]).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" Three", ((TextNode)nodes[2]).GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<text>One <![CDATA[Two <&]]> Three</text>", text.OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One ", ((TextNode)nodes[0]).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two <&", ((TextNode)nodes[1]).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two <&", ((CDataNode)nodes[1]).GetWholeText(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" Three", ((TextNode)nodes[2]).GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<text>One <![CDATA[Two <&]]> Three</text>", text
+                .OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -714,12 +725,12 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element text = doc.ExpectFirst("text");
             IList<TextNode> nodes = text.TextNodes();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One ", nodes[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" Two <& ", nodes[1].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" Three", nodes[2].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One ", nodes[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" Two <& ", nodes[1].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" Three", nodes[2].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -727,8 +738,8 @@ namespace Org.Jsoup.Parser {
             String h = "<div>Hello < There <&amp;></div>";
             // parse to <div {#text=Hello < There <&>}>
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello < There <&>", doc.Select("div").First().Text(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello < There <&>", doc.Select("div").First().Text
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -737,12 +748,12 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Elements foos = doc.Select("foo");
             NUnit.Framework.Assert.AreEqual(2, foos.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar", foos.First().Attr("title"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("qux", foos.Last().Attr("title"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("there", foos.Last().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar", foos.First().Attr("title"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("qux", foos.Last().Attr("title"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("there", foos.Last().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -750,19 +761,20 @@ namespace Org.Jsoup.Parser {
             String h = "<p><cust>Test</cust></p><p><cust><cust>Test</cust></cust></p>";
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment(h);
             String @out = doc.Body().Html();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(h, TextUtil.StripNewlines(@out), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(h, TextUtil.StripNewlines(@out), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesBodyFragment() {
             String h = "<!-- comment --><p><a href='foo'>One</a></p>";
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment(h, "http://example.com");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<body><!-- comment --><p><a href=\"foo\">One</a></p></body>"
-                , TextUtil.StripNewlines(doc.Body().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", doc.Select("a").First().AbsUrl
-                ("href"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<body><!-- comment --><p><a href=\"foo\">One</a></p></body>"
+                , TextUtil.StripNewlines(doc.Body().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", doc.Select("a").First(
+                ).AbsUrl("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -770,14 +782,14 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1404
             String expectedHtml = "<isindex></isindex>";
             Document doc = Org.Jsoup.Jsoup.Parse("<isindex>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedHtml, doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedHtml, doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.ParseBodyFragment("<isindex>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedHtml, doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedHtml, doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.ParseBodyFragment("<table><input></table>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<input>\n<table></table>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<input>\n<table></table>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -805,9 +817,9 @@ namespace Org.Jsoup.Parser {
             parser.TagSet().ValueOf("foo:bar", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.SelfClose
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(h, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<foo:bar id=\"1\"></foo:bar><abc:def id=\"2\">Foo<p>Hello</p></abc:def><foo:bar>There</foo:bar>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<foo:bar id=\"1\"></foo:bar><abc:def id=\"2\">Foo<p>Hello</p></abc:def><foo:bar>There</foo:bar>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // we used to allow self-closing for any tag in html, but spec no longer allows
@@ -816,9 +828,9 @@ namespace Org.Jsoup.Parser {
             // by default, self-closing flag has no impact (see detailed tests for self-closing below)
             String h = "<div id='1' /><script src='/foo'></script><div id=2><img /><img></div><a id=3 /><i /><foo /><foo>One</foo> <hr /> hr text <hr> hr text two";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div id=\"1\"><script src=\"/foo\"></script><div id=\"2\"><img><img></div><a id=\"3\"><i><foo><foo>One</foo><hr>hr text<hr>hr text two</foo></i></a></div>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div id=\"1\"><script src=\"/foo\"></script><div id=\"2\"><img><img></div><a id=\"3\"><i><foo><foo>One</foo><hr>hr text<hr>hr text two</foo></i></a></div>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -829,9 +841,9 @@ namespace Org.Jsoup.Parser {
             parser.TagSet().ValueOf("noframes", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.SelfClose
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(h, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noframes></noframes><meta name=\"foo\"></head><body>One</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noframes></noframes><meta name=\"foo\"></head><body>One</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -841,9 +853,9 @@ namespace Org.Jsoup.Parser {
             parser.TagSet().ValueOf("style", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.SelfClose
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(h, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><style></style><meta name=\"foo\"></head><body>One</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><style></style><meta name=\"foo\"></head><body>One</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -853,9 +865,9 @@ namespace Org.Jsoup.Parser {
             parser.TagSet().ValueOf("title", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.SelfClose
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(h, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><title></title><meta name=\"foo\"></head><body>One</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><title></title><meta name=\"foo\"></head><body>One</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -865,9 +877,9 @@ namespace Org.Jsoup.Parser {
             parser.TagSet().ValueOf("iframe", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.SelfClose
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(h, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><p>One</p><iframe id=\"1\"></iframe><p>Two</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><p>One</p><iframe id=\"1\"></iframe><p>Two</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -875,8 +887,8 @@ namespace Org.Jsoup.Parser {
             // this test makes sure [<a href=/>link</a>] is parsed as [<a href="/">link</a>], not [<a href="" /><a>link</a>]
             String h = "<a href=/>link</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a href=\"/\">link</a>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a href=\"/\">link</a>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -897,8 +909,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(4, doc.Select("dt, dd").Count);
             Elements dts = doc.Select("dt");
             NUnit.Framework.Assert.AreEqual(2, dts.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Zug", dts[1].NextElementSibling().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Zug", dts[1].NextElementSibling().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -906,22 +918,24 @@ namespace Org.Jsoup.Parser {
             // per the spec, dt and dd are inline, but in practise are block
             String h = "<dl><dt><div id=1>Term</div></dt><dd><div id=2>Def</div></dd></dl>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("dt", ((Element)doc.Select("#1").First().Parent()).TagName
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("dd", ((Element)doc.Select("#2").First().Parent()).TagName
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<dl><dt><div id=\"1\">Term</div></dt><dd><div id=\"2\">Def</div></dd></dl>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("dt", ((Element)doc.Select("#1").First().Parent(
+                )).TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("dd", ((Element)doc.Select("#2").First().Parent(
+                )).TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<dl><dt><div id=\"1\">Term</div></dt><dd><div id=\"2\">Def</div></dd></dl>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesFrames() {
             String h = "<html><head><script></script><noscript></noscript></head><frameset><frame src=foo></frame><frame src=foo></frameset></html>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><script></script><noscript></noscript></head><frameset><frame src=\"foo\"><frame src=\"foo\"></frameset></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><script></script><noscript></noscript></head><frameset><frame src=\"foo\"><frame src=\"foo\"></frameset></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // no body auto vivification
@@ -929,9 +943,9 @@ namespace Org.Jsoup.Parser {
         public virtual void IgnoresContentAfterFrameset() {
             String h = "<html><head><title>One</title></head><frameset><frame /><frame /></frameset><table></table></html>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><title>One</title></head><frameset><frame><frame></frameset></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><title>One</title></head><frameset><frame><frame></frameset></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // no body, no table. No crash!
@@ -941,16 +955,16 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().PrettyPrint(false);
             Element htmlEl = doc.ExpectFirst("html");
-            Comment afterFrameset = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(htmlEl.ChildNode(2
-                ), failure => new NUnit.Framework.AssertionException(failure.Message));
-            Comment afterHtml = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(1), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(htmlEl, ((Element)afterFrameset.Parent()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(doc, ((Element)afterHtml.Parent()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, doc.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Comment afterFrameset = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(htmlEl.ChildNode
+                (2), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            Comment afterHtml = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(1
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(htmlEl, ((Element)afterFrameset.Parent()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(doc, ((Element)afterHtml.Parent()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, doc.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -958,12 +972,12 @@ namespace Org.Jsoup.Parser {
             String h = "<TD BGCOLOR=\"#EEEEFF\" CLASS=\"NavBarCell1\">    <A HREF=\"deprecated-list.html\"><FONT CLASS=\"NavBarFont1\"><B>Deprecated</B></FONT></A>&nbsp;</TD>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element a = doc.Select("a").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Deprecated", a.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("font", a.Child(0).TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("b", a.Child(0).Child(0).TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Deprecated", a.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("font", a.Child(0).TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("b", a.Child(0).Child(0).TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -971,43 +985,43 @@ namespace Org.Jsoup.Parser {
             String h = "<head><base target='_blank'></head><body><a href=/foo>Test</a></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(h, "http://example.com/");
             Element a = doc.Select("a").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/foo", a.Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", a.Attr("abs:href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/foo", a.Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", a.Attr("abs:href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NormalisesDocument() {
             String h = "<!doctype html>One<html>Two<head>Three<link></head>Four<body>Five </body>Six </html>Seven ";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype html><html><head></head><body>OneTwoThree<link>FourFive Six Seven</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype html><html><head></head><body>OneTwoThree<link>FourFive Six Seven</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NormalisesEmptyDocument() {
             Document doc = Org.Jsoup.Jsoup.Parse("");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body></body></html>", TextUtil.StripNewlines
-                (doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body></body></html>", TextUtil
+                .StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
         [NUnit.Framework.Test]
         public virtual void NormalisesHeadlessBody() {
             Document doc = Org.Jsoup.Jsoup.Parse("<html><body><span class=\"foo\">bar</span>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><span class=\"foo\">bar</span></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><span class=\"foo\">bar</span></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NormalisedBodyAfterContent() {
             Document doc = Org.Jsoup.Jsoup.Parse("<font face=Arial><body class=name><div>One</div></body></font>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body class=\"name\"><font face=\"Arial\"><div>One</div></font></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body class=\"name\"><font face=\"Arial\"><div>One</div></font></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1015,8 +1029,8 @@ namespace Org.Jsoup.Parser {
             String h = "<meta http-equiv=Content-Type content=text/html; charset=gb2312>";
             // example cited for reason of html5's <meta charset> element
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("gb2312", doc.Select("meta").Attr("charset"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("gb2312", doc.Select("meta").Attr("charset"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1024,17 +1038,17 @@ namespace Org.Jsoup.Parser {
             // jsoup used to not allow hgroup in h{n}, but that's not in spec, and browsers are OK
             Document doc = Org.Jsoup.Jsoup.Parse("<h1>Hello <h2>There <hgroup><h1>Another<h2>headline</hgroup> <hgroup><h1>More</h1><p>stuff</p></hgroup>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<h1>Hello</h1><h2>There<hgroup><h1>Another</h1><h2>headline</h2></hgroup><hgroup><h1>More</h1><p>stuff</p></hgroup></h2>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<h1>Hello</h1><h2>There<hgroup><h1>Another</h1><h2>headline</h2></hgroup><hgroup><h1>More</h1><p>stuff</p></hgroup></h2>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestRelaxedTags() {
             Document doc = Org.Jsoup.Jsoup.Parse("<abc_def id=1>Hello</abc_def> <abc-def>There</abc-def>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<abc_def id=\"1\">Hello</abc_def> <abc-def>There</abc-def>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<abc_def id=\"1\">Hello</abc_def> <abc-def>There</abc-def>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1042,61 +1056,61 @@ namespace Org.Jsoup.Parser {
             // h* tags (h1 .. h9) in browsers can handle any internal content other than other h*. which is not per any
             // spec, which defines them as containing phrasing content only. so, reality over theory.
             Document doc = Org.Jsoup.Jsoup.Parse("<h1>Hello <div>There</div> now</h1> <h2>More <h3>Content</h3></h2>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<h1>Hello<div>There</div>now</h1><h2>More</h2><h3>Content</h3>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<h1>Hello<div>There</div>now</h1><h2>More</h2><h3>Content</h3>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestSpanContents() {
             // like h1 tags, the spec says SPAN is phrasing only, but browsers and publisher treat span as a block tag
             Document doc = Org.Jsoup.Jsoup.Parse("<span>Hello <div>there</div> <span>now</span></span>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<span>Hello <div>there</div> <span>now</span></span>", 
-                TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<span>Hello <div>there</div> <span>now</span></span>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesImageInNoscriptFallbackInHead() {
             Document doc = Org.Jsoup.Jsoup.Parse("<html><head><noscript><img src='foo'></noscript></head><body><p>Hello</p></body></html>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><img src=\"foo\"></noscript></head><body><p>Hello</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><img src=\"foo\"></noscript></head><body><p>Hello</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesNoscriptFallbackAsContainedDomInHead() {
             Document doc = Org.Jsoup.Jsoup.Parse("<head><noscript><p>head</p><img src=x><title>N</title></noscript><title>After</title></head><body>B</body>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><p>head</p><img src=\"x\"><title>N</title></noscript><title>After</title></head><body>B</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><p>head</p><img src=\"x\"><title>N</title></noscript><title>After</title></head><body>B</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackDoesNotCloseOuterHead() {
             Document doc = Org.Jsoup.Jsoup.Parse("<head><noscript></head><p>x</p></noscript><title>T</title></head><body>B</body>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><p>x</p></noscript><title>T</title></head><body>B</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><p>x</p></noscript><title>T</title></head><body>B</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesNoscriptFallbackAsPlainMarkupIsland() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><noscript><p>one<p>two<ul><li>a<li>b</ul></noscript>B</body>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><p>one<p>two<ul><li>a<li>b</li></li></ul></p></p></noscript>B</body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><p>one<p>two<ul><li>a<li>b</li></li></ul></p></p></noscript>B</body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void EncodedNoscriptFallbackRemainsText() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><noscript>&lt;p&gt;x&lt;/p&gt;</noscript></body>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript>&lt;p&gt;x&lt;/p&gt;</noscript></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript>&lt;p&gt;x&lt;/p&gt;</noscript></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1105,24 +1119,24 @@ namespace Org.Jsoup.Parser {
                 );
             Element script = doc.ExpectFirst("noscript script");
             Elements titles = doc.Select("noscript title");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>x</p>", script.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(script.SelectFirst("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("&lt;i&gt;t&lt;/i&gt;", titles[0].Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", titles[1].Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("after", doc.ExpectFirst("body > p").Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>x</p>", script.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(script.SelectFirst("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("&lt;i&gt;t&lt;/i&gt;", titles[0].Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", titles[1].Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("after", doc.ExpectFirst("body > p").Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.TagSet().ValueOf("x-data", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.Data);
             Document custom = Org.Jsoup.Jsoup.Parse("<noscript><x-data><p>x</p></x-data></noscript>", "", parser);
             Element data = custom.ExpectFirst("x-data");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>x</p>", data.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(data.SelectFirst("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>x</p>", data.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(data.SelectFirst("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1130,18 +1144,18 @@ namespace Org.Jsoup.Parser {
             // script-data tokenization owns the apparent noscript end tag through EOF (effectively same as spec; unclosed rcdata will eat remaining content)
             Document doc = Org.Jsoup.Jsoup.Parse("<body><noscript><script>bad</noscript><p>after</p>");
             Element script = doc.ExpectFirst("noscript > script");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bad</noscript><p>after</p>", script.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(doc.SelectFirst("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bad</noscript><p>after</p>", script.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(doc.SelectFirst("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackDoesNotEnterPlaintextMode() {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript><plaintext><p>x</p></noscript><p>after</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><plaintext><p>x</p></plaintext></noscript></head><body><p>after</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><plaintext><p>x</p></plaintext></noscript></head><body><p>after</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1149,21 +1163,21 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.TagSet().ValueOf("fallback", Org.Jsoup.Parser.Parser.NamespaceHtml).Set(Org.Jsoup.Parser.Tag.Void);
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript><fallback><p>x</p></noscript>", "", parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><fallback><p>x</p></noscript></head><body></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><fallback><p>x</p></noscript></head><body></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void DoesNotEnterTableOrSelectModesInsideNoscript() {
             Document table = Org.Jsoup.Jsoup.Parse("<table><noscript><tr><td>x</td></tr></noscript></table>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><table><noscript><tr><td>x</td></tr></noscript></table></body></html>"
-                , TextUtil.StripNewlines(table.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><table><noscript><tr><td>x</td></tr></noscript></table></body></html>"
+                , TextUtil.StripNewlines(table.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Document select = Org.Jsoup.Jsoup.Parse("<select><noscript><option>x</option></noscript></select>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><select><noscript><option>x</option></noscript></select></body></html>"
-                , TextUtil.StripNewlines(select.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><select><noscript><option>x</option></noscript></select></body></html>"
+                , TextUtil.StripNewlines(select.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1171,8 +1185,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript></noscript>");
             Element noscript = doc.ExpectFirst("noscript");
             noscript.Html("<table><tr><td>x</td></tr></table>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tr><td>x</td></tr></table>", TextUtil.StripNewlines
-                (noscript.Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tr><td>x</td></tr></table>", TextUtil.StripNewlines
+                (noscript.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1182,9 +1196,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript></noscript>");
             Element noscript = doc.ExpectFirst("noscript");
             noscript.Html("<p>one</noscript><table><tr><td>x</td></tr></table>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>one<table><tr><td>x</td></tr></table></p>", TextUtil
-                .StripNewlines(noscript.Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>one<table><tr><td>x</td></tr></table></p>", 
+                TextUtil.StripNewlines(noscript.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1193,93 +1207,93 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript></noscript>");
             Element noscript = doc.ExpectFirst("noscript");
             noscript.Html("<noscript><b>x</b></noscript><table><tr><td>y</td></tr></table>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<noscript><b>x</b></noscript><table><tr><td>y</td></tr></table>"
-                , TextUtil.StripNewlines(noscript.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<noscript><b>x</b></noscript><table><tr><td>y</td></tr></table>"
+                , TextUtil.StripNewlines(noscript.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TreatsForeignContentAsPlainHtmlInsideNoscript() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><noscript><svg><path d='M0 0'></path><foreignObject><p>x</p></foreignObject></svg><p>y</p></noscript></body>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><svg><path d=\"M0 0\"></path><foreignobject><p>x</p></foreignobject></svg><p>y</p></noscript></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><svg><path d=\"M0 0\"></path><foreignobject><p>x</p></foreignobject></svg><p>y</p></noscript></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackEndTagInsideCommentIsNotAClose() {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript><!-- </noscript> --><p>x</p></noscript>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><!-- </noscript> --><p>x</p></noscript></head><body></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><!-- </noscript> --><p>x</p></noscript></head><body></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackEndTagInsideAttributeIsNotAClose() {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript><div data='</noscript>'>x</div></noscript>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><div data=\"&lt;/noscript&gt;\">x</div></noscript></head><body></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><div data=\"&lt;/noscript&gt;\">x</div></noscript></head><body></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptReconstructsFormattingElementsInBody() {
             Document doc = Org.Jsoup.Jsoup.Parse("<p><b>one</p><noscript>two</noscript>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><b>one</b></p><b><noscript>two</noscript></b>", TextUtil
-                .StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><b>one</b></p><b><noscript>two</noscript></b>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackContentBlocksFrameset() {
             Document doc = Org.Jsoup.Jsoup.Parse("<head></head><noscript><p>x</p></noscript><frameset><frame src=x></frameset>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><p>x</p></noscript></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><noscript><p>x</p></noscript></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyNoscriptFallbackDoesNotBlockFrameset() {
             Document doc = Org.Jsoup.Jsoup.Parse("<head></head><noscript><!--x--></noscript><frameset><frame src=x></frameset>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><frameset><frame src=\"x\"></frameset></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><frameset><frame src=\"x\"></frameset></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackDoesNotMutateOuterFormattingElement() {
             Document doc = Org.Jsoup.Jsoup.Parse("<a href=1><noscript><a href=2>x</a></noscript>y</a>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a href=\"1\"><noscript><a href=\"2\">x</a></noscript>y</a>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a href=\"1\"><noscript><a href=\"2\">x</a></noscript>y</a>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackTemplateDoesNotTrapParser() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><noscript><template><b>x</noscript><p>after</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<noscript><template><b>x</b></template></noscript><p>after</p>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<noscript><template><b>x</b></template></noscript><p>after</p>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NestedNoscriptStartDoesNotCreateNestedIsland() {
             Document doc = Org.Jsoup.Jsoup.Parse("<noscript><noscript></noscript><p>body</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><noscript></noscript></noscript></head><body><p>body</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><noscript></noscript></noscript></head><body><p>body</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoscriptFallbackDoesNotResetToOuterInsertionMode() {
             Document doc = Org.Jsoup.Jsoup.Parse("<head><noscript><select></select><p>x</p></noscript><title>T</title></head>"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><select></select><p>x</p></noscript><title>T</title></head><body></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><noscript><select></select><p>x</p></noscript><title>T</title></head><body></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1298,9 +1312,9 @@ namespace Org.Jsoup.Parser {
             }
             html.Append("</noscript>");
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser().SetMaxDepth(32);
-            Document doc = SharpenRuntime.Testing.JavaAssertions.DoesNotThrow<Document>(() => Org.Jsoup.Jsoup.Parse(html
-                .ToString(), "", parser), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            Document doc = iText.Sharpen.Runtime.Testing.JavaAssertions.DoesNotThrow<Document>(() => Org.Jsoup.Jsoup.Parse
+                (html.ToString(), "", parser), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(2001, doc.Select("noscript").Count);
         }
 
@@ -1321,8 +1335,9 @@ namespace Org.Jsoup.Parser {
             String[] strings = new String[] { "<noscript>", "<noscript>One" };
             foreach (String html in strings) {
                 Document doc = Org.Jsoup.Jsoup.Parse(html);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(html + "</noscript>", TextUtil.StripNewlines(doc.Head()
-                    .Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html + "</noscript>", TextUtil.StripNewlines(doc
+                    .Head().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                    );
             }
         }
 
@@ -1330,8 +1345,8 @@ namespace Org.Jsoup.Parser {
         public virtual void TestAFlowContents() {
             // html5 has <a> as either phrasing or block
             Document doc = Org.Jsoup.Jsoup.Parse("<a>Hello <div>there</div> <span>now</span></a>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a>Hello \n <div>there</div> \n <span>now</span></a>", 
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a>Hello \n <div>there</div> \n <span>now</span></a>"
+                , (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1339,9 +1354,9 @@ namespace Org.Jsoup.Parser {
         public virtual void TestFontFlowContents() {
             // html5 has no definition of <font>; often used as flow
             Document doc = Org.Jsoup.Jsoup.Parse("<font>Hello <div>there</div> <span>now</span></font>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<font>Hello <div>there</div> <span>now</span></font>", 
-                TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<font>Hello <div>there</div> <span>now</span></font>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1349,8 +1364,9 @@ namespace Org.Jsoup.Parser {
             // whatwg: <b><i></b></i>
             String h = "<p>1<b>2<i>3</b>4</i>5</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>1<b>2<i>3</i></b><i>4</i>5</p>", doc.Body().Html(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>1<b>2<i>3</i></b><i>4</i>5</p>", doc.Body().
+                Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         // adoption agency on </b>, reconstruction of formatters on 4.
@@ -1359,8 +1375,8 @@ namespace Org.Jsoup.Parser {
             //  whatwg: <b><p></b></p>
             String h = "<b>1<p>2</b>3</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<b>1</b>\n<p><b>2</b>3</p>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<b>1</b>\n<p><b>2</b>3</p>", doc.Body().Html(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1368,8 +1384,8 @@ namespace Org.Jsoup.Parser {
             String h = "<a 1><div 2><div 3><a 4>child</a></div></div></a>";
             String w = "<a 1></a> <div 2> <a 1></a> <div 3> <a 1></a><a 4>child</a> </div> </div>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(StringUtil.NormaliseWhitespace(w), StringUtil.NormaliseWhitespace
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(StringUtil.NormaliseWhitespace(w), StringUtil.NormaliseWhitespace
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1379,9 +1395,9 @@ namespace Org.Jsoup.Parser {
             // also tests foster parenting
             String h = "<table><b><tr><td>aaa</td></tr>bbb</table>ccc";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<b></b><b>bbb</b><table><tbody><tr><td>aaa</td></tr></tbody></table><b>ccc</b>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<b></b><b>bbb</b><table><tbody><tr><td>aaa</td></tr></tbody></table><b>ccc</b>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1394,8 +1410,8 @@ namespace Org.Jsoup.Parser {
             String want = "<!doctype html>\n" + "<html>\n" + "<head></head>\n" + "<body>\n" + "<p><b class=\"x\"><b class=\"x\"><b><b class=\"x\"><b class=\"x\"><b>X </b></b></b></b></b></b></p>\n"
                  + "<p><b class=\"x\"><b><b class=\"x\"><b class=\"x\"><b>X </b></b></b></b></b></p>\n" + "<p><b class=\"x\"><b><b class=\"x\"><b class=\"x\"><b><b><b class=\"x\"><b>X </b></b></b></b></b></b></b></b></p>\n"
                  + "<p>X</p>\n" + "</body>\n" + "</html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, doc.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, doc.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1403,8 +1419,8 @@ namespace Org.Jsoup.Parser {
             String h = "<a href='http://example.com/'>Link<p>Error link</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             String want = "<a href=\"http://example.com/\">Link</a>\n<p><a href=\"http://example.com/\">Error link</a></p>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1412,8 +1428,8 @@ namespace Org.Jsoup.Parser {
             // tests attributes and multi b
             String h = "<p><b class=one>One <i>Two <b>Three</p><p>Hello</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><b class=\"one\">One <i>Two <b>Three</b></i></b></p>\n<p><b class=\"one\"><i><b>Hello</b></i></b></p>"
-                , doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><b class=\"one\">One <i>Two <b>Three</b></i></b></p>\n<p><b class=\"one\"><i><b>Hello</b></i></b></p>"
+                , doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1424,25 +1440,26 @@ namespace Org.Jsoup.Parser {
             String h = "<p><b>One</p> <table><tr><td><p><i>Three<p>Four</i></td></tr></table> <p>Five</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             String want = "<p><b>One</b></p><b> <table><tbody><tr><td><p><i>Three</i></p><p><i>Four</i></p></td></tr></tbody></table> <p>Five</p></b>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Body().Html()), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void CommentBeforeHtml() {
             String h = "<!-- comment --><!-- comment 2 --><p>One</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!-- comment --><!-- comment 2 --><html><head></head><body><p>One</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!-- comment --><!-- comment 2 --><html><head></head><body><p>One</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void EmptyTdTag() {
             String h = "<table><tr><td>One</td><td id='2' /></tr></table>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<td>One</td>\n<td id=\"2\"></td>", doc.Select("tr").First
-                ().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<td>One</td>\n<td id=\"2\"></td>", doc.Select("tr"
+                ).First().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -1451,10 +1468,10 @@ namespace Org.Jsoup.Parser {
             String h = "<a class=lp href=/lib/14160711/>link text</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
             Element a = doc.Select("a").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("link text", a.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/lib/14160711/", a.Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("link text", a.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/lib/14160711/", a.Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1470,157 +1487,162 @@ namespace Org.Jsoup.Parser {
         // only one table
         [NUnit.Framework.Test]
         public virtual void HandlesUnclosedTitleAtEof() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data").Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data<", Org.Jsoup.Jsoup.Parse("<title>Data<").Title(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</", Org.Jsoup.Jsoup.Parse("<title>Data</").Title(
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</t", Org.Jsoup.Jsoup.Parse("<title>Data</t").Title
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</ti", Org.Jsoup.Jsoup.Parse("<title>Data</ti").Title
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data</title>").Title
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data</title >").Title
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data").Title
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data<", Org.Jsoup.Jsoup.Parse("<title>Data<").Title
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</", Org.Jsoup.Jsoup.Parse("<title>Data</")
+                .Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</t", Org.Jsoup.Jsoup.Parse("<title>Data</t"
+                ).Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</ti", Org.Jsoup.Jsoup.Parse("<title>Data</ti"
+                ).Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data</title>"
+                ).Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<title>Data</title >"
+                ).Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesUnclosedTitle() {
             Document one = Org.Jsoup.Jsoup.Parse("<title>One <b>Two <b>Three</TITLE><p>Test</p>");
             // has title, so <b> is plain text
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One <b>Two <b>Three", one.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Test", one.Select("p").First().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One <b>Two <b>Three", one.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Test", one.Select("p").First().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Document two = Org.Jsoup.Jsoup.Parse("<title>One<b>Two <p>Test</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One<b>Two <p>Test</p>", two.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", two.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One<b>Two <p>Test</p>", two.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", two.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesUnclosedScriptAtEof() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data").Select("script"
-                ).First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data").Select
+                ("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data<", Org.Jsoup.Jsoup.Parse("<script>Data<").Select(
-                "script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</sc", Org.Jsoup.Jsoup.Parse("<script>Data</sc").Select
-                ("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</-sc", Org.Jsoup.Jsoup.Parse("<script>Data</-sc")
-                .Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</sc-", Org.Jsoup.Jsoup.Parse("<script>Data</sc-")
-                .Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</sc--", Org.Jsoup.Jsoup.Parse("<script>Data</sc--"
-                ).Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script>").
-                Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</script", Org.Jsoup.Jsoup.Parse("<script>Data</script"
-                ).Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script ").
-                Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n")
-                .Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n="
-                ).Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n=\""
-                ).Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n=\"p"
-                ).Select("script").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data<", Org.Jsoup.Jsoup.Parse("<script>Data<").
+                Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</sc", Org.Jsoup.Jsoup.Parse("<script>Data</sc"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</-sc", Org.Jsoup.Jsoup.Parse("<script>Data</-sc"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</sc-", Org.Jsoup.Jsoup.Parse("<script>Data</sc-"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</sc--", Org.Jsoup.Jsoup.Parse("<script>Data</sc--"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script>"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</script", Org.Jsoup.Jsoup.Parse("<script>Data</script"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script "
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n="
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n=\""
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<script>Data</script n=\"p"
+                ).Select("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesUnclosedRawtextAtEof() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<style>Data").Select("style"
-                ).First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<style>Data").Select
+                ("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</st", Org.Jsoup.Jsoup.Parse("<style>Data</st").Select
-                ("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<style>Data</style>").Select
-                ("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</style", Org.Jsoup.Jsoup.Parse("<style>Data</style"
-                ).Select("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</-style", Org.Jsoup.Jsoup.Parse("<style>Data</-style"
-                ).Select("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</style-", Org.Jsoup.Jsoup.Parse("<style>Data</style-"
-                ).Select("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Data</style--", Org.Jsoup.Jsoup.Parse("<style>Data</style--"
-                ).Select("style").First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</st", Org.Jsoup.Jsoup.Parse("<style>Data</st"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data", Org.Jsoup.Jsoup.Parse("<style>Data</style>"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</style", Org.Jsoup.Jsoup.Parse("<style>Data</style"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</-style", Org.Jsoup.Jsoup.Parse("<style>Data</-style"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</style-", Org.Jsoup.Jsoup.Parse("<style>Data</style-"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Data</style--", Org.Jsoup.Jsoup.Parse("<style>Data</style--"
+                ).Select("style").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NoImplicitFormForTextAreas() {
             // old jsoup parser would create implicit forms for form children like <textarea>, but no more
             Document doc = Org.Jsoup.Jsoup.Parse("<textarea>One</textarea>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<textarea>One</textarea>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<textarea>One</textarea>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesEscapedScript() {
             Document doc = Org.Jsoup.Jsoup.Parse("<script><!-- one <script>Blah</script> --></script>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!-- one <script>Blah</script> -->", doc.Select("script"
-                ).First().Data(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!-- one <script>Blah</script> -->", doc.Select
+                ("script").First().Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
         [NUnit.Framework.Test]
         public virtual void Handles0CharacterAsText() {
             Document doc = Org.Jsoup.Jsoup.Parse("0<p>0</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("0\n<p>0</p>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("0\n<p>0</p>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesNullInData() {
             Document doc = Org.Jsoup.Jsoup.Parse("<p id=\u0000>Blah \u0000</p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p id=\"\uFFFD\">Blah</p>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p id=\"\uFFFD\">Blah</p>", doc.Body().Html(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         // replaced in attr, discarded in data
         [NUnit.Framework.Test]
         public virtual void HandlesNullInComments() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><!-- \u0000 \u0000 -->");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!-- \uFFFD \uFFFD -->", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!-- \uFFFD \uFFFD -->", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesNewlinesAndWhitespaceInTag() {
             Document doc = Org.Jsoup.Jsoup.Parse("<a \n href=\"one\" \r\n id=\"two\" \f >");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a href=\"one\" id=\"two\"></a>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a href=\"one\" id=\"two\"></a>", doc.Body().Html
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesWhitespaceInoDocType() {
             String html = "<!DOCTYPE html\r\n" + "      PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\r\n" + "      \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">"
-                , doc.ChildNode(0).OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">"
+                , doc.ChildNode(0).OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1630,35 +1652,35 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, "http://example.com", parser);
             IList<ParseError> errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(10, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:21>: Attributes incorrectly present on end tag [/p]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:21>: Attributes incorrectly present on end tag [/p]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<2:16>: Unexpected Doctype token [<!doctype html>] when in state [InBody]"
-                , errors[1].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<2:16>: Unexpected Doctype token [<!doctype html>] when in state [InBody]"
+                , errors[1].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:2>: Invalid character reference: invalid named reference [arrgh]"
-                , errors[2].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:2>: Invalid character reference: invalid named reference [arrgh]"
+                , errors[2].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:16>: Tag [font] cannot be self-closing; not a void tag"
-                , errors[3].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:16>: Tag [font] cannot be self-closing; not a void tag"
+                , errors[3].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:20>: Invalid character reference: missing semicolon on [&#33]"
-                , errors[4].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:20>: Invalid character reference: missing semicolon on [&#33]"
+                , errors[4].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:25>: Invalid character reference: missing semicolon on [&amp]"
-                , errors[5].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:25>: Invalid character reference: missing semicolon on [&amp]"
+                , errors[5].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:36>: Invalid character reference: character [1114112] outside of valid range"
-                , errors[6].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:36>: Invalid character reference: character [1114112] outside of valid range"
+                , errors[6].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:48>: Unexpected EndTag token [</div>] when in state [InBody]"
-                , errors[7].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:48>: Unexpected EndTag token [</div>] when in state [InBody]"
+                , errors[7].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:52>: Unexpectedly reached end of file (EOF) in input state [TagName]"
-                , errors[8].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:52>: Unexpectedly reached end of file (EOF) in input state [TagName]"
+                , errors[8].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:52>: Unexpected EOF token [] when in state [InBody]"
-                , errors[9].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:52>: Unexpected EOF token [] when in state [InBody]"
+                , errors[9].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1669,14 +1691,14 @@ namespace Org.Jsoup.Parser {
             Document doc = parser.ParseInput(html, "http://example.com");
             IList<ParseError> errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(3, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:21>: Attributes incorrectly present on end tag [/p]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:21>: Attributes incorrectly present on end tag [/p]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<2:16>: Unexpected Doctype token [<!doctype html>] when in state [InBody]"
-                , errors[1].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<2:16>: Unexpected Doctype token [<!doctype html>] when in state [InBody]"
+                , errors[1].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<3:2>: Invalid character reference: invalid named reference [arrgh]"
-                , errors[2].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<3:2>: Invalid character reference: invalid named reference [arrgh]"
+                , errors[2].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1702,18 +1724,18 @@ namespace Org.Jsoup.Parser {
         public virtual void HandlesCommentsInTable() {
             String html = "<table><tr><td>text</td><!-- Comment --></tr></table>";
             Document node = Org.Jsoup.Jsoup.ParseBodyFragment(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><table><tbody><tr><td>text</td><!-- Comment --></tr></tbody></table></body></html>"
-                , TextUtil.StripNewlines(node.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body><table><tbody><tr><td>text</td><!-- Comment --></tr></tbody></table></body></html>"
+                , TextUtil.StripNewlines(node.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesQuotesInCommentsInScripts() {
             String html = "<script>\n" + "  <!--\n" + "    document.write('</scr' + 'ipt>');\n" + "  // -->\n" + "</script>";
             Document node = Org.Jsoup.Jsoup.ParseBodyFragment(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<script>\n" + "  <!--\n" + "    document.write('</scr' + 'ipt>');\n"
-                 + "  // -->\n" + "</script>", node.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<script>\n" + "  <!--\n" + "    document.write('</scr' + 'ipt>');\n"
+                 + "  // -->\n" + "</script>", node.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1722,11 +1744,11 @@ namespace Org.Jsoup.Parser {
             IList<Node> nodes = Org.Jsoup.Parser.Parser.ParseFragment(html, null, "http://example.com/");
             NUnit.Framework.Assert.AreEqual(1, nodes.Count);
             // returns <html> node (not document) -- no context means doc gets created
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html", nodes[0].NodeName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <ol> <li>One</li> </ol> <p>Two</p> </body> </html>"
-                , StringUtil.NormaliseWhitespace(nodes[0].OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html", nodes[0].NodeName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <ol> <li>One</li> </ol> <p>Two</p> </body> </html>"
+                , StringUtil.NormaliseWhitespace(nodes[0].OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1734,8 +1756,8 @@ namespace Org.Jsoup.Parser {
             // only base entities, not extended entities, should allow prefix match (i.e., those in the spec named list that don't include a trailing ; - https://html.spec.whatwg.org/multipage/named-characters.html)
             String html = "One &clubsuite; &clubsuit;";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(StringUtil.NormaliseWhitespace("One &amp;clubsuite; ♣")
-                , doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(StringUtil.NormaliseWhitespace("One &amp;clubsuite; ♣"
+                ), doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1746,8 +1768,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().EscapeMode(Entities.EscapeMode.extended).Charset("ascii");
             // modifies output only to clarify test
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("&amp; \" &reg; &amp;icy &amp;hopf &icy; &hopf;", doc.Body
-                ().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("&amp; \" &reg; &amp;icy &amp;hopf &icy; &hopf;"
+                , doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -1756,21 +1779,22 @@ namespace Org.Jsoup.Parser {
             String html = "a&nbspc&shyc I'm &notit; I tell you. I'm &notin; I tell you.";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().EscapeMode(Entities.EscapeMode.extended).Charset("ascii");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a&nbsp;c&shy;c I'm &not;it; I tell you. I'm &notin; I tell you."
-                , doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a&nbsp;c&shy;c I'm &not;it; I tell you. I'm &notin; I tell you."
+                , doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a cc I'm ¬it; I tell you. I'm ∉ I tell you.", doc.Body
-                ().Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a cc I'm ¬it; I tell you. I'm ∉ I tell you.", doc
+                .Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // and in an attribute:
             html = "<a title=\"&nbspc&shyc I'm &notit; I tell you. I'm &notin; I tell you.\">One</a>";
             doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().EscapeMode(Entities.EscapeMode.extended).Charset("ascii");
             Element el = doc.ExpectFirst("a");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a title=\"&amp;nbspc&amp;shyc I'm &amp;notit; I tell you. I'm &notin; I tell you.\">One</a>"
-                , el.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a title=\"&amp;nbspc&amp;shyc I'm &amp;notit; I tell you. I'm &notin; I tell you.\">One</a>"
+                , el.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("&nbspc&shyc I'm &notit; I tell you. I'm ∉ I tell you."
-                , el.Attr("title"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("&nbspc&shyc I'm &notit; I tell you. I'm ∉ I tell you."
+                , el.Attr("title"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1778,17 +1802,18 @@ namespace Org.Jsoup.Parser {
         public virtual void HandlesXmlDeclarationAsBogusComment() {
             String html = "<?xml encoding='UTF-8' ?><body>One</body>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!--?xml encoding='UTF-8' ?--> <html> <head></head> <body>One</body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!--?xml encoding='UTF-8' ?--> <html> <head></head> <body>One</body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesTagsInTextarea() {
             String html = "<textarea><p>Jsoup</p></textarea>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<textarea>&lt;p&gt;Jsoup&lt;/p&gt;</textarea>", doc.Body
-                ().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<textarea>&lt;p&gt;Jsoup&lt;/p&gt;</textarea>", 
+                doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         // form tests
@@ -1801,10 +1826,10 @@ namespace Org.Jsoup.Parser {
             FormElement form = (FormElement)el;
             Elements controls = form.Elements();
             NUnit.Framework.Assert.AreEqual(2, controls.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1", controls[0].Id(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2", controls[1].Id(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1", controls[0].Id(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2", controls[1].Id(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1817,13 +1842,13 @@ namespace Org.Jsoup.Parser {
             FormElement form = (FormElement)el;
             Elements controls = form.Elements();
             NUnit.Framework.Assert.AreEqual(2, controls.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1", controls[0].Id(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2", controls[1].Id(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><form></form><input type=\"hidden\" id=\"1\"><td><input type=\"text\" id=\"2\"></td></tr><tr></tr></tbody></table>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1", controls[0].Id(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2", controls[1].Id(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table><tbody><tr><form></form><input type=\"hidden\" id=\"1\"><td><input type=\"text\" id=\"2\"></td></tr><tr></tr></tbody></table>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1840,25 +1865,25 @@ namespace Org.Jsoup.Parser {
             // image to img, unless in a svg. old html cruft.
             String h = "<body><image><svg><image /></svg></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(h);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img>\n<svg>\n <image />\n</svg>", doc.Body().Html(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img>\n<svg>\n <image />\n</svg>", doc.Body().Html
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesInvalidDoctypes() {
             // would previously throw invalid name exception on empty doctype
             Document doc = Org.Jsoup.Jsoup.Parse("<!DOCTYPE>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype> <html> <head></head> <body></body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype> <html> <head></head> <body></body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.Parse("<!DOCTYPE><html><p>Foo</p></html>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype> <html> <head></head> <body> <p>Foo</p> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype> <html> <head></head> <body> <p>Foo</p> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.Parse("<!DOCTYPE \u0000>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype �> <html> <head></head> <body></body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype �> <html> <head></head> <body></body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1869,11 +1894,11 @@ namespace Org.Jsoup.Parser {
                 longBody.Append(i).Append("<br>");
             }
             // Act
-            long start = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long start = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             Document doc = Org.Jsoup.Parser.Parser.ParseBodyFragment(longBody.ToString(), "");
             // Assert
             NUnit.Framework.Assert.AreEqual(50000, doc.Body().ChildNodeSize());
-            NUnit.Framework.Assert.IsTrue(SharpenRuntime.JavaSystem.CurrentTimeMillis() - start < 1000);
+            NUnit.Framework.Assert.IsTrue(iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() - start < 1000);
         }
 
         [NUnit.Framework.Test]
@@ -1893,9 +1918,9 @@ namespace Org.Jsoup.Parser {
         public virtual void TestNormalisesIsIndex() {
             Document doc = Org.Jsoup.Jsoup.Parse("<body><isindex action='/submit'></body>");
             // There used to be rules so this became: <form action="/submit"> <hr><label>This is a searchable index. Enter search keywords: <input name="isindex"></label> <hr> </form>
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<isindex action=\"/submit\"></isindex>", StringUtil.NormaliseWhitespace
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<isindex action=\"/submit\"></isindex>", StringUtil
+                .NormaliseWhitespace(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1910,8 +1935,8 @@ namespace Org.Jsoup.Parser {
             String body = "<body> <div class='main'>hello</div></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(body);
             Elements main = doc.Select("div[class='main']");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("hello", main.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("hello", main.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1919,11 +1944,11 @@ namespace Org.Jsoup.Parser {
             String body = "<a進捗推移グラフ>Yes</a進捗推移グラフ><bрусский-тэг>Correct</<bрусский-тэг>";
             Document doc = Org.Jsoup.Jsoup.Parse(body);
             Elements els = doc.Select("a進捗推移グラフ");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Yes", els.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Yes", els.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             els = doc.Select("bрусский-тэг");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Correct", els.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Correct", els.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1931,8 +1956,8 @@ namespace Org.Jsoup.Parser {
             String body = "<div>Check</divá>";
             Document doc = Org.Jsoup.Jsoup.Parse(body);
             Elements els = doc.Select("div");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Check", els.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Check", els.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1941,9 +1966,9 @@ namespace Org.Jsoup.Parser {
             String html = "<script type=\"text/javascript\">console.log('foo');</script>\n" + "<div id=\"somecontent\">some content</div>\n"
                  + "<script type=\"text/javascript\">console.log('bar');</script>";
             Document body = Org.Jsoup.Jsoup.ParseBodyFragment(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<script type=\"text/javascript\">console.log('foo');</script>\n"
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<script type=\"text/javascript\">console.log('foo');</script>\n"
                  + "<div id=\"somecontent\">some content</div>\n" + "<script type=\"text/javascript\">console.log('bar');</script>"
-                , body.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                , body.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1951,13 +1976,13 @@ namespace Org.Jsoup.Parser {
         public virtual void TestHtmlLowerCase() {
             String html = "<!doctype HTML><DIV ID=1>One</DIV>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype html> <html> <head></head> <body> <div id=\"1\">One</div> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype html> <html> <head></head> <body> <div id=\"1\">One</div> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element div = doc.SelectFirst("#1");
             div.After("<TaG>One</TaG>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<tag>One</tag>", TextUtil.StripNewlines(div.NextElementSibling
-                ().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<tag>One</tag>", TextUtil.StripNewlines(div.NextElementSibling
+                ().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1965,17 +1990,17 @@ namespace Org.Jsoup.Parser {
         public virtual void TestHtmlLowerCaseAttributesOfVoidTags() {
             String html = "<!doctype HTML><IMG ALT=One></DIV>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype html> <html> <head></head> <body> <img alt=\"One\"> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype html> <html> <head></head> <body> <img alt=\"One\"> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestHtmlLowerCaseAttributesForm() {
             String html = "<form NAME=one>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<form name=\"one\"></form>", StringUtil.NormaliseWhitespace
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<form name=\"one\"></form>", StringUtil.NormaliseWhitespace
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -1984,14 +2009,14 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.Settings(new ParseSettings(true, false));
             Document doc = parser.ParseInput("<div id=1><SPAN ID=2>", "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <SPAN id=\"2\"></SPAN> </div> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <SPAN id=\"2\"></SPAN> </div> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element div = doc.SelectFirst("#1");
             div.After("<TaG ID=one>One</TaG>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<TaG id=\"one\">One</TaG>", TextUtil.StripNewlines(div
-                .NextElementSibling().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<TaG id=\"one\">One</TaG>", TextUtil.StripNewlines
+                (div.NextElementSibling().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -1999,14 +2024,14 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.Settings(new ParseSettings(false, true));
             Document doc = parser.ParseInput("<div id=1><SPAN ID=2>", "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <span ID=\"2\"></span> </div> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <span ID=\"2\"></span> </div> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element div = doc.SelectFirst("#1");
             div.After("<TaG ID=one>One</TaG>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<tag ID=\"one\">One</tag>", TextUtil.StripNewlines(div
-                .NextElementSibling().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<tag ID=\"one\">One</tag>", TextUtil.StripNewlines
+                (div.NextElementSibling().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2014,21 +2039,22 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.Settings(new ParseSettings(true, true));
             Document doc = parser.ParseInput("<div id=1><SPAN ID=2>", "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <SPAN ID=\"2\"></SPAN> </div> </body> </html>"
-                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html> <head></head> <body> <div id=\"1\"> <SPAN ID=\"2\"></SPAN> </div> </body> </html>"
+                , StringUtil.NormaliseWhitespace(doc.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element div = doc.SelectFirst("#1");
             div.After("<TaG ID=one>One</TaG>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<TaG ID=\"one\">One</TaG>", TextUtil.StripNewlines(div
-                .NextElementSibling().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<TaG ID=\"one\">One</TaG>", TextUtil.StripNewlines
+                (div.NextElementSibling().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void HandlesControlCodeInAttributeName() {
             Document doc = Org.Jsoup.Jsoup.Parse("<p><a \u0006=foo>One</a><a/\u0006=bar><a foo\u0006=bar>Two</a></p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><a>One</a><a></a><a foo=\"bar\">Two</a></p>", doc.Body
-                ().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><a>One</a><a></a><a foo=\"bar\">Two</a></p>"
+                , doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -2037,8 +2063,8 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.Settings(ParseSettings.preserveCase);
             Document doc = parser.ParseInput(html, "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<r>\n <X>A</X><y>B</y>\n</r>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<r>\n <X>A</X><y>B</y>\n</r>", doc.Body().Html(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2046,8 +2072,8 @@ namespace Org.Jsoup.Parser {
             String html = "<r><X>A</X><y>B</y></r>";
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             Document doc = parser.ParseInput(html, "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<r>\n <x>A</x><y>B</y>\n</r>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<r>\n <x>A</x><y>B</y>\n</r>", doc.Body().Html(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2055,15 +2081,15 @@ namespace Org.Jsoup.Parser {
             String html = "<A>ONE <A>Two</A></A>";
             Document doc = Org.Jsoup.Parser.Parser.HtmlParser().Settings(ParseSettings.preserveCase).ParseInput(html, 
                 "");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<A>ONE </A><A>Two</A>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<A>ONE </A><A>Two</A>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NormalizesDiscordantTags() {
             Document document = Org.Jsoup.Jsoup.Parse("<div>test</DIV><p></p>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div>test</div>\n<p></p>", document.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div>test</div>\n<p></p>", document.Body().Html
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2074,8 +2100,8 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(0, parser.GetErrors().Count);
             NUnit.Framework.Assert.IsTrue(Org.Jsoup.Jsoup.IsValid(html, Safelist.Basic()));
             String clean = Org.Jsoup.Jsoup.Clean(html, Safelist.Basic());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>test\n <br>\n test\n <br></p>", clean, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>test\n <br>\n test\n <br></p>", clean, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2086,8 +2112,9 @@ namespace Org.Jsoup.Parser {
             AssertErrorsContain("<3:8>: Tag [div] cannot be self-closing; not a void tag", parser.GetErrors());
             NUnit.Framework.Assert.IsFalse(Org.Jsoup.Jsoup.IsValid(html, Safelist.Relaxed()));
             String clean = Org.Jsoup.Jsoup.Clean(html, Safelist.Relaxed());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>test</p> <div> <div>Two</div> </div>", StringUtil.NormaliseWhitespace
-                (clean), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>test</p> <div> <div>Two</div> </div>", StringUtil
+                .NormaliseWhitespace(clean), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         // did not close
@@ -2124,10 +2151,10 @@ namespace Org.Jsoup.Parser {
         public virtual void PreSkipsFirstNewline() {
             Document doc = Org.Jsoup.Jsoup.Parse("<pre>\n\nOne\nTwo\n</pre>");
             Element pre = doc.SelectFirst("pre");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One\nTwo", pre.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo\n", pre.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One\nTwo", pre.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo\n", pre.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2135,15 +2162,16 @@ namespace Org.Jsoup.Parser {
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/comments.html");
             Document doc = Org.Jsoup.Jsoup.Parse(@in, (String)"UTF-8");
             // split out to confirm comment nodes indent correct
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!--?xml version=\"1.0\" encoding=\"utf-8\"?-->\n" + "<!-- so -->\n"
-                 + "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n"
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!--?xml version=\"1.0\" encoding=\"utf-8\"?-->\n"
+                 + "<!-- so -->\n" + "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n"
                  + "<!-- what -->\n" + "<html xml:lang=\"en\" lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n" +
                  " <!-- now -->\n" + " <head>\n" + "  <!-- then -->\n" + "  <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\">\n"
                  + "  <title>A Certain Kind of Test</title>\n" + " </head>\n" + " <body>\n" + "  <h1>Hello</h1>\n" + "  (There is a UTF8 hidden BOM at the top of this file.)\n"
-                 + " </body>\n" + "</html>", doc.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("A Certain Kind of Test", doc.Head().Select("title").Text
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                 + " </body>\n" + "</html>", doc.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("A Certain Kind of Test", doc.Head().Select("title"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -2153,11 +2181,11 @@ namespace Org.Jsoup.Parser {
             String expectedHref = "http://www.domain.com/path?param_one=value&param_two=value";
             Elements links = doc.Select("a");
             NUnit.Framework.Assert.AreEqual(2, links.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedHref, links[0].Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedHref, links[0].Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // passes
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedHref, links[1].Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedHref, links[1].Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // fails, "but was:<...ath?param_one=value&[]_two-value>"
@@ -2172,40 +2200,40 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             NUnit.Framework.Assert.IsFalse(doc.Body().Html().Contains("&lt;"));
             NUnit.Framework.Assert.IsFalse(doc.Body().Html().Contains("&gt;"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><div><textarea></textarea></div></div>", TextUtil
-                .StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><div><textarea></textarea></div></div>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestNoSpuriousSpace() {
             Document doc = Org.Jsoup.Jsoup.Parse("Just<a>One</a><a>Two</a>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Just<a>One</a><a>Two</a>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("JustOneTwo", doc.Body().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Just<a>One</a><a>Two</a>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("JustOneTwo", doc.Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void PTagsGetIndented() {
             String html = "<div><p><a href=one>One</a><p><a href=two>Two</a></p></div>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div>\n" + " <p><a href=\"one\">One</a></p>\n" + " <p><a href=\"two\">Two</a></p>\n"
-                 + "</div>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div>\n" + " <p><a href=\"one\">One</a></p>\n" 
+                + " <p><a href=\"two\">Two</a></p>\n" + "</div>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void IndentRegardlessOfCase() {
             String html = "<p>1</p><P>2</P>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<body>\n" + " <p>1</p>\n" + " <p>2</p>\n" + "</body>", 
-                doc.Body().OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<body>\n" + " <p>1</p>\n" + " <p>2</p>\n" + "</body>"
+                , doc.Body().OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Document caseDoc = Org.Jsoup.Jsoup.Parse(html, "", Org.Jsoup.Parser.Parser.HtmlParser().Settings(ParseSettings
                 .preserveCase));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<body>\n" + " <p>1</p>\n" + " <P>2</P>\n" + "</body>", 
-                caseDoc.Body().OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<body>\n" + " <p>1</p>\n" + " <P>2</P>\n" + "</body>"
+                , caseDoc.Body().OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2214,11 +2242,11 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/731
             String html = "H<sub>2</sub>O";
             String clean = Org.Jsoup.Jsoup.Clean(html, Safelist.Basic());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("H<sub>2</sub>O", clean, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("H<sub>2</sub>O", clean, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("H2O", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("H2O", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2226,11 +2254,11 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/851
             String html = "t<u>es</u>t <b>on</b> <i>f</i><u>ir</u>e";
             String clean = Org.Jsoup.Jsoup.Clean(html, Safelist.Basic());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("t<u>es</u>t <b>on</b> <i>f</i><u>ir</u>e", clean, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("t<u>es</u>t <b>on</b> <i>f</i><u>ir</u>e", clean
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("test on fire", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("test on fire", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2238,8 +2266,8 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1227
             String text = "نیمه\u200Cشب";
             Document doc = Org.Jsoup.Jsoup.Parse("<p>" + text);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(text, doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(text, doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2250,8 +2278,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element select = doc.SelectFirst("select");
             NUnit.Framework.Assert.AreEqual(2, select.ChildrenSize());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<optgroup label=\"a\"> <option>one </option><option>two </option><option>three </option></optgroup><optgroup label=\"b\"> <option>four </option><option>fix </option><option>six </option></optgroup>"
-                , select.Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<optgroup label=\"a\"> <option>one </option><option>two </option><option>three </option></optgroup><optgroup label=\"b\"> <option>four </option><option>fix </option><option>six </option></optgroup>"
+                , select.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2259,10 +2287,10 @@ namespace Org.Jsoup.Parser {
         public virtual void ReaderClosedAfterParse() {
             Document doc = Org.Jsoup.Jsoup.Parse("Hello");
             TreeBuilder treeBuilder = doc.Parser().GetTreeBuilder();
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(treeBuilder.reader, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(treeBuilder.tokeniser, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(treeBuilder.reader, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(treeBuilder.tokeniser, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2280,12 +2308,12 @@ namespace Org.Jsoup.Parser {
         public virtual void TextareaValue() {
             String html = "<TEXTAREA>YES YES</TEXTAREA>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("YES YES", doc.SelectFirst("textarea").Val(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("YES YES", doc.SelectFirst("textarea").Val(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.Parse(html, "", Org.Jsoup.Parser.Parser.HtmlParser().Settings(ParseSettings.preserveCase
                 ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("YES YES", doc.SelectFirst("textarea").Val(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("YES YES", doc.SelectFirst("textarea").Val(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2293,8 +2321,8 @@ namespace Org.Jsoup.Parser {
             String html = "\n<!doctype html>\n<html>\n<head>\n<title>Hello</title>\n</head>\n<body>\n<p>One</p>\n</body>\n</html>\n";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().PrettyPrint(false);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype html>\n<html>\n<head>\n<title>Hello</title>\n</head>\n<body>\n<p>One</p>\n</body>\n</html>\n"
-                , doc.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype html>\n<html>\n<head>\n<title>Hello</title>\n</head>\n<body>\n<p>One</p>\n</body>\n</html>\n"
+                , doc.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2303,8 +2331,8 @@ namespace Org.Jsoup.Parser {
             String html = "<body>One</body>  <p>Hello!</p></html> <p>There</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().PrettyPrint(false);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head></head><body>One<p>Hello!</p><p>There</p></body>  </html> "
-                , doc.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head></head><body>One<p>Hello!</p><p>There</p></body>  </html> "
+                , doc.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2313,21 +2341,21 @@ namespace Org.Jsoup.Parser {
             String html = "<!--before html--><html><head></head><body>One</body><!--after body--></html><!--after html-->";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             doc.GetOutputSettings().PrettyPrint(false);
-            Comment beforeHtml = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
+            Comment beforeHtml = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(
+                0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
             Element htmlEl = doc.ExpectFirst("html");
-            Comment afterBody = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(htmlEl.ChildNode(2), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            Comment afterHtml = SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(2), failure => new NUnit.Framework.AssertionException(failure.Message)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(doc, ((Element)beforeHtml.Parent()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(htmlEl, ((Element)afterBody.Parent()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(doc, ((Element)afterHtml.Parent()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, doc.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Comment afterBody = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(htmlEl.ChildNode
+                (2), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            Comment afterHtml = iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<Comment>(doc.ChildNode(2
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(doc, ((Element)beforeHtml.Parent()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(htmlEl, ((Element)afterBody.Parent()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(doc, ((Element)afterHtml.Parent()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, doc.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2337,22 +2365,23 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element pre = doc.SelectFirst("pre");
             Element span = doc.SelectFirst("span");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One\tTwo", pre.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Three Four", span.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One\tTwo", pre.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Three Four", span.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // normalized, including overall trim
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\tThree\tFour", span.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\tThree\tFour", span.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // text normalizes, wholeText retains original spaces incl tabs
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One\tTwo Three Four", doc.Body().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<pre>One\tTwo</pre>\n<span> Three Four</span>", doc.Body
-                ().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One\tTwo Three Four", doc.Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<pre>One\tTwo</pre>\n<span> Three Four</span>", 
+                doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // html output provides normalized space, incl tab in pre but not in span
             doc.GetOutputSettings().PrettyPrint(false);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // disabling pretty-printing - round-trips the tab throughout, as no normalization occurs
@@ -2362,10 +2391,10 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element div = doc.SelectFirst("div");
             NUnit.Framework.Assert.IsNotNull(div);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo Three\nFour", div.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo ", div.WholeOwnText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo Three\nFour", div.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\nOne\nTwo ", div.WholeOwnText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2390,8 +2419,9 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1603
             Element element = new Element("tr");
             element.Html("<tr><td>One</td></tr>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<tr>\n <tr>\n  <td>One</td>\n </tr>\n</tr>", element.OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<tr>\n <tr>\n  <td>One</td>\n </tr>\n</tr>", element
+                .OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -2402,10 +2432,10 @@ namespace Org.Jsoup.Parser {
                 "");
             NUnit.Framework.Assert.AreEqual(1, nodes.Count);
             Node node = nodes[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("h2", node.NodeName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>\n <h2>text</h2>\n</p>", node.Parent().OuterHtml(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("h2", node.NodeName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>\n <h2>text</h2>\n</p>", node.Parent().OuterHtml
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2416,8 +2446,8 @@ namespace Org.Jsoup.Parser {
                 "");
             NUnit.Framework.Assert.AreEqual(2, nodes.Count);
             Node node = nodes[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><p></p><a></a></p>", TextUtil.StripNewlines(node.Parent
-                ().OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><p></p><a></a></p>", TextUtil.StripNewlines(
+                node.Parent().OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2428,9 +2458,9 @@ namespace Org.Jsoup.Parser {
             String html = "<a>\n<b>\n<div>\n<a>test</a>\n</div>\n</b>\n</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             NUnit.Framework.Assert.IsNotNull(doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a> <b> </b></a><b><div><a> </a><a>test</a></div> </b>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a> <b> </b></a><b><div><a> </a><a>test</a></div> </b>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2438,8 +2468,8 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/2267
             FileInfo input = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/adopt-1.html");
             Document doc = Org.Jsoup.Jsoup.Parse(input);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("TEXT-AAA TEXT-BBB TEXT-CCC TEXT-DDD", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("TEXT-AAA TEXT-BBB TEXT-CCC TEXT-DDD", doc.Text(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2451,17 +2481,18 @@ namespace Org.Jsoup.Parser {
                 Document doc = Org.Jsoup.Jsoup.Parse("<" + tag + ">Text</" + tag + ">");
                 Elements els = doc.GetElementsByTag(tag);
                 NUnit.Framework.Assert.AreEqual(1, els.Count);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(tag, els[0].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Text", els[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(tag, els[0].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Text", els[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             foreach (String tag in invalid) {
                 Document doc = Org.Jsoup.Jsoup.Parse("<" + tag + ">Text</" + tag + ">");
                 Elements els = doc.GetElementsByTag(tag);
                 NUnit.Framework.Assert.AreEqual(0, els.Count);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("&lt;" + tag + "&gt;Text<!--/" + tag + "-->", doc.Body(
-                    ).Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("&lt;" + tag + "&gt;Text<!--/" + tag + "-->", doc
+                    .Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                    );
             }
         }
 
@@ -2469,12 +2500,13 @@ namespace Org.Jsoup.Parser {
         public virtual void HtmlOutputCorrectsInvalidAttributeNames() {
             String html = "<body style=\"color: red\" \" name\"><div =\"\"></div></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Document.OutputSettings.Syntax.html, doc.GetOutputSettings
-                ().GetSyntax(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Document.OutputSettings.Syntax.html, doc.GetOutputSettings
+                ().GetSyntax(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             String @out = doc.Body().OuterHtml();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<body style=\"color: red\" _ name_>\n <div _></div>\n</body>"
-                , @out, failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<body style=\"color: red\" _ name_>\n <div _></div>\n</body>"
+                , @out, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -2483,14 +2515,14 @@ namespace Org.Jsoup.Parser {
             String html = "<head><template id=1><meta name=tmpl></template><title>Test</title><style>One</style></head><body><p>Two</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             String want = "<html><head><template id=\"1\"><meta name=\"tmpl\"></template><title>Test</title><style>One</style></head><body><p>Two</p></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Elements template = doc.Select("template#1");
             template.Select("meta").Attr("content", "Yes");
             template.Unwrap();
             want = "<html><head><meta name=\"tmpl\" content=\"Yes\"><title>Test</title><style>One</style></head><body><p>Two</p></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2498,8 +2530,8 @@ namespace Org.Jsoup.Parser {
             String html = "<body><template id=1><table><tr><template id=2><td>One</td><td>Two</td></template></tr></template></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             String want = "<html><head></head><body><template id=\"1\"><table><tbody><tr><template id=\"2\"><td>One</td><td>Two</td></template></tr></tbody></table></template></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // todo - will be nice to add some simpler template element handling like clone children etc?
             Element tmplTbl = doc.SelectFirst("template#1");
             Element tmplRow = doc.SelectFirst("template#2");
@@ -2508,8 +2540,8 @@ namespace Org.Jsoup.Parser {
             tmplRow.AppendChild(((Element)tmplRow.Clone()));
             doc.Select("template").Unwrap();
             want = "<html><head></head><body><table><tbody><tr><td>One</td><td>Two</td><td>One</td><td>Two</td></tr></tbody></table></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2517,14 +2549,14 @@ namespace Org.Jsoup.Parser {
             String html = "<body><div><template><p>Hello</p>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             String want = "<html><head></head><body><div><template><p>Hello</p></template></div></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element p = doc.SelectFirst("div p");
             Element p1 = doc.SelectFirst("template :containsOwn(Hello)");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("p", p.NormalName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p, p1, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("p", p.NormalName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p, p1, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2535,11 +2567,11 @@ namespace Org.Jsoup.Parser {
             table.Html(html);
             // invokes the fragment parser with table as context
             String want = "<tbody><tr><td><img></td></tr></tbody>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(table.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(table.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             want = "<table><tbody><tr><td><img></td></tr></tbody></table>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Body().Html()), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2551,12 +2583,12 @@ namespace Org.Jsoup.Parser {
             tmpl.Html(html);
             // invokes the fragment parser with template as context
             String want = "<tr><td><img></td></tr>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(tmpl.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(tmpl.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             tmpl.Unwrap();
             want = "<html><head></head><body><table><tr><td><img></td></tr></table></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2568,12 +2600,12 @@ namespace Org.Jsoup.Parser {
             tmpl.Html(html);
             // invokes the fragment parser with template as context
             String want = "<tr><td><img></td></tr>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(tmpl.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(tmpl.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             tmpl.Unwrap();
             want = "<html><head></head><body><tr><td><img></td></tr></body></html>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2581,8 +2613,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment("<template id=context></template>");
             Element template = doc.ExpectFirst("#context");
             template.Html("</template><p><template>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><template></template></p>", TextUtil.StripNewlines(
-                template.Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><template></template></p>", TextUtil.StripNewlines
+                (template.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2591,9 +2623,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment("<template id=context></template>");
             Element template = doc.ExpectFirst("#context");
             template.Html("</template><p><template><b>One</b></template><i>Two</i>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><template><b>One</b></template><i>Two</i></p>", TextUtil
-                .StripNewlines(template.Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><template><b>One</b></template><i>Two</i></p>"
+                , TextUtil.StripNewlines(template.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2602,8 +2634,8 @@ namespace Org.Jsoup.Parser {
             String html = "<template id=\"lorem-ipsum\"><tr><td>Lorem</td><td>Ipsum</td></tr></template>";
             Document frag = Org.Jsoup.Jsoup.ParseBodyFragment(html);
             String want = "<template id=\"lorem-ipsum\"><tr><td>Lorem</td><td>Ipsum</td></tr></template>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(frag.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(want, TextUtil.StripNewlines(frag.Body().Html())
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2611,9 +2643,9 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1637 | https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=38987
             Document doc = Org.Jsoup.Jsoup.Parse("<template><isindex action>");
             NUnit.Framework.Assert.IsNotNull(doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<template><isindex action></isindex></template>", TextUtil
-                .StripNewlines(doc.Head().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<template><isindex action></isindex></template>"
+                , TextUtil.StripNewlines(doc.Head().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2621,11 +2653,11 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1637 | https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=38983
             // The source tag is not a template, so its control character must survive tree building.
             Document doc = Org.Jsoup.Jsoup.Parse("<template\u001E><select><input>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<template\u001E><select></select><input></template\u001E>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("template\u001E", doc.Body().Child(0).NormalName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<template\u001E><select></select><input></template\u001E>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("template\u001E", doc.Body().Child(0).NormalName
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2633,9 +2665,9 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/2258
             String html = "<ul><li>L1</li><li>L2 <template><li>T1</li><li>T2</template></li><li>L3</ul>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<ul><li>L1</li><li>L2<template><li>T1</li><li>T2</li></template></li><li>L3</li></ul>"
-                , TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<ul><li>L1</li><li>L2<template><li>T1</li><li>T2</li></template></li><li>L3</li></ul>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2643,8 +2675,8 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/2271
             String html = "<button><template><button></button></template></button>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, TextUtil.StripNewlines(doc.Body().Html()), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2654,15 +2686,15 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<!doctype html><!doctype something></div>", parser);
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(2, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:36>: Unexpected Doctype token [<!doctype something>] when in state [BeforeHtml]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:36>: Unexpected Doctype token [<!doctype something>] when in state [BeforeHtml]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:42>: Unexpected EndTag token [</div>] when in state [BeforeHtml]"
-                , errors[1].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:42>: Unexpected EndTag token [</div>] when in state [BeforeHtml]"
+                , errors[1].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<!doctype html><html><head></head><body></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<!doctype html><html><head></head><body></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2672,29 +2704,29 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<head></head><meta charset=UTF8><p>Hello", parser);
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(1, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:33>: Unexpected StartTag token [<meta  charset=\"UTF8\">] when in state [AfterHead]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:33>: Unexpected StartTag token [<meta  charset=\"UTF8\">] when in state [AfterHead]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html><head><meta charset=\"UTF8\"></head><body><p>Hello</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html><head><meta charset=\"UTF8\"></head><body><p>Hello</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // meta gets added back into head
         [NUnit.Framework.Test]
         public virtual void MergeHtmlAttributesFromBody() {
             Document doc = Org.Jsoup.Jsoup.Parse("<html id=1 class=foo><body><html class=bar data=x><p>One");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html id=\"1\" class=\"foo\" data=\"x\"><head></head><body><p>One</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html id=\"1\" class=\"foo\" data=\"x\"><head></head><body><p>One</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void MergeHtmlNoAttributesFromBody() {
             Document doc = Org.Jsoup.Jsoup.Parse("<html id=1 class=foo><body><html><p>One");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html id=\"1\" class=\"foo\"><head></head><body><p>One</p></body></html>"
-                , TextUtil.StripNewlines(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html id=\"1\" class=\"foo\"><head></head><body><p>One</p></body></html>"
+                , TextUtil.StripNewlines(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2706,11 +2738,11 @@ namespace Org.Jsoup.Parser {
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(3, errors.Count);
             Element ruby = doc.ExpectFirst("ruby");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<ruby><rbc><rb>10</rb><rb>31</rb><rb>2002</rb></rbc><rtc><rt>Month</rt><rt>Day</rt><rt>Year</rt></rtc><rtc><rt>Expiration Date</rt><rp>(*)</rp></rtc></ruby>"
-                , TextUtil.StripNewlines(ruby.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:38>: Unexpected StartTag token [<rb>] when in state [InBody]"
-                , errors[2].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<ruby><rbc><rb>10</rb><rb>31</rb><rb>2002</rb></rbc><rtc><rt>Month</rt><rt>Day</rt><rt>Year</rt></rtc><rtc><rt>Expiration Date</rt><rp>(*)</rp></rtc></ruby>"
+                , TextUtil.StripNewlines(ruby.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:38>: Unexpected StartTag token [<rb>] when in state [InBody]"
+                , errors[2].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2723,9 +2755,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             NUnit.Framework.Assert.AreEqual(0, parser.GetErrors().Count);
             Element ruby = doc.ExpectFirst("ruby");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<ruby><rp>(</rp><rt>Hello</rt><rt>Hello</rt><rp>)</rp></ruby>"
-                , TextUtil.StripNewlines(ruby.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<ruby><rp>(</rp><rt>Hello</rt><rt>Hello</rt><rp>)</rp></ruby>"
+                , TextUtil.StripNewlines(ruby.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2737,11 +2769,11 @@ namespace Org.Jsoup.Parser {
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(2, errors.Count);
             Element ruby = doc.ExpectFirst("ruby");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<ruby><div><rp>Hello</rp></div></ruby>", TextUtil.StripNewlines
-                (ruby.OuterHtml()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:16>: Unexpected StartTag token [<rp>] when in state [InBody]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<ruby><div><rp>Hello</rp></div></ruby>", TextUtil
+                .StripNewlines(ruby.OuterHtml()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:16>: Unexpected StartTag token [<rp>] when in state [InBody]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2753,9 +2785,9 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(1, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Unexpected EOF token [] when in state [InBody]", errors
-                [0].GetErrorMessage(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Unexpected EOF token [] when in state [InBody]"
+                , errors[0].GetErrorMessage(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2773,8 +2805,8 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1851
             String html = "<body><div>One</html>Two</div></body>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("OneTwo", doc.ExpectFirst("body > div").Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("OneTwo", doc.ExpectFirst("body > div").Text(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2789,8 +2821,8 @@ namespace Org.Jsoup.Parser {
             String sourceHtml = "<textarea>" + textContent + "</textarea>";
             Document doc = Org.Jsoup.Jsoup.Parse(sourceHtml);
             Element textArea = doc.ExpectFirst("textarea");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(textContent, textArea.WholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(textContent, textArea.WholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2806,9 +2838,9 @@ namespace Org.Jsoup.Parser {
             AssertSvgNamespace(doc.ExpectFirst("foreignObject"));
             AssertHtmlNamespace(doc.ExpectFirst("p"));
             String serialized = div.Html();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg viewBox=\"2\">\n" + " <foreignObject>\n" + "  <p>One</p>\n"
-                 + " </foreignObject>\n" + "</svg>", serialized, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg viewBox=\"2\">\n" + " <foreignObject>\n" +
+                 "  <p>One</p>\n" + " </foreignObject>\n" + "</svg>", serialized, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2820,19 +2852,20 @@ namespace Org.Jsoup.Parser {
             Element div = foreignObject.SelectFirst("div");
             NUnit.Framework.Assert.IsNotNull(div, "div should stay within foreignObject");
             AssertHtmlNamespace(div);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", div.ExpectFirst("p").Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", div.ExpectFirst("p").Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void PopsForeignElementsForHtmlBreakoutTags() {
             Document doc = Org.Jsoup.Jsoup.Parse("<svg><s><p>One</p></s></svg>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg></svg>\n<s>\n <p>One</p>\n</s>", doc.Body().Html(
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg></svg>\n<s>\n <p>One</p>\n</s>", doc.Body(
+                ).Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             AssertHtmlNamespace(doc.ExpectFirst("s"));
             Document endTag = Org.Jsoup.Jsoup.Parse("<svg><g></p><circle></circle>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg>\n <g></g>\n</svg>\n<p></p>\n<circle></circle>", 
-                endTag.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg>\n <g></g>\n</svg>\n<p></p>\n<circle></circle>"
+                , endTag.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             AssertHtmlNamespace(endTag.ExpectFirst("circle"));
         }
@@ -2856,24 +2889,26 @@ namespace Org.Jsoup.Parser {
             AssertSvgNamespace(doc.ExpectFirst("text"));
             AssertMathNamespace(doc.ExpectFirst("ms"));
             String serialized = doc.ExpectFirst("div").Html();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<math>\n <mi>\n  <p>One</p>\n  <svg>\n   <text>Blah</text>\n  </svg>\n </mi><ms></ms>\n</math>"
-                , serialized, failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<math>\n <mi>\n  <p>One</p>\n  <svg>\n   <text>Blah</text>\n  </svg>\n </mi><ms></ms>\n</math>"
+                , serialized, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
         private static void AssertHtmlNamespace(Element el) {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, el.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, el.Tag().
+                Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         private static void AssertSvgNamespace(Element el) {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, el.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, el.Tag().Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         private static void AssertMathNamespace(Element el) {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, el.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceMathml, el.Tag(
+                ).Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -2882,14 +2917,14 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element htmlStyle = doc.ExpectFirst("style");
             AssertHtmlNamespace(htmlStyle);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img>", htmlStyle.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img>", htmlStyle.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // that's not an element, it's data (textish)
             Element svgStyle = doc.ExpectFirst("svg style");
             AssertMathNamespace(svgStyle);
             // in inherited math namespace as not an HTML integration point
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", svgStyle.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", svgStyle.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element breakoutImg = doc.ExpectFirst("body > img");
             AssertHtmlNamespace(breakoutImg);
             // img breaks out of foreign content
@@ -2906,9 +2941,9 @@ namespace Org.Jsoup.Parser {
             String html2 = "<html xmlns='http://www.w3.org/1999/xhtml'><p xmlns='http://www.w3.org/1999/xhtml'><i xmlns='xhtml'></i></body>";
             Document doc2 = Org.Jsoup.Jsoup.Parse(html2, parser);
             NUnit.Framework.Assert.AreEqual(1, doc2.Parser().GetErrors().Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Invalid xmlns attribute [xhtml] on tag [i]", parser.GetErrors
-                ()[0].GetErrorMessage(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Invalid xmlns attribute [xhtml] on tag [i]", parser
+                .GetErrors()[0].GetErrorMessage(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2953,18 +2988,18 @@ namespace Org.Jsoup.Parser {
             String html = "<img multi='&#55357;&#56495;' single='&#128175;' hexsingle='&#x1f4af;'>";
             Document document = Org.Jsoup.Jsoup.Parse(html);
             Element img = document.ExpectFirst("img");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("multi"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("single"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("hexsingle"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img multi=\"\uD83D\uDCAF\" single=\"\uD83D\uDCAF\" hexsingle=\"\uD83D\uDCAF\">"
-                , img.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("multi"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("single"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\uD83D\uDCAF", img.Attr("hexsingle"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img multi=\"\uD83D\uDCAF\" single=\"\uD83D\uDCAF\" hexsingle=\"\uD83D\uDCAF\">"
+                , img.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             img.OwnerDocument().GetOutputSettings().Charset("ascii");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img multi=\"&#x1f4af;\" single=\"&#x1f4af;\" hexsingle=\"&#x1f4af;\">"
-                , img.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img multi=\"&#x1f4af;\" single=\"&#x1f4af;\" hexsingle=\"&#x1f4af;\">"
+                , img.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -2973,23 +3008,23 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/2197
             String html = "<p><span><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table></span></p>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Document.QuirksMode.quirks, doc.GetQuirksMode(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><span><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table></span></p>"
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Document.QuirksMode.quirks, doc.GetQuirksMode(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><span><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table></span></p>"
                 , TextUtil
                         // quirks, allows table in p
-                        .NormalizeSpaces(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+                        .NormalizeSpaces(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // doctype set, no quirks
             html = "<!DOCTYPE html><p><span><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table></span></p>";
             doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Document.QuirksMode.noQuirks, doc.GetQuirksMode(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><span></span></p><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table><p></p>"
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Document.QuirksMode.noQuirks, doc.GetQuirksMode(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><span></span></p><table><tbody><tr><td><span>Hello table data</span></td></tr></tbody></table><p></p>"
                 , TextUtil
                         // no quirks, p gets closed
-                        .NormalizeSpaces(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+                        .NormalizeSpaces(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -2999,15 +3034,16 @@ namespace Org.Jsoup.Parser {
             // this gives us an element "a<b", which is gross, but to the spec & browsers
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element body = doc.Body();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div>\n Div <a>One<a<b>Hello</a<b></a>\n</div>", body.
-                Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div>\n Div <a>One<a<b>Hello</a<b></a>\n</div>"
+                , body.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             Elements abs = doc.GetElementsByTag("a<b");
             NUnit.Framework.Assert.AreEqual(1, abs.Count);
             Element ab = abs.First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", ab.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a<b", ab.Tag().NormalName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", ab.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a<b", ab.Tag().NormalName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -3015,14 +3051,14 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1483
             String html = "<a before='foo' <junk after='bar'>One</a>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<a before=\"foo\" <junk after=\"bar\">One</a>", TextUtil
-                .NormalizeSpaces(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<a before=\"foo\" <junk after=\"bar\">One</a>", 
+                TextUtil.NormalizeSpaces(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element el = doc.ExpectFirst("a");
             Org.Jsoup.Nodes.Attribute attribute = el.Attribute("<junk");
             NUnit.Framework.Assert.IsNotNull(attribute);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", attribute.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", attribute.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -3030,13 +3066,13 @@ namespace Org.Jsoup.Parser {
             // https://github.com/jhy/jsoup/issues/1938
             String html = "  <h1>before</h1> <div <!--=\"\" id=\"hidden\" --=\"\"> <h1>within</h1> </div> <h1>after</h1>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<h1>before</h1><div <!--=\"\" id=\"hidden\" --=\"\"><h1>within</h1></div><h1>after</h1>"
-                , TextUtil.NormalizeSpaces(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<h1>before</h1><div <!--=\"\" id=\"hidden\" --=\"\"><h1>within</h1></div><h1>after</h1>"
+                , TextUtil.NormalizeSpaces(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Element div = doc.ExpectFirst("div");
             NUnit.Framework.Assert.IsNotNull(div.Attribute("<!--"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("hidden", div.Attr("id"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("hidden", div.Attr("id"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsNotNull(div.Attribute("--"));
         }
 
@@ -3047,20 +3083,21 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(stream, null, "");
             // don't want to mark parse(stream) as @Nullable, as it's more useful to show the warning. But support it, for backwards compat
             NUnit.Framework.Assert.IsNotNull(doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", doc.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", doc.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
 //\cond DO_NOT_DOCUMENT
         internal static void AssertErrorsContain(String msg, ParseErrorList errors) {
-            NUnit.Framework.Assert.IsFalse(SharpenRuntime.JavaList.IsEmpty(errors));
+            NUnit.Framework.Assert.IsFalse(iText.Sharpen.Runtime.JavaList.IsEmpty(errors));
             foreach (ParseError error in errors) {
                 if (error.ToString().Contains(msg)) {
                     return;
                 }
             }
-            SharpenRuntime.Testing.JavaAssertions.Fail<Object>("Expected to find error message [" + msg + "] in " + errors
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>("Expected to find error message [" + msg + "] in "
+                 + errors, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 //\endcond
 
@@ -3068,8 +3105,9 @@ namespace Org.Jsoup.Parser {
         internal static void AssertErrorsDoNotContain(String msg, ParseErrorList errors) {
             foreach (ParseError error in errors) {
                 if (error.ToString().Contains(msg)) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>("Did not expect to find error message [" + msg + "] in "
-                         + errors, failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>("Did not expect to find error message [" + msg +
+                         "] in " + errors, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                        );
                 }
             }
         }
@@ -3084,23 +3122,24 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             ParseErrorList errors = parser.GetErrors();
             AssertErrorsContain("<1:13>: Tag [div] cannot be self-closing; not a void tag", errors);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div id=\"1\"><p>Foo</p></div>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div id=\"1\"><p>Foo</p></div>", TextUtil.StripNewlines
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             // voids are OK to be self close, but we don't emit them
             html = "<img /><input />";
             doc = Org.Jsoup.Jsoup.Parse(html, parser);
             errors = parser.GetErrors();
             AssertErrorsDoNotContain("cannot be self-closing", errors);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img><input>", TextUtil.StripNewlines(doc.Body().Html(
-                )), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img><input>", TextUtil.StripNewlines(doc.Body(
+                ).Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // unknown tags won't be self-closing by default
             html = "<unknown />Foo";
             doc = Org.Jsoup.Jsoup.Parse(html, parser);
             errors = parser.GetErrors();
             AssertErrorsContain("Tag [unknown] cannot be self-closing;", errors);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<unknown>Foo</unknown>", TextUtil.StripNewlines(doc.Body
-                ().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<unknown>Foo</unknown>", TextUtil.StripNewlines
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             // foreign elements can self close
             html = "<svg /><svg><femerge /><foo /></svg>";
@@ -3108,13 +3147,14 @@ namespace Org.Jsoup.Parser {
             doc = Org.Jsoup.Jsoup.Parse(html, parser);
             errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(0, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg /><svg><femerge /><foo /></svg>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg /><svg><femerge /><foo /></svg>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // check namespace of foo
             Element foo = doc.ExpectFirst("foo");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, foo.Tag().Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, foo.Tag().
+                Namespace(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -3132,16 +3172,16 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(0, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div></div><custom></custom><custom>Foo</custom>", TextUtil
-                .StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div></div><custom></custom><custom>Foo</custom>"
+                , TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(custom.Is(Org.Jsoup.Parser.Tag.SeenSelfClose));
             NUnit.Framework.Assert.IsTrue(div.Is(Org.Jsoup.Parser.Tag.SeenSelfClose));
             // in xml syntax will allow those self closes (with customized tagset)
             doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div /><custom /><custom>Foo</custom>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div /><custom /><custom>Foo</custom>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -3155,13 +3195,13 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(0, parser.GetErrors().Count);
             doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.html);
             String emittedHtml = TextUtil.StripNewlines(doc.Body().Html());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><voidtag>Hello World</p>", emittedHtml, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello World", doc.Body().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><voidtag>Hello World</p>", emittedHtml, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello World", doc.Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><voidtag />Hello World</p>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><voidtag />Hello World</p>", TextUtil.StripNewlines
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -3177,16 +3217,17 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(0, parser.GetErrors().Count);
             doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.html);
             String emittedHtml = TextUtil.StripNewlines(doc.Body().Html());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><selfclosingvoidtag>Hello World</p>", emittedHtml, 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><selfclosingvoidtag>Hello World</p>", emittedHtml
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Document reparsed = Org.Jsoup.Jsoup.Parse(emittedHtml, parser);
             reparsed.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(emittedHtml, TextUtil.StripNewlines(reparsed.Body().Html
-                ()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><selfclosingvoidtag />Hello World</p>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(emittedHtml, TextUtil.StripNewlines(reparsed.Body
+                ().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
+            doc.GetOutputSettings().GetSyntax(Document.OutputSettings.Syntax.xml);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><selfclosingvoidtag />Hello World</p>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -3195,12 +3236,13 @@ namespace Org.Jsoup.Parser {
             String html = "<svg><script>a < b</script></svg>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element script = doc.ExpectFirst("script");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, script.Tag().@namespace
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, script.Tag
+                ().@namespace, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             NUnit.Framework.Assert.IsTrue(script.Tag().Is(Org.Jsoup.Parser.Tag.Data));
             DataNode data = (DataNode)script.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a < b", data.GetWholeData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a < b", data.GetWholeData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -3211,20 +3253,21 @@ namespace Org.Jsoup.Parser {
             String html = "<svg><data>a < b</data><data id=fragment></data></svg>";
             Document doc = Org.Jsoup.Jsoup.Parse(html, Org.Jsoup.Parser.Parser.HtmlParser().TagSet(tagSet));
             Element data = doc.ExpectFirst("data");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, data.Tag().@namespace
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", data.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a < b", data.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<data>a < b</data>", data.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, data.Tag()
+                .@namespace, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", data.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a < b", data.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<data>a < b</data>", data.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // custom foreign data tags retain their configured fragment state
             Element fragment = doc.ExpectFirst("#fragment");
             fragment.Html("<child></child>");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<child></child>", fragment.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertInstanceOf<DataNode>(fragment.ChildNode(0), failure => new NUnit.Framework.AssertionException(failure.Message)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<child></child>", fragment.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertInstanceOf<DataNode>(fragment.ChildNode(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message)
                 );
         }
 
@@ -3235,23 +3278,23 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.SetTrackErrors(10);
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p></p>\n<p></p>\n<p>Hi</p>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hi", doc.Body().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p></p>\n<p></p>\n<p>Hi</p>", doc.Body().Html()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hi", doc.Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(4, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:4>: Unexpected character '\u0000' in input state [Data]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:4>: Unexpected character '\u0000' in input state [Data]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:12>: Unexpected character '\u0000' in input state [Data]"
-                , errors[1].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:12>: Unexpected character '\u0000' in input state [Data]"
+                , errors[1].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:13>: Unexpected character '\u0000' in input state [Data]"
-                , errors[2].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:13>: Unexpected character '\u0000' in input state [Data]"
+                , errors[2].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:23>: Unexpected character '\u0000' in input state [Data]"
-                , errors[3].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:23>: Unexpected character '\u0000' in input state [Data]"
+                , errors[3].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -3262,24 +3305,24 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Parser parser = Org.Jsoup.Parser.Parser.HtmlParser();
             parser.SetTrackErrors(10);
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<svg>\n <text>�</text><text>��</text><text>Hi�</text>\n</svg>"
-                , doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<svg>\n <text>�</text><text>��</text><text>Hi�</text>\n</svg>"
+                , doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("���Hi�", doc.Body().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("���Hi�", doc.Body().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             ParseErrorList errors = parser.GetErrors();
             NUnit.Framework.Assert.AreEqual(4, errors.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:12>: Unexpected character '\u0000' in input state [Data]"
-                , errors[0].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:12>: Unexpected character '\u0000' in input state [Data]"
+                , errors[0].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:26>: Unexpected character '\u0000' in input state [Data]"
-                , errors[1].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:26>: Unexpected character '\u0000' in input state [Data]"
+                , errors[1].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:27>: Unexpected character '\u0000' in input state [Data]"
-                , errors[2].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:27>: Unexpected character '\u0000' in input state [Data]"
+                , errors[2].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<1:43>: Unexpected character '\u0000' in input state [Data]"
-                , errors[3].ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<1:43>: Unexpected character '\u0000' in input state [Data]"
+                , errors[3].ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -3315,8 +3358,9 @@ namespace Org.Jsoup.Parser {
             [NUnit.Framework.Test]
             public virtual void NestedDivs() {
                 Element container = ParseDeepHtml(511, "<div><div><div>");
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div>\n <div></div>\n <div></div>\n</div>", container.
-                    Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div>\n <div></div>\n <div></div>\n</div>", container
+                    .Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                    );
             }
 
             [NUnit.Framework.Test]
@@ -3326,23 +3370,24 @@ namespace Org.Jsoup.Parser {
                 // one that is currently open. The last </span> is then just ignored, as there is no
                 // open <span> left to close.
                 Element container = ParseDeepHtml(511, "<span><span><a></a></span><b></b></span>");
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("<span><span></span><a></a></span><b></b>", container.Html
-                    (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<span><span></span><a></a></span><b></b>", container
+                    .Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                    );
             }
 
             [NUnit.Framework.Test]
             public virtual void TableAtDepthLimitWithDirectTd() {
                 Element container = ParseDeepHtml(512, "<table><td>");
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table></table>\n<tbody></tbody>\n<tr></tr>\n<td></td>"
-                    , container.Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table></table>\n<tbody></tbody>\n<tr></tr>\n<td></td>"
+                    , container.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                     );
             }
 
             [NUnit.Framework.Test]
             public virtual void TableRightBeforeDepthLimitWithDirectTd() {
                 Element container = ParseDeepHtml(511, "<table><td>");
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("<table>\n <tbody></tbody>\n <tr></tr>\n <td></td>\n</table>"
-                    , container.Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<table>\n <tbody></tbody>\n <tr></tr>\n <td></td>\n</table>"
+                    , container.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                     );
             }
 
@@ -3366,8 +3411,8 @@ namespace Org.Jsoup.Parser {
                 Document doc = Org.Jsoup.Jsoup.Parse(html.ToString(), "", parser);
                 Elements bodies = doc.Select("body");
                 NUnit.Framework.Assert.AreEqual(1, bodies.Count);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("x", bodies.First().Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("x", bodies.First().Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
                 NUnit.Framework.Assert.AreEqual(nesting, doc.Select("r").Count);
             }
 
@@ -3380,8 +3425,8 @@ namespace Org.Jsoup.Parser {
                     ("  <div>\n").Append("   <div>\n").Append("    <div></div>\n").Append("    <div></div>\n").Append("    <div></div>\n"
                     ).Append("    <div></div>\n").Append("   </div>\n").Append("  </div>\n").Append(" </body>\n").Append("</html>"
                     ).ToString();
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(expected, doc.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expected, doc.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
 
             [NUnit.Framework.Test]
@@ -3393,8 +3438,8 @@ namespace Org.Jsoup.Parser {
                 NUnit.Framework.Assert.IsNotNull(formEl);
                 NUnit.Framework.Assert.IsTrue(formEl is FormElement);
                 FormElement form = (FormElement)formEl;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("", form.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", form.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
                 NUnit.Framework.Assert.AreEqual(0, form.Elements().Count);
             }
 
@@ -3405,12 +3450,12 @@ namespace Org.Jsoup.Parser {
                 Document doc = Org.Jsoup.Jsoup.Parse(input, "", parser);
                 Element template = doc.GetElementById("tmpl");
                 NUnit.Framework.Assert.IsNotNull(template);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("", template.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", template.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
                 Element paragraph = doc.SelectFirst("p");
                 NUnit.Framework.Assert.IsNotNull(paragraph);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two", paragraph.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two", paragraph.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
         }
     }

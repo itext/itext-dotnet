@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -25,10 +25,10 @@ namespace Org.Jsoup.Select {
             // use Collector.stream vs Selector.select(), as the later is able to reset after executing
             Collector.Stream(evaluator, doc).Count();
             // consume stream to populate memos
-            NUnit.Framework.Assert.IsFalse(SharpenRuntime.JavaList.IsEmpty(structuralEvals));
+            NUnit.Framework.Assert.IsFalse(iText.Sharpen.Runtime.JavaList.IsEmpty(structuralEvals));
             bool hadMemos = false;
             foreach (StructuralEvaluator se in structuralEvals) {
-                if (!SharpenRuntime.JavaMap.IsEmpty(se.threadMemo.Value)) {
+                if (!iText.Sharpen.Runtime.JavaMap.IsEmpty(se.threadMemo.Value)) {
                     hadMemos = true;
                     break;
                 }
@@ -36,23 +36,23 @@ namespace Org.Jsoup.Select {
             evaluator.Reset();
             // verify all structural evaluator thread-local maps are cleared
             foreach (StructuralEvaluator se in structuralEvals) {
-                NUnit.Framework.Assert.IsTrue(SharpenRuntime.JavaMap.IsEmpty(se.threadMemo.Value));
+                NUnit.Framework.Assert.IsTrue(iText.Sharpen.Runtime.JavaMap.IsEmpty(se.threadMemo.Value));
             }
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectMemos, hadMemos, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectMemos, hadMemos, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         private static IEnumerable<object[]> SelectorMemoData() {
-            return SharpenRuntime.JavaStreams.Of(SharpenRuntime.Testing.JavaArguments.Of("div:not(.b)", true), SharpenRuntime.Testing.JavaArguments.Of
-                (
+            return iText.Sharpen.Runtime.JavaStreams.Of(iText.Sharpen.Runtime.Testing.JavaArguments.Of("div:not(.b)", 
+                true), iText.Sharpen.Runtime.Testing.JavaArguments.Of(
                         // Not (uses memoMatches)
-                        "div p", true), SharpenRuntime.Testing.JavaArguments.Of(
+                        "div p", true), iText.Sharpen.Runtime.Testing.JavaArguments.Of(
                         // Ancestor (ancestor chain checks)
-                        "span ~ a", true), SharpenRuntime.Testing.JavaArguments.Of(
+                        "span ~ a", true), iText.Sharpen.Runtime.Testing.JavaArguments.Of(
                         // PreviousSibling
-                        "span + a", true), SharpenRuntime.Testing.JavaArguments.Of(
+                        "span + a", true), iText.Sharpen.Runtime.Testing.JavaArguments.Of(
                         // ImmediatePreviousSibling
-                        "div > span > a", false), SharpenRuntime.Testing.JavaArguments.Of(
+                        "div > span > a", false), iText.Sharpen.Runtime.Testing.JavaArguments.Of(
                         // ImmediateParentRun does not use memoMatches
                         "div:has(p)", false));
         }
@@ -69,7 +69,7 @@ namespace Org.Jsoup.Select {
             }
             if (evaluator is StructuralEvaluator.ImmediateParentRun) {
                 StructuralEvaluator.ImmediateParentRun run = (StructuralEvaluator.ImmediateParentRun)evaluator;
-                SharpenRuntime.JavaList.Add(@out, run);
+                iText.Sharpen.Runtime.JavaList.Add(@out, run);
                 foreach (Evaluator inner in run.evaluators) {
                     CollectEvals(inner, @out);
                 }
@@ -77,7 +77,7 @@ namespace Org.Jsoup.Select {
             }
             if (evaluator is StructuralEvaluator) {
                 StructuralEvaluator se = (StructuralEvaluator)evaluator;
-                SharpenRuntime.JavaList.Add(@out, se);
+                iText.Sharpen.Runtime.JavaList.Add(@out, se);
                 CollectEvals(se.evaluator, @out);
             }
         }

@@ -1,11 +1,11 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Text;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>A Range tracks the source offsets where a Node starts or ends.</summary>
@@ -61,8 +61,8 @@ namespace Org.Jsoup.Nodes {
         /// <param name="end">the end position</param>
         [System.ObsoleteAttribute(@"Use parser position tracking instead. Will be removed in jsoup 1.24.1.")]
         public Range(Org.Jsoup.Nodes.Range.Position start, Org.Jsoup.Nodes.Range.Position end) {
-            SharpenRuntime.JavaObjects.RequireNonNull(start);
-            SharpenRuntime.JavaObjects.RequireNonNull(end);
+            iText.Sharpen.Runtime.JavaObjects.RequireNonNull(start);
+            iText.Sharpen.Runtime.JavaObjects.RequireNonNull(end);
             if (start.pos < -1 || end.pos < -1) {
                 throw new ArgumentException("Range positions must be non-negative, or -1 for untracked");
             }
@@ -302,7 +302,7 @@ namespace Org.Jsoup.Nodes {
             }
 
             public override int GetHashCode() {
-                return SharpenRuntime.JavaObjects.Hash(pos, lineNumber, columnNumber);
+                return iText.Sharpen.Runtime.JavaObjects.Hash(pos, lineNumber, columnNumber);
             }
         }
 
@@ -364,8 +364,8 @@ namespace Org.Jsoup.Nodes {
             /// </remarks>
             [System.ObsoleteAttribute(@"Use parser position tracking instead. Will be removed in jsoup 1.24.1.")]
             public AttributeRange(Org.Jsoup.Nodes.Range nameRange, Org.Jsoup.Nodes.Range valueRange) {
-                SharpenRuntime.JavaObjects.RequireNonNull(nameRange);
-                SharpenRuntime.JavaObjects.RequireNonNull(valueRange);
+                iText.Sharpen.Runtime.JavaObjects.RequireNonNull(nameRange);
+                iText.Sharpen.Runtime.JavaObjects.RequireNonNull(valueRange);
                 if (!nameRange.IsTracked() || !valueRange.IsTracked()) {
                     lineMap = UnsetLineMap;
                     nameStartPos = -1;
@@ -640,7 +640,8 @@ namespace Org.Jsoup.Nodes {
             }
 
             public override int GetHashCode() {
-                int result = SharpenRuntime.JavaObjects.Hash(nodeStartPos, nodeEndPos, endTagStartPos, endTagEndPos);
+                int result = iText.Sharpen.Runtime.JavaObjects.Hash(nodeStartPos, nodeEndPos, endTagStartPos, endTagEndPos
+                    );
                 result = 31 * result + JavaArrays.HashCode(attrRanges);
                 return result;
             }

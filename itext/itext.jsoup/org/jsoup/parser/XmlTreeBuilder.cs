@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -9,7 +9,7 @@ using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
 using Org.Jsoup.Select;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     /// <summary>
@@ -64,7 +64,7 @@ namespace Org.Jsoup.Parser {
             }
             // establish the fragment's base namespace scope from the context and its ancestors, top down
             Elements chain = context.Parents();
-            SharpenRuntime.JavaList.Add(chain, 0, context);
+            iText.Sharpen.Runtime.JavaList.Add(chain, 0, context);
             for (int i = chain.Count - 1; i >= 0; i--) {
                 Element el = chain[i];
                 if (el.AttributesSize() > 0) {
@@ -213,7 +213,7 @@ namespace Org.Jsoup.Parser {
                 if (!String.IsNullOrEmpty(prefix)) {
                     String ns = namespaceBindings.Get(prefix);
                     if (ns != null) {
-                        SharpenRuntime.JavaMap.Put(attrPrefix, SharedConstants.XmlnsAttr + prefix, ns);
+                        iText.Sharpen.Runtime.JavaMap.Put(attrPrefix, SharedConstants.XmlnsAttr + prefix, ns);
                     }
                 }
             }
@@ -227,7 +227,7 @@ namespace Org.Jsoup.Parser {
             String ns = namespaceBindings.Get("");
             int pos = tagName.IndexOf(':');
             if (pos > 0) {
-                String prefix = SharpenRuntime.JavaString.SubString(tagName, 0, pos);
+                String prefix = iText.Sharpen.Runtime.JavaString.SubString(tagName, 0, pos);
                 String boundNamespace = namespaceBindings.Get(prefix);
                 if (boundNamespace != null) {
                     ns = boundNamespace;

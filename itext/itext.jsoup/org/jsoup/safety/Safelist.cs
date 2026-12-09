@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Safety {
     /*
@@ -250,15 +250,15 @@ namespace Org.Jsoup.Safety {
         /// <param name="copy">the Safelist to copy</param>
         public Safelist(Org.Jsoup.Safety.Safelist copy)
             : this() {
-            SharpenRuntime.JavaList.AddAll(tagNames, copy.tagNames);
+            iText.Sharpen.Runtime.JavaList.AddAll(tagNames, copy.tagNames);
             foreach (KeyValuePair<Safelist.TagName, ICollection<Safelist.AttributeKey>> copyTagAttributes in copy.attributes
                 ) {
-                SharpenRuntime.JavaMap.Put(attributes, copyTagAttributes.Key, new HashSet<Safelist.AttributeKey>(copyTagAttributes
+                iText.Sharpen.Runtime.JavaMap.Put(attributes, copyTagAttributes.Key, new HashSet<Safelist.AttributeKey>(copyTagAttributes
                     .Value));
             }
             foreach (KeyValuePair<Safelist.TagName, IDictionary<Safelist.AttributeKey, Safelist.AttributeValue>> enforcedEntry
                  in copy.enforcedAttributes) {
-                SharpenRuntime.JavaMap.Put(enforcedAttributes, enforcedEntry.Key, new JavaDictionary<Safelist.AttributeKey
+                iText.Sharpen.Runtime.JavaMap.Put(enforcedAttributes, enforcedEntry.Key, new JavaDictionary<Safelist.AttributeKey
                     , Safelist.AttributeValue>(enforcedEntry.Value));
             }
             foreach (KeyValuePair<Safelist.TagName, IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>>
@@ -267,10 +267,10 @@ namespace Org.Jsoup.Safety {
                     <Safelist.AttributeKey, ICollection<Safelist.Protocol>>();
                 foreach (KeyValuePair<Safelist.AttributeKey, ICollection<Safelist.Protocol>> attributeProtocols in protocolsEntry
                     .Value) {
-                    SharpenRuntime.JavaMap.Put(attributeProtocolsCopy, attributeProtocols.Key, new HashSet<Safelist.Protocol>(
-                        attributeProtocols.Value));
+                    iText.Sharpen.Runtime.JavaMap.Put(attributeProtocolsCopy, attributeProtocols.Key, new HashSet<Safelist.Protocol
+                        >(attributeProtocols.Value));
                 }
-                SharpenRuntime.JavaMap.Put(protocols, protocolsEntry.Key, attributeProtocolsCopy);
+                iText.Sharpen.Runtime.JavaMap.Put(protocols, protocolsEntry.Key, attributeProtocolsCopy);
             }
             preserveRelativeLinks = copy.preserveRelativeLinks;
         }
@@ -284,9 +284,9 @@ namespace Org.Jsoup.Safety {
             Validate.NotNull(tags);
             foreach (String tagName in tags) {
                 Validate.NotEmpty((String)tagName);
-                Validate.IsFalse(SharpenRuntime.JavaString.EqualsIgnoreCase(tagName, "noscript"), "noscript is unsupported in Safelists, due to incompatibilities between parsers with and without script-mode enabled"
+                Validate.IsFalse(iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(tagName, "noscript"), "noscript is unsupported in Safelists, due to incompatibilities between parsers with and without script-mode enabled"
                     );
-                SharpenRuntime.JavaSet.Add(tagNames, Safelist.TagName.ValueOf(tagName));
+                iText.Sharpen.Runtime.JavaSet.Add(tagNames, Safelist.TagName.ValueOf(tagName));
             }
             return this;
         }
@@ -303,9 +303,9 @@ namespace Org.Jsoup.Safety {
                 Safelist.TagName tagName = Safelist.TagName.ValueOf(tag);
                 if (tagNames.Remove(tagName)) {
                     // Only look in sub-maps if tag was allowed
-                    SharpenRuntime.JavaMap.Remove(attributes, tagName);
-                    SharpenRuntime.JavaMap.Remove(enforcedAttributes, tagName);
-                    SharpenRuntime.JavaMap.Remove(protocols, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(attributes, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(enforcedAttributes, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(protocols, tagName);
                 }
             }
             return this;
@@ -336,11 +336,11 @@ namespace Org.Jsoup.Safety {
             ICollection<Safelist.AttributeKey> attributeSet = new HashSet<Safelist.AttributeKey>();
             foreach (String key in attributes) {
                 Validate.NotEmpty((String)key);
-                SharpenRuntime.JavaSet.Add(attributeSet, Safelist.AttributeKey.ValueOf(key));
+                iText.Sharpen.Runtime.JavaSet.Add(attributeSet, Safelist.AttributeKey.ValueOf(key));
             }
-            ICollection<Safelist.AttributeKey> currentSet = SharpenRuntime.JavaMap.ComputeIfAbsent(this.attributes, tagName
-                , (k) => new HashSet<Safelist.AttributeKey>());
-            SharpenRuntime.JavaList.AddAll(currentSet, attributeSet);
+            ICollection<Safelist.AttributeKey> currentSet = iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent(this.attributes
+                , tagName, (k) => new HashSet<Safelist.AttributeKey>());
+            iText.Sharpen.Runtime.JavaList.AddAll(currentSet, attributeSet);
             return this;
         }
 
@@ -367,26 +367,27 @@ namespace Org.Jsoup.Safety {
             ICollection<Safelist.AttributeKey> attributeSet = new HashSet<Safelist.AttributeKey>();
             foreach (String key in attributes) {
                 Validate.NotEmpty((String)key);
-                SharpenRuntime.JavaSet.Add(attributeSet, Safelist.AttributeKey.ValueOf(key));
+                iText.Sharpen.Runtime.JavaSet.Add(attributeSet, Safelist.AttributeKey.ValueOf(key));
             }
             if (tagNames.Contains(tagName) && this.attributes.ContainsKey(tagName)) {
                 // Only look in sub-maps if tag was allowed
-                ICollection<Safelist.AttributeKey> currentSet = SharpenRuntime.JavaMap.Get(this.attributes, tagName);
-                SharpenRuntime.JavaList.RemoveAll(currentSet, attributeSet);
-                if (SharpenRuntime.JavaList.IsEmpty(currentSet)) {
+                ICollection<Safelist.AttributeKey> currentSet = iText.Sharpen.Runtime.JavaMap.Get(this.attributes, tagName
+                    );
+                iText.Sharpen.Runtime.JavaList.RemoveAll(currentSet, attributeSet);
+                if (iText.Sharpen.Runtime.JavaList.IsEmpty(currentSet)) {
                     // Remove tag from attribute map if no attributes are allowed for tag
-                    SharpenRuntime.JavaMap.Remove(this.attributes, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(this.attributes, tagName);
                 }
             }
             if (tag.Equals(All)) {
                 // Attribute needs to be removed from all individually set tags
-                JavaIterator<KeyValuePair<Safelist.TagName, ICollection<Safelist.AttributeKey>>> it = SharpenRuntime.JavaCollections.Iterator
+                JavaIterator<KeyValuePair<Safelist.TagName, ICollection<Safelist.AttributeKey>>> it = iText.Sharpen.Runtime.JavaCollections.Iterator
                     (this.attributes);
                 while (it.HasNext()) {
                     KeyValuePair<Safelist.TagName, ICollection<Safelist.AttributeKey>> entry = it.Next();
                     ICollection<Safelist.AttributeKey> currentSet = entry.Value;
-                    SharpenRuntime.JavaList.RemoveAll(currentSet, attributeSet);
-                    if (SharpenRuntime.JavaList.IsEmpty(currentSet)) {
+                    iText.Sharpen.Runtime.JavaList.RemoveAll(currentSet, attributeSet);
+                    if (iText.Sharpen.Runtime.JavaList.IsEmpty(currentSet)) {
                         // Remove tag from attribute map if no attributes are allowed for tag
                         it.Remove();
                     }
@@ -414,13 +415,13 @@ namespace Org.Jsoup.Safety {
             Validate.NotEmpty((String)attribute);
             Validate.NotEmpty((String)value);
             Safelist.TagName tagName = Safelist.TagName.ValueOf(tag);
-            SharpenRuntime.JavaSet.Add(tagNames, tagName);
+            iText.Sharpen.Runtime.JavaSet.Add(tagNames, tagName);
             Safelist.AttributeKey attrKey = Safelist.AttributeKey.ValueOf(attribute);
             Safelist.AttributeValue attrVal = Safelist.AttributeValue.ValueOf(value);
-            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> attrMap = SharpenRuntime.JavaMap.ComputeIfAbsent
+            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> attrMap = iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent
                 (enforcedAttributes, tagName, (k) => new JavaDictionary<Safelist.AttributeKey, Safelist.AttributeValue
                 >());
-            SharpenRuntime.JavaMap.Put(attrMap, attrKey, attrVal);
+            iText.Sharpen.Runtime.JavaMap.Put(attrMap, attrKey, attrVal);
             return this;
         }
 
@@ -434,12 +435,12 @@ namespace Org.Jsoup.Safety {
             Safelist.TagName tagName = Safelist.TagName.ValueOf(tag);
             if (tagNames.Contains(tagName) && enforcedAttributes.ContainsKey(tagName)) {
                 Safelist.AttributeKey attrKey = Safelist.AttributeKey.ValueOf(attribute);
-                IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> attrMap = SharpenRuntime.JavaMap.Get(enforcedAttributes
+                IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> attrMap = iText.Sharpen.Runtime.JavaMap.Get(enforcedAttributes
                     , tagName);
-                SharpenRuntime.JavaMap.Remove(attrMap, attrKey);
-                if (SharpenRuntime.JavaMap.IsEmpty(attrMap)) {
+                iText.Sharpen.Runtime.JavaMap.Remove(attrMap, attrKey);
+                if (iText.Sharpen.Runtime.JavaMap.IsEmpty(attrMap)) {
                     // Remove tag from enforced attribute map if no enforced attributes are present
-                    SharpenRuntime.JavaMap.Remove(enforcedAttributes, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(enforcedAttributes, tagName);
                 }
             }
             return this;
@@ -504,15 +505,15 @@ namespace Org.Jsoup.Safety {
             Validate.NotNull(protocols);
             Safelist.TagName tagName = Safelist.TagName.ValueOf(tag);
             Safelist.AttributeKey attrKey = Safelist.AttributeKey.ValueOf(attribute);
-            IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> attrMap = SharpenRuntime.JavaMap.ComputeIfAbsent
+            IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> attrMap = iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent
                 (this.protocols, tagName, (k) => new JavaDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol
                 >>());
-            ICollection<Safelist.Protocol> protSet = SharpenRuntime.JavaMap.ComputeIfAbsent(attrMap, attrKey, (k) => new 
-                HashSet<Safelist.Protocol>());
+            ICollection<Safelist.Protocol> protSet = iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent(attrMap, attrKey, (
+                k) => new HashSet<Safelist.Protocol>());
             foreach (String protocol in protocols) {
                 Validate.NotEmpty((String)protocol);
                 Safelist.Protocol prot = Safelist.Protocol.ValueOf(protocol);
-                SharpenRuntime.JavaSet.Add(protSet, prot);
+                iText.Sharpen.Runtime.JavaSet.Add(protSet, prot);
             }
             return this;
         }
@@ -539,20 +540,20 @@ namespace Org.Jsoup.Safety {
             // make sure that what we're removing actually exists; otherwise can open the tag to any data and that can
             // be surprising
             Validate.IsTrue(protocols.ContainsKey(tagName), "Cannot remove a protocol that is not set.");
-            IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> tagProtocols = SharpenRuntime.JavaMap.Get
+            IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> tagProtocols = iText.Sharpen.Runtime.JavaMap.Get
                 (protocols, tagName);
             Validate.IsTrue(tagProtocols.ContainsKey(attr), "Cannot remove a protocol that is not set.");
-            ICollection<Safelist.Protocol> attrProtocols = SharpenRuntime.JavaMap.Get(tagProtocols, attr);
+            ICollection<Safelist.Protocol> attrProtocols = iText.Sharpen.Runtime.JavaMap.Get(tagProtocols, attr);
             foreach (String protocol in removeProtocols) {
                 Validate.NotEmpty((String)protocol);
                 attrProtocols.Remove(Safelist.Protocol.ValueOf(protocol));
             }
-            if (SharpenRuntime.JavaList.IsEmpty(attrProtocols)) {
+            if (iText.Sharpen.Runtime.JavaList.IsEmpty(attrProtocols)) {
                 // Remove protocol set if empty
-                SharpenRuntime.JavaMap.Remove(tagProtocols, attr);
-                if (SharpenRuntime.JavaMap.IsEmpty(tagProtocols)) {
+                iText.Sharpen.Runtime.JavaMap.Remove(tagProtocols, attr);
+                if (iText.Sharpen.Runtime.JavaMap.IsEmpty(tagProtocols)) {
                     // Remove entry for tag if empty
-                    SharpenRuntime.JavaMap.Remove(protocols, tagName);
+                    iText.Sharpen.Runtime.JavaMap.Remove(protocols, tagName);
                 }
             }
             return this;
@@ -577,13 +578,13 @@ namespace Org.Jsoup.Safety {
         public virtual bool IsSafeAttribute(String tagName, Element el, Org.Jsoup.Nodes.Attribute attr) {
             Safelist.TagName tag = Safelist.TagName.ValueOf(tagName);
             Safelist.AttributeKey key = Safelist.AttributeKey.ValueOf(attr.Key);
-            ICollection<Safelist.AttributeKey> okSet = SharpenRuntime.JavaMap.Get(attributes, tag);
+            ICollection<Safelist.AttributeKey> okSet = iText.Sharpen.Runtime.JavaMap.Get(attributes, tag);
             if (okSet != null && okSet.Contains(key)) {
                 if (protocols.ContainsKey(tag)) {
-                    IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> attrProts = SharpenRuntime.JavaMap.Get(
-                        protocols, tag);
+                    IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> attrProts = iText.Sharpen.Runtime.JavaMap.Get
+                        (protocols, tag);
                     // ok if not defined protocol; otherwise test
-                    return !attrProts.ContainsKey(key) || IsSafeProtocol(GetProtocolValue(el, attr), SharpenRuntime.JavaMap.Get
+                    return !attrProts.ContainsKey(key) || IsSafeProtocol(GetProtocolValue(el, attr), iText.Sharpen.Runtime.JavaMap.Get
                         (attrProts, key));
                 }
                 else {
@@ -591,12 +592,13 @@ namespace Org.Jsoup.Safety {
                     return true;
                 }
             }
-            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> enforcedSet = SharpenRuntime.JavaMap.Get(enforcedAttributes
-                , tag);
+            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> enforcedSet = iText.Sharpen.Runtime.JavaMap.Get
+                (enforcedAttributes, tag);
             if (enforcedSet != null && enforcedSet.ContainsKey(key)) {
                 // enforced attr key was LCed via AttributeKey.valueOf(attr.getKey()),
                 // if the input already has that exact value, treat it as safe
-                return SharpenRuntime.JavaMap.Get(enforcedSet, key).Equals(Safelist.AttributeValue.ValueOf(attr.Value));
+                return iText.Sharpen.Runtime.JavaMap.Get(enforcedSet, key).Equals(Safelist.AttributeValue.ValueOf(attr.Value
+                    ));
             }
             // no attributes defined for tag, try :all tag
             return !tagName.Equals(All) && IsSafeAttribute(All, el, attr);
@@ -650,14 +652,14 @@ namespace Org.Jsoup.Safety {
 //\endcond
 
         private bool ShouldAbsUrl(Safelist.TagName tag, Safelist.AttributeKey key) {
-            ICollection<Safelist.AttributeKey> allowedAttrs = SharpenRuntime.JavaMap.Get(attributes, tag);
+            ICollection<Safelist.AttributeKey> allowedAttrs = iText.Sharpen.Runtime.JavaMap.Get(attributes, tag);
             if (allowedAttrs != null && allowedAttrs.Contains(key)) {
-                IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> protocolsByAttr = SharpenRuntime.JavaMap.Get
+                IDictionary<Safelist.AttributeKey, ICollection<Safelist.Protocol>> protocolsByAttr = iText.Sharpen.Runtime.JavaMap.Get
                     (protocols, tag);
                 return protocolsByAttr != null && protocolsByAttr.ContainsKey(key);
             }
-            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> enforcedAttrs = SharpenRuntime.JavaMap.Get(enforcedAttributes
-                , tag);
+            IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> enforcedAttrs = iText.Sharpen.Runtime.JavaMap.Get
+                (enforcedAttributes, tag);
             if (enforcedAttrs != null && enforcedAttrs.ContainsKey(key)) {
                 return false;
             }
@@ -665,8 +667,8 @@ namespace Org.Jsoup.Safety {
         }
 
         private static bool IsValidAnchor(String value) {
-            return value.StartsWith("#", System.StringComparison.Ordinal) && !SharpenRuntime.JavaString.Matches(value, 
-                ".*\\s.*");
+            return value.StartsWith("#", System.StringComparison.Ordinal) && !iText.Sharpen.Runtime.JavaString.Matches
+                (value, ".*\\s.*");
         }
 
         /// <summary>Gets the Attributes that should be enforced for a given tag</summary>
@@ -676,7 +678,7 @@ namespace Org.Jsoup.Safety {
             Org.Jsoup.Nodes.Attributes attrs = new Org.Jsoup.Nodes.Attributes();
             Safelist.TagName tag = Safelist.TagName.ValueOf(tagName);
             if (enforcedAttributes.ContainsKey(tag)) {
-                IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> keyVals = SharpenRuntime.JavaMap.Get(enforcedAttributes
+                IDictionary<Safelist.AttributeKey, Safelist.AttributeValue> keyVals = iText.Sharpen.Runtime.JavaMap.Get(enforcedAttributes
                     , tag);
                 foreach (KeyValuePair<Safelist.AttributeKey, Safelist.AttributeValue> entry in keyVals) {
                     attrs.Put(entry.Key.ToString(), (String)entry.Value.ToString());
@@ -773,7 +775,7 @@ namespace Org.Jsoup.Safety {
                     return false;
                 }
                 Safelist.TypedValue other = (Safelist.TypedValue)obj;
-                return SharpenRuntime.JavaObjects.Equals(value, other.value);
+                return iText.Sharpen.Runtime.JavaObjects.Equals(value, other.value);
             }
 
             public override String ToString() {

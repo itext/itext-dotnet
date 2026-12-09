@@ -1,19 +1,19 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.IO;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     /// <summary>CharacterReader consumes tokens off a string.</summary>
     /// <remarks>
     /// CharacterReader consumes tokens off a string. Used internally by jsoup. API subject to changes.
     /// <para />If the underlying reader throws an IOException during any operation, the CharacterReader will throw an
-    /// <see cref="SharpenRuntime.JavaUncheckedIOException"/>
+    /// <see cref="iText.Sharpen.Runtime.JavaUncheckedIOException"/>
     /// . That won't happen with String / StringReader inputs.
     /// </remarks>
     public sealed class CharacterReader : IDisposable {
@@ -141,7 +141,7 @@ namespace Org.Jsoup.Parser {
             bufPos = 0;
             while (bufLength < BufferSize) {
                 try {
-                    int read = SharpenRuntime.JavaIO.Read(reader, charBuf, bufLength, charBuf.Length - bufLength);
+                    int read = iText.Sharpen.Runtime.JavaIO.Read(reader, charBuf, bufLength, charBuf.Length - bufLength);
                     if (read == -1) {
                         readFully = true;
                         break;
@@ -153,7 +153,7 @@ namespace Org.Jsoup.Parser {
                     bufLength += read;
                 }
                 catch (IOException e) {
-                    throw new SharpenRuntime.JavaUncheckedIOException(e);
+                    throw new iText.Sharpen.Runtime.JavaUncheckedIOException(e);
                 }
             }
             fillPoint = Math.Min(bufLength, RefillPoint);
@@ -181,7 +181,7 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         internal void RewindToMark() {
             if (bufMark == -1) {
-                throw new SharpenRuntime.JavaUncheckedIOException(new IOException("Mark invalid"));
+                throw new iText.Sharpen.Runtime.JavaUncheckedIOException(new IOException("Mark invalid"));
             }
             bufPos = bufMark;
             Unmark();
@@ -331,7 +331,8 @@ namespace Org.Jsoup.Parser {
         ///     </remarks>
         internal void Unconsume() {
             if (bufPos < 1) {
-                throw new SharpenRuntime.JavaUncheckedIOException(new IOException("WTF: No buffer left to unconsume."));
+                throw new iText.Sharpen.Runtime.JavaUncheckedIOException(new IOException("WTF: No buffer left to unconsume."
+                    ));
             }
             // a bug if this fires, need to trace it.
             bufPos--;
@@ -603,14 +604,14 @@ scan_break: ;
 //\cond DO_NOT_DOCUMENT
         /// <summary>Consumes ASCII letters used by the HTML tokenizer's name states.</summary>
         internal String ConsumeLetterSequence() {
-            return ConsumeMatching(new _LambdaAdapter17553((arg0) => StringUtil.IsAsciiLetter(arg0)));
+            return ConsumeMatching(new _LambdaAdapter17688((arg0) => StringUtil.IsAsciiLetter(arg0)));
         }
 //\endcond
 
-        private sealed class _LambdaAdapter17553 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter17688 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter17553(System.Func<char, bool> callback) {
+            public _LambdaAdapter17688(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 
@@ -645,14 +646,14 @@ scan_break: ;
 
 //\cond DO_NOT_DOCUMENT
         internal String ConsumeHexSequence() {
-            return ConsumeMatching(new _LambdaAdapter18104((arg0) => StringUtil.IsHexDigit(arg0)));
+            return ConsumeMatching(new _LambdaAdapter18239((arg0) => StringUtil.IsHexDigit(arg0)));
         }
 //\endcond
 
-        private sealed class _LambdaAdapter18104 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter18239 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter18104(System.Func<char, bool> callback) {
+            public _LambdaAdapter18239(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 
@@ -663,14 +664,14 @@ scan_break: ;
 
 //\cond DO_NOT_DOCUMENT
         internal String ConsumeDigitSequence() {
-            return ConsumeMatching(new _LambdaAdapter18203((c) => c >= '0' && c <= '9'));
+            return ConsumeMatching(new _LambdaAdapter18338((c) => c >= '0' && c <= '9'));
         }
 //\endcond
 
-        private sealed class _LambdaAdapter18203 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter18338 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter18203(System.Func<char, bool> callback) {
+            public _LambdaAdapter18338(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 

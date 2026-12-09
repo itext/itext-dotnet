@@ -1,11 +1,11 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.IO;
 using Org.Jsoup.Helper;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
 //\cond DO_NOT_DOCUMENT
@@ -100,14 +100,14 @@ namespace Org.Jsoup.Internal {
             if (toRead <= 0) {
                 return;
             }
-            int read = SharpenRuntime.JavaIO.Read(@in, byteBuf, bufPos, toRead);
+            int read = iText.Sharpen.Runtime.JavaIO.Read(@in, byteBuf, bufPos, toRead);
             if (read > 0) {
                 bufLength = read + bufPos;
                 capRemaining -= read;
                 while (byteBuf.Length - bufLength > 0 && capRemaining > 0) {
                     // read in more if we have space, without blocking
                     try {
-                        if (SharpenRuntime.JavaIO.Available(@in) < 1) {
+                        if (iText.Sharpen.Runtime.JavaIO.Available(@in) < 1) {
                             break;
                         }
                     }
@@ -119,7 +119,7 @@ namespace Org.Jsoup.Internal {
                     if (toRead <= 0) {
                         break;
                     }
-                    read = SharpenRuntime.JavaIO.Read(@in, byteBuf, bufLength, toRead);
+                    read = iText.Sharpen.Runtime.JavaIO.Read(@in, byteBuf, bufLength, toRead);
                     if (read <= 0) {
                         break;
                     }
@@ -164,7 +164,7 @@ namespace Org.Jsoup.Internal {
                 return buffered;
             }
             // doesn't include those in.available(), but mostly used as a block test
-            return inReadFully ? 0 : SharpenRuntime.JavaIO.Available(@in);
+            return inReadFully ? 0 : iText.Sharpen.Runtime.JavaIO.Available(@in);
         }
 
 //\cond DO_NOT_DOCUMENT

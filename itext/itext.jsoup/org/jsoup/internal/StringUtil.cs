@@ -1,12 +1,12 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Org.Jsoup.Helper;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     /// <summary>A minimal String utility class.</summary>
@@ -28,7 +28,7 @@ namespace Org.Jsoup.Internal {
         /// <param name="sep">string to place between strings</param>
         /// <returns>joined string</returns>
         public static String Join<_T0>(ICollection<_T0> strings, String sep) {
-            return Join(SharpenRuntime.JavaCollections.Iterator(strings), sep);
+            return Join(iText.Sharpen.Runtime.JavaCollections.Iterator(strings), sep);
         }
 
         /// <summary>Join a collection of strings by a separator</summary>
@@ -57,7 +57,7 @@ namespace Org.Jsoup.Internal {
         /// <param name="sep">string to place between strings</param>
         /// <returns>joined string</returns>
         public static String Join(String[] strings, String sep) {
-            return Join(SharpenRuntime.JavaList.AsList<String>(strings), sep);
+            return Join(iText.Sharpen.Runtime.JavaList.AsList<String>(strings), sep);
         }
 
         /// <summary>A StringJoiner allows incremental / filtered joining of a set of stringable objects.</summary>
@@ -152,7 +152,7 @@ namespace Org.Jsoup.Internal {
             for (int i = 0; i < width; i++) {
                 @out[i] = ' ';
             }
-            return SharpenRuntime.JavaString.ValueOf(@out);
+            return iText.Sharpen.Runtime.JavaString.ValueOf(@out);
         }
 
         /// <summary>Tests if a string is blank: null, empty, or only whitespace (" ", \r\n, \t, etc)</summary>
@@ -164,7 +164,7 @@ namespace Org.Jsoup.Internal {
             }
             int l = @string.Length;
             for (int i = 0; i < l; i++) {
-                if (!StringUtil.IsWhitespace(SharpenRuntime.JavaCharacter.CodePointAt(@string, i))) {
+                if (!StringUtil.IsWhitespace(iText.Sharpen.Runtime.JavaCharacter.CodePointAt(@string, i))) {
                     return false;
                 }
             }
@@ -243,8 +243,8 @@ namespace Org.Jsoup.Internal {
             bool reachedNonWhite = false;
             int len = @string.Length;
             int c;
-            for (int i = 0; i < len; i += SharpenRuntime.JavaCharacter.CharCount(c)) {
-                c = SharpenRuntime.JavaCharacter.CodePointAt(@string, i);
+            for (int i = 0; i < len; i += iText.Sharpen.Runtime.JavaCharacter.CharCount(c)) {
+                c = iText.Sharpen.Runtime.JavaCharacter.CodePointAt(@string, i);
                 if (IsActuallyWhitespace(c)) {
                     if ((stripLeading && !reachedNonWhite) || lastWasWhite) {
                         continue;
@@ -254,7 +254,7 @@ namespace Org.Jsoup.Internal {
                 }
                 else {
                     if (!IsInvisibleChar(c)) {
-                        SharpenRuntime.JavaStringBuilder.AppendCodePoint(accum, c);
+                        iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(accum, c);
                         lastWasWhite = false;
                         reachedNonWhite = true;
                     }
@@ -367,7 +367,7 @@ namespace Org.Jsoup.Internal {
         }
 
 
-        private static readonly System.Text.RegularExpressions.Regex validUriScheme = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex validUriScheme = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("^[a-zA-Z][a-zA-Z0-9+-.]*:");
 
         /// <summary>Validates that an HTTP(S) URL has the host required by its scheme.</summary>
@@ -379,22 +379,22 @@ namespace Org.Jsoup.Internal {
 
         /// <summary>Tests if the supplied scheme is HTTP or HTTPS.</summary>
         public static bool IsHttpScheme(String scheme) {
-            return SharpenRuntime.JavaString.EqualsIgnoreCase(scheme, "http") || SharpenRuntime.JavaString.EqualsIgnoreCase
+            return iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(scheme, "http") || iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase
                 (scheme, "https");
         }
 
         /// <summary>Tests if the supplied value starts with an HTTP or HTTPS scheme.</summary>
         public static bool HasHttpScheme(String value) {
             int colon = value.IndexOf(':');
-            return colon > 0 && IsHttpScheme(SharpenRuntime.JavaString.SubString(value, 0, colon));
+            return colon > 0 && IsHttpScheme(iText.Sharpen.Runtime.JavaString.SubString(value, 0, colon));
         }
 
-        private static readonly System.Text.RegularExpressions.Regex controlChars = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex controlChars = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("[\\x00-\\x1f]*");
 
         // matches ascii 0 - 31, to strip from url
         private static String StripControlChars(String input) {
-            return SharpenRuntime.Regex.Matcher.Match(controlChars, input).ReplaceAll("");
+            return iText.Sharpen.Runtime.Regex.Matcher.Match(controlChars, input).ReplaceAll("");
         }
 
         private const int InitBuilderSize = 1024;
@@ -449,7 +449,7 @@ namespace Org.Jsoup.Internal {
         public static void ReleaseBuilderVoid(StringBuilder sb) {
             // if it hasn't grown too big, reset it and return it to the pool:
             if (sb.Length <= MaxBuilderSize) {
-                SharpenRuntime.JavaStringBuilder.Delete(sb, 0, sb.Length);
+                iText.Sharpen.Runtime.JavaStringBuilder.Delete(sb, 0, sb.Length);
                 // make sure it's emptied on release
                 BuilderPool.Release(sb);
             }

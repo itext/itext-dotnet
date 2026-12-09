@@ -101,10 +101,9 @@ namespace iText.Forms.Form.Renderer {
                 ).SetConformance(GetConformance(doc));
             ApplyMargins(area, false);
             IDictionary<int, Object> properties = FormFieldRendererUtil.RemoveProperties(this.modelElement);
-            modelElement.SetProperty(Property.FONT_PROVIDER, ((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER
-                )));
-            modelElement.SetProperty(Property.RENDERING_MODE, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                .RENDERING_MODE)));
+            modelElement.SetProperty(Property.FONT_PROVIDER, this.GetProperty<FontProvider>(Property.FONT_PROVIDER));
+            modelElement.SetProperty(Property.RENDERING_MODE, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ));
             SetupBuilderValues(builder, comboBoxFieldModelElement);
             PdfChoiceFormField comboBoxField = builder.CreateComboBox();
             comboBoxField.DisableFieldRegeneration();
@@ -125,8 +124,8 @@ namespace iText.Forms.Form.Renderer {
             else {
                 String exportValue = comboBoxFieldModelElement.GetSelectedExportValue();
                 if (exportValue == null) {
-                    RenderingMode? renderingMode = ((RenderingMode?)comboBoxFieldModelElement.GetProperty<RenderingMode?>(Property
-                        .RENDERING_MODE));
+                    RenderingMode? renderingMode = comboBoxFieldModelElement.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                        );
                     if (RenderingMode.HTML_MODE == renderingMode && comboBoxFieldModelElement.HasOptions()) {
                         comboBoxFieldModelElement.SetSelected(0);
                         comboBoxField.SetValue(comboBoxFieldModelElement.GetSelectedExportValue());

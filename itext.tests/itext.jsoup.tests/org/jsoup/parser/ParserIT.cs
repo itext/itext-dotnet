@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -24,7 +24,7 @@ namespace Org.Jsoup.Parser {
                 longBody.Append(i).Append("</dd></dl>");
             }
             // Act
-            long start = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long start = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             Document doc = Org.Jsoup.Parser.Parser.ParseBodyFragment(longBody.ToString(), "");
             int depth = 1;
             Element el = doc.Body();
@@ -36,7 +36,7 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(1, doc.Body().ChildrenSize());
             NUnit.Framework.Assert.AreEqual(512, depth);
             NUnit.Framework.Assert.AreEqual(25000, doc.Select("dd").Count);
-            NUnit.Framework.Assert.IsTrue(SharpenRuntime.JavaSystem.CurrentTimeMillis() - start < 20000);
+            NUnit.Framework.Assert.IsTrue(iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() - start < 20000);
         }
 
         // I get ~ 1.5 seconds, but others have reported slower
@@ -56,11 +56,11 @@ namespace Org.Jsoup.Parser {
                 Thread thread = new Thread(() => {
                     for (int j = 0; j < numLoops; j++) {
                         Document doc = parser.ParseInput(html, "");
-                        SharpenRuntime.JavaList.Add(toCheck, doc);
+                        iText.Sharpen.Runtime.JavaList.Add(toCheck, doc);
                     }
                 }
                 );
-                SharpenRuntime.JavaList.Add(threads, thread);
+                iText.Sharpen.Runtime.JavaList.Add(threads, thread);
                 thread.Start();
             }
             foreach (Thread thread in threads) {
@@ -89,11 +89,11 @@ namespace Org.Jsoup.Parser {
                         Element cloned = ((Element)baseElement.Clone());
                         cloned.Append(append);
                         // invokes the parser internally - parseFragment
-                        SharpenRuntime.JavaList.Add(toCheck, cloned);
+                        iText.Sharpen.Runtime.JavaList.Add(toCheck, cloned);
                     }
                 }
                 );
-                SharpenRuntime.JavaList.Add(threads, thread);
+                iText.Sharpen.Runtime.JavaList.Add(threads, thread);
                 thread.Start();
             }
             foreach (Thread thread in threads) {

@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.IO;
 using System.Threading;
 using Org.Jsoup;
 using Org.Jsoup.Helper;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     /// <summary>
@@ -93,7 +93,7 @@ namespace Org.Jsoup.Internal {
             if (interrupted || capped && remaining <= 0) {
                 return -1;
             }
-            if (SharpenRuntime.JavaThread.IsInterrupted(System.Threading.Thread.CurrentThread)) {
+            if (iText.Sharpen.Runtime.JavaThread.IsInterrupted(System.Threading.Thread.CurrentThread)) {
                 // interrupted latches, because parse() may call twice
                 interrupted = true;
                 return -1;
@@ -151,8 +151,8 @@ namespace Org.Jsoup.Internal {
             try {
                 int remaining = max;
                 int read;
-                while ((read = SharpenRuntime.JavaIO.Read(@in, readBuf, 0, capped ? Math.Min(remaining, SharedConstants.DefaultBufferSize
-                    ) : SharedConstants.DefaultBufferSize)) != -1) {
+                while ((read = iText.Sharpen.Runtime.JavaIO.Read(@in, readBuf, 0, capped ? Math.Min(remaining, SharedConstants
+                    .DefaultBufferSize) : SharedConstants.DefaultBufferSize)) != -1) {
                     if (outBuf.Remaining() < read) {
                         // needs to grow
                         int newCapacity = (int)Math.Max(outBuf.Capacity() * 1.5, outBuf.Capacity() + read);

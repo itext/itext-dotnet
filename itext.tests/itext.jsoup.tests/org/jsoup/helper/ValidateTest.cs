@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -27,8 +27,8 @@ namespace Org.Jsoup.Helper {
                 Validate.NotNullParam(null, "foo");
             }
             catch (ValidationException e) {
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("The parameter 'foo' must not be null.", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("The parameter 'foo' must not be null.", e.Message
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -41,8 +41,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (InvalidOperationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Unexpected state reached", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Unexpected state reached", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -51,8 +51,8 @@ namespace Org.Jsoup.Helper {
         public virtual void TestEnsureNotNull() {
             // Test with a non-null object
             Object obj = new Object();
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // Test with a null object
             bool threw = false;
             try {
@@ -60,8 +60,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Object must not be null", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Object must not be null", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -70,8 +70,8 @@ namespace Org.Jsoup.Helper {
         public virtual void TestEnsureNotNullWithMessage() {
             // Test with a non-null object
             Object obj = new Object();
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj, "Object must not be null"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj, "Object must not be null"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             // Test with a null object
             bool threw = false;
             try {
@@ -79,8 +79,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -89,8 +89,8 @@ namespace Org.Jsoup.Helper {
         public virtual void TestEnsureNotNullWithFormattedMessage() {
             // Test with a non-null object
             Object obj = new Object();
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj, "Object must not be null: %s"
-                , "additional info"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(obj, Validate.EnsureNotNull((Object)obj, "Object must not be null: %s"
+                , "additional info"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             // Test with a null object
             bool threw = false;
@@ -99,8 +99,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Object must not be null: additional info", e.Message, 
-                    failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Object must not be null: additional info", e.Message
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -109,8 +109,8 @@ namespace Org.Jsoup.Helper {
         public virtual void ExpectNotNull() {
             String foo = "Foo";
             String foo2 = Validate.ExpectNotNull((String)foo);
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(foo, foo2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(foo, foo2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // Test with a null object
             String bar = null;
             bool threw = false;
@@ -119,8 +119,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Object must not be null", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Object must not be null", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -137,8 +137,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("The parameter 'param' must not be null.", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("The parameter 'param' must not be null.", e.Message
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -155,8 +155,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("String must not be empty", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("String must not be empty", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
             // Test with a null string
@@ -166,8 +166,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("String must not be empty", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("String must not be empty", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -183,8 +183,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Must be true", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Must be true", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -200,8 +200,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Must be false", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Must be false", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -215,8 +215,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("This should fail", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("This should fail", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
             NUnit.Framework.Assert.IsFalse(result);
@@ -233,8 +233,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("The 'param' parameter must not be empty.", e.Message, 
-                    failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("The 'param' parameter must not be empty.", e.Message
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
             // Test with a null string
@@ -244,8 +244,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("The 'param' parameter must not be empty.", e.Message, 
-                    failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("The 'param' parameter must not be empty.", e.Message
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -262,8 +262,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }
@@ -279,8 +279,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
             // Test with a null string
@@ -290,8 +290,8 @@ namespace Org.Jsoup.Helper {
             }
             catch (ValidationException e) {
                 threw = true;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Custom error message", e.Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.IsTrue(threw);
         }

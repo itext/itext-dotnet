@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -8,7 +8,7 @@ using System.Text;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Nodes;
 using Org.Jsoup.Parser;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Integration {
     /// <summary>Integration test: parses from real-world example HTML.</summary>
@@ -20,30 +20,30 @@ namespace Org.Jsoup.Integration {
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/meta-charset-1.html");
             Document doc = Org.Jsoup.Jsoup.Parse(@in, null, "http://example.com/");
             //gb2312, has html5 <meta charset>
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("新", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("GB2312", SharpenRuntime.JavaCharsets.Name(doc.GetOutputSettings
-                ().Charset()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("新", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("GB2312", iText.Sharpen.Runtime.JavaCharsets.Name
+                (doc.GetOutputSettings().Charset()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // double check, no charset, falls back to utf8 which is incorrect
             @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/meta-charset-2.html");
             //
             doc = Org.Jsoup.Jsoup.Parse(@in, null, "http://example.com");
             // gb2312, no charset
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("UTF-8", SharpenRuntime.JavaCharsets.Name(doc.GetOutputSettings
-                ().Charset()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals("新", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("UTF-8", iText.Sharpen.Runtime.JavaCharsets.Name
+                (doc.GetOutputSettings().Charset()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals("新", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // confirm fallback to utf8
             @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/meta-charset-3.html");
             doc = Org.Jsoup.Jsoup.Parse(@in, null, "http://example.com/");
             // utf8, no charset
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("UTF-8", SharpenRuntime.JavaCharsets.Name(doc.GetOutputSettings
-                ().Charset()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("新", doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("UTF-8", iText.Sharpen.Runtime.JavaCharsets.Name
+                (doc.GetOutputSettings().Charset()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("新", doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -51,9 +51,9 @@ namespace Org.Jsoup.Integration {
             Stream @in = InputStreamFrom("<html>\n" + "<head><meta charset=UTF-8\"></head>\n" + "<body></body>\n" + "</html>"
                 );
             Document doc = Org.Jsoup.Jsoup.Parse(@in, null, "http://example.com/");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("UTF-8", SharpenRuntime.JavaCharsets.Name(doc.GetOutputSettings
-                ().Charset()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("UTF-8", iText.Sharpen.Runtime.JavaCharsets.Name
+                (doc.GetOutputSettings().Charset()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -62,9 +62,9 @@ namespace Org.Jsoup.Integration {
             Document doc = Org.Jsoup.Jsoup.Parse(@in, null);
             Element form = doc.Select("#form").First();
             NUnit.Framework.Assert.AreEqual(2, form.Children().Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("UTF-8", SharpenRuntime.JavaCharsets.Name(doc.GetOutputSettings
-                ().Charset()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("UTF-8", iText.Sharpen.Runtime.JavaCharsets.Name
+                (doc.GetOutputSettings().Charset()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -73,13 +73,15 @@ namespace Org.Jsoup.Integration {
             // this tests that when in CharacterReader we hit a buffer while marked, we preserve the mark when buffered up and can rewind
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/xwiki-1324.html.gz");
             Document doc = Org.Jsoup.Jsoup.Parse(@in, null, "https://localhost/");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
-                ).Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // was getting busted at =userdirectory, because it hit the bufferup point but the mark was then lost. so
             // updated to preserve the mark.
             String wantHtml = "<a class=\"list-group-item\" data-id=\"userdirectory\" href=\"/xwiki/bin/admin/XWiki/XWikiPreferences?editor=globaladmin&amp;section=userdirectory\" title=\"Customize the user directory live table.\">User Directory</a>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(wantHtml, doc.Select("[data-id=userdirectory]").OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(wantHtml, doc.Select("[data-id=userdirectory]").
+                OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -92,8 +94,9 @@ namespace Org.Jsoup.Integration {
             Document doc = Org.Jsoup.Jsoup.Parse(new JavaGZipInputStream(new FileStream(@in.FullName, FileMode.Open, FileAccess.Read
                 )), (String)"UTF-8", "https://localhost/", parser.SetTrackErrors(100));
             ParseErrorList errors = parser.GetErrors();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
-                ).Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             NUnit.Framework.Assert.AreEqual(0, errors.Count);
             // not an invalid reference because did not look legit
             // was getting busted at =userdirectory, because it hit the bufferup point but the mark was then lost. so
@@ -108,8 +111,9 @@ namespace Org.Jsoup.Integration {
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/xwiki-edit.html.gz");
             String html = GetFileAsString(@in);
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
-                ).Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             String wantHtml = "<a class=\"list-group-item\" data-id=\"userdirectory\" href=\"/xwiki/bin/admin/XWiki/XWikiPreferences?editor=globaladmin&amp;RIGHTHERERIGHTHERERIGHTHERERIGHTHERE";
             NUnit.Framework.Assert.IsTrue(doc.Select("[data-id=userdirectory]").OuterHtml().StartsWith(wantHtml, System.StringComparison.Ordinal
                 ));
@@ -120,39 +124,40 @@ namespace Org.Jsoup.Integration {
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/xwiki-1324.html.gz");
             String html = GetFileAsString(@in);
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
-                ).Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             String wantHtml = "<a class=\"list-group-item\" data-id=\"userdirectory\" href=\"/xwiki/bin/admin/XWiki/XWikiPreferences?editor=globaladmin&amp;section=userdirectory\" title=\"Customize the user directory live table.\">User Directory</a>";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(wantHtml, doc.Select("[data-id=userdirectory]").OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(wantHtml, doc.Select("[data-id=userdirectory]").
+                OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
         public virtual void TestFileParseNoCharsetMethod() {
             FileInfo @in = Org.Jsoup.Integration.ParseTest.GetFile("/htmltests/xwiki-1324.html.gz");
             Document doc = Org.Jsoup.Jsoup.Parse(@in);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
-                ).Text(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("XWiki Jetty HSQLDB 12.1-SNAPSHOT", doc.Select("#xwikiplatformversion"
+                ).Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         public static FileInfo GetFile(String resourceName) {
-            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
-                    .CurrentContext.TestDirectory), "resources/org/jsoup",
+            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext.CurrentContext.TestDirectory), "resources",
                 resourceName.TrimStart('/'));
             return File.Exists(path) || Directory.Exists(path) ? new FileInfo(path) : new FileInfo("/404");
         }
 
 
         public static String GetPath(String resourceName) {
-            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
-                    .CurrentContext.TestDirectory), "resources/org/jsoup",
+            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext.CurrentContext.TestDirectory), "resources",
                 resourceName.TrimStart('/'));
             return File.Exists(path) || Directory.Exists(path) ? path : "/404";
         }
 
 
         public static Stream InputStreamFrom(String s) {
-            return new MemoryStream(SharpenRuntime.JavaString.GetBytes(s, Encoding.UTF8));
+            return new MemoryStream(iText.Sharpen.Runtime.JavaString.GetBytes(s, Encoding.UTF8));
         }
 
         public static String GetFileAsString(FileInfo file) {
@@ -166,7 +171,7 @@ namespace Org.Jsoup.Integration {
             else {
                 bytes = File.ReadAllBytes(file.FullName);
             }
-            return SharpenRuntime.JavaString.FromBytes(bytes);
+            return iText.Sharpen.Runtime.JavaString.FromBytes(bytes);
         }
 
         /// <summary>Class.getResource for the test resources, as the path of the file.</summary>

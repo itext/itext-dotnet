@@ -1,10 +1,10 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System.Collections.Generic;
 using System.Threading;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     public class SoftPoolTest {
@@ -22,9 +22,9 @@ namespace Org.Jsoup.Internal {
             ICollection<char[]> allBuffers = new HashSet<char[]>();
             IList<ICollection<char[]>> threadLocalBuffers = new List<ICollection<char[]>>(NumThreads);
             for (int i = 0; i < NumThreads; i++) {
-                SharpenRuntime.JavaList.Add(threadLocalBuffers, new HashSet<char[]>());
+                iText.Sharpen.Runtime.JavaList.Add(threadLocalBuffers, new HashSet<char[]>());
             }
-            SharpenRuntime.JavaAtomicInteger threadCount = new SharpenRuntime.JavaAtomicInteger();
+            iText.Sharpen.Runtime.JavaAtomicInteger threadCount = new iText.Sharpen.Runtime.JavaAtomicInteger();
             ThreadStart task = () => {
                 try {
                     int threadIndex = threadCount.GetAndIncrement();
@@ -33,7 +33,7 @@ namespace Org.Jsoup.Internal {
                     for (int i = 0; i < NumObjects; i++) {
                         char[] buffer = softLocalPool.Borrow();
                         NUnit.Framework.Assert.AreEqual(BufSize, buffer.Length);
-                        SharpenRuntime.JavaSet.Add(localBuffers, buffer);
+                        iText.Sharpen.Runtime.JavaSet.Add(localBuffers, buffer);
                     }
                     // Release buffers back to the pool
                     foreach (char[] buffer in localBuffers) {
@@ -43,10 +43,10 @@ namespace Org.Jsoup.Internal {
                     for (int i = 0; i < NumObjects; i++) {
                         char[] buffer = softLocalPool.Borrow();
                         NUnit.Framework.Assert.IsTrue(localBuffers.Contains(buffer), "Buffer was not reused in the same thread");
-                        SharpenRuntime.JavaSet.Add(threadLocalBuffers[threadIndex], buffer);
+                        iText.Sharpen.Runtime.JavaSet.Add(threadLocalBuffers[threadIndex], buffer);
                     }
                     lock (allBuffers) {
-                        SharpenRuntime.JavaList.AddAll(allBuffers, threadLocalBuffers[threadIndex]);
+                        iText.Sharpen.Runtime.JavaList.AddAll(allBuffers, threadLocalBuffers[threadIndex]);
                     }
                 }
                 finally {
@@ -65,7 +65,7 @@ namespace Org.Jsoup.Internal {
             ICollection<char[]> uniqueBuffers = new HashSet<char[]>();
             foreach (ICollection<char[]> bufferSet in threadLocalBuffers) {
                 foreach (char[] buffer in bufferSet) {
-                    NUnit.Framework.Assert.IsTrue(SharpenRuntime.JavaSet.Add(uniqueBuffers, buffer), "Buffer was shared between threads"
+                    NUnit.Framework.Assert.IsTrue(iText.Sharpen.Runtime.JavaSet.Add(uniqueBuffers, buffer), "Buffer was shared between threads"
                         );
                 }
             }
@@ -81,12 +81,12 @@ namespace Org.Jsoup.Internal {
             // Fake a GC
             softLocalPool.threadLocalStack.Value.Clear();
             // Ensure the object is garbage collected
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(softLocalPool.threadLocalStack.Value.Get(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(softLocalPool.threadLocalStack.Value.Get(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             char[] second = softLocalPool.Borrow();
             // should be different, but same size
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(buffer, second, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(buffer, second, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(BufSize, second.Length);
         }
 
@@ -106,7 +106,7 @@ namespace Org.Jsoup.Internal {
             IList<char[]> borrowedBuffers = new List<char[]>();
             for (int i = 0; i < SoftPool<object>.MaxIdle + 5; i++) {
                 char[] buffer = softLocalPool.Borrow();
-                SharpenRuntime.JavaList.Add(borrowedBuffers, buffer);
+                iText.Sharpen.Runtime.JavaList.Add(borrowedBuffers, buffer);
             }
             // Release all borrowed objects back to the pool
             foreach (char[] buffer in borrowedBuffers) {

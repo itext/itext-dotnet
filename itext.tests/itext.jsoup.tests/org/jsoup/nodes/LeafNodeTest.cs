@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -27,8 +27,8 @@ namespace Org.Jsoup.Nodes {
             els = doc.Select("p.none");
             NUnit.Framework.Assert.IsFalse(HasAnyAttributes(html));
             String id = p.Id();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", id, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", id, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(p.HasClass("Foobs"));
             NUnit.Framework.Assert.IsFalse(HasAnyAttributes(html));
             p.AddClass("Foobs");
@@ -45,12 +45,12 @@ namespace Org.Jsoup.Nodes {
 
         private bool HasAnyAttributes(Node node) {
             bool[] found = new bool[1];
-            node.Filter(new _NodeFilter_55(found));
+            node.Filter(new _NodeFilter_59(found));
             return found[0];
         }
 
-        private sealed class _NodeFilter_55 : NodeFilter {
-            public _NodeFilter_55(bool[] found) {
+        private sealed class _NodeFilter_59 : NodeFilter {
+            public _NodeFilter_59(bool[] found) {
                 this.found = found;
             }
 

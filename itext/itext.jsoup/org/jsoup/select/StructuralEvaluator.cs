@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -35,20 +35,20 @@ namespace Org.Jsoup.Select {
 //\cond DO_NOT_DOCUMENT
         // Memoize inner matches, to save repeated re-evaluations of parent, sibling etc.
         // root + element: Boolean matches. ThreadLocal in case the Evaluator is compiled then reused across multi threads
-        internal readonly ThreadLocal<IDictionary<Node, IDictionary<Node, bool?>>> threadMemo = SharpenRuntime.JavaThreadLocal.WithInitial
+        internal readonly ThreadLocal<IDictionary<Node, IDictionary<Node, bool?>>> threadMemo = iText.Sharpen.Runtime.JavaThreadLocal.WithInitial
             <IDictionary<Node, IDictionary<Node, bool?>>>(() => new Dictionary<Node, IDictionary<Node, bool?>>());
 //\endcond
 
         internal virtual bool MemoMatches(Element root, Node node) {
             IDictionary<Node, IDictionary<Node, bool?>> rootMemo = threadMemo.Value;
-            IDictionary<Node, bool?> memo = SharpenRuntime.JavaMap.ComputeIfAbsent(rootMemo, root,
+            IDictionary<Node, bool?> memo = iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent(rootMemo, root,
                 (r) => new Dictionary<Node, bool?>());
-            return (bool)SharpenRuntime.JavaMap.ComputeIfAbsent(memo, node, (test) => evaluator.GetMatches(root, test));
+            return (bool)iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent(memo, node, (test) => evaluator.GetMatches(root, test));
         }
 
 
         protected internal override void Reset() {
-            SharpenRuntime.JavaThreadLocal.Remove(threadMemo);
+            iText.Sharpen.Runtime.JavaThreadLocal.Remove(threadMemo);
             evaluator.Reset();
             base.Reset();
         }
@@ -156,7 +156,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":has(%s)", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format(":has(%s)", evaluator);
             }
         }
 //\endcond
@@ -179,7 +179,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":is(%s)", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format(":is(%s)", evaluator);
             }
         }
 //\endcond
@@ -201,7 +201,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":not(%s)", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format(":not(%s)", evaluator);
             }
         }
 //\endcond
@@ -236,7 +236,7 @@ namespace Org.Jsoup.Select {
 
             // probably lower than has(), but still significant, depending on doc and el depth.
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("%s ", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format("%s ", evaluator);
             }
         }
 //\endcond
@@ -261,13 +261,13 @@ namespace Org.Jsoup.Select {
 
             public ImmediateParentRun(Evaluator evaluator)
                 : base(evaluator) {
-                SharpenRuntime.JavaList.Add(evaluators, evaluator);
+                iText.Sharpen.Runtime.JavaList.Add(evaluators, evaluator);
                 cost += evaluator.Cost();
             }
 
 //\cond DO_NOT_DOCUMENT
             internal virtual void Add(Evaluator evaluator) {
-                SharpenRuntime.JavaList.Add(evaluators, evaluator);
+                iText.Sharpen.Runtime.JavaList.Add(evaluators, evaluator);
                 cost += evaluator.Cost();
                 wantsNodes |= evaluator.WantsNodes();
             }
@@ -339,7 +339,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("%s ~ ", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format("%s ~ ", evaluator);
             }
         }
 //\endcond
@@ -365,7 +365,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("%s + ", evaluator);
+                return iText.Sharpen.Runtime.JavaString.Format("%s + ", evaluator);
             }
         }
 //\endcond

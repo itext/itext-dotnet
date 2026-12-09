@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Select {
     /// <summary>
@@ -22,7 +22,7 @@ namespace Org.Jsoup.Select {
     /// <para />Methods that
     /// <see cref="Nodes{T}.Set(int, Org.Jsoup.Nodes.Node)">set</see>
     /// ,
-    /// <see cref="SharpenRuntime.JavaList.RemoveAt(int)">remove</see>
+    /// <see cref="iText.Sharpen.Runtime.JavaList.RemoveAt(int)">remove</see>
     /// , or
     /// <see cref="Nodes{T}.ReplaceAll(Java.Util.Function.UnaryOperator{T})">replace</see>
     /// nodes in the list will also act on the underlying
@@ -33,7 +33,7 @@ namespace Org.Jsoup.Select {
     /// <seealso cref="Org.Jsoup.Nodes.Element.SelectNodes(System.String)"/>
     /// <seealso cref="Org.Jsoup.Nodes.Element.SelectNodes{T}(System.String, System.Type{T})"/>
     /// <since>1.21.1</since>
-    public class Nodes<T> : SharpenRuntime.JavaArrayList<T>
+    public class Nodes<T> : iText.Sharpen.Runtime.JavaArrayList<T>
         where T : Node {
         public Nodes() {
         }
@@ -51,7 +51,7 @@ namespace Org.Jsoup.Select {
         }
 
         public Nodes(params T[] nodes)
-            : base(SharpenRuntime.JavaList.AsList<T>(nodes)) {
+            : base(iText.Sharpen.Runtime.JavaList.AsList<T>(nodes)) {
         }
 
         /// <summary>Creates a deep copy of these nodes.</summary>
@@ -59,7 +59,7 @@ namespace Org.Jsoup.Select {
         public override Object Clone() {
             Org.Jsoup.Select.Nodes<T> clone = new Org.Jsoup.Select.Nodes<T>(Count);
             foreach (T node in this) {
-                SharpenRuntime.JavaList.Add(clone, (T)(object)node.Clone());
+                iText.Sharpen.Runtime.JavaList.Add(clone, (T)(object)node.Clone());
             }
             return clone;
         }
@@ -179,13 +179,13 @@ namespace Org.Jsoup.Select {
         /// <summary>Get the first matched element.</summary>
         /// <returns>The first matched element, or <c>null</c> if contents is empty.</returns>
         public virtual T First() {
-            return SharpenRuntime.JavaList.IsEmpty(this) ? null : this[0];
+            return iText.Sharpen.Runtime.JavaList.IsEmpty(this) ? null : this[0];
         }
 
         /// <summary>Get the last matched element.</summary>
         /// <returns>The last matched element, or <c>null</c> if contents is empty.</returns>
         public virtual T Last() {
-            return SharpenRuntime.JavaList.IsEmpty(this) ? null : this[Count - 1];
+            return iText.Sharpen.Runtime.JavaList.IsEmpty(this) ? null : this[Count - 1];
         }
 
         // ArrayList<T> methods that update the DOM:
@@ -220,7 +220,7 @@ namespace Org.Jsoup.Select {
                 return false;
             }
             else {
-                SharpenRuntime.JavaList.RemoveAt(this, index);
+                iText.Sharpen.Runtime.JavaList.RemoveAt(this, index);
                 return true;
             }
         }
@@ -228,7 +228,7 @@ namespace Org.Jsoup.Select {
         /// <summary>Remove the node at the specified index in this list, but not from the DOM.</summary>
         /// <param name="index">the index of the node to be removed</param>
         /// <returns>the old node at this index</returns>
-        /// <seealso cref="SharpenRuntime.JavaList.RemoveAt(int)"/>
+        /// <seealso cref="iText.Sharpen.Runtime.JavaList.RemoveAt(int)"/>
         public virtual T Deselect(int index) {
             return base.Remove(index);
         }
@@ -282,7 +282,7 @@ namespace Org.Jsoup.Select {
         /// <returns><see langword="true"/> if nodes were removed from this list</returns>
         public override bool RetainAll<_T0>(ICollection<_T0> toRemove) {
             bool anyRemoved = false;
-            for (JavaIterator<T> it = SharpenRuntime.JavaCollections.Iterator(this); it.HasNext(); ) {
+            for (JavaIterator<T> it = iText.Sharpen.Runtime.JavaCollections.Iterator(this); it.HasNext(); ) {
                 T el = it.Next();
                 if (!(el is _T0 element && toRemove.Contains(element))) {
                     it.Remove();
@@ -306,7 +306,7 @@ namespace Org.Jsoup.Select {
         /// </returns>
         public override bool RemoveIf(Predicate<T> filter) {
             bool anyRemoved = false;
-            for (JavaIterator<T> it = SharpenRuntime.JavaCollections.Iterator(this); it.HasNext(); ) {
+            for (JavaIterator<T> it = iText.Sharpen.Runtime.JavaCollections.Iterator(this); it.HasNext(); ) {
                 T node = it.Next();
                 if (filter(node)) {
                     it.Remove();

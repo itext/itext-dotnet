@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -55,8 +55,8 @@ namespace Org.Jsoup.Parser {
                 ), new Org.Jsoup.Nodes.Range.Position(20, 99, 110));
             NUnit.Framework.Assert.AreEqual(10, range.StartPos());
             NUnit.Framework.Assert.AreEqual(20, range.EndPos());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(range, sameOffsets, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(range, sameOffsets, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.AreEqual(range.GetHashCode(), sameOffsets.GetHashCode());
             // Manual ranges do not have a parse LineMap, so line and column are derived from offsets on one line.
             NUnit.Framework.Assert.AreEqual(1, range.Start().LineNumber());
@@ -94,13 +94,13 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Nodes.Range textRange = text.SourceRange();
             NUnit.Framework.Assert.IsTrue(textRange.IsTracked());
             NUnit.Framework.Assert.AreEqual(0, text.AttributesSize());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", text.GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", text.GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             text.Attributes();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", text.GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(textRange, text.SourceRange(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", text.GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(textRange, text.SourceRange(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(comment.SourceRange().IsTracked());
             NUnit.Framework.Assert.AreEqual(0, comment.AttributesSize());
         }
@@ -117,10 +117,10 @@ namespace Org.Jsoup.Parser {
             attrs.Put("two", (String)"2");
             attrs.SourceRange("one", oneRange);
             attrs.SourceRange("two", twoRange);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(oneRange, attrs.SourceRange("one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, attrs.SourceRange("two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(oneRange, attrs.SourceRange("one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, attrs.SourceRange("two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -135,12 +135,14 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Nodes.Range.AttributeRange otherRange = other.ExpectFirst("a").Attributes().SourceRange("href");
             ArgumentException copied = NUnit.Framework.Assert.Catch<ArgumentException>(() => p.Attributes().SourceRange
                 ("one", otherRange));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Source ranges must come from the same parse", copied.Message
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(originalNodeRange, p.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(originalAttrRange, p.Attributes().SourceRange("one").ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Source ranges must come from the same parse", copied
+                .Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(originalNodeRange, p.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(originalAttrRange, p.Attributes().SourceRange("one"
+                ).ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             Org.Jsoup.Nodes.Range manualName = new Org.Jsoup.Nodes.Range(new Org.Jsoup.Nodes.Range.Position(0, 1, 1), 
                 new Org.Jsoup.Nodes.Range.Position(1, 1, 2));
             Org.Jsoup.Nodes.Range manualValue = new Org.Jsoup.Nodes.Range(new Org.Jsoup.Nodes.Range.Position(2, 1, 3), 
@@ -149,12 +151,14 @@ namespace Org.Jsoup.Parser {
                 );
             ArgumentException manual = NUnit.Framework.Assert.Catch<ArgumentException>(() => p.Attributes().SourceRange
                 ("one", manualRange));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Source ranges must come from the same parse", manual.Message
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(originalNodeRange, p.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(originalAttrRange, p.Attributes().SourceRange("one").ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Source ranges must come from the same parse", manual
+                .Message, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(originalNodeRange, p.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(originalAttrRange, p.Attributes().SourceRange("one"
+                ).ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -177,21 +181,21 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.IsTrue(body.SourceRange().IsImplicit());
             NUnit.Framework.Assert.IsTrue(body.EndSourceRange().IsImplicit());
             Org.Jsoup.Nodes.Range htmlRange = html.SourceRange();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0-1,1:0", htmlRange.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(htmlRange, body.SourceRange(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html.EndSourceRange(), body.EndSourceRange(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0-1,1:0", htmlRange.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(htmlRange, body.SourceRange(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html.EndSourceRange(), body.EndSourceRange(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Org.Jsoup.Nodes.Range pRange = p.SourceRange();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0-2,12:19", pRange.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0-2,12:19", pRange.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(pRange.IsImplicit());
             NUnit.Framework.Assert.IsTrue(p.EndSourceRange().IsImplicit());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("6,19:83-6,19:83", p.EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p.EndSourceRange(), html.EndSourceRange(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("6,19:83-6,19:83", p.EndSourceRange().ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p.EndSourceRange(), html.EndSourceRange(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // no explicit P closer
             Org.Jsoup.Nodes.Range pEndRange = p.EndSourceRange();
             NUnit.Framework.Assert.IsTrue(pEndRange.IsTracked());
@@ -201,38 +205,38 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(0, pStart.Pos());
             NUnit.Framework.Assert.AreEqual(1, pStart.ColumnNumber());
             NUnit.Framework.Assert.AreEqual(1, pStart.LineNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0", pStart.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0", pStart.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Org.Jsoup.Nodes.Range.Position pEnd = pRange.End();
             NUnit.Framework.Assert.IsTrue(pStart.IsTracked());
             NUnit.Framework.Assert.AreEqual(19, pEnd.Pos());
             NUnit.Framework.Assert.AreEqual(12, pEnd.ColumnNumber());
             NUnit.Framework.Assert.AreEqual(2, pEnd.LineNumber());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,12:19", pEnd.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,1:20", span.SourceRange().Start().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,7:26", span.SourceRange().End().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,12:19", pEnd.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,1:20", span.SourceRange().Start().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,7:26", span.SourceRange().End().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // span end tag
             Org.Jsoup.Nodes.Range spanEnd = span.EndSourceRange();
             NUnit.Framework.Assert.IsTrue(spanEnd.IsTracked());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5,14:52-5,21:59", spanEnd.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5,14:52-5,21:59", spanEnd.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             String wholeText = text.GetWholeText();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello\n ®\n there ©.", wholeText, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello\n ®\n there ©.", wholeText, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             String textOrig = "Hello\n &reg;\n there &copy.";
             Org.Jsoup.Nodes.Range textRange = text.SourceRange();
             NUnit.Framework.Assert.AreEqual(textRange.End().Pos() - textRange.Start().Pos(), textOrig.Length);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,7:26", textRange.Start().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5,14:52", textRange.End().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("6,2:66", comment.SourceRange().Start().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("6,18:82", comment.SourceRange().End().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,7:26", textRange.Start().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5,14:52", textRange.End().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("6,2:66", comment.SourceRange().Start().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("6,18:82", comment.SourceRange().End().ToString(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -241,7 +245,7 @@ namespace Org.Jsoup.Parser {
             String html = "<html><head><meta></head><body><img><p>One</p><p>Two</p></body></html>";
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder track = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(doc.ExpectFirst("html").Stream(), (el) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(doc.ExpectFirst("html").Stream(), (el) => {
                 AccumulatePositions(el, track);
                 NUnit.Framework.Assert.IsTrue(el.SourceRange().IsTracked(), el.TagName());
                 NUnit.Framework.Assert.IsTrue(el.EndSourceRange().IsTracked(), el.TagName());
@@ -249,14 +253,14 @@ namespace Org.Jsoup.Parser {
                 NUnit.Framework.Assert.IsFalse(el.EndSourceRange().IsImplicit(), el.TagName());
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html:0-6~63-70; head:6-12~18-25; meta:12-18~12-18; body:25-31~56-63; img:31-36~31-36; p:36-39~42-46; p:46-49~52-56; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html:0-6~63-70; head:6-12~18-25; meta:12-18~12-18; body:25-31~56-63; img:31-36~31-36; p:36-39~42-46; p:46-49~52-56; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             StringBuilder textTrack = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(doc.NodeStream<TextNode>(), (text) => AccumulatePositions(text, textTrack
-                ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#text:39-42; #text:49-52; ", textTrack.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.JavaCollections.ForEach(doc.NodeStream<TextNode>(), (text) => AccumulatePositions(text
+                , textTrack));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#text:39-42; #text:49-52; ", textTrack.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
 //\cond DO_NOT_DOCUMENT
@@ -277,7 +281,7 @@ namespace Org.Jsoup.Parser {
             String html = "<meta><img><p>One<p>Two<p>Three";
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder track = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(doc.ExpectFirst("html").Stream(), (el) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(doc.ExpectFirst("html").Stream(), (el) => {
                 NUnit.Framework.Assert.IsTrue(el.SourceRange().IsTracked());
                 NUnit.Framework.Assert.IsTrue(el.EndSourceRange().IsTracked());
                 AccumulatePositions(el, track);
@@ -285,8 +289,8 @@ namespace Org.Jsoup.Parser {
             );
             NUnit.Framework.Assert.IsTrue(doc.ExpectFirst("p").EndSourceRange().IsImplicit());
             NUnit.Framework.Assert.IsFalse(doc.ExpectFirst("meta").EndSourceRange().IsImplicit());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html:0-0~31-31; head:0-0~6-6; meta:0-6~0-6; body:6-6~31-31; img:6-11~6-11; p:11-14~17-17; p:17-20~23-23; p:23-26~31-31; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html:0-0~31-31; head:0-0~6-6; meta:0-6~0-6; body:6-6~31-31; img:6-11~6-11; p:11-14~17-17; p:17-20~23-23; p:23-26~31-31; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -294,17 +298,17 @@ namespace Org.Jsoup.Parser {
         public virtual void TracksAdoptedFormattingElementsFromTheirStartTokens() {
             Document anchors = Org.Jsoup.Jsoup.Parse("<a><address><a>", TrackingHtmlParser);
             StringBuilder anchorTrack = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(anchors.Select("a"), (anchor) => AccumulatePositions(anchor, anchorTrack
-                ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a:0-3~12-12; a:0-3~12-12; a:12-15~15-15; ", anchorTrack
-                .ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.JavaCollections.ForEach(anchors.Select("a"), (anchor) => AccumulatePositions(anchor, 
+                anchorTrack));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a:0-3~12-12; a:0-3~12-12; a:12-15~15-15; ", anchorTrack
+                .ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Document nobrs = Org.Jsoup.Jsoup.Parse("<nobr><address><nobr>", TrackingHtmlParser);
             StringBuilder nobrTrack = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(nobrs.Select("nobr"), (nobr) => AccumulatePositions(nobr, nobrTrack
+            iText.Sharpen.Runtime.JavaCollections.ForEach(nobrs.Select("nobr"), (nobr) => AccumulatePositions(nobr, nobrTrack
                 ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("nobr:0-6~15-15; nobr:0-6~15-15; nobr:15-21~21-21; ", nobrTrack
-                .ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("nobr:0-6~15-15; nobr:0-6~15-15; nobr:15-21~21-21; "
+                , nobrTrack.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -316,13 +320,13 @@ namespace Org.Jsoup.Parser {
                 ().Equals("b")).ToList();
             NUnit.Framework.Assert.AreEqual(2, bold.Count);
             foreach (Element element in bold) {
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0-1,11:10", element.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,4:3-1,6:5=1,7:6-1,10:9", element.Attributes().SourceRange
-                    ("id").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                    );
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,14:13-1,18:17", element.EndSourceRange().ToString(), 
-                    failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0-1,11:10", element.SourceRange().ToString(
+                    ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,4:3-1,6:5=1,7:6-1,10:9", element.Attributes()
+                    .SourceRange("id").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                    _failure_.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,14:13-1,18:17", element.EndSourceRange().ToString
+                    (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
         }
 
@@ -333,8 +337,8 @@ namespace Org.Jsoup.Parser {
             Elements bold = doc.Select("b");
             NUnit.Framework.Assert.AreEqual(2, bold.Count);
             foreach (Element element in bold) {
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,11:10-1,14:13", element.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,11:10-1,14:13", element.SourceRange().ToString
+                    (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
                 NUnit.Framework.Assert.IsTrue(element.EndSourceRange().IsTracked());
             }
         }
@@ -344,14 +348,14 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse("<p><b>one</p>two", TrackingHtmlParser);
             Elements bold = doc.Select("b");
             NUnit.Framework.Assert.AreEqual(2, bold.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,4:3-1,7:6", bold[0].SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,10:9-1,10:9", bold[0].EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,4:3-1,7:6", bold[1].SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,17:16-1,17:16", bold[1].EndSourceRange().ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,4:3-1,7:6", bold[0].SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,10:9-1,10:9", bold[0].EndSourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,4:3-1,7:6", bold[1].SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,17:16-1,17:16", bold[1].EndSourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -368,11 +372,11 @@ namespace Org.Jsoup.Parser {
                 NUnit.Framework.Assert.AreEqual(html.Length, doc.EndSourceRange().EndPos(), html);
             }
             Document multiline = Org.Jsoup.Jsoup.Parse("One\n<?xml", TrackingHtmlParser);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,6:9-2,6:9", multiline.EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,6:9-2,6:9", multiline.EndSourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Comment comment = multiline.NodeStream<Comment>().FirstOrDefault();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,1:4-2,6:9", comment.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,1:4-2,6:9", comment.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         private static void AssertRangeWithinSource(Org.Jsoup.Nodes.Range range, String source) {
@@ -402,31 +406,31 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             DocumentType doctype = doc.DocumentType();
             NUnit.Framework.Assert.IsNotNull(doctype);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html", doctype.Name(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0-2,6:15", doctype.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html", doctype.Name(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0-2,6:15", doctype.SourceRange().ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Element title = doc.ExpectFirst("title");
             TextNode titleText = (TextNode)title.FirstChild();
             NUnit.Framework.Assert.IsNotNull(titleText);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("jsoup ©\n2022", title.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(titleText.GetWholeText(), title.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,1:16-3,8:23", title.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,8:23-4,5:40", titleText.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("jsoup ©\n2022", title.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(titleText.GetWholeText(), title.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,1:16-3,8:23", title.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,8:23-4,5:40", titleText.SourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Comment comment = (Comment)doc.Body().ChildNode(1);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("[CDATA[\n<jsoup", comment.GetData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5,1:55-6,8:72", comment.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("[CDATA[\n<jsoup", comment.GetData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5,1:55-6,8:72", comment.SourceRange().ToString(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             TextNode commentTail = (TextNode)doc.Body().ChildNode(2);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("\n]]>", commentTail.GetWholeText(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("6,8:72-7,4:76", commentTail.SourceRange().ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("\n]]>", commentTail.GetWholeText(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("6,8:72-7,4:76", commentTail.SourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -435,12 +439,12 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             Element script = doc.ExpectFirst("script");
             NUnit.Framework.Assert.IsNotNull(script);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,1:7-2,9:15", script.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,1:7-2,9:15", script.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             DataNode data = (DataNode)script.FirstChild();
             NUnit.Framework.Assert.IsNotNull(data);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,9:15-4,8:33", data.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,9:15-4,8:33", data.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -450,18 +454,18 @@ namespace Org.Jsoup.Parser {
             Element noscript = doc.ExpectFirst("noscript");
             Element p = noscript.ExpectFirst("p");
             TextNode text = (TextNode)p.FirstChild();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,1:7-2,11:17", noscript.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,1:7-2,11:17", noscript.SourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(noscript.EndSourceRange().IsTracked());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,11:17-2,18:24", p.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,4:31-3,8:35", p.EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,14:20-2,15:21=2,16:22-2,17:23", p.Attributes().SourceRange
-                ("a").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,18:24-3,4:31", text.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,11:17-2,18:24", p.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,4:31-3,8:35", p.EndSourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,14:20-2,15:21=2,16:22-2,17:23", p.Attributes(
+                ).SourceRange("a").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,18:24-3,4:31", text.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -475,11 +479,11 @@ namespace Org.Jsoup.Parser {
             StringBuilder trackWith = new StringBuilder();
             docSans.ForEachNode((node) => AccumulatePositions(node, trackSans));
             docWith.ForEachNode((node) => AccumulatePositions(node, trackWith));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#document:0-0~17-17; html:0-0~17-17; head:0-0~0-0; body:0-6~17-17; a:6-9~13-17; #text:9-13; "
-                , trackSans.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#document:0-0~17-17; html:0-0~17-17; head:0-0~0-0; body:0-6~17-17; a:6-9~13-17; #text:9-13; "
+                , trackSans.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#document:0-0~50-50; html:0-6~43-50; head:6-12~12-19; body:19-25~36-43; a:25-28~32-36; #text:28-32; "
-                , trackWith.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#document:0-0~50-50; html:0-6~43-50; head:6-12~12-19; body:19-25~36-43; a:25-28~32-36; #text:28-32; "
+                , trackWith.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -488,24 +492,24 @@ namespace Org.Jsoup.Parser {
             String xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!doctype html>\n<rss url=foo>\nXML\n</rss>\n<!-- comment -->";
             Document doc = Org.Jsoup.Jsoup.Parse(xml, TrackingXmlParser);
             XmlDeclaration decl = (XmlDeclaration)doc.ChildNode(0);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,1:0-1,39:38", decl.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,1:0-1,39:38", decl.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             DocumentType doctype = (DocumentType)doc.ChildNode(2);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("2,1:39-2,16:54", doctype.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("2,1:39-2,16:54", doctype.SourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Element rss = doc.FirstElementChild();
             NUnit.Framework.Assert.IsNotNull(rss);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,1:55-3,14:68", rss.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("5,1:73-5,7:79", rss.EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,1:55-3,14:68", rss.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("5,1:73-5,7:79", rss.EndSourceRange().ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             TextNode text = (TextNode)rss.FirstChild();
             NUnit.Framework.Assert.IsNotNull(text);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("3,14:68-5,1:73", text.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("3,14:68-5,1:73", text.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Comment comment = (Comment)rss.NextSibling().NextSibling();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("6,1:80-6,17:96", comment.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("6,1:80-6,17:96", comment.SourceRange().ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -513,21 +517,21 @@ namespace Org.Jsoup.Parser {
             String html = "<table>foo<tr>bar<td>baz</td>qux</tr>coo</table>";
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder track = new StringBuilder();
-            IList<TextNode> textNodes = SharpenRuntime.JavaStreams.Peek(doc.NodeStream<TextNode>(), (node) => AccumulatePositions
+            IList<TextNode> textNodes = iText.Sharpen.Runtime.JavaStreams.Peek(doc.NodeStream<TextNode>(), (node) => AccumulatePositions
                 (node, track)).ToList();
             NUnit.Framework.Assert.AreEqual(5, textNodes.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo", textNodes[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar", textNodes[1].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("baz", textNodes[2].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("qux", textNodes[3].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("coo", textNodes[4].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#text:7-10; #text:14-17; #text:21-24; #text:29-32; #text:37-40; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo", textNodes[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar", textNodes[1].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("baz", textNodes[2].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("qux", textNodes[3].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("coo", textNodes[4].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#text:7-10; #text:14-17; #text:21-24; #text:29-32; #text:37-40; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -554,10 +558,10 @@ namespace Org.Jsoup.Parser {
                 NUnit.Framework.Assert.IsTrue(el.EndSourceRange().IsTracked());
             }
             Element h2 = doc.ExpectFirst("h2");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,13:12-1,17:16", h2.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,20:19-1,25:24", h2.EndSourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,13:12-1,17:16", h2.SourceRange().ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,20:19-1,25:24", h2.EndSourceRange().ToString(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -570,8 +574,8 @@ namespace Org.Jsoup.Parser {
                 Org.Jsoup.Nodes.Range.AttributeRange attrRange = attr.SourceRange();
                 NUnit.Framework.Assert.IsTrue(attrRange.NameRange().IsTracked());
                 NUnit.Framework.Assert.IsTrue(attrRange.ValueRange().IsTracked());
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(attrRange, div.Attributes().SourceRange(attr.Key), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(attrRange, div.Attributes().SourceRange(attr.Key
+                    ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
                 NUnit.Framework.Assert.IsFalse(attrRange.NameRange().IsImplicit());
                 if (String.IsNullOrEmpty(attr.Value)) {
                     NUnit.Framework.Assert.IsTrue(attrRange.ValueRange().IsImplicit());
@@ -581,8 +585,8 @@ namespace Org.Jsoup.Parser {
                 }
                 AccumulatePositions(attr, track);
             }
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("one:5-8=10-21; id:23-25=26-27; class:28-33=34-37; attr1:38-43=47-60; attr2:62-67=69-78; attr3:80-85=85-85; attr4:89-94=94-94; attr5:95-100=100-100; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("one:5-8=10-21; id:23-25=26-27; class:28-33=34-37; attr1:38-43=47-60; attr2:62-67=69-78; attr3:80-85=85-85; attr4:89-94=94-94; attr5:95-100=100-100; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -596,8 +600,8 @@ namespace Org.Jsoup.Parser {
                 Org.Jsoup.Nodes.Range.AttributeRange attrRange = attr.SourceRange();
                 NUnit.Framework.Assert.IsTrue(attrRange.NameRange().IsTracked());
                 NUnit.Framework.Assert.IsTrue(attrRange.ValueRange().IsTracked());
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(attrRange, div.Attributes().SourceRange(attr.Key), failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(attrRange, div.Attributes().SourceRange(attr.Key
+                    ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
                 NUnit.Framework.Assert.IsFalse(attrRange.NameRange().IsImplicit());
                 if (String.IsNullOrEmpty(attr.Value)) {
                     NUnit.Framework.Assert.IsTrue(attrRange.ValueRange().IsImplicit());
@@ -608,13 +612,13 @@ namespace Org.Jsoup.Parser {
                 AccumulatePositions(attr, track);
             }
             String value = div.Attributes().Get("class");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo", value, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo", value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Org.Jsoup.Nodes.Range.AttributeRange foo = div.Attributes().SourceRange("class");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("4,1:30-4,6:35=5,1:37-5,4:40", foo.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("one:5-8=10-21; id:24-26=27-28; class:30-35=37-40; attr5:41-46=46-46; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("4,1:30-4,6:35=5,1:37-5,4:40", foo.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("one:5-8=10-21; id:24-26=27-28; class:30-35=37-40; attr5:41-46=46-46; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -623,14 +627,14 @@ namespace Org.Jsoup.Parser {
             String html = "<svg viewBox=2><foreignObject Foo=bar></foreignObject></svg>";
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             Element svg = doc.ExpectFirst("svg");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,6:5-1,13:12=1,14:13-1,15:14", svg.Attributes().SourceRange
-                ("viewBox").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,6:5-1,13:12=1,14:13-1,15:14", svg.Attributes(
+                ).SourceRange("viewBox").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(svg.Attributes().SourceRange("viewbox").NameRange().IsTracked());
             Element foreignObject = doc.ExpectFirst("foreignObject");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("1,31:30-1,34:33=1,35:34-1,38:37", foreignObject.Attributes
-                ().SourceRange("Foo").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("1,31:30-1,34:33=1,35:34-1,38:37", foreignObject
+                .Attributes().SourceRange("Foo").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(foreignObject.Attributes().SourceRange("foo").NameRange().IsTracked());
         }
 
@@ -639,23 +643,23 @@ namespace Org.Jsoup.Parser {
             String html = "<html lang=en class=dark><p hidden></p></html>";
             Document htmlDoc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder htmlPos = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(htmlDoc.ExpectFirst("html").NodeStream(), (node) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(htmlDoc.ExpectFirst("html").NodeStream(), (node) => {
                 AccumulatePositions(node, htmlPos);
                 AccumulateAttributePositions(node, htmlPos);
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html:0-25~39-46; lang:6-10=11-13; class:14-19=20-24; head:25-25~25-25; body:25-25~46-46; p:25-35~35-39; hidden:28-34=34-34; "
-                , htmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html:0-25~39-46; lang:6-10=11-13; class:14-19=20-24; head:25-25~25-25; body:25-25~46-46; p:25-35~35-39; hidden:28-34=34-34; "
+                , htmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Document xmlDoc = Org.Jsoup.Jsoup.Parse(html, TrackingXmlParser);
             StringBuilder xmlPos = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(xmlDoc.ExpectFirst("html").NodeStream(), (node) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(xmlDoc.ExpectFirst("html").NodeStream(), (node) => {
                 AccumulatePositions(node, xmlPos);
                 AccumulateAttributePositions(node, xmlPos);
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html:0-25~39-46; lang:6-10=11-13; class:14-19=20-24; p:25-35~35-39; hidden:28-34=34-34; "
-                , xmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html:0-25~39-46; lang:6-10=11-13; class:14-19=20-24; p:25-35~35-39; hidden:28-34=34-34; "
+                , xmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -665,34 +669,34 @@ namespace Org.Jsoup.Parser {
                  + "    <modelVersion>4.0.0</modelVersion>";
             Document htmlDoc = Org.Jsoup.Jsoup.Parse(pomXml, TrackingHtmlParser);
             StringBuilder htmlPos = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(htmlDoc.ExpectFirst("html").NodeStream(), (node) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(htmlDoc.ExpectFirst("html").NodeStream(), (node) => {
                 AccumulatePositions(node, htmlPos);
                 AccumulateAttributePositions(node, htmlPos);
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("html:0-0~243-243; head:0-0~0-0; body:0-0~243-243; project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemalocation:105-123=125-202; #text:204-209; modelversion:209-223~228-243; #text:223-228; "
-                , htmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("html:0-0~243-243; head:0-0~0-0; body:0-0~243-243; project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemalocation:105-123=125-202; #text:204-209; modelversion:209-223~228-243; #text:223-228; "
+                , htmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Document xmlDoc = Org.Jsoup.Jsoup.Parse(pomXml, TrackingXmlParser);
             StringBuilder xmlPos = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(xmlDoc.ExpectFirst("project").NodeStream(), (node) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(xmlDoc.ExpectFirst("project").NodeStream(), (node) => {
                 AccumulatePositions(node, xmlPos);
                 AccumulateAttributePositions(node, xmlPos);
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemaLocation:105-123=125-202; #text:204-209; modelVersion:209-223~228-243; #text:223-228; "
-                , xmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemaLocation:105-123=125-202; #text:204-209; modelVersion:209-223~228-243; #text:223-228; "
+                , xmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             Document xmlDocLc = Org.Jsoup.Jsoup.Parse(pomXml, Org.Jsoup.Parser.Parser.XmlParser().SetTrackPosition(true
                 ).Settings(new ParseSettings(false, false)));
             StringBuilder xmlPosLc = new StringBuilder();
-            SharpenRuntime.JavaCollections.ForEach(xmlDocLc.ExpectFirst("project").NodeStream(), (node) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(xmlDocLc.ExpectFirst("project").NodeStream(), (node) => {
                 AccumulatePositions(node, xmlPosLc);
                 AccumulateAttributePositions(node, xmlPosLc);
             }
             );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemalocation:105-123=125-202; #text:204-209; modelversion:209-223~228-243; #text:223-228; "
-                , xmlPosLc.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("project:0-204~243-243; xmlns:9-14=16-49; xmlns:xsi:51-60=62-103; xsi:schemalocation:105-123=125-202; #text:204-209; modelversion:209-223~228-243; #text:223-228; "
+                , xmlPosLc.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -713,14 +717,14 @@ namespace Org.Jsoup.Parser {
             AccumulateAttributePositions(htmlDocUc.ExpectFirst("p"), htmlUcPos);
             AccumulateAttributePositions(xmlDoc.ExpectFirst("p"), xmlPos);
             AccumulateAttributePositions(xmlDocLc.ExpectFirst("p"), xmlLcPos);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", htmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; Id:13-15=16-17; ", htmlUcPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; Id:13-15=16-17; ", xmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", xmlLcPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", htmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; Id:13-15=16-17; ", htmlUcPos.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; Id:13-15=16-17; ", xmlPos.ToString(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", xmlLcPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -740,14 +744,14 @@ namespace Org.Jsoup.Parser {
             AccumulateAttributePositions(htmlDocUc.ExpectFirst("p"), htmlUcPos);
             AccumulateAttributePositions(xmlDoc.ExpectFirst("p"), xmlPos);
             AccumulateAttributePositions(xmlDocLc.ExpectFirst("p"), xmlLcPos);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", htmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Id:3-5=6-7; id:8-10=11-12; ", htmlUcPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Id:3-5=6-7; id:8-10=11-12; ", xmlPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", xmlLcPos.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", htmlPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Id:3-5=6-7; id:8-10=11-12; ", htmlUcPos.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Id:3-5=6-7; id:8-10=11-12; ", xmlPos.ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("id:3-5=6-7; ", xmlLcPos.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -759,14 +763,14 @@ namespace Org.Jsoup.Parser {
                 ());
             StringBuilder track = new StringBuilder();
             // nodes is the top level nodes - want to descend to check all tracked OK
-            SharpenRuntime.JavaCollections.ForEach(nodes, (node) => SharpenRuntime.JavaCollections.ForEach(node.NodeStream
-                (), (descend) => {
+            iText.Sharpen.Runtime.JavaCollections.ForEach(nodes, (node) => iText.Sharpen.Runtime.JavaCollections.ForEach
+                (node.NodeStream(), (descend) => {
                 AccumulatePositions(descend, track);
                 AccumulateAttributePositions(descend, track);
             }
             ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("h1:0-9~12-17; id:4-6=7-8; #text:9-12; #text:17-18; h2:18-27~30-35; id:22-24=25-26; #text:27-30; h10:35-40~43-49; #text:40-43; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("h1:0-9~12-17; id:4-6=7-8; #text:9-12; #text:17-18; h2:18-27~30-35; id:22-24=25-26; #text:27-30; h10:35-40~43-49; #text:40-43; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -780,8 +784,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, parser);
             StringBuilder track = new StringBuilder();
             doc.Body().ForEachNode((node) => AccumulatePositions(node, track));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("body:0-0~18-18; #text:0-3; p:3-7~3-7; #text:7-18; ", track
-                .ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("body:0-0~18-18; #text:0-3; p:3-7~3-7; #text:7-18; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -792,8 +796,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder track = new StringBuilder();
             doc.Body().ForEachNode((node) => AccumulatePositions(node, track));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("body:0-0~41-41; #text:0-3; p:3-6~6-10; #text:10-13; p:13-16~16-20; div:20-25~35-41; b:25-28~31-35; #text:28-31; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("body:0-0~41-41; #text:0-3; p:3-6~6-10; #text:10-13; p:13-16~16-20; div:20-25~35-41; b:25-28~31-35; #text:28-31; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -805,13 +809,13 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Nodes.Attribute attr = p.Attribute("xsi:class");
             NUnit.Framework.Assert.IsNotNull(attr);
             String expectedRange = "1,4:3-1,13:12=1,14:13-1,16:15";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             attr.SetKey("class");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("class=\"On\"", attr.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("class=\"On\"", attr.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -820,8 +824,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingHtmlParser);
             StringBuilder track = new StringBuilder();
             doc.ForEachNode((node) => AccumulatePositions(node, track));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#document:0-0~40-40; #doctype:0-15; html:15-15~40-40; head:15-15~33-33; title:15-22~15-33; #text:22-25; body:33-33~40-40; p:33-36~40-40; #text:36-40; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#document:0-0~40-40; #doctype:0-15; html:15-15~40-40; head:15-15~33-33; title:15-22~15-33; #text:22-25; body:33-33~40-40; p:33-36~40-40; #text:36-40; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -831,8 +835,8 @@ namespace Org.Jsoup.Parser {
             Document doc = Org.Jsoup.Jsoup.Parse(html, TrackingXmlParser);
             StringBuilder track = new StringBuilder();
             doc.ForEachNode((node) => AccumulatePositions(node, track));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#document:0-0~40-40; #doctype:0-15; title:15-22~25-33; #text:22-25; p:33-36~40-40; #text:36-40; "
-                , track.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#document:0-0~40-40; #doctype:0-15; title:15-22~25-33; #text:22-25; p:33-36~40-40; #text:36-40; "
+                , track.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -844,36 +848,36 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Nodes.Attribute attr = p.Attribute("xsi:CLASS");
             NUnit.Framework.Assert.IsNotNull(attr);
             String expectedRange = "1,4:3-1,13:12=1,14:13-1,16:15";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             attr.SetKey("class");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("class=\"On\"", attr.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("class=\"On\"", attr.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             attr.SetKey("CLASSY");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("CLASSY=\"On\"", attr.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("CLASSY=\"On\"", attr.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             attr.SetValue((String)"To");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("CLASSY=\"To\"", attr.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p CLASSY=\"To\">One</p>", p.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("CLASSY=\"To\"", attr.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p CLASSY=\"To\">One</p>", p.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p.Attr("CLASSY", "Tree");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("CLASSY=\"To\"", attr.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("CLASSY=\"To\"", attr.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // changes in this direction do not get to the attribute as it's not connected that way
             Org.Jsoup.Nodes.Attribute attr2 = p.Attribute("CLASSY");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("CLASSY=\"Tree\"", attr2.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedRange, attr2.SourceRange().ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("CLASSY=\"Tree\"", attr2.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedRange, attr2.SourceRange().ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -883,19 +887,22 @@ namespace Org.Jsoup.Parser {
             Element p = doc.ExpectFirst("p");
             String twoRange = "1,10:9-1,13:12=1,14:13-1,15:14";
             String threeRange = "1,16:15-1,21:20=1,22:21-1,23:22";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, p.Attributes().SourceRange("two").ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, p.Attributes().SourceRange("two").ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").
+                ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             p.RemoveAttr("one");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, p.Attributes().SourceRange("two").ToString(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, p.Attributes().SourceRange("two").ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").
+                ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             p.RemoveAttr("two");
             NUnit.Framework.Assert.IsFalse(p.Attributes().SourceRange("two").IsTracked());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(threeRange, p.Attributes().SourceRange("three").
+                ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
@@ -908,15 +915,15 @@ namespace Org.Jsoup.Parser {
             doc.ForEachNode((node) => AccumulatePositions(node, elTrack));
             StringBuilder atTrack = new StringBuilder();
             doc.ForEachNode((node) => AccumulateAttributePositions(node, atTrack));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#document:0-0~98-98; html:0-0~98-98; head:0-0~0-0; body:0-0~53-60; span:0-11~14-21; #text:11-14; #text:50-53; "
-                , elTrack.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#document:0-0~98-98; html:0-0~98-98; head:0-0~0-0; body:0-0~53-60; span:0-11~14-21; #text:11-14; #text:50-53; "
+                , elTrack.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("attr:27-31=32-35; class:42-47=48-49; data:89-93=94-97; id:6-8=9-10; "
-                , atTrack.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("attr:27-31=32-35; class:42-47=48-49; data:89-93=94-97; id:6-8=9-10; "
+                , atTrack.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html attr=\"foo\"><head></head><body class=\"2\" data=\"bar\"><span id=\"1\">One</span>Two </body></html>"
-                , TextUtil.NormalizeSpaces(doc.Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html attr=\"foo\"><head></head><body class=\"2\" data=\"bar\"><span id=\"1\">One</span>Two </body></html>"
+                , TextUtil.NormalizeSpaces(doc.Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
 //\cond DO_NOT_DOCUMENT

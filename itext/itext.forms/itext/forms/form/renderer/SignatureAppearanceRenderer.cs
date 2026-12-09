@@ -206,7 +206,7 @@ namespace iText.Forms.Form.Renderer {
             ApplyMargins(area, false);
             IDictionary<int, Object> properties = FormFieldRendererUtil.RemoveProperties(this.modelElement);
             PdfPage page = doc.GetPage(occupiedArea.GetPageNumber());
-            Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
+            Background background = this.GetProperty<Background>(Property.BACKGROUND);
             // Background is light gray by default, but can be set to null by user.
             Color backgroundColor = background == null ? null : background.GetColor();
             float fontSizeValue = fontSize.GetValue();
@@ -216,10 +216,9 @@ namespace iText.Forms.Form.Renderer {
             // Some properties are set to the HtmlDocumentRenderer, which is root renderer for this SigFieldRenderer, but
             // in forms logic root renderer is CanvasRenderer, and these properties will have default values. So
             // we get them from renderer and set these properties to model element, which will be passed to forms logic.
-            modelElement.SetProperty(Property.FONT_PROVIDER, ((FontProvider)this.GetProperty<FontProvider>(Property.FONT_PROVIDER
-                )));
-            modelElement.SetProperty(Property.RENDERING_MODE, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                .RENDERING_MODE)));
+            modelElement.SetProperty(Property.FONT_PROVIDER, this.GetProperty<FontProvider>(Property.FONT_PROVIDER));
+            modelElement.SetProperty(Property.RENDERING_MODE, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ));
             PdfSignatureFormField sigField = new SignatureFormFieldBuilder(doc, name).SetWidgetRectangle(area).SetConformance
                 (GetConformance(doc)).SetFont(font).CreateSignature();
             sigField.DisableFieldRegeneration();
@@ -264,8 +263,7 @@ namespace iText.Forms.Form.Renderer {
                 }
             }
             // Apply vertical alignment for children including floats.
-            VerticalAlignment? verticalAlignment = ((VerticalAlignment?)this.GetProperty<VerticalAlignment?>(Property.
-                VERTICAL_ALIGNMENT));
+            VerticalAlignment? verticalAlignment = this.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT);
             float multiplier = 0;
             if (VerticalAlignment.MIDDLE == verticalAlignment) {
                 multiplier = 0.5f;
@@ -309,9 +307,8 @@ namespace iText.Forms.Form.Renderer {
         }
 
         private void RelayoutParagraph(IRenderer renderer, Rectangle rect, int pageNum) {
-            UnitValue fontSizeAsUV = this.HasOwnProperty(Property.FONT_SIZE) ? (UnitValue)((UnitValue)this.GetOwnProperty
-                <UnitValue>(Property.FONT_SIZE)) : (UnitValue)modelElement.GetOwnProperty<UnitValue>(Property.FONT_SIZE
-                );
+            UnitValue fontSizeAsUV = this.HasOwnProperty(Property.FONT_SIZE) ? (UnitValue)this.GetOwnProperty<UnitValue
+                >(Property.FONT_SIZE) : (UnitValue)modelElement.GetOwnProperty<UnitValue>(Property.FONT_SIZE);
             if (fontSizeAsUV == null || fontSizeAsUV.GetValue() < EPS || isFontSizeApproximated) {
                 // Calculate font size.
                 IRenderer helper = ((Paragraph)renderer.GetModelElement()).CreateRendererSubTree().SetParent(renderer.GetParent

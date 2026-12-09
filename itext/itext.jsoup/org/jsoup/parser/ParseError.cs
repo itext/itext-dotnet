@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -26,7 +26,7 @@ namespace Org.Jsoup.Parser {
         internal ParseError(CharacterReader reader, String errorFormat, params Object[] args) {
             pos = reader.Pos();
             cursorPos = reader.PosLineCol();
-            this.errorMsg = SharpenRuntime.JavaString.Format(errorFormat, args);
+            this.errorMsg = iText.Sharpen.Runtime.JavaString.Format(errorFormat, args);
         }
 //\endcond
 
@@ -42,7 +42,7 @@ namespace Org.Jsoup.Parser {
         internal ParseError(int pos, String errorFormat, params Object[] args) {
             this.pos = pos;
             cursorPos = pos.ToString();
-            this.errorMsg = SharpenRuntime.JavaString.Format(errorFormat, args);
+            this.errorMsg = iText.Sharpen.Runtime.JavaString.Format(errorFormat, args);
         }
 //\endcond
 

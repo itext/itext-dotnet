@@ -60,8 +60,7 @@ namespace iText.Layout.Element {
             verticalParagraph.SetProperty(Property.LEADING, leading);
             verticalParagraph.GetRenderer().SetParent(new VerticalParagraphTest.TestRenderer());
             // Keep sonar happy; the real test is through the log messages, so we just assert true here.
-            NUnit.Framework.Assert.AreEqual(leading, ((Leading)verticalParagraph.GetProperty<Leading>(Property.LEADING
-                )));
+            NUnit.Framework.Assert.AreEqual(leading, verticalParagraph.GetProperty<Leading>(Property.LEADING));
         }
 
         [NUnit.Framework.Test]
@@ -73,8 +72,7 @@ namespace iText.Layout.Element {
             IRenderer verticalParagraphRenderer = verticalParagraph.GetRenderer();
             verticalParagraphRenderer.SetParent(parentRenderer);
             // Actual test is done through the log messages, so we just assert here to keep sonar happy.
-            NUnit.Framework.Assert.IsNull(((TextAnchor)verticalParagraph.GetProperty<TextAnchor?>(Property.TEXT_ANCHOR
-                )));
+            NUnit.Framework.Assert.IsNull(verticalParagraph.GetProperty<TextAnchor?>(Property.TEXT_ANCHOR));
         }
 
         [NonParallelizable]

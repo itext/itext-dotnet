@@ -1,11 +1,11 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System.Collections.Generic;
 using System.Linq;
 using Org.Jsoup.Parser;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
 //\cond DO_NOT_DOCUMENT
@@ -41,15 +41,15 @@ namespace Org.Jsoup.Nodes {
             System.Type type = typeof(T);
             NodeIterator<T> iterator = new NodeIterator<T>(start, type);
             IEnumerable<T> spliterator = Spliterator(iterator);
-            return SharpenRuntime.JavaStreams.Stream(spliterator, false);
+            return iText.Sharpen.Runtime.JavaStreams.Stream(spliterator, false);
         }
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
         internal static IEnumerable<T> Spliterator<T>(JavaIterator<T> iterator)
             where T : Node {
-            return SharpenRuntime.JavaStreams.SpliteratorUnknownSize(iterator, SharpenRuntime.JavaSpliterator.DISTINCT
-                 | SharpenRuntime.JavaSpliterator.NONNULL | SharpenRuntime.JavaSpliterator.ORDERED);
+            return iText.Sharpen.Runtime.JavaStreams.SpliteratorUnknownSize(iterator, iText.Sharpen.Runtime.JavaSpliterator.DISTINCT
+                 | iText.Sharpen.Runtime.JavaSpliterator.NONNULL | iText.Sharpen.Runtime.JavaSpliterator.ORDERED);
         }
 //\endcond
     }

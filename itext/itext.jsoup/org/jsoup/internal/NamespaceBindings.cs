@@ -1,9 +1,9 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     /// <summary>Tracks namespace prefix bindings across nested element scopes.</summary>
@@ -47,19 +47,19 @@ namespace Org.Jsoup.Internal {
 
         /// <summary>Binds a prefix in the current scope, or at the root if no scope is open.</summary>
         public void Put(String prefix, String @namespace) {
-            String previousValue = SharpenRuntime.JavaMap.Get(bindings, prefix);
+            String previousValue = iText.Sharpen.Runtime.JavaMap.Get(bindings, prefix);
             if (@namespace.Equals(previousValue)) {
                 return;
             }
-            SharpenRuntime.JavaMap.Put(bindings, prefix, @namespace);
-            if (!SharpenRuntime.JavaList.IsEmpty(changes)) {
+            iText.Sharpen.Runtime.JavaMap.Put(bindings, prefix, @namespace);
+            if (!iText.Sharpen.Runtime.JavaList.IsEmpty(changes)) {
                 changes.AddFirst(new NamespaceBindings.NamespaceChange(prefix, previousValue));
             }
         }
 
         /// <summary>Returns the namespace URI bound to a prefix, or null if unbound.</summary>
         public String Get(String prefix) {
-            return SharpenRuntime.JavaMap.Get(bindings, prefix);
+            return iText.Sharpen.Runtime.JavaMap.Get(bindings, prefix);
         }
 
         /// <summary>Applies namespace declarations from an attribute set.</summary>
@@ -91,7 +91,7 @@ namespace Org.Jsoup.Internal {
                 return "";
             }
             if (key.StartsWith(XmlnsPrefix, System.StringComparison.Ordinal)) {
-                return SharpenRuntime.JavaString.SubString(key, XmlnsPrefix.Length);
+                return iText.Sharpen.Runtime.JavaString.SubString(key, XmlnsPrefix.Length);
             }
             return null;
         }
@@ -128,10 +128,10 @@ namespace Org.Jsoup.Internal {
             /// <summary>Restores the previous binding.</summary>
             internal void Restore(JavaDictionary<String, String> bindings) {
                 if (previousValue == null) {
-                    SharpenRuntime.JavaMap.Remove(bindings, prefix);
+                    iText.Sharpen.Runtime.JavaMap.Remove(bindings, prefix);
                 }
                 else {
-                    SharpenRuntime.JavaMap.Put(bindings, prefix, previousValue);
+                    iText.Sharpen.Runtime.JavaMap.Put(bindings, prefix, previousValue);
                 }
             }
 //\endcond

@@ -94,7 +94,7 @@ namespace iText.Layout.Element {
         /// <see cref="iText.Layout.Properties.AreaBreakType?">area break type</see>
         /// </returns>
         public virtual AreaBreakType? GetAreaType() {
-            return ((AreaBreakType?)this.GetProperty<AreaBreakType?>(Property.AREA_BREAK_TYPE));
+            return this.GetProperty<AreaBreakType?>(Property.AREA_BREAK_TYPE);
         }
 
         protected internal override IRenderer MakeNewRenderer() {

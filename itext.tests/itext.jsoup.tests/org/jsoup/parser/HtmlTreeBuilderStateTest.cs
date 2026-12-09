@@ -1,11 +1,11 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Collections.Generic;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     public class HtmlTreeBuilderStateTest {
@@ -53,8 +53,8 @@ namespace Org.Jsoup.Parser {
                         continue;
                     }
                     // odd one out in the constant
-                    NUnit.Framework.Assert.IsTrue(Org.Jsoup.Parser.Tag.IsKnownTag(tagName), SharpenRuntime.JavaString.Format("Unknown tag name: %s"
-                        , tagName));
+                    NUnit.Framework.Assert.IsTrue(Org.Jsoup.Parser.Tag.IsKnownTag(tagName), iText.Sharpen.Runtime.JavaString.Format
+                        ("Unknown tag name: %s", tagName));
                 }
             }
         }
@@ -64,9 +64,10 @@ namespace Org.Jsoup.Parser {
             String html = "<html>\n" + "  <body>\n" + "    <a href='#1'>\n" + "        <div>\n" + "          <a href='#2'>child</a>\n"
                  + "        </div>\n" + "    </a>\n" + "  </body>\n" + "</html>";
             String s = Org.Jsoup.Jsoup.Parse(html).ToString();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html>\n" + " <head></head>\n" + " <body>\n" + "  <a href=\"#1\"> </a>\n"
-                 + "  <div>\n" + "   <a href=\"#1\"> </a><a href=\"#2\">child</a>\n" + "  </div>\n" + " </body>\n" + "</html>"
-                , s, failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html>\n" + " <head></head>\n" + " <body>\n" + 
+                "  <a href=\"#1\"> </a>\n" + "  <div>\n" + "   <a href=\"#1\"> </a><a href=\"#2\">child</a>\n" + "  </div>\n"
+                 + " </body>\n" + "</html>", s, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -74,10 +75,10 @@ namespace Org.Jsoup.Parser {
             String html = "<html>\n" + "  <body>\n" + "    <a href='#1'>\n" + "      <div>\n" + "        <div>\n" + "          <a href='#2'>child</a>\n"
                  + "        </div>\n" + "      </div>\n" + "    </a>\n" + "  </body>\n" + "</html>";
             String s = Org.Jsoup.Jsoup.Parse(html).ToString();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<html>\n" + " <head></head>\n" + " <body>\n" + "  <a href=\"#1\"> </a>\n"
-                 + "  <div>\n" + "   <a href=\"#1\"> </a>\n" + "   <div>\n" + "    <a href=\"#1\"> </a><a href=\"#2\">child</a>\n"
-                 + "   </div>\n" + "  </div>\n" + " </body>\n" + "</html>", s, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<html>\n" + " <head></head>\n" + " <body>\n" + 
+                "  <a href=\"#1\"> </a>\n" + "  <div>\n" + "   <a href=\"#1\"> </a>\n" + "   <div>\n" + "    <a href=\"#1\"> </a><a href=\"#2\">child</a>\n"
+                 + "   </div>\n" + "  </div>\n" + " </body>\n" + "</html>", s, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
     }
 }

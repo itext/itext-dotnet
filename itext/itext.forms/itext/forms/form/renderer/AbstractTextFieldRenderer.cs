@@ -82,9 +82,9 @@ namespace iText.Forms.Form.Renderer {
             if (color != null) {
                 inputField.SetColor(color.GetColor());
             }
-            inputField.SetJustification(((TextAlignment?)this.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT)));
+            inputField.SetJustification(this.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT));
             BorderStyleUtil.ApplyBorderProperty(this, inputField.GetFirstFormAnnotation());
-            Background background = ((Background)this.GetProperty<Background>(Property.BACKGROUND));
+            Background background = this.GetProperty<Background>(Property.BACKGROUND);
             if (background != null) {
                 inputField.GetFirstFormAnnotation().SetBackgroundColor(background.GetColor());
             }
@@ -172,8 +172,7 @@ namespace iText.Forms.Form.Renderer {
 //\cond DO_NOT_DOCUMENT
         // The width based on cols of textarea and size of input isn't affected by box sizing, so we emulate it here.
         internal virtual float UpdateHtmlColsSizeBasedWidth(float width) {
-            if (BoxSizingPropertyValue.BORDER_BOX == ((BoxSizingPropertyValue?)this.GetProperty<BoxSizingPropertyValue?
-                >(Property.BOX_SIZING))) {
+            if (BoxSizingPropertyValue.BORDER_BOX == this.GetProperty<BoxSizingPropertyValue?>(Property.BOX_SIZING)) {
                 Rectangle dummy = new Rectangle(width, 0);
                 ApplyBorderBox(dummy, true);
                 ApplyPaddings(dummy, true);

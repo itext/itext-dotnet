@@ -211,8 +211,7 @@ namespace iText.Layout.Element {
         /// <returns>this Paragraph</returns>
         /// <seealso cref="TabStop"/>
         public virtual iText.Layout.Element.Paragraph RemoveTabStop(float tabStopPosition) {
-            IDictionary<float, TabStop> tabStops = ((IDictionary<float, TabStop>)this.GetProperty<IDictionary<float, TabStop
-                >>(Property.TAB_STOPS));
+            IDictionary<float, TabStop> tabStops = this.GetProperty<IDictionary<float, TabStop>>(Property.TAB_STOPS);
             if (tabStops != null) {
                 tabStops.JRemove(tabStopPosition);
             }
@@ -288,8 +287,7 @@ namespace iText.Layout.Element {
         /// <seealso cref="iText.Layout.Properties.Leading"/>
         /// <seealso cref="iText.Layout.Properties.LineHeight"/>
         public virtual iText.Layout.Element.Paragraph SetFixedLeading(float leading) {
-            if (RenderingMode.HTML_MODE.Equals(((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
-                )))) {
+            if (RenderingMode.HTML_MODE.Equals(this.GetProperty<RenderingMode?>(Property.RENDERING_MODE))) {
                 SetProperty(Property.LINE_HEIGHT, LineHeight.CreateFixedValue(leading));
             }
             else {
@@ -320,8 +318,7 @@ namespace iText.Layout.Element {
         /// <seealso cref="iText.Layout.Properties.Leading"/>
         /// <seealso cref="iText.Layout.Properties.LineHeight"/>
         public virtual iText.Layout.Element.Paragraph SetMultipliedLeading(float leading) {
-            if (RenderingMode.HTML_MODE.Equals(((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
-                )))) {
+            if (RenderingMode.HTML_MODE.Equals(this.GetProperty<RenderingMode?>(Property.RENDERING_MODE))) {
                 SetProperty(Property.LINE_HEIGHT, LineHeight.CreateMultipliedValue(leading));
             }
             else {

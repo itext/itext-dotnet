@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -34,7 +34,7 @@ namespace Org.Jsoup.Helper {
         /// <returns>the compiled regex</returns>
         public static Org.Jsoup.Helper.Regex Compile(String regex) {
             try {
-                return new Org.Jsoup.Helper.Regex(SharpenRuntime.Regex.StringUtil.RegexCompile(regex));
+                return new Org.Jsoup.Helper.Regex(iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile(regex));
             }
             catch (ArgumentException e) {
                 throw new ValidationException("Pattern syntax error: " + e.Message);
@@ -55,14 +55,15 @@ namespace Org.Jsoup.Helper {
 
 //\cond DO_NOT_DOCUMENT
         internal static bool WantsRe2j() {
-            return SharpenRuntime.JavaBoolean.ParseBoolean(SharpenRuntime.JavaSystem.GetProperty(SharedConstants.UseRe2j
-                , "true"));
+            return iText.Sharpen.Runtime.JavaBoolean.ParseBoolean(iText.Sharpen.Runtime.JavaSystem.GetProperty(SharedConstants
+                .UseRe2j, "true"));
         }
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
         internal static void WantsRe2j(bool use) {
-            Environment.SetEnvironmentVariable(SharedConstants.UseRe2j, SharpenRuntime.JavaBoolean.ToString(use));
+            Environment.SetEnvironmentVariable(SharedConstants.UseRe2j, iText.Sharpen.Runtime.JavaBoolean.ToString(use
+                ));
         }
 //\endcond
 
@@ -72,7 +73,7 @@ namespace Org.Jsoup.Helper {
 
 
         public virtual Regex.Matcher GetMatcher(String input) {
-            return new Regex.JdkMatcher(SharpenRuntime.Regex.Matcher.Match(jdkPattern, input));
+            return new Regex.JdkMatcher(iText.Sharpen.Runtime.Regex.Matcher.Match(jdkPattern, input));
         }
 
         public override String ToString() {
@@ -84,10 +85,10 @@ namespace Org.Jsoup.Helper {
         }
 
         private sealed class JdkMatcher : Regex.Matcher {
-            private readonly SharpenRuntime.Regex.Matcher delegate_;
+            private readonly iText.Sharpen.Runtime.Regex.Matcher delegate_;
 
 //\cond DO_NOT_DOCUMENT
-            internal JdkMatcher(SharpenRuntime.Regex.Matcher delegate_) {
+            internal JdkMatcher(iText.Sharpen.Runtime.Regex.Matcher delegate_) {
                 this.delegate_ = delegate_;
             }
 //\endcond

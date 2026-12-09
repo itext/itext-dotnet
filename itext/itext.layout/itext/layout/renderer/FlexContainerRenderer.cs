@@ -109,8 +109,8 @@ namespace iText.Layout.Renderer {
                 ApplyWrapReverse();
                 isWrapApplied = false;
             }
-            UnitValue marginTop = ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_TOP));
-            UnitValue marginBottom = ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM));
+            UnitValue marginTop = this.GetProperty<UnitValue>(Property.MARGIN_TOP);
+            UnitValue marginBottom = this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM);
             bool marginsCollapsingEnabled = true.Equals(GetPropertyAsBoolean(Property.COLLAPSING_MARGINS));
             if (marginsCollapsingEnabled) {
                 MarginsCollapseInfo marginsCollapseInfo = layoutContext.GetMarginsCollapseInfo();
@@ -149,12 +149,12 @@ namespace iText.Layout.Renderer {
                         rectangleWithoutBordersMarginsPaddings = itemInfo.GetRenderer().ApplyMarginsBordersPaddings(itemInfo.GetRectangle
                             ().Clone(), false);
                     }
-                    heights.Put(itemInfo.GetRenderer(), JavaUtil.ArraysAsList(((UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue
-                        >(Property.HEIGHT)), ((UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MIN_HEIGHT)), 
-                        ((UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MAX_HEIGHT))));
-                    widths.Put(itemInfo.GetRenderer(), JavaUtil.ArraysAsList(((UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue
-                        >(Property.WIDTH)), ((UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MIN_WIDTH)), ((
-                        UnitValue)itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MAX_WIDTH))));
+                    heights.Put(itemInfo.GetRenderer(), JavaUtil.ArraysAsList(itemInfo.GetRenderer().GetProperty<UnitValue>(Property
+                        .HEIGHT), itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MIN_HEIGHT), itemInfo.GetRenderer().GetProperty
+                        <UnitValue>(Property.MAX_HEIGHT)));
+                    widths.Put(itemInfo.GetRenderer(), JavaUtil.ArraysAsList(itemInfo.GetRenderer().GetProperty<UnitValue>(Property
+                        .WIDTH), itemInfo.GetRenderer().GetProperty<UnitValue>(Property.MIN_WIDTH), itemInfo.GetRenderer().GetProperty
+                        <UnitValue>(Property.MAX_WIDTH)));
                     itemInfo.GetRenderer().SetProperty(Property.WIDTH, UnitValue.CreatePointValue(rectangleWithoutBordersMarginsPaddings
                         .GetWidth()));
                     UnitValue height = UnitValue.CreatePointValue(rectangleWithoutBordersMarginsPaddings.GetHeight());
@@ -260,7 +260,7 @@ namespace iText.Layout.Renderer {
             AbstractRenderer splitRenderer = CreateSplitRenderer(layoutStatus);
             AbstractRenderer overflowRenderer = CreateOverflowRenderer(layoutStatus);
             IRenderer childRenderer = GetChildRenderers()[childPos];
-            bool forcedPlacement = true.Equals(((bool?)this.GetProperty<bool?>(Property.FORCED_PLACEMENT)));
+            bool forcedPlacement = true.Equals(this.GetProperty<bool?>(Property.FORCED_PLACEMENT));
             bool metChildRenderer = false;
             for (int i = 0; i < lines.Count; ++i) {
                 IList<FlexItemInfo> line = lines[i];
@@ -709,7 +709,7 @@ namespace iText.Layout.Renderer {
             , IList<IRenderer> childRenderers) {
             float maxWidth = initialMaxWidth;
             float minWidth = initialMinWidth;
-            float? columnGapProp = ((float?)this.GetProperty<float?>(Property.COLUMN_GAP));
+            float? columnGapProp = this.GetProperty<float?>(Property.COLUMN_GAP);
             float columnGap = columnGapProp == null ? 0f : (float)(float)columnGapProp;
             for (int i = 0; i < childRenderers.Count; ++i) {
                 IRenderer childRenderer = childRenderers[i];

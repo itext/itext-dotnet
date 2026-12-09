@@ -11,6 +11,6 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="SharpenRuntime" Version="$(SharpenVersion)" />
+    <PackageReference Include="itext.sharpen.runtime" Version="$(SharpenVersion)" />
   </ItemGroup>
 </Project>

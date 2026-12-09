@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -10,7 +10,7 @@ using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Parser;
 using Org.Jsoup.Select;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>An HTML Element consists of a tag name, attributes, and child nodes (including text nodes and other elements).
@@ -21,7 +21,7 @@ namespace Org.Jsoup.Nodes {
     /// From an Element, you can extract data, traverse the node graph, and manipulate the HTML.
     /// </remarks>
     public class Element : Node, IEnumerable<Org.Jsoup.Nodes.Element> {
-        private static readonly IList<Org.Jsoup.Nodes.Element> EmptyChildren = SharpenRuntime.JavaCollections.EmptyList
+        private static readonly IList<Org.Jsoup.Nodes.Element> EmptyChildren = iText.Sharpen.Runtime.JavaCollections.EmptyList
             <Org.Jsoup.Nodes.Element>();
 
         private static readonly Element.NodeList EmptyNodeList = new Element.NodeList(0);
@@ -346,7 +346,7 @@ namespace Org.Jsoup.Nodes {
             Elements parents = new Elements();
             Org.Jsoup.Nodes.Element parent = ((Org.Jsoup.Nodes.Element)this.Parent());
             while (parent != null && !parent.NameIs("#root")) {
-                SharpenRuntime.JavaList.Add(parents, parent);
+                iText.Sharpen.Runtime.JavaList.Add(parents, parent);
                 parent = (Org.Jsoup.Nodes.Element)((Org.Jsoup.Nodes.Element)parent.Parent());
             }
             return parents;
@@ -464,11 +464,11 @@ namespace Org.Jsoup.Nodes {
             // don't create empty userdata
             IDictionary<String, Object> userData = attributes.UserData();
             JavaWeakReference<IList<Org.Jsoup.Nodes.Element>> @ref = (JavaWeakReference<IList<Org.Jsoup.Nodes.Element>
-                >)SharpenRuntime.JavaMap.Get(userData, childElsKey);
+                >)iText.Sharpen.Runtime.JavaMap.Get(userData, childElsKey);
             if (@ref != null) {
                 IList<Org.Jsoup.Nodes.Element> els = @ref.Target;
                 if (els != null) {
-                    int? modCount = (int?)SharpenRuntime.JavaMap.Get(userData, childElsMod);
+                    int? modCount = (int?)iText.Sharpen.Runtime.JavaMap.Get(userData, childElsMod);
                     if (modCount != null && (int)modCount == childNodes.ModCount()) {
                         return els;
                     }
@@ -483,8 +483,8 @@ namespace Org.Jsoup.Nodes {
             IDictionary<String, Object> userData = Attributes().UserData();
             JavaWeakReference<IList<Org.Jsoup.Nodes.Element>> @ref = new JavaWeakReference<IList<Org.Jsoup.Nodes.Element
                 >>(els);
-            SharpenRuntime.JavaMap.Put(userData, childElsKey, @ref);
-            SharpenRuntime.JavaMap.Put(userData, childElsMod, childNodes.ModCount());
+            iText.Sharpen.Runtime.JavaMap.Put(userData, childElsKey, @ref);
+            iText.Sharpen.Runtime.JavaMap.Put(userData, childElsMod, childNodes.ModCount());
         }
 
         /// <summary>Returns a Stream of this Element and all of its descendant Elements.</summary>
@@ -1065,7 +1065,7 @@ namespace Org.Jsoup.Nodes {
             // was - Node#addChildren(child). short-circuits an array create and a loop.
             ReparentChild(child);
             EnsureChildNodes();
-            SharpenRuntime.JavaList.Add(childNodes, child);
+            iText.Sharpen.Runtime.JavaList.Add(childNodes, child);
             child.SetSiblingIndex(childNodes.Count - 1);
             return this;
         }
@@ -1132,7 +1132,7 @@ namespace Org.Jsoup.Nodes {
             }
             // roll around
             Validate.IsTrue(index >= 0 && index <= currentSize, "Insert position out of bounds.");
-            AddChildren(index, SharpenRuntime.JavaCollections.ToArray<Node>(children, new Node[0]));
+            AddChildren(index, iText.Sharpen.Runtime.JavaCollections.ToArray<Node>(children, new Node[0]));
             return this;
         }
 
@@ -1261,7 +1261,7 @@ namespace Org.Jsoup.Nodes {
             Validate.NotNull(html);
             IList<Node> nodes = NodeUtils.Parser(this).ParseFragmentInput(html, (Org.Jsoup.Nodes.Element)this, BaseUri
                 ());
-            AddChildren(SharpenRuntime.JavaCollections.ToArray<Node>(nodes, new Node[0]));
+            AddChildren(iText.Sharpen.Runtime.JavaCollections.ToArray<Node>(nodes, new Node[0]));
             return this;
         }
 
@@ -1275,7 +1275,7 @@ namespace Org.Jsoup.Nodes {
             Validate.NotNull(html);
             IList<Node> nodes = NodeUtils.Parser(this).ParseFragmentInput(html, (Org.Jsoup.Nodes.Element)this, BaseUri
                 ());
-            AddChildren(0, SharpenRuntime.JavaCollections.ToArray<Node>(nodes, new Node[0]));
+            AddChildren(0, iText.Sharpen.Runtime.JavaCollections.ToArray<Node>(nodes, new Node[0]));
             return this;
         }
 
@@ -1406,7 +1406,7 @@ namespace Org.Jsoup.Nodes {
             }
             selector.Insert(0, " > ");
             if (((Org.Jsoup.Nodes.Element)Parent()).Select(selector.ToString()).Count > 1) {
-                selector.Append(SharpenRuntime.JavaString.Format(":nth-child(%d)", ElementSiblingIndex() + 1));
+                selector.Append(iText.Sharpen.Runtime.JavaString.Format(":nth-child(%d)", ElementSiblingIndex() + 1));
             }
             return StringUtil.ReleaseBuilder(selector);
         }
@@ -1425,7 +1425,7 @@ namespace Org.Jsoup.Nodes {
             Elements siblings = new Elements(elements.Count - 1);
             foreach (Org.Jsoup.Nodes.Element el in elements) {
                 if (el != this) {
-                    SharpenRuntime.JavaList.Add(siblings, el);
+                    iText.Sharpen.Runtime.JavaList.Add(siblings, el);
                 }
             }
             return siblings;
@@ -1449,7 +1449,7 @@ namespace Org.Jsoup.Nodes {
             if (parentNode == null) {
                 return els;
             }
-            SharpenRuntime.JavaList.Add(els, this);
+            iText.Sharpen.Runtime.JavaList.Add(els, this);
             return next ? els.NextAll() : els.PrevAll();
         }
 
@@ -1594,7 +1594,7 @@ namespace Org.Jsoup.Nodes {
         /// <returns>elements that have this attribute, empty if none</returns>
         public virtual Elements GetElementsByAttribute(String key) {
             Validate.NotEmpty((String)key);
-            key = SharpenRuntime.JavaString.Trim(key);
+            key = iText.Sharpen.Runtime.JavaString.Trim(key);
             return Collector.Collect(new Evaluator.Attribute(key), this);
         }
 
@@ -1612,7 +1612,7 @@ namespace Org.Jsoup.Nodes {
         /// <returns>elements that have attribute names that start with the prefix, empty if none.</returns>
         public virtual Elements GetElementsByAttributeStarting(String keyPrefix) {
             Validate.NotEmpty((String)keyPrefix);
-            keyPrefix = SharpenRuntime.JavaString.Trim(keyPrefix);
+            keyPrefix = iText.Sharpen.Runtime.JavaString.Trim(keyPrefix);
             return Collector.Collect(new Evaluator.AttributeStarting(keyPrefix), this);
         }
 
@@ -1836,7 +1836,7 @@ namespace Org.Jsoup.Nodes {
         public virtual String Text() {
             StringBuilder accum = StringUtil.BorrowBuilder();
             new Element.TextAccumulator(accum).Traverse(this);
-            return SharpenRuntime.JavaString.Trim(StringUtil.ReleaseBuilder(accum));
+            return iText.Sharpen.Runtime.JavaString.Trim(StringUtil.ReleaseBuilder(accum));
         }
 
         private class TextAccumulator : NodeVisitor {
@@ -1975,7 +1975,7 @@ namespace Org.Jsoup.Nodes {
         public virtual String OwnText() {
             StringBuilder sb = StringUtil.BorrowBuilder();
             OwnText(sb);
-            return SharpenRuntime.JavaString.Trim(StringUtil.ReleaseBuilder(sb));
+            return iText.Sharpen.Runtime.JavaString.Trim(StringUtil.ReleaseBuilder(sb));
         }
 
         private void OwnText(StringBuilder accum) {
@@ -2056,8 +2056,8 @@ namespace Org.Jsoup.Nodes {
         /// otherwise.
         /// </returns>
         public virtual bool HasText() {
-            SharpenRuntime.JavaAtomicBoolean hasText = new SharpenRuntime.JavaAtomicBoolean(false);
-            Filter(new _LambdaAdapter67421((node, depth) => {
+            iText.Sharpen.Runtime.JavaAtomicBoolean hasText = new iText.Sharpen.Runtime.JavaAtomicBoolean(false);
+            Filter(new _LambdaAdapter67556((node, depth) => {
                 if (node is TextNode) {
                     TextNode textNode = (TextNode)node;
                     if (!textNode.IsBlank()) {
@@ -2071,10 +2071,10 @@ namespace Org.Jsoup.Nodes {
             return hasText.Get();
         }
 
-        private sealed class _LambdaAdapter67421 : NodeFilter {
+        private sealed class _LambdaAdapter67556 : NodeFilter {
             private System.Func<Node, int, NodeFilter.FilterResult> callback;
 
-            public _LambdaAdapter67421(System.Func<Node, int, NodeFilter.FilterResult> callback) {
+            public _LambdaAdapter67556(System.Func<Node, int, NodeFilter.FilterResult> callback) {
                 this.callback = callback;
             }
 
@@ -2099,7 +2099,7 @@ namespace Org.Jsoup.Nodes {
         /// <seealso cref="DataNodes()"/>
         public virtual String Data() {
             StringBuilder sb = StringUtil.BorrowBuilder();
-            Traverse(new _LambdaAdapter68346((childNode, depth) => {
+            Traverse(new _LambdaAdapter68481((childNode, depth) => {
                 if (childNode is DataNode) {
                     DataNode data = (DataNode)childNode;
                     sb.Append(data.GetWholeData());
@@ -2123,10 +2123,10 @@ namespace Org.Jsoup.Nodes {
             return StringUtil.ReleaseBuilder(sb);
         }
 
-        private sealed class _LambdaAdapter68346 : NodeVisitor {
+        private sealed class _LambdaAdapter68481 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter68346(System.Action<Node, int> callback) {
+            public _LambdaAdapter68481(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -2145,7 +2145,7 @@ namespace Org.Jsoup.Nodes {
         /// </remarks>
         /// <returns>The literal class attribute, or <b>empty string</b> if no class attribute set.</returns>
         public virtual String ClassName() {
-            return SharpenRuntime.JavaString.Trim(Attr("class"));
+            return iText.Sharpen.Runtime.JavaString.Trim(Attr("class"));
         }
 
         /// <summary>Get each of the element's class names.</summary>
@@ -2181,7 +2181,7 @@ namespace Org.Jsoup.Nodes {
                     break;
                 }
                 int end = NextClassEnd(classAttr, start, len);
-                SharpenRuntime.JavaSet.Add(classNames, ClassToken(classAttr, start, end));
+                iText.Sharpen.Runtime.JavaSet.Add(classNames, ClassToken(classAttr, start, end));
                 i = end;
             }
             return classNames;
@@ -2206,29 +2206,29 @@ namespace Org.Jsoup.Nodes {
         /// <since>1.23.1</since>
         public virtual IList<String> ClassList() {
             if (attributes == null) {
-                return SharpenRuntime.JavaCollections.EmptyList<String>();
+                return iText.Sharpen.Runtime.JavaCollections.EmptyList<String>();
             }
             String attr = attributes.GetIgnoreCase("class");
             int len = attr.Length;
             int start = NextClassStart(attr, 0, len);
             if (start == len) {
-                return SharpenRuntime.JavaCollections.EmptyList<String>();
+                return iText.Sharpen.Runtime.JavaCollections.EmptyList<String>();
             }
             int end = NextClassEnd(attr, start, len);
             String first = ClassToken(attr, start, end);
             start = NextClassStart(attr, end, len);
             if (start == len) {
-                return SharpenRuntime.JavaCollections.SingletonList(first);
+                return iText.Sharpen.Runtime.JavaCollections.SingletonList(first);
             }
             IList<String> classes = new List<String>(4);
-            SharpenRuntime.JavaList.Add(classes, first);
+            iText.Sharpen.Runtime.JavaList.Add(classes, first);
             do {
                 end = NextClassEnd(attr, start, len);
-                SharpenRuntime.JavaList.Add(classes, ClassToken(attr, start, end));
+                iText.Sharpen.Runtime.JavaList.Add(classes, ClassToken(attr, start, end));
                 start = NextClassStart(attr, end, len);
             }
             while (start < len);
-            return SharpenRuntime.JavaCollections.UnmodifiableList(classes);
+            return iText.Sharpen.Runtime.JavaCollections.UnmodifiableList(classes);
         }
 
         /// <summary>Find the next class token start.</summary>
@@ -2249,8 +2249,8 @@ namespace Org.Jsoup.Nodes {
 
         /// <summary>Returns the class token while preserving the original string for a single unpadded class.</summary>
         private static String ClassToken(String classAttr, int start, int end) {
-            return start == 0 && end == classAttr.Length ? classAttr : SharpenRuntime.JavaString.SubString(classAttr, 
-                start, end);
+            return start == 0 && end == classAttr.Length ? classAttr : iText.Sharpen.Runtime.JavaString.SubString(classAttr
+                , start, end);
         }
 
         /// <summary>
@@ -2262,7 +2262,7 @@ namespace Org.Jsoup.Nodes {
         /// <returns>this element, for chaining</returns>
         public virtual Element ClassNames(ICollection<String> classNames) {
             Validate.NotNull(classNames);
-            if (SharpenRuntime.JavaList.IsEmpty(classNames)) {
+            if (iText.Sharpen.Runtime.JavaList.IsEmpty(classNames)) {
                 Attributes().Remove("class");
             }
             else {
@@ -2288,7 +2288,7 @@ namespace Org.Jsoup.Nodes {
             }
             // if both lengths are equal, only need to compare the className with the attribute
             if (len == wantLen) {
-                return SharpenRuntime.JavaString.EqualsIgnoreCase(className, classAttr);
+                return iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(className, classAttr);
             }
             // otherwise, scan for whitespace and compare regions (with no string or list allocations)
             for (int i = 0; i < len; ) {
@@ -2297,8 +2297,8 @@ namespace Org.Jsoup.Nodes {
                     return false;
                 }
                 int end = NextClassEnd(classAttr, start, len);
-                if (end - start == wantLen && SharpenRuntime.JavaString.RegionMatches(classAttr, true, start, className, 0
-                    , wantLen)) {
+                if (end - start == wantLen && iText.Sharpen.Runtime.JavaString.RegionMatches(classAttr, true, start, className
+                    , 0, wantLen)) {
                     return true;
                 }
                 i = end;
@@ -2316,7 +2316,7 @@ namespace Org.Jsoup.Nodes {
         public virtual Element AddClass(String className) {
             Validate.NotNull(className);
             ICollection<String> classes = ClassNames();
-            SharpenRuntime.JavaSet.Add(classes, className);
+            iText.Sharpen.Runtime.JavaSet.Add(classes, className);
             ClassNames(classes);
             return this;
         }
@@ -2350,7 +2350,7 @@ namespace Org.Jsoup.Nodes {
                 classes.Remove(className);
             }
             else {
-                SharpenRuntime.JavaSet.Add(classes, className);
+                iText.Sharpen.Runtime.JavaSet.Add(classes, className);
             }
             ClassNames(classes);
             return this;
@@ -2405,7 +2405,7 @@ namespace Org.Jsoup.Nodes {
             if (attributes != null) {
                 attributes.Html(accum, @out);
             }
-            if (SharpenRuntime.JavaList.IsEmpty(childNodes)) {
+            if (iText.Sharpen.Runtime.JavaList.IsEmpty(childNodes)) {
                 bool xmlMode = @out.GetSyntax() == Document.OutputSettings.Syntax.xml || !tag.Namespace().Equals(Org.Jsoup.Parser.Parser
                     .NamespaceHtml);
                 if (xmlMode && (tag.Is(Org.Jsoup.Parser.Tag.SeenSelfClose) || (tag.IsKnownTag() && (tag.IsEmpty() || tag.IsSelfClosing
@@ -2430,7 +2430,7 @@ namespace Org.Jsoup.Nodes {
 
 //\cond DO_NOT_DOCUMENT
         internal override void OuterHtmlTail(QuietAppendable accum, Document.OutputSettings @out) {
-            if (!SharpenRuntime.JavaList.IsEmpty(childNodes)) {
+            if (!iText.Sharpen.Runtime.JavaList.IsEmpty(childNodes)) {
                 accum.Append("</").Append(SafeTagName(@out.GetSyntax())).Append('>');
             }
         }
@@ -2463,7 +2463,7 @@ namespace Org.Jsoup.Nodes {
             StringBuilder sb = StringUtil.BorrowBuilder();
             Html(sb);
             String html = StringUtil.ReleaseBuilder(sb);
-            return NodeUtils.OutputSettings(this).PrettyPrint() ? SharpenRuntime.JavaString.Trim(html) : html;
+            return NodeUtils.OutputSettings(this).PrettyPrint() ? iText.Sharpen.Runtime.JavaString.Trim(html) : html;
         }
 
         /// <summary>Write this element's inner HTML to the given StringBuilder.</summary>
@@ -2520,7 +2520,7 @@ namespace Org.Jsoup.Nodes {
         protected internal override Node DoClone(Node parent) {
             Element clone = (Element)base.DoClone(parent);
             clone.childNodes = new Element.NodeList(childNodes.Count);
-            SharpenRuntime.JavaList.AddAll(clone.childNodes, childNodes);
+            iText.Sharpen.Runtime.JavaList.AddAll(clone.childNodes, childNodes);
             // the children then get iterated and cloned in Node.clone
             if (attributes != null) {
                 clone.attributes = (Org.Jsoup.Nodes.Attributes)attributes.Clone();
@@ -2569,7 +2569,7 @@ namespace Org.Jsoup.Nodes {
         /// <param name="action">the function to perform on the element</param>
         /// <seealso cref="Node.ForEachNode(System.Action{T})"/>
         public virtual void ForEach(Action<Element> action) {
-            SharpenRuntime.JavaCollections.ForEach(Stream(), action);
+            iText.Sharpen.Runtime.JavaCollections.ForEach(Stream(), action);
         }
 
         /// <summary>Returns an Iterator that iterates this Element and each of its descendant Elements, in document order.
@@ -2584,7 +2584,7 @@ namespace Org.Jsoup.Nodes {
         }
 
 //\cond DO_NOT_DOCUMENT
-        internal sealed class NodeList : SharpenRuntime.JavaArrayList<Org.Jsoup.Nodes.Node> {
+        internal sealed class NodeList : iText.Sharpen.Runtime.JavaArrayList<Org.Jsoup.Nodes.Node> {
 //\cond DO_NOT_DOCUMENT
             /// <summary>Tracks if the children have valid sibling indices.</summary>
             /// <remarks>Tracks if the children have valid sibling indices. We only need to reindex on siblingIndex() demand.

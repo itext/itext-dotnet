@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -15,17 +15,17 @@ namespace Org.Jsoup {
             String path = Org.Jsoup.Integration.ParseTest.GetPath("/htmltests/medium.html");
             Document doc = Org.Jsoup.Jsoup.ParsePath(path, "UTF-8", "https://example.com/");
             String title = "Medium HTML";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // parse(Path path)
             doc = Org.Jsoup.Jsoup.ParsePath(path);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // (Path path, @Nullable String charsetName, String baseUri, Parser parser)
             doc = Org.Jsoup.Jsoup.ParsePath(path, "UTF-8", "https://example.com/", Org.Jsoup.Parser.Parser.HtmlParser(
                 ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(title, doc.Title(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
     }
 }

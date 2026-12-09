@@ -1,10 +1,10 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using Org.Jsoup.Helper;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>Iterate through a Node and its tree of descendants, in document order, and returns nodes of the specified type.

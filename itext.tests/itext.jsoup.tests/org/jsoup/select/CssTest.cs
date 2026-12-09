@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -17,15 +17,15 @@ namespace Org.Jsoup.Select {
             StringBuilder sb = new StringBuilder("<html><head></head><body>");
             sb.Append("<div id='pseudo'>");
             for (int i = 1; i <= 10; i++) {
-                sb.Append(SharpenRuntime.JavaString.Format("<p>%d</p>", i));
+                sb.Append(iText.Sharpen.Runtime.JavaString.Format("<p>%d</p>", i));
             }
             sb.Append("</div>");
             sb.Append("<div id='type'>");
             for (int i = 1; i <= 10; i++) {
-                sb.Append(SharpenRuntime.JavaString.Format("<p>%d</p>", i));
-                sb.Append(SharpenRuntime.JavaString.Format("<span>%d</span>", i));
-                sb.Append(SharpenRuntime.JavaString.Format("<em>%d</em>", i));
-                sb.Append(SharpenRuntime.JavaString.Format("<svg>%d</svg>", i));
+                sb.Append(iText.Sharpen.Runtime.JavaString.Format("<p>%d</p>", i));
+                sb.Append(iText.Sharpen.Runtime.JavaString.Format("<span>%d</span>", i));
+                sb.Append(iText.Sharpen.Runtime.JavaString.Format("<em>%d</em>", i));
+                sb.Append(iText.Sharpen.Runtime.JavaString.Format("<svg>%d</svg>", i));
             }
             sb.Append("</div>");
             sb.Append("<span id='onlySpan'><br /></span>");
@@ -57,37 +57,37 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void NthChild_simple() {
             for (int i = 1; i <= 10; i++) {
-                Check(html.Select(SharpenRuntime.JavaString.Format("#pseudo :nth-child(%d)", i)), i.ToString());
+                Check(html.Select(iText.Sharpen.Runtime.JavaString.Format("#pseudo :nth-child(%d)", i)), i.ToString());
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void NthOfType_unknownTag() {
             for (int i = 1; i <= 10; i++) {
-                Check(html.Select(SharpenRuntime.JavaString.Format("#type svg:nth-of-type(%d)", i)), i.ToString());
+                Check(html.Select(iText.Sharpen.Runtime.JavaString.Format("#type svg:nth-of-type(%d)", i)), i.ToString());
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void NthLastChild_simple() {
             for (int i = 1; i <= 10; i++) {
-                Check(html.Select(SharpenRuntime.JavaString.Format("#pseudo :nth-last-child(%d)", i)), (11 - i).ToString()
-                    );
+                Check(html.Select(iText.Sharpen.Runtime.JavaString.Format("#pseudo :nth-last-child(%d)", i)), (11 - i).ToString
+                    ());
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void NthOfType_simple() {
             for (int i = 1; i <= 10; i++) {
-                Check(html.Select(SharpenRuntime.JavaString.Format("#type p:nth-of-type(%d)", i)), i.ToString());
+                Check(html.Select(iText.Sharpen.Runtime.JavaString.Format("#type p:nth-of-type(%d)", i)), i.ToString());
             }
         }
 
         [NUnit.Framework.Test]
         public virtual void NthLastOfType_simple() {
             for (int i = 1; i <= 10; i++) {
-                Check(html.Select(SharpenRuntime.JavaString.Format("#type :nth-last-of-type(%d)", i)), (11 - i).ToString()
-                    , (11 - i).ToString(), (11 - i).ToString(), (11 - i).ToString());
+                Check(html.Select(iText.Sharpen.Runtime.JavaString.Format("#type :nth-last-of-type(%d)", i)), (11 - i).ToString
+                    (), (11 - i).ToString(), (11 - i).ToString(), (11 - i).ToString());
             }
         }
 
@@ -161,20 +161,20 @@ namespace Org.Jsoup.Select {
         public virtual void Empty() {
             Elements sel = html.Select(":empty");
             NUnit.Framework.Assert.AreEqual(3, sel.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("head", sel[0].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("br", sel[1].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("p", sel[2].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("head", sel[0].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("br", sel[1].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("p", sel[2].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void OnlyChild() {
             Elements sel = html.Select("span :only-child");
             NUnit.Framework.Assert.AreEqual(1, sel.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("br", sel[0].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("br", sel[0].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Check(html.Select("#only :only-child"), "only");
         }
 
@@ -182,27 +182,27 @@ namespace Org.Jsoup.Select {
         public virtual void OnlyOfType() {
             Elements sel = html.Select(":only-of-type");
             NUnit.Framework.Assert.AreEqual(6, sel.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("head", sel[0].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("body", sel[1].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("span", sel[2].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("br", sel[3].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("p", sel[4].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("head", sel[0].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("body", sel[1].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("span", sel[2].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("br", sel[3].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("p", sel[4].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(sel[4].HasClass("empty"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("em", sel[5].TagName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("em", sel[5].TagName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         protected internal virtual void Check(Elements result, params String[] expectedContent) {
             NUnit.Framework.Assert.AreEqual(expectedContent.Length, result.Count, "Number of elements");
             for (int i = 0; i < expectedContent.Length; i++) {
                 NUnit.Framework.Assert.IsNotNull(result[i]);
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(expectedContent[i], result[i].OwnText(), "Expected element"
-                    , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(expectedContent[i], result[i].OwnText(), "Expected element"
+                    , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             }
         }
 
@@ -211,13 +211,13 @@ namespace Org.Jsoup.Select {
             Elements sel = html.Select(":root");
             NUnit.Framework.Assert.AreEqual(1, sel.Count);
             NUnit.Framework.Assert.IsNotNull(sel[0]);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Tag.ValueOf("html"), sel[0].Tag(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Tag.ValueOf("html"), sel[0].Tag
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             Elements sel2 = html.Select("body").Select(":root");
             NUnit.Framework.Assert.AreEqual(1, sel2.Count);
             NUnit.Framework.Assert.IsNotNull(sel2[0]);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Tag.ValueOf("body"), sel2[0].Tag(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Tag.ValueOf("body"), sel2[0].Tag
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
     }
 }

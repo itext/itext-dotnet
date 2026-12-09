@@ -152,8 +152,7 @@ namespace iText.Layout.Properties.Margins {
             IElement footnoteAnchorSymbol = footnoteAnchor.GetFootnoteAnchor();
             Style footnoteAnchorStyle = footnoteAnchor.GetFootnoteAnchorLabelStyle();
             if (footnoteAnchorStyle == null) {
-                bool isRtl = BaseDirection.RIGHT_TO_LEFT == ((BaseDirection?)this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION
-                    ));
+                bool isRtl = BaseDirection.RIGHT_TO_LEFT == this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION);
                 footnoteAnchorStyle = new Style();
                 footnoteAnchorStyle.SetProperty(isRtl ? Property.MARGIN_LEFT : Property.MARGIN_RIGHT, UnitValue.CreatePointValue
                     (5F));

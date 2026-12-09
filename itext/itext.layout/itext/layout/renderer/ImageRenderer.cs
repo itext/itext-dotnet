@@ -100,8 +100,7 @@ namespace iText.Layout.Renderer {
             IList<Rectangle> floatRendererAreas = layoutContext.GetFloatRendererAreas();
             float clearHeightCorrection = FloatingHelper.CalculateClearHeightCorrection(this, floatRendererAreas, layoutBox
                 );
-            FloatPropertyValue? floatPropertyValue = ((FloatPropertyValue?)this.GetProperty<FloatPropertyValue?>(Property
-                .FLOAT));
+            FloatPropertyValue? floatPropertyValue = this.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             if (FloatingHelper.IsRendererFloating(this, floatPropertyValue)) {
                 layoutBox.DecreaseHeight(clearHeightCorrection);
                 FloatingHelper.AdjustFloatedBlockLayoutBox(this, layoutBox, width, floatRendererAreas, floatPropertyValue, 
@@ -213,17 +212,17 @@ namespace iText.Layout.Renderer {
             }
             float unscaledWidth = occupiedArea.GetBBox().GetWidth() / scaleCoef;
             MinMaxWidth minMaxWidth = new MinMaxWidth(unscaledWidth, unscaledWidth, 0);
-            UnitValue rendererWidth = ((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH));
+            UnitValue rendererWidth = this.GetProperty<UnitValue>(Property.WIDTH);
             if (rendererWidth != null && rendererWidth.IsPercentValue()) {
                 minMaxWidth.SetChildrenMinWidth(0);
                 float coeff = imageWidth / (float)(float)RetrieveWidth(area.GetBBox().GetWidth());
                 minMaxWidth.SetChildrenMaxWidth(unscaledWidth * coeff);
             }
             else {
-                bool autoScale = HasProperty(Property.AUTO_SCALE) && (bool)(bool)((bool?)this.GetProperty<bool?>(Property.
-                    AUTO_SCALE));
-                bool autoScaleWidth = HasProperty(Property.AUTO_SCALE_WIDTH) && (bool)(bool)((bool?)this.GetProperty<bool?
-                    >(Property.AUTO_SCALE_WIDTH));
+                bool autoScale = HasProperty(Property.AUTO_SCALE) && (bool)(bool)this.GetProperty<bool?>(Property.AUTO_SCALE
+                    );
+                bool autoScaleWidth = HasProperty(Property.AUTO_SCALE_WIDTH) && (bool)(bool)this.GetProperty<bool?>(Property
+                    .AUTO_SCALE_WIDTH);
                 if (autoScale || autoScaleWidth) {
                     minMaxWidth.SetChildrenMinWidth(0);
                 }
@@ -251,7 +250,7 @@ namespace iText.Layout.Renderer {
             bool isArtifact = false;
             TagTreePointer tagPointer = null;
             if (isTagged) {
-                taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER));
+                taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper == null) {
                     isArtifact = true;
                 }
@@ -440,8 +439,7 @@ namespace iText.Layout.Renderer {
         }
 
         private void CalculateImageDimensions(Rectangle layoutBox, AffineTransform t, PdfXObject xObject) {
-            width = ((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH)) != null ? RetrieveWidth(layoutBox.GetWidth
-                ()) : null;
+            width = this.GetProperty<UnitValue>(Property.WIDTH) != null ? RetrieveWidth(layoutBox.GetWidth()) : null;
             float? declaredHeight = RetrieveHeight();
             height = declaredHeight;
             if (width == null && height == null) {

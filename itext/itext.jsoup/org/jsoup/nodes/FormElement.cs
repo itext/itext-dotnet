@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -36,7 +36,7 @@ namespace Org.Jsoup.Nodes {
             // current form children
             foreach (Element linkedEl in linkedEls) {
                 if (linkedEl.OwnerDocument() != null && !els.Contains(linkedEl)) {
-                    SharpenRuntime.JavaList.Add(els, linkedEl);
+                    iText.Sharpen.Runtime.JavaList.Add(els, linkedEl);
                 }
             }
             // adds previously linked elements, that weren't previously removed from the DOM
@@ -47,7 +47,7 @@ namespace Org.Jsoup.Nodes {
         /// <param name="element">form control to add</param>
         /// <returns>this form element, for chaining</returns>
         public virtual Org.Jsoup.Nodes.FormElement AddElement(Element element) {
-            SharpenRuntime.JavaList.Add(linkedEls, element);
+            iText.Sharpen.Runtime.JavaList.Add(linkedEls, element);
             return this;
         }
 

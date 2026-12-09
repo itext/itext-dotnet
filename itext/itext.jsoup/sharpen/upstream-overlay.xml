@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Sharpen configuration of the jsoup submodule in ../java, applied by PatchUpstream.java
+    before every port, so the submodule itself never has to be committed with changes.
+    The ${...} expressions are resolved by the upstream build, sharpen.version is passed in by ../pom.xml.
+-->
+<overlay xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <!-- Added to java/pom.xml, replacing a profile with the same id. -->
+    <profile>
+        <id>with-sharpen</id>
+
+        <properties>
+            <sharpen.phase>install</sharpen.phase>
+            <sharpen.builddotnet>false</sharpen.builddotnet>
+            <sharpen.showdiff>false</sharpen.showdiff>
+            <sharpen.projectName>jsoup</sharpen.projectName>
+            <!-- The C# project lives in the root of this repository, under the name of the module. -->
+            <sharpen.cSharpTargetFolder>..</sharpen.cSharpTargetFolder>
+            <sharpen.cSharpSourceCodeDestination>./</sharpen.cSharpSourceCodeDestination>
+            <sharpen.cSharpTestCodeDestination>../../itext.tests/itext.jsoup.tests/</sharpen.cSharpTestCodeDestination>
+            <sharpen.javaVersionSource>8</sharpen.javaVersionSource>
+            <sharpen.javaVersionTest>11</sharpen.javaVersionTest>
+        </properties>
+
+        <dependencies>
+            <dependency>
+                <groupId>sharpen</groupId>
+                <artifactId>sharpen-config</artifactId>
+                <version>${sharpen.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>sharpen</groupId>
+                <artifactId>sharpen-core</artifactId>
+                <version>${sharpen.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>sharpen</groupId>
+                <artifactId>standard-framework-mapping</artifactId>
+                <version>${sharpen.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>sharpen</groupId>
+                <artifactId>sharpen-runtime-framework-mapping</artifactId>
+                <version>${sharpen.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>sharpen</groupId>
+                <artifactId>sharpen-nunit-runtime-mapping</artifactId>
+                <version>${sharpen.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>sharpen-jsoup-mapping</artifactId>
+                <version>1.0.0-SNAPSHOT</version>
+            </dependency>
+        </dependencies>
+
+        <build>
+            <plugins>
+                <plugin>
+                    <groupId>sharpen</groupId>
+                    <artifactId>sharpen-maven-plugin</artifactId>
+                    <version>${sharpen.version}</version>
+                    <executions>
+                        <execution>
+                            <phase>${sharpen.phase}</phase>
+                            <goals>
+                                <goal>sharpen</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <buildDotnet>${sharpen.builddotnet}</buildDotnet>
+                        <showDiff>${sharpen.showdiff}</showDiff>
+                        <projectName>${sharpen.projectName}</projectName>
+                        <cSharpTargetFolder>${sharpen.cSharpTargetFolder}</cSharpTargetFolder>
+                        <cSharpSourceCodeDestination>${sharpen.cSharpSourceCodeDestination}</cSharpSourceCodeDestination>
+                        <cSharpTestCodeDestination>${sharpen.cSharpTestCodeDestination}</cSharpTestCodeDestination>
+                        <javaVersionSource>${sharpen.javaVersionSource}</javaVersionSource>
+                        <javaVersionTest>${sharpen.javaVersionTest}</javaVersionTest>
+                        <sourceCodeFiles>
+                            <file>**/src/main/java/**/*.java</file>
+                        </sourceCodeFiles>
+                        <testCodeFiles>
+                            <file>**/src/test/java/**/*.java</file>
+                        </testCodeFiles>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </build>
+    </profile>
+</overlay>

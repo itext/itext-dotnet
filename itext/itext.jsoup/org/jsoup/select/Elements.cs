@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Select {
     /// <summary>
@@ -27,9 +27,9 @@ namespace Org.Jsoup.Select {
     /// <para />Methods that
     /// <see cref="Set(int, Org.Jsoup.Nodes.Element)">set</see>
     /// ,
-    /// <see cref="SharpenRuntime.JavaList.RemoveAt(int)">remove</see>
+    /// <see cref="iText.Sharpen.Runtime.JavaList.RemoveAt(int)">remove</see>
     /// , or
-    /// <see cref="Nodes{T}.ReplaceAll(SharpenRuntime.JavaUnaryOperator{T})">replace</see>
+    /// <see cref="Nodes{T}.ReplaceAll(iText.Sharpen.Runtime.JavaUnaryOperator{T})">replace</see>
     /// Elements in the list will also act on the underlying
     /// <see cref="Org.Jsoup.Nodes.Document">DOM</see>.
     /// </remarks>
@@ -51,7 +51,7 @@ namespace Org.Jsoup.Select {
         }
 
         public Elements(params Element[] elements)
-            : base(SharpenRuntime.JavaList.AsList<Element>(elements)) {
+            : base(iText.Sharpen.Runtime.JavaList.AsList<Element>(elements)) {
         }
 
         /// <summary>Creates a deep copy of these elements.</summary>
@@ -59,7 +59,7 @@ namespace Org.Jsoup.Select {
         public override Object Clone() {
             Org.Jsoup.Select.Elements clone = new Org.Jsoup.Select.Elements(Count);
             foreach (Element e in this) {
-                SharpenRuntime.JavaList.Add(clone, ((Element)e.Clone()));
+                iText.Sharpen.Runtime.JavaList.Add(clone, ((Element)e.Clone()));
             }
             return clone;
         }
@@ -129,7 +129,7 @@ namespace Org.Jsoup.Select {
             IList<String> attrs = new List<String>(Count);
             foreach (Element element in this) {
                 if (element.HasAttr(attributeKey)) {
-                    SharpenRuntime.JavaList.Add(attrs, element.Attr(attributeKey));
+                    iText.Sharpen.Runtime.JavaList.Add(attrs, element.Attr(attributeKey));
                 }
             }
             return attrs;
@@ -277,7 +277,7 @@ namespace Org.Jsoup.Select {
             List<String> texts = new List<String>(Count);
             foreach (Element el in this) {
                 if (el.HasText()) {
-                    SharpenRuntime.JavaList.Add(texts, el.Text());
+                    iText.Sharpen.Runtime.JavaList.Add(texts, el.Text());
                 }
             }
             return texts;
@@ -685,7 +685,7 @@ namespace Org.Jsoup.Select {
                         break;
                     }
                     if (eval == null || sib.Is(eval)) {
-                        SharpenRuntime.JavaList.Add(els, sib);
+                        iText.Sharpen.Runtime.JavaList.Add(els, sib);
                     }
                     e = sib;
                 }
@@ -697,9 +697,9 @@ namespace Org.Jsoup.Select {
         /// <summary>Get all of the parents and ancestor elements of the matched elements.</summary>
         /// <returns>all of the parents and ancestor elements of the matched elements</returns>
         public virtual Org.Jsoup.Select.Elements Parents() {
-            SharpenRuntime.LinkedSet<Org.Jsoup.Nodes.Element> combo = new LinkedSet<Element>();
+            iText.Sharpen.Runtime.LinkedSet<Org.Jsoup.Nodes.Element> combo = new LinkedSet<Element>();
             foreach (Element e in this) {
-                SharpenRuntime.JavaList.AddAll(combo, e.Parents());
+                iText.Sharpen.Runtime.JavaList.AddAll(combo, e.Parents());
             }
             return new Org.Jsoup.Select.Elements(combo);
         }
@@ -748,7 +748,7 @@ namespace Org.Jsoup.Select {
             List<FormElement> forms = new List<FormElement>();
             foreach (Element el in this) {
                 if (el is FormElement) {
-                    SharpenRuntime.JavaList.Add(forms, (FormElement)el);
+                    iText.Sharpen.Runtime.JavaList.Add(forms, (FormElement)el);
                 }
             }
             return forms;
@@ -804,7 +804,7 @@ namespace Org.Jsoup.Select {
                 for (int i = 0; i < el.ChildNodeSize(); i++) {
                     Node node = el.ChildNode(i);
                     if (tClass.IsInstanceOfType(node)) {
-                        SharpenRuntime.JavaList.Add(nodes, (T)node);
+                        iText.Sharpen.Runtime.JavaList.Add(nodes, (T)node);
                     }
                 }
             }
@@ -833,7 +833,7 @@ namespace Org.Jsoup.Select {
         /// <summary>Remove the Element at the specified index in this list, but not from the DOM.</summary>
         /// <param name="index">the index of the element to be removed</param>
         /// <returns>the old element at this index</returns>
-        /// <seealso cref="SharpenRuntime.JavaList.RemoveAt(int)"/>
+        /// <seealso cref="iText.Sharpen.Runtime.JavaList.RemoveAt(int)"/>
         /// <since>1.19.2</since>
         public override Element Deselect(int index) {
             return base.Deselect(index);

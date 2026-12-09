@@ -46,7 +46,7 @@ namespace iText.Layout.Renderer {
         public override LayoutResult Layout(LayoutContext layoutContext) {
             LayoutArea area = layoutContext.GetArea();
             float? width = RetrieveWidth(area.GetBBox().GetWidth());
-            UnitValue height = ((UnitValue)this.GetProperty<UnitValue>(Property.MIN_HEIGHT));
+            UnitValue height = this.GetProperty<UnitValue>(Property.MIN_HEIGHT);
             occupiedArea = new LayoutArea(area.GetPageNumber(), new Rectangle(area.GetBBox().GetX(), area.GetBBox().GetY
                 () + area.GetBBox().GetHeight(), (float)(float)width, (float)height.GetValue()));
             TargetCounterHandler.AddPageByID(this);
@@ -59,7 +59,7 @@ namespace iText.Layout.Renderer {
                     , "Drawing won't be performed."));
                 return;
             }
-            ILineDrawer leader = ((ILineDrawer)this.GetProperty<ILineDrawer>(Property.TAB_LEADER));
+            ILineDrawer leader = this.GetProperty<ILineDrawer>(Property.TAB_LEADER);
             if (leader == null) {
                 return;
             }

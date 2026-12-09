@@ -49,15 +49,13 @@ namespace iText.Svg.Renderers.Impl {
                 (context)));
             Paragraph paragraph = renderer.CreateParagraph(context);
             NUnit.Framework.Assert.AreEqual("#1 Repository Of The Day", ParagraphText(paragraph));
-            NUnit.Framework.Assert.AreEqual(10.5f, ((UnitValue)((UnitValue)paragraph.GetProperty<UnitValue>(Property.FONT_SIZE
-                ))).GetValue());
-            NUnit.Framework.Assert.AreEqual(new String[] { "arial" }, ((String[])paragraph.GetProperty<String[]>(Property
-                .FONT)));
-            NUnit.Framework.Assert.AreEqual("700", ((String)paragraph.GetProperty<String>(Property.FONT_WEIGHT)));
-            NUnit.Framework.Assert.AreEqual(new DeviceRgb(67, 39, 135), ((TransparentColor)paragraph.GetProperty<TransparentColor
-                >(Property.FONT_COLOR)).GetColor());
-            NUnit.Framework.Assert.AreEqual(15.75f, ((Leading)paragraph.GetProperty<Leading>(Property.LEADING)).GetValue
+            NUnit.Framework.Assert.AreEqual(10.5f, ((UnitValue)paragraph.GetProperty<UnitValue>(Property.FONT_SIZE)).GetValue
                 ());
+            NUnit.Framework.Assert.AreEqual(new String[] { "arial" }, paragraph.GetProperty<String[]>(Property.FONT));
+            NUnit.Framework.Assert.AreEqual("700", paragraph.GetProperty<String>(Property.FONT_WEIGHT));
+            NUnit.Framework.Assert.AreEqual(new DeviceRgb(67, 39, 135), paragraph.GetProperty<TransparentColor>(Property
+                .FONT_COLOR).GetColor());
+            NUnit.Framework.Assert.AreEqual(15.75f, paragraph.GetProperty<Leading>(Property.LEADING).GetValue());
         }
 
         [NUnit.Framework.Test]

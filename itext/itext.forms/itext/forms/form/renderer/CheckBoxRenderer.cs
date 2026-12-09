@@ -72,7 +72,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Gets the rendering mode of the checkbox.</summary>
         /// <returns>the rendering mode of the checkbox</returns>
         public virtual RenderingMode? GetRenderingMode() {
-            RenderingMode? renderingMode = ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE));
+            RenderingMode? renderingMode = this.GetProperty<RenderingMode?>(Property.RENDERING_MODE);
             if (renderingMode != null) {
                 return renderingMode;
             }
@@ -83,7 +83,7 @@ namespace iText.Forms.Form.Renderer {
         /// <returns>the checkBoxType</returns>
         public virtual CheckBoxType GetCheckBoxType() {
             if (this.HasProperty(FormProperty.FORM_CHECKBOX_TYPE)) {
-                return (CheckBoxType)((CheckBoxType)this.GetProperty<CheckBoxType?>(FormProperty.FORM_CHECKBOX_TYPE));
+                return (CheckBoxType)this.GetProperty<CheckBoxType?>(FormProperty.FORM_CHECKBOX_TYPE);
             }
             return CheckBoxType.CROSS;
         }
@@ -93,8 +93,7 @@ namespace iText.Forms.Form.Renderer {
         public virtual ICheckBoxRenderingStrategy CreateCheckBoxRenderStrategy() {
             // html rendering is PDFA compliant this means we don't have to check if its PDFA.
             ICheckBoxRenderingStrategy renderingStrategy;
-            PdfConformance conformance = ((PdfConformance)this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL
-                ));
+            PdfConformance conformance = this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL);
             bool isConformantPdfDocument = conformance != null && conformance.ConformsToAny();
             if (GetRenderingMode() == RenderingMode.HTML_MODE) {
                 renderingStrategy = new HtmlCheckBoxRenderingStrategy();
@@ -129,7 +128,7 @@ namespace iText.Forms.Form.Renderer {
         /// <summary>Defines whether the box is checked or not.</summary>
         /// <returns>the default value of the checkbox field</returns>
         public virtual bool IsBoxChecked() {
-            return true.Equals(((bool?)this.GetProperty<bool?>(FormProperty.FORM_FIELD_CHECKED)));
+            return true.Equals(this.GetProperty<bool?>(FormProperty.FORM_FIELD_CHECKED));
         }
 
         /// <summary>Adjusts the field layout.</summary>
@@ -175,16 +174,14 @@ namespace iText.Forms.Form.Renderer {
                 VerticalAlignment.MIDDLE).SetHorizontalAlignment(HorizontalAlignment.CENTER).SetTextAlignment(TextAlignment
                 .CENTER);
             paragraph.GetAccessibilityProperties().SetRole(StandardRoles.LBL);
-            paragraph.SetProperty(Property.BOX_SIZING, ((BoxSizingPropertyValue?)this.GetProperty<BoxSizingPropertyValue?
-                >(Property.BOX_SIZING)));
-            modelElement.SetProperty(Property.RENDERING_MODE, ((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                .RENDERING_MODE)));
-            paragraph.SetBorderTop(((Border)this.GetProperty<Border>(Property.BORDER_TOP)));
-            paragraph.SetBorderRight(((Border)this.GetProperty<Border>(Property.BORDER_RIGHT)));
-            paragraph.SetBorderBottom(((Border)this.GetProperty<Border>(Property.BORDER_BOTTOM)));
-            paragraph.SetBorderLeft(((Border)this.GetProperty<Border>(Property.BORDER_LEFT)));
-            paragraph.SetProperty(Property.BACKGROUND, ((Background)this.GetProperty<Background>(Property.BACKGROUND))
-                );
+            paragraph.SetProperty(Property.BOX_SIZING, this.GetProperty<BoxSizingPropertyValue?>(Property.BOX_SIZING));
+            modelElement.SetProperty(Property.RENDERING_MODE, this.GetProperty<RenderingMode?>(Property.RENDERING_MODE
+                ));
+            paragraph.SetBorderTop(this.GetProperty<Border>(Property.BORDER_TOP));
+            paragraph.SetBorderRight(this.GetProperty<Border>(Property.BORDER_RIGHT));
+            paragraph.SetBorderBottom(this.GetProperty<Border>(Property.BORDER_BOTTOM));
+            paragraph.SetBorderLeft(this.GetProperty<Border>(Property.BORDER_LEFT));
+            paragraph.SetProperty(Property.BACKGROUND, this.GetProperty<Background>(Property.BACKGROUND));
             //In html 2 pdf rendering the boxes height width ratio is always 1:1
             // with chrome taking the max of the two as the size of the box
             if (GetRenderingMode() == RenderingMode.HTML_MODE) {
@@ -202,10 +199,9 @@ namespace iText.Forms.Form.Renderer {
             IDictionary<int, Object> properties = FormFieldRendererUtil.RemoveProperties(this.modelElement);
             PdfPage page = doc.GetPage(occupiedArea.GetPageNumber());
             CheckBoxFormFieldBuilder builder = new CheckBoxFormFieldBuilder(doc, name).SetWidgetRectangle(area).SetConformance
-                (((PdfConformance)this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL)));
+                (this.GetProperty<PdfConformance>(FormProperty.FORM_CONFORMANCE_LEVEL));
             if (this.HasProperty(FormProperty.FORM_CHECKBOX_TYPE)) {
-                builder.SetCheckType((CheckBoxType)((CheckBoxType)this.GetProperty<CheckBoxType?>(FormProperty.FORM_CHECKBOX_TYPE
-                    )));
+                builder.SetCheckType((CheckBoxType)this.GetProperty<CheckBoxType?>(FormProperty.FORM_CHECKBOX_TYPE));
             }
             PdfButtonFormField checkBox = builder.CreateCheckBox();
             checkBox.DisableFieldRegeneration();
@@ -249,8 +245,7 @@ namespace iText.Forms.Form.Renderer {
                 PdfCanvas canvas = drawContext.GetCanvas();
                 bool isTaggingEnabled = drawContext.IsTaggingEnabled();
                 if (isTaggingEnabled) {
-                    LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                        ));
+                    LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                     bool isArtifact = taggingHelper != null && taggingHelper.IsArtifact(this);
                     if (!isArtifact) {
                         TagTreePointer tp = drawContext.GetDocument().GetTagStructureContext().GetAutoTaggingPointer();

@@ -578,7 +578,7 @@ namespace iText.Signatures {
                     matches.AddAll(BuildCertificateChains((IX509Certificate)i));
                 }
             }
-            return ((IX509Certificate[][])matches.ToArray(new IX509Certificate[][] {  }));
+            return matches.ToArray(new IX509Certificate[][] {  });
         }
 
         private ICollection<IX509Certificate> ProcessCertificatesFromAIA(String url) {

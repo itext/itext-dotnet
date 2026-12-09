@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -16,14 +16,14 @@ namespace Org.Jsoup.Select {
         public virtual void FilterVisit() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Hello</p></div><div>There</div>");
             StringBuilder accum = new StringBuilder();
-            NodeTraversor.Filter(new _NodeFilter_29(accum), doc.Select("div"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p><#text></#text></p></div><div><#text></#text></div>"
-                , accum.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            NodeTraversor.Filter(new _NodeFilter_33(accum), doc.Select("div"));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p><#text></#text></p></div><div><#text></#text></div>"
+                , accum.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
-        private sealed class _NodeFilter_29 : NodeFilter {
-            public _NodeFilter_29(StringBuilder accum) {
+        private sealed class _NodeFilter_33 : NodeFilter {
+            public _NodeFilter_33(StringBuilder accum) {
                 this.accum = accum;
             }
 
@@ -44,15 +44,16 @@ namespace Org.Jsoup.Select {
         public virtual void FilterSkipChildren() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Hello</p></div><div>There</div>");
             StringBuilder accum = new StringBuilder();
-            NodeTraversor.Filter(new _NodeFilter_49(accum), 
+            NodeTraversor.Filter(new _NodeFilter_53(accum), 
                         // OMIT contents of p:
                         doc.Select("div"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p></p></div><div><#text></#text></div>", accum.ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p></p></div><div><#text></#text></div>", 
+                accum.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
-        private sealed class _NodeFilter_49 : NodeFilter {
-            public _NodeFilter_49(StringBuilder accum) {
+        private sealed class _NodeFilter_53 : NodeFilter {
+            public _NodeFilter_53(StringBuilder accum) {
                 this.accum = accum;
             }
 
@@ -73,15 +74,15 @@ namespace Org.Jsoup.Select {
         public virtual void FilterSkipEntirely() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Hello</p></div><div>There</div>");
             StringBuilder accum = new StringBuilder();
-            NodeTraversor.Filter(new _NodeFilter_70(accum), 
+            NodeTraversor.Filter(new _NodeFilter_74(accum), 
                         // OMIT p:
                         doc.Select("div"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div></div><div><#text></#text></div>", accum.ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div></div><div><#text></#text></div>", accum.ToString
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
-        private sealed class _NodeFilter_70 : NodeFilter {
-            public _NodeFilter_70(StringBuilder accum) {
+        private sealed class _NodeFilter_74 : NodeFilter {
+            public _NodeFilter_74(StringBuilder accum) {
                 this.accum = accum;
             }
 
@@ -104,17 +105,18 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void FilterRemove() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Hello</p></div><div>There be <b>bold</b></div>");
-            NodeTraversor.Filter(new _NodeFilter_92(), 
+            NodeTraversor.Filter(new _NodeFilter_96(), 
                         // Delete "p" in head:
                         
                         // Delete "b" in tail:
                         doc.Select("div"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div></div>\n<div>There be</div>", doc.Select("body").
-                Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div></div>\n<div>There be</div>", doc.Select("body"
+                ).Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
-        private sealed class _NodeFilter_92 : NodeFilter {
-            public _NodeFilter_92() {
+        private sealed class _NodeFilter_96 : NodeFilter {
+            public _NodeFilter_96() {
             }
 
             public override NodeFilter.FilterResult Head(Node node, int depth) {
@@ -130,15 +132,15 @@ namespace Org.Jsoup.Select {
         public virtual void FilterStop() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Hello</p></div><div>There</div>");
             StringBuilder accum = new StringBuilder();
-            NodeTraversor.Filter(new _NodeFilter_112(accum), 
+            NodeTraversor.Filter(new _NodeFilter_116(accum), 
                         // Stop after p.
                         doc.Select("div"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p><#text></#text></p>", accum.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p><#text></#text></p>", accum.ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
-        private sealed class _NodeFilter_112 : NodeFilter {
-            public _NodeFilter_112(StringBuilder accum) {
+        private sealed class _NodeFilter_116 : NodeFilter {
+            public _NodeFilter_116(StringBuilder accum) {
                 this.accum = accum;
             }
 
@@ -161,15 +163,15 @@ namespace Org.Jsoup.Select {
             // test we can replace an element during traversal
             String html = "<div><p>One <i>two</i> <i>three</i> four.</p></div>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            NodeTraversor.Traverse(new _NodeVisitor_135(), doc);
+            NodeTraversor.Traverse(new _NodeVisitor_139(), doc);
             Element p = doc.SelectFirst("p");
             NUnit.Framework.Assert.IsNotNull(p);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>One <u>two</u> <u>three</u> four.</p>", p.OuterHtml
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>One <u>two</u> <u>three</u> four.</p>", p.OuterHtml
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_135 : NodeVisitor {
-            public _NodeVisitor_135() {
+        private sealed class _NodeVisitor_139 : NodeVisitor {
+            public _NodeVisitor_139() {
             }
 
             public override void Head(Node node, int depth) {
@@ -189,14 +191,14 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void CanAddChildren() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p></p><p></p></div>");
-            NodeTraversor.Traverse(new _NodeVisitor_159(), doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div>\n" + " <p><span>0</span><span>1</span></p>\n" + 
-                " <p><span>2</span><span>3</span></p>\n" + "</div>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            NodeTraversor.Traverse(new _NodeVisitor_163(), doc);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div>\n" + " <p><span>0</span><span>1</span></p>\n"
+                 + " <p><span>2</span><span>3</span></p>\n" + "</div>", doc.Body().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_159 : NodeVisitor {
-            public _NodeVisitor_159() {
+        private sealed class _NodeVisitor_163 : NodeVisitor {
+            public _NodeVisitor_163() {
                 this.i = 0;
             }
 
@@ -224,14 +226,14 @@ namespace Org.Jsoup.Select {
             // really, a compilation test - works as a lambda if just head
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>One</p></div>");
             int[] count = new int[] { 0 };
-            NodeTraversor.Traverse(new _LambdaAdapter7125((node, depth) => count[0]++), doc);
+            NodeTraversor.Traverse(new _LambdaAdapter7260((node, depth) => count[0]++), doc);
             NUnit.Framework.Assert.AreEqual(7, count[0]);
         }
 
-        private sealed class _LambdaAdapter7125 : NodeVisitor {
+        private sealed class _LambdaAdapter7260 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter7125(System.Action<Node, int> callback) {
+            public _LambdaAdapter7260(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -243,7 +245,7 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void CanRemoveDuringHead() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p id=1>Zero<p id=1>One<p id=2>Two<p>Three</div>");
-            NodeTraversor.Traverse(new _LambdaAdapter7372((node, depth) => {
+            NodeTraversor.Traverse(new _LambdaAdapter7507((node, depth) => {
                 if (node.Attr("id").Equals("1")) {
                     node.Remove();
                 }
@@ -254,15 +256,15 @@ namespace Org.Jsoup.Select {
                 }
             }
             ), doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p id=\"2\">Two</p><p></p></div>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p id=\"2\">Two</p><p></p></div>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _LambdaAdapter7372 : NodeVisitor {
+        private sealed class _LambdaAdapter7507 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter7372(System.Action<Node, int> callback) {
+            public _LambdaAdapter7507(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -278,18 +280,18 @@ namespace Org.Jsoup.Select {
             Element div = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_212(headOrder, tailOrder), div);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;i;two;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("two;u;div;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><u>two</u></div>", TextUtil.StripNewlines(doc.Body
-                ().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            NodeTraversor.Traverse(new _NodeVisitor_216(headOrder, tailOrder), div);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;i;two;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("two;u;div;", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><u>two</u></div>", TextUtil.StripNewlines(
+                doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
-        private sealed class _NodeVisitor_212 : NodeVisitor {
-            public _NodeVisitor_212(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_216 : NodeVisitor {
+            public _NodeVisitor_216(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }
@@ -316,25 +318,27 @@ namespace Org.Jsoup.Select {
             // supported head() mutations at the current cursor should terminate cleanly and continue traversal in order
             // https://github.com/jhy/jsoup/issues/2472
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>One</p>a<em>Two</em></div>");
-            SharpenRuntime.JavaAtomicInteger visits = new SharpenRuntime.JavaAtomicInteger();
+            iText.Sharpen.Runtime.JavaAtomicInteger visits = new iText.Sharpen.Runtime.JavaAtomicInteger();
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_243(visits, mutation, headOrder, tailOrder), doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;One;a;em;Two;", headOrder.ToString
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(mutation.expectedTailOrder, tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(mutation.expectedHtml, TextUtil.StripNewlines(doc.Body(
-                ).Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            NodeTraversor.Traverse(new _NodeVisitor_247(visits, mutation, headOrder, tailOrder), doc);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;One;a;em;Two;", headOrder
+                .ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(mutation.expectedTailOrder, tailOrder.ToString()
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(mutation.expectedHtml, TextUtil.StripNewlines(doc
+                .Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         private static readonly object[] SupportsCurrentNodeMutationDuringHeadArguments = new object[] { TraversorTest.CurrentPositionMutation
             .AfterRemove, TraversorTest.CurrentPositionMutation.BeforeRemove, TraversorTest.CurrentPositionMutation
             .Remove, TraversorTest.CurrentPositionMutation.Replace };
 
-        private sealed class _NodeVisitor_243 : NodeVisitor {
-            public _NodeVisitor_243(SharpenRuntime.JavaAtomicInteger visits, TraversorTest.CurrentPositionMutation mutation
-                , StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_247 : NodeVisitor {
+            public _NodeVisitor_247(iText.Sharpen.Runtime.JavaAtomicInteger visits, TraversorTest.CurrentPositionMutation
+                 mutation, StringBuilder headOrder, StringBuilder tailOrder) {
                 this.visits = visits;
                 this.mutation = mutation;
                 this.headOrder = headOrder;
@@ -343,8 +347,8 @@ namespace Org.Jsoup.Select {
 
             public override void Head(Node node, int depth) {
                 if (visits.IncrementAndGet() > TraversorTest.MaxHeadVisits) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>(SharpenRuntime.JavaString.Format("Likely loop when applying %s in head()"
-                        , mutation), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(iText.Sharpen.Runtime.JavaString.Format("Likely loop when applying %s in head()"
+                        , mutation), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                         );
                 }
                 NodeIteratorTest.TrackSeen(node, headOrder);
@@ -357,7 +361,7 @@ namespace Org.Jsoup.Select {
                 NodeIteratorTest.TrackSeen(node, tailOrder);
             }
 
-            private readonly SharpenRuntime.JavaAtomicInteger visits;
+            private readonly iText.Sharpen.Runtime.JavaAtomicInteger visits;
 
             private readonly TraversorTest.CurrentPositionMutation mutation;
 
@@ -451,7 +455,7 @@ namespace Org.Jsoup.Select {
 //\endcond
 
             public override string ToString() {
-                return SharpenRuntime.JavaEnum.Name(this);
+                return iText.Sharpen.Runtime.JavaEnum.Name(this);
             }
         }
 
@@ -462,21 +466,21 @@ namespace Org.Jsoup.Select {
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment("<div>a</div>");
             StringBuilder headTexts = new StringBuilder();
             StringBuilder tailTexts = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_307(headTexts, insertion, tailTexts), doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(insertion.expectedTexts, headTexts.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(insertion.expectedTexts, tailTexts.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(insertion.expectedHtml, TextUtil.StripNewlines(doc.Body
-                ().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            NodeTraversor.Traverse(new _NodeVisitor_311(headTexts, insertion, tailTexts), doc);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(insertion.expectedTexts, headTexts.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(insertion.expectedTexts, tailTexts.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(insertion.expectedHtml, TextUtil.StripNewlines(doc
+                .Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
         private static readonly object[] SiblingInsertionsOnlyVisitFutureNodesDuringHeadArguments = new object[] { 
             TraversorTest.SiblingInsertion.After, TraversorTest.SiblingInsertion.Before };
 
-        private sealed class _NodeVisitor_307 : NodeVisitor {
-            public _NodeVisitor_307(StringBuilder headTexts, TraversorTest.SiblingInsertion insertion, StringBuilder tailTexts
+        private sealed class _NodeVisitor_311 : NodeVisitor {
+            public _NodeVisitor_311(StringBuilder headTexts, TraversorTest.SiblingInsertion insertion, StringBuilder tailTexts
                 ) {
                 this.headTexts = headTexts;
                 this.insertion = insertion;
@@ -556,7 +560,7 @@ namespace Org.Jsoup.Select {
 //\endcond
 
             public override string ToString() {
-                return SharpenRuntime.JavaEnum.Name(this);
+                return iText.Sharpen.Runtime.JavaEnum.Name(this);
             }
         }
 
@@ -566,18 +570,18 @@ namespace Org.Jsoup.Select {
             Document doc = Org.Jsoup.Jsoup.ParseBodyFragment("<div><p></p></div>");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_358(headOrder, tailOrder), doc.Body());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("body;div;p;span;child;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("child;span;p;div;body;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p><span>child</span></p></div>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            NodeTraversor.Traverse(new _NodeVisitor_362(headOrder, tailOrder), doc.Body());
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("body;div;p;span;child;", headOrder.ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("child;span;p;div;body;", tailOrder.ToString(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p><span>child</span></p></div>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_358 : NodeVisitor {
-            public _NodeVisitor_358(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_362 : NodeVisitor {
+            public _NodeVisitor_362(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }
@@ -604,17 +608,17 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_382(headOrder, root, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>b</p>", TextUtil.StripNewlines(doc.Body().Html()), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            NodeTraversor.Traverse(new _NodeVisitor_386(headOrder, root, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>b</p>", TextUtil.StripNewlines(doc.Body().Html
+                ()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_382 : NodeVisitor {
-            public _NodeVisitor_382(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_386 : NodeVisitor {
+            public _NodeVisitor_386(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.root = root;
                 this.tailOrder = tailOrder;
@@ -644,17 +648,17 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_406(headOrder, root, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", TextUtil.StripNewlines(doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            NodeTraversor.Traverse(new _NodeVisitor_410(headOrder, root, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", TextUtil.StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_406 : NodeVisitor {
-            public _NodeVisitor_406(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_410 : NodeVisitor {
+            public _NodeVisitor_410(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.root = root;
                 this.tailOrder = tailOrder;
@@ -684,18 +688,18 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_430(headOrder, root, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;span;x;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("x;span;section;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<section><span>x</span></section><p>y</p>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            NodeTraversor.Traverse(new _NodeVisitor_434(headOrder, root, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;span;x;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("x;span;section;", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<section><span>x</span></section><p>y</p>", TextUtil
+                .StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_430 : NodeVisitor {
-            public _NodeVisitor_430(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_434 : NodeVisitor {
+            public _NodeVisitor_434(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.root = root;
                 this.tailOrder = tailOrder;
@@ -726,18 +730,18 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_456(headOrder, root, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;x;i;y;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("x;b;y;i;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<b>x</b><i>y</i><p>z</p>", TextUtil.StripNewlines(doc.
-                Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            NodeTraversor.Traverse(new _NodeVisitor_460(headOrder, root, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;x;i;y;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("x;b;y;i;", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<b>x</b><i>y</i><p>z</p>", TextUtil.StripNewlines
+                (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
-        private sealed class _NodeVisitor_456 : NodeVisitor {
-            public _NodeVisitor_456(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_460 : NodeVisitor {
+            public _NodeVisitor_460(StringBuilder headOrder, Element root, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.root = root;
                 this.tailOrder = tailOrder;
@@ -767,18 +771,18 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_480(headOrder, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;span;x;i;y;u;z;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("x;b;y;i;z;u;div;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><b>x</b><i>y</i><u>z</u></div>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            NodeTraversor.Traverse(new _NodeVisitor_484(headOrder, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;span;x;i;y;u;z;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("x;b;y;i;z;u;div;", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><b>x</b><i>y</i><u>z</u></div>", TextUtil.
+                StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_480 : NodeVisitor {
-            public _NodeVisitor_480(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_484 : NodeVisitor {
+            public _NodeVisitor_484(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }
@@ -805,17 +809,18 @@ namespace Org.Jsoup.Select {
             Element root = doc.ExpectFirst("div");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_504(headOrder, tailOrder), root);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;a;", headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("div;", tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div></div>", TextUtil.StripNewlines(doc.Body().Html()
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            NodeTraversor.Traverse(new _NodeVisitor_508(headOrder, tailOrder), root);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;a;", headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("div;", tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div></div>", TextUtil.StripNewlines(doc.Body()
+                .Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
-        private sealed class _NodeVisitor_504 : NodeVisitor {
-            public _NodeVisitor_504(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_508 : NodeVisitor {
+            public _NodeVisitor_508(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }
@@ -842,20 +847,20 @@ namespace Org.Jsoup.Select {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>One</p>a<em>Two</em></div>");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_529(headOrder, tailOrder), doc);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;One;a;c;em;Two;", headOrder
-                .ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            NodeTraversor.Traverse(new _NodeVisitor_533(headOrder, tailOrder), doc);
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;One;a;c;em;Two;", headOrder
+                .ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("head;One;p;b;c;Two;em;div;body;html;#root;", tailOrder
-                .ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("head;One;p;b;c;Two;em;div;body;html;#root;", tailOrder
+                .ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<div><p>One</p>bc<em>Two</em></div>", TextUtil.StripNewlines
-                (doc.Body().Html()), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p>One</p>bc<em>Two</em></div>", TextUtil.
+                StripNewlines(doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
-        private sealed class _NodeVisitor_529 : NodeVisitor {
-            public _NodeVisitor_529(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_533 : NodeVisitor {
+            public _NodeVisitor_533(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }
@@ -882,9 +887,9 @@ namespace Org.Jsoup.Select {
         public virtual void ElementFunctionalTraverse() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>1<p>2<p>3");
             Element body = doc.Body();
-            SharpenRuntime.JavaAtomicInteger seenCount = new SharpenRuntime.JavaAtomicInteger();
-            SharpenRuntime.JavaAtomicInteger deepest = new SharpenRuntime.JavaAtomicInteger();
-            body.Traverse(new _LambdaAdapter21754((node, depth) => {
+            iText.Sharpen.Runtime.JavaAtomicInteger seenCount = new iText.Sharpen.Runtime.JavaAtomicInteger();
+            iText.Sharpen.Runtime.JavaAtomicInteger deepest = new iText.Sharpen.Runtime.JavaAtomicInteger();
+            body.Traverse(new _LambdaAdapter21889((node, depth) => {
                 seenCount.IncrementAndGet();
                 if (depth > deepest.Get()) {
                     deepest.Set(depth);
@@ -896,10 +901,10 @@ namespace Org.Jsoup.Select {
             NUnit.Framework.Assert.AreEqual(3, deepest.Get());
         }
 
-        private sealed class _LambdaAdapter21754 : NodeVisitor {
+        private sealed class _LambdaAdapter21889 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter21754(System.Action<Node, int> callback) {
+            public _LambdaAdapter21889(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -911,8 +916,8 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void SeesDocRoot() {
             Document doc = Org.Jsoup.Jsoup.Parse("<p>One");
-            SharpenRuntime.JavaAtomicBoolean seen = new SharpenRuntime.JavaAtomicBoolean(false);
-            doc.Traverse(new _LambdaAdapter22149((node, depth) => {
+            iText.Sharpen.Runtime.JavaAtomicBoolean seen = new iText.Sharpen.Runtime.JavaAtomicBoolean(false);
+            doc.Traverse(new _LambdaAdapter22284((node, depth) => {
                 if (node.Equals(doc)) {
                     seen.Set(true);
                 }
@@ -921,10 +926,10 @@ namespace Org.Jsoup.Select {
             NUnit.Framework.Assert.IsTrue(seen.Get());
         }
 
-        private sealed class _LambdaAdapter22149 : NodeVisitor {
+        private sealed class _LambdaAdapter22284 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter22149(System.Action<Node, int> callback) {
+            public _LambdaAdapter22284(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -938,10 +943,11 @@ namespace Org.Jsoup.Select {
             // https://github.com/jhy/jsoup/issues/2355
             Document doc = Org.Jsoup.Jsoup.Parse("<div id=1><div><em>first</em><b>last</b></div></div>");
             HashSet<Node> visited = new HashSet<Node>();
-            NodeTraversor.Traverse(new _LambdaAdapter22631((node, depth) => {
-                if (!SharpenRuntime.JavaSet.Add(visited, node)) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>(SharpenRuntime.JavaString.Format("node '%s' is being visited for the second time"
-                        , node), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            NodeTraversor.Traverse(new _LambdaAdapter22766((node, depth) => {
+                if (!iText.Sharpen.Runtime.JavaSet.Add(visited, node)) {
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(iText.Sharpen.Runtime.JavaString.Format("node '%s' is being visited for the second time"
+                        , node), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                        );
                 }
                 if (removeTag.Equals(node.NodeName())) {
                     node.Remove();
@@ -952,10 +958,10 @@ namespace Org.Jsoup.Select {
 
         private static readonly object[] DoesntVisitAgainAfterRemovingArguments = new object[] { "em", "b" };
 
-        private sealed class _LambdaAdapter22631 : NodeVisitor {
+        private sealed class _LambdaAdapter22766 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter22631(System.Action<Node, int> callback) {
+            public _LambdaAdapter22766(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -969,20 +975,20 @@ namespace Org.Jsoup.Select {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>Text <em>emphasized</em> and <b>bold</b></p></div>");
             StringBuilder headOrder = new StringBuilder();
             StringBuilder tailOrder = new StringBuilder();
-            NodeTraversor.Traverse(new _NodeVisitor_595(headOrder, tailOrder), 
+            NodeTraversor.Traverse(new _NodeVisitor_599(headOrder, tailOrder), 
                         // remove the b, causes a cascade of last childs, don't miss any
                         doc);
             // check
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;Text ;em;emphasized; and ;b;"
-                , headOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("#root;html;head;body;div;p;Text ;em;emphasized; and ;b;"
+                , headOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("head;Text ;emphasized;em; and ;p;div;body;html;#root;"
-                , tailOrder.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("head;Text ;emphasized;em; and ;p;div;body;html;#root;"
+                , tailOrder.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
-        private sealed class _NodeVisitor_595 : NodeVisitor {
-            public _NodeVisitor_595(StringBuilder headOrder, StringBuilder tailOrder) {
+        private sealed class _NodeVisitor_599 : NodeVisitor {
+            public _NodeVisitor_599(StringBuilder headOrder, StringBuilder tailOrder) {
                 this.headOrder = headOrder;
                 this.tailOrder = tailOrder;
             }

@@ -11,9 +11,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="SharpenRuntime" Version="$(SharpenVersion)" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\itext.io\itext.io.csproj" />
     <ProjectReference Include="..\itext.kernel\itext.kernel.csproj" />
     <ProjectReference Include="..\itext.layout\itext.layout.csproj" />

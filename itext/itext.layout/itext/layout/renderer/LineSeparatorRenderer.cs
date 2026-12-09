@@ -42,10 +42,10 @@ namespace iText.Layout.Renderer {
         /// <summary><inheritDoc/></summary>
         public override LayoutResult Layout(LayoutContext layoutContext) {
             Rectangle parentBBox = layoutContext.GetArea().GetBBox().Clone();
-            if (((float?)this.GetProperty<float?>(Property.ROTATION_ANGLE)) != null) {
+            if (this.GetProperty<float?>(Property.ROTATION_ANGLE) != null) {
                 parentBBox.MoveDown(AbstractRenderer.INF - parentBBox.GetHeight()).SetHeight(AbstractRenderer.INF);
             }
-            ILineDrawer lineDrawer = ((ILineDrawer)this.GetProperty<ILineDrawer>(Property.LINE_DRAWER));
+            ILineDrawer lineDrawer = this.GetProperty<ILineDrawer>(Property.LINE_DRAWER);
             float height = lineDrawer != null ? lineDrawer.GetLineWidth() : 0;
             occupiedArea = new LayoutArea(layoutContext.GetArea().GetPageNumber(), parentBBox.Clone());
             ApplyMargins(occupiedArea.GetBBox(), false);
@@ -60,7 +60,7 @@ namespace iText.Layout.Renderer {
             occupiedArea.GetBBox().SetWidth((float)(float)calculatedWidth).MoveUp(occupiedArea.GetBBox().GetHeight() -
                  height).SetHeight(height);
             ApplyMargins(occupiedArea.GetBBox(), true);
-            if (((float?)this.GetProperty<float?>(Property.ROTATION_ANGLE)) != null) {
+            if (this.GetProperty<float?>(Property.ROTATION_ANGLE) != null) {
                 ApplyRotationLayout(layoutContext.GetArea().GetBBox().Clone());
                 if (IsNotFittingLayoutArea(layoutContext.GetArea())) {
                     if (!true.Equals(GetPropertyAsBoolean(Property.FORCED_PLACEMENT))) {
@@ -78,7 +78,7 @@ namespace iText.Layout.Renderer {
 
         /// <summary><inheritDoc/></summary>
         public override void DrawChildren(DrawContext drawContext) {
-            ILineDrawer lineDrawer = ((ILineDrawer)this.GetProperty<ILineDrawer>(Property.LINE_DRAWER));
+            ILineDrawer lineDrawer = this.GetProperty<ILineDrawer>(Property.LINE_DRAWER);
             if (lineDrawer != null) {
                 PdfCanvas canvas = drawContext.GetCanvas();
                 bool isTagged = drawContext.IsTaggingEnabled();

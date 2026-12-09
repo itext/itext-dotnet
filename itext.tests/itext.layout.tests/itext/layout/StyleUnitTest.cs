@@ -170,65 +170,62 @@ namespace iText.Layout {
         public virtual void SetVerticalAlignmentMiddleTest() {
             VerticalAlignment? expectedAlignment = VerticalAlignment.MIDDLE;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((VerticalAlignment?)style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
-                )));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT));
             style.SetVerticalAlignment(expectedAlignment);
-            NUnit.Framework.Assert.AreEqual(expectedAlignment, ((VerticalAlignment?)style.GetProperty<VerticalAlignment?
-                >(Property.VERTICAL_ALIGNMENT)));
+            NUnit.Framework.Assert.AreEqual(expectedAlignment, style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetVerticalAlignmentTopTest() {
             VerticalAlignment? expectedAlignment = VerticalAlignment.TOP;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((VerticalAlignment?)style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
-                )));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT));
             style.SetVerticalAlignment(expectedAlignment);
-            NUnit.Framework.Assert.AreEqual(expectedAlignment, ((VerticalAlignment?)style.GetProperty<VerticalAlignment?
-                >(Property.VERTICAL_ALIGNMENT)));
+            NUnit.Framework.Assert.AreEqual(expectedAlignment, style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetVerticalAlignmentBottomTest() {
             VerticalAlignment? expectedAlignment = VerticalAlignment.BOTTOM;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((VerticalAlignment?)style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
-                )));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT));
             style.SetVerticalAlignment(expectedAlignment);
-            NUnit.Framework.Assert.AreEqual(expectedAlignment, ((VerticalAlignment?)style.GetProperty<VerticalAlignment?
-                >(Property.VERTICAL_ALIGNMENT)));
+            NUnit.Framework.Assert.AreEqual(expectedAlignment, style.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT
+                ));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetSpacingRatioTest() {
             float expectedSpacingRatio = 0.5f;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((float?)style.GetProperty<float?>(Property.SPACING_RATIO)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.SPACING_RATIO));
             style.SetSpacingRatio(expectedSpacingRatio);
-            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)((float?)style.GetProperty<float?>(Property
-                .SPACING_RATIO)), EPS);
+            NUnit.Framework.Assert.AreEqual(expectedSpacingRatio, (float)(float)style.GetProperty<float?>(Property.SPACING_RATIO
+                ), EPS);
         }
 
         [NUnit.Framework.Test]
         public virtual void SetKeepTogetherTrueTest() {
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((bool?)style.GetProperty<bool?>(Property.KEEP_TOGETHER)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<bool?>(Property.KEEP_TOGETHER));
             style.SetKeepTogether(true);
-            NUnit.Framework.Assert.AreEqual(true, ((bool?)style.GetProperty<bool?>(Property.KEEP_TOGETHER)));
+            NUnit.Framework.Assert.AreEqual(true, style.GetProperty<bool?>(Property.KEEP_TOGETHER));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetKeepTogetherFalseTest() {
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((bool?)style.GetProperty<bool?>(Property.KEEP_TOGETHER)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<bool?>(Property.KEEP_TOGETHER));
             style.SetKeepTogether(false);
-            NUnit.Framework.Assert.AreEqual(false, ((bool?)style.GetProperty<bool?>(Property.KEEP_TOGETHER)));
+            NUnit.Framework.Assert.AreEqual(false, style.GetProperty<bool?>(Property.KEEP_TOGETHER));
         }
 
         [NUnit.Framework.Test]
         public virtual void IsKeepTogetherTest() {
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((bool?)style.GetProperty<bool?>(Property.KEEP_TOGETHER)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<bool?>(Property.KEEP_TOGETHER));
             style.SetKeepTogether(true);
             NUnit.Framework.Assert.AreEqual(true, style.IsKeepTogether());
         }
@@ -237,20 +234,20 @@ namespace iText.Layout {
         public virtual void SetRotationAngleFloatTest() {
             float expectedRotationAngle = 20f;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((float?)style.GetProperty<float?>(Property.ROTATION_ANGLE)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.ROTATION_ANGLE));
             style.SetRotationAngle(expectedRotationAngle);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)((float?)style.GetProperty<float?>(Property
-                .ROTATION_ANGLE)), EPS);
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)style.GetProperty<float?>(Property.ROTATION_ANGLE
+                ), EPS);
         }
 
         [NUnit.Framework.Test]
         public virtual void SetRotationAngleDoubleTest() {
             double expectedRotationAngle = 20.0;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((float?)style.GetProperty<float?>(Property.ROTATION_ANGLE)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<float?>(Property.ROTATION_ANGLE));
             style.SetRotationAngle(expectedRotationAngle);
-            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)((float?)style.GetProperty<float?>(Property
-                .ROTATION_ANGLE)), EPS);
+            NUnit.Framework.Assert.AreEqual(expectedRotationAngle, (float)(float)style.GetProperty<float?>(Property.ROTATION_ANGLE
+                ), EPS);
         }
 
         [NUnit.Framework.Test]
@@ -293,80 +290,80 @@ namespace iText.Layout {
         public virtual void SetMaxHeightTest() {
             float expectedMaxHeight = 80;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MAX_HEIGHT)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MAX_HEIGHT));
             style.SetMaxHeight(expectedMaxHeight);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MAX_HEIGHT)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), style.GetProperty<UnitValue
+                >(Property.MAX_HEIGHT));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMaxHeightUnitValueTest() {
             float expectedMaxHeight = 50;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MAX_HEIGHT)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MAX_HEIGHT));
             style.SetMaxHeight(UnitValue.CreatePointValue(expectedMaxHeight));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MAX_HEIGHT)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxHeight), style.GetProperty<UnitValue
+                >(Property.MAX_HEIGHT));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMinHeightTest() {
             float expectedMinHeight = 50;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MIN_HEIGHT)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MIN_HEIGHT));
             style.SetMinHeight(expectedMinHeight);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MIN_HEIGHT)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), style.GetProperty<UnitValue
+                >(Property.MIN_HEIGHT));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMinHeightUnitValueTest() {
             float expectedMinHeight = 30;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MIN_HEIGHT)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MIN_HEIGHT));
             style.SetMinHeight(UnitValue.CreatePointValue(expectedMinHeight));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MIN_HEIGHT)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinHeight), style.GetProperty<UnitValue
+                >(Property.MIN_HEIGHT));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMaxWidthTest() {
             float expectedMaxWidth = 200;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MAX_WIDTH)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MAX_WIDTH));
             style.SetMaxWidth(expectedMaxWidth);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MAX_WIDTH)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), style.GetProperty<UnitValue>
+                (Property.MAX_WIDTH));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMaxWidthUnitValueTest() {
             float expectedMaxWidth = 150;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MAX_WIDTH)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MAX_WIDTH));
             style.SetMaxWidth(UnitValue.CreatePointValue(expectedMaxWidth));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MAX_WIDTH)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMaxWidth), style.GetProperty<UnitValue>
+                (Property.MAX_WIDTH));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMinWidthTest() {
             float expectedMinWidth = 50;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MIN_WIDTH)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MIN_WIDTH));
             style.SetMinWidth(expectedMinWidth);
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MIN_WIDTH)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), style.GetProperty<UnitValue>
+                (Property.MIN_WIDTH));
         }
 
         [NUnit.Framework.Test]
         public virtual void SetMinWidthUnitValueTest() {
             float expectedMinWidth = 30;
             Style style = new Style();
-            NUnit.Framework.Assert.IsNull(((UnitValue)style.GetProperty<UnitValue>(Property.MIN_WIDTH)));
+            NUnit.Framework.Assert.IsNull(style.GetProperty<UnitValue>(Property.MIN_WIDTH));
             style.SetMinWidth(UnitValue.CreatePointValue(expectedMinWidth));
-            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), ((UnitValue)style.GetProperty
-                <UnitValue>(Property.MIN_WIDTH)));
+            NUnit.Framework.Assert.AreEqual(UnitValue.CreatePointValue(expectedMinWidth), style.GetProperty<UnitValue>
+                (Property.MIN_WIDTH));
         }
     }
 }

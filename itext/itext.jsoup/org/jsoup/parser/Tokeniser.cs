@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Text;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
@@ -182,7 +182,7 @@ namespace Org.Jsoup.Parser {
 
 //\cond DO_NOT_DOCUMENT
         internal void Emit(int[] codepoints) {
-            Emit(SharpenRuntime.JavaString.FromCodePoints(codepoints, 0, codepoints.Length));
+            Emit(iText.Sharpen.Runtime.JavaString.FromCodePoints(codepoints, 0, codepoints.Length));
         }
 //\endcond
 
@@ -240,7 +240,7 @@ namespace Org.Jsoup.Parser {
                 int charval = -1;
                 try {
                     int @base = isHexMode ? 16 : 10;
-                    charval = SharpenRuntime.JavaInteger.ParseInt(numRef, @base);
+                    charval = iText.Sharpen.Runtime.JavaInteger.ParseInt(numRef, @base);
                 }
                 catch (FormatException) {
                 }
@@ -387,7 +387,8 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         /// <summary>Test if the pending end tag matches the last emitted start tag.</summary>
         internal bool IsAppropriateEndTagToken() {
-            return lastStartTag != null && SharpenRuntime.JavaString.EqualsIgnoreCase(tagPending.Name(), lastStartTag);
+            return lastStartTag != null && iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(tagPending.Name(), lastStartTag
+                );
         }
 //\endcond
 
@@ -399,15 +400,15 @@ namespace Org.Jsoup.Parser {
             }
             String candidate = tagPending.NormalName();
             int length = candidate.Length;
-            return length < lastStartTag.Length && SharpenRuntime.JavaString.RegionMatches(lastStartTag, true, 0, candidate
-                , 0, length) && lastStartTag[length] == next;
+            return length < lastStartTag.Length && iText.Sharpen.Runtime.JavaString.RegionMatches(lastStartTag, true, 
+                0, candidate, 0, length) && lastStartTag[length] == next;
         }
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
         internal void Error(TokeniserState state) {
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, "Unexpected character '%s' in input state [%s]"
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, "Unexpected character '%s' in input state [%s]"
                     , reader.Current(), state));
             }
         }
@@ -416,7 +417,7 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         internal void EofError(TokeniserState state) {
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, "Unexpectedly reached end of file (EOF) in input state [%s]"
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, "Unexpectedly reached end of file (EOF) in input state [%s]"
                     , state));
             }
         }
@@ -424,15 +425,15 @@ namespace Org.Jsoup.Parser {
 
         private void CharacterReferenceError(String message, params Object[] args) {
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, SharpenRuntime.JavaString.Format("Invalid character reference: "
-                     + message, args)));
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, iText.Sharpen.Runtime.JavaString.Format(
+                    "Invalid character reference: " + message, args)));
             }
         }
 
 //\cond DO_NOT_DOCUMENT
         internal void Error(String errorMsg) {
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, errorMsg));
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, errorMsg));
             }
         }
 //\endcond
@@ -440,7 +441,7 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         internal void Error(String errorMsg, params Object[] args) {
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, errorMsg, args));
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, errorMsg, args));
             }
         }
 //\endcond
@@ -460,9 +461,9 @@ namespace Org.Jsoup.Parser {
                         builder.Append('&');
                     }
                     else {
-                        SharpenRuntime.JavaStringBuilder.AppendCodePoint(builder, c[0]);
+                        iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(builder, c[0]);
                         if (c.Length == 2) {
-                            SharpenRuntime.JavaStringBuilder.AppendCodePoint(builder, c[1]);
+                            iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(builder, c[1]);
                         }
                     }
                 }

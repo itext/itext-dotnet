@@ -219,7 +219,7 @@ namespace iText.Layout.Element {
         /// </summary>
         /// <returns>the indent offset as a <c>float</c>.</returns>
         public virtual float? GetSymbolIndent() {
-            return ((float?)this.GetProperty<float?>(Property.LIST_SYMBOL_INDENT));
+            return this.GetProperty<float?>(Property.LIST_SYMBOL_INDENT);
         }
 
         /// <summary>
@@ -241,7 +241,7 @@ namespace iText.Layout.Element {
         /// </summary>
         /// <returns>the post symbol text</returns>
         public virtual String GetPostSymbolText() {
-            return ((String)this.GetProperty<String>(Property.LIST_SYMBOL_POST_TEXT));
+            return this.GetProperty<String>(Property.LIST_SYMBOL_POST_TEXT);
         }
 
         /// <summary>
@@ -261,7 +261,7 @@ namespace iText.Layout.Element {
         /// </summary>
         /// <returns>the pre symbol text</returns>
         public virtual String GetPreSymbolText() {
-            return ((String)this.GetProperty<String>(Property.LIST_SYMBOL_PRE_TEXT));
+            return this.GetProperty<String>(Property.LIST_SYMBOL_PRE_TEXT);
         }
 
         /// <summary>

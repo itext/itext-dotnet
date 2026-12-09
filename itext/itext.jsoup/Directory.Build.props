@@ -1,0 +1,68 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <!-- The itext.sharpen.runtime version the code is ported with, set by sharpen/PatchUpstream.java on every port. -->
+    <SharpenVersion>1.7</SharpenVersion>
+    <!-- The version of the ported jsoup release, set by sharpen/PatchUpstream.java on every port. -->
+    <Version>1.23.2</Version>
+
+    <!-- Signed with the iText key, like the iText assemblies. -->
+    <SignAssembly>true</SignAssembly>
+    <DelaySign>false</DelaySign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)itext.snk</AssemblyOriginatorKeyFile>
+    <!-- The public key of itext.snk, for the InternalsVisibleTo attributes of signed friend assemblies. -->
+    <ItextPublicKey>00240000048000009400000006020000002400005253413100040000010001008b21ed5b3fc1c11996390981fe22bbe71a39a9e11d3c2cefddd6ee92920fa871f9666ae0fa941af0280d0653df048ae2d93f8c5e2d820dba3c8df9ed468c8be40a6fffeb32aa481a254f0fb9f37aa7c3ec1c0acd2c009746bbdafcb75bcdbcecb7caf1f0f4b6e7d013906ba60b66eb1c8298e4efb052caf6cece4bf1816902cc</ItextPublicKey>
+
+    <!--
+      Like in iText, the descriptive assembly attributes live in the Properties/AssemblyInfo.cs of every project.
+      The version attributes are still generated, so they follow the Version above.
+    -->
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+  </PropertyGroup>
+
+  <!-- The assemblies are shipped inside the itext package, see itext.nuspec, so they are not packed on their own. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- Ship the XML documentation, the ported Javadoc is incomplete, so the warnings about it are ignored like in iText. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591;1570;1572;1573;1574;1580;1584;1658</NoWarn>
+  </PropertyGroup>
+
+  <!-- Test projects are named after the project they test, with a ".tests" suffix. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.tests'))">
+    <!-- Tests need a concrete runtime to run on, the libraries themselves target netstandard2.0. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' != 'true'">
+    <!--
+      Java tests live in the package of the code they test and use its package private members.
+      The test assemblies are signed as well, so their public key is needed.
+    -->
+    <InternalsVisibleTo Include="$(MSBuildProjectName).tests" PublicKey="$(ItextPublicKey)" />
+    <!-- The ported code uses dynamic for Java wildcard captures, netstandard2.0 has no runtime binder built in. -->
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <!-- The same test packages as the net10.0 tests of iText core. -->
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <!-- JUnit creates a new instance of the test class for every test, NUnit shares one by default. -->
+    <AssemblyAttribute Include="NUnit.Framework.FixtureLifeCycle">
+      <_Parameter1>NUnit.Framework.LifeCycle.InstancePerTestCase</_Parameter1>
+      <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

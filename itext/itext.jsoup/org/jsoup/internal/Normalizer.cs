@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -11,12 +11,13 @@ namespace Org.Jsoup.Internal {
     public sealed class Normalizer {
         /// <summary>Drops the input string to lower case.</summary>
         public static String LowerCase(String input) {
-            return input != null ? input.ToLower(System.Globalization.CultureInfo.InvariantCulture) : "";
+            return input != null ? iText.Sharpen.Runtime.JavaString.ToLowerCase(input, System.Globalization.CultureInfo.InvariantCulture
+                ) : "";
         }
 
         /// <summary>Lower-cases and trims the input string.</summary>
         public static String Normalize(String input) {
-            return SharpenRuntime.JavaString.Trim(LowerCase(input));
+            return iText.Sharpen.Runtime.JavaString.Trim(LowerCase(input));
         }
 
         /// <summary>If a string literal, just lower case the string; otherwise lower-case and trim.</summary>

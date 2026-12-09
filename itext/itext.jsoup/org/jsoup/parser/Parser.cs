@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -47,7 +47,8 @@ namespace Org.Jsoup.Parser {
 
         private Org.Jsoup.Parser.TagSet tagSet;
 
-        private readonly SharpenRuntime.JavaReentrantLock Lock = new SharpenRuntime.JavaReentrantLock();
+        private readonly iText.Sharpen.Runtime.JavaReentrantLock Lock = new iText.Sharpen.Runtime.JavaReentrantLock
+            ();
 
         private int maxDepth;
 
@@ -67,12 +68,6 @@ namespace Org.Jsoup.Parser {
         public virtual Org.Jsoup.Parser.Parser NewInstance() {
             return new Org.Jsoup.Parser.Parser(this);
         }
-
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
 
         public virtual Org.Jsoup.Parser.Parser Clone() {
             // because we use the copy constructor instead
@@ -400,5 +395,11 @@ namespace Org.Jsoup.Parser {
         public static Org.Jsoup.Parser.Parser XmlParser() {
             return new Org.Jsoup.Parser.Parser(new XmlTreeBuilder());
         }
+
+#if !NETSTANDARD2_0
+        object System.ICloneable.Clone() {
+            return Clone();
+        }
+#endif
     }
 }

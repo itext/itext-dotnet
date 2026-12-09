@@ -80,22 +80,19 @@ namespace iText.Layout.Renderer {
         [NUnit.Framework.Test]
         public virtual void GetPropertyTest() {
             AreaBreakRenderer areaBreakRenderer = new AreaBreakRenderer(new AreaBreak());
-            NUnit.Framework.Assert.IsNull(((Property)areaBreakRenderer.GetProperty<Property>(Property.AREA_BREAK_TYPE)
-                ));
+            NUnit.Framework.Assert.IsNull(areaBreakRenderer.GetProperty<Property>(Property.AREA_BREAK_TYPE));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetOwnPropertyTest() {
             AreaBreakRenderer areaBreakRenderer = new AreaBreakRenderer(new AreaBreak());
-            NUnit.Framework.Assert.IsNull(((Property)areaBreakRenderer.GetOwnProperty<Property>(Property.AREA_BREAK_TYPE
-                )));
+            NUnit.Framework.Assert.IsNull(areaBreakRenderer.GetOwnProperty<Property>(Property.AREA_BREAK_TYPE));
         }
 
         [NUnit.Framework.Test]
         public virtual void GetDefaultPropertyTest() {
             AreaBreakRenderer areaBreakRenderer = new AreaBreakRenderer(new AreaBreak());
-            NUnit.Framework.Assert.IsNull(((Property)areaBreakRenderer.GetDefaultProperty<Property>(Property.AREA_BREAK_TYPE
-                )));
+            NUnit.Framework.Assert.IsNull(areaBreakRenderer.GetDefaultProperty<Property>(Property.AREA_BREAK_TYPE));
         }
 
         [NUnit.Framework.Test]

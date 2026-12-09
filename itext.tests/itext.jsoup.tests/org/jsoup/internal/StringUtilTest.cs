@@ -1,78 +1,81 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     public class StringUtilTest {
         [NUnit.Framework.Test]
         public virtual void Join() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Join(SharpenRuntime.JavaCollections.SingletonList
-                (""), " "), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Join(iText.Sharpen.Runtime.JavaCollections.SingletonList
+                (""), " "), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("one", StringUtil.Join(SharpenRuntime.JavaCollections.SingletonList
-                ("one"), " "), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("one", StringUtil.Join(iText.Sharpen.Runtime.JavaCollections.SingletonList
+                ("one"), " "), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("one two three", StringUtil.Join(SharpenRuntime.JavaList.AsList
-                ("one", "two", "three"), " "), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("one two three", StringUtil.Join(iText.Sharpen.Runtime.JavaList.AsList
+                ("one", "two", "three"), " "), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, 
+                _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ConcatCharacterAndString() {
             // joins the values without exposing the pooled builder lifecycle
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("_key", StringUtil.Concat('_', "key"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("_", StringUtil.Concat('_', ""), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("_key", StringUtil.Concat('_', "key"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("_", StringUtil.Concat('_', ""), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void Padding() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.Padding(1), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("  ", StringUtil.Padding(2), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("               ", StringUtil.Padding(15), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding(45
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.Padding(1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("  ", StringUtil.Padding(2), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("               ", StringUtil.Padding(15), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding
+                (45), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // we default to tap out at 30
             // memoization is up to 21 blocks (0 to 20 spaces) and exits early before min checks making maxPaddingWidth unused
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, -1), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                    ", StringUtil.Padding(20, -1), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, -1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                    ", StringUtil.Padding(20, -
+                1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             // this test escapes memoization and continues through
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                     ", StringUtil.Padding(21, -1), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                     ", StringUtil.Padding(21, 
+                -1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             // this test escapes memoization and using unlimited length (-1) will allow requested spaces
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding(30
-                , -1), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                                             ", StringUtil
-                .Padding(45, -1), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding
+                (30, -1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                                             ", 
+                StringUtil.Padding(45, -1), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             // we tap out at 0 for this test
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, 0), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, 0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // as memoization is escaped, setting zero for max padding will not allow any requested width
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(21, 0), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(21, 0), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // we tap out at 30 for these tests making > 30 use 30
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, 30), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.Padding(1, 30), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("  ", StringUtil.Padding(2, 30), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("               ", StringUtil.Padding(15, 30), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding(45
-                , 30), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", StringUtil.Padding(0, 30), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.Padding(1, 30), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("  ", StringUtil.Padding(2, 30), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("               ", StringUtil.Padding(15, 30), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("                              ", StringUtil.Padding
+                (45, 30), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             // max applies regardless of memoized
             NUnit.Framework.Assert.AreEqual(5, StringUtil.Padding(20, 5).Length);
         }
@@ -121,141 +124,143 @@ namespace Org.Jsoup.Internal {
 
         [NUnit.Framework.Test]
         public virtual void NormaliseWhiteSpace() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.NormaliseWhitespace("    \r \n \r\n"), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" hello there ", StringUtil.NormaliseWhitespace("   hello   \r \n  there    \n"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("hello", StringUtil.NormaliseWhitespace("hello"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("hello there", StringUtil.NormaliseWhitespace("hello\nthere"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" ", StringUtil.NormaliseWhitespace("    \r \n \r\n"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" hello there ", StringUtil.NormaliseWhitespace(
+                "   hello   \r \n  there    \n"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("hello", StringUtil.NormaliseWhitespace("hello")
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("hello there", StringUtil.NormaliseWhitespace("hello\nthere"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void NormaliseWhiteSpaceHandlesHighSurrogates() {
             String test71540chars = "\ud869\udeb2\u304b\u309a  1";
             String test71540charsExpectedSingleWhitespace = "\ud869\udeb2\u304b\u309a 1";
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(test71540charsExpectedSingleWhitespace, StringUtil.NormaliseWhitespace
-                (test71540chars), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(test71540charsExpectedSingleWhitespace, StringUtil.NormaliseWhitespace
+                (test71540chars), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
             String extractedText = Org.Jsoup.Jsoup.Parse(test71540chars).Text();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(test71540charsExpectedSingleWhitespace, extractedText, 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(test71540charsExpectedSingleWhitespace, extractedText
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void ResolvesRelativeUrls() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com", "./one/two?three"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com?one", "./one/two?three"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three#four", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com", "./one/two?three#four"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/", "https://example.com/one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two.html", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/two/", "../one/two.html"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example2.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("https://example.com/", "//example2.com/one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com:8080/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("https://example.com:8080", "./one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example2.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/", "https://example2.com/one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("wrong", "https://example.com/one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("https://example.com/one", ""), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com", "./one/two?three"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com?one", "./one/two?three"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two?three#four", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com", "./one/two?three#four"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/", "https://example.com/one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/one/two.html", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/two/", "../one/two.html"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example2.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("https://example.com/", "//example2.com/one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com:8080/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("https://example.com:8080", "./one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example2.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/", "https://example2.com/one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("wrong", "https://example.com/one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("https://example.com/one", ""), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("wrong"
+                , "also wrong"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("wrong", "also wrong"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
-                ("ftp://example.com/two/", "../one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one/two.c", Org.Jsoup.Internal.StringUtil.Resolve
-                ("ftp://example.com/one/", "./two.c"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one/two.c", Org.Jsoup.Internal.StringUtil.Resolve
-                ("ftp://example.com/one/", "two.c"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one", Org.Jsoup.Internal.StringUtil.Resolve
+                ("ftp://example.com/two/", "../one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one/two.c", Org.Jsoup.Internal.StringUtil.Resolve
+                ("ftp://example.com/one/", "./two.c"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("ftp://example.com/one/two.c", Org.Jsoup.Internal.StringUtil.Resolve
+                ("ftp://example.com/one/", "two.c"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // examples taken from rfc3986 section 5.4.2
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "../../../g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "../../../../g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "/./g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "/../g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g.", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g."), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/.g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", ".g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g..", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g.."), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/..g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "..g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/g", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "./../g"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g/", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "./g/."), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g/h", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g/./h"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/h", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g/../h"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g;x=1/y", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g;x=1/./y"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/y", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g;x=1/../y"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g?y/./x", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g?y/./x"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g?y/../x", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g?y/../x"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g#s/./x", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g#s/./x"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g#s/../x", Org.Jsoup.Internal.StringUtil.Resolve
-                ("http://example.com/b/c/d;p?q", "g#s/../x"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "../../../g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "../../../../g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "/./g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "/../g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g.", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g."), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/.g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", ".g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g..", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g.."), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/..g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "..g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/g", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "./../g"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g/", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "./g/."), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g/h", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g/./h"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/h", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g/../h"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g;x=1/y", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g;x=1/./y"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/y", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g;x=1/../y"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g?y/./x", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g?y/./x"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g?y/../x", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g?y/../x"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g#s/./x", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g#s/./x"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/b/c/g#s/../x", Org.Jsoup.Internal.StringUtil.Resolve
+                ("http://example.com/b/c/d;p?q", "g#s/../x"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void StripsControlCharsFromUrls() {
             // should resovle to an absolute url:
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("foo:bar", Org.Jsoup.Internal.StringUtil.Resolve("\nhttps://\texample.com/"
-                , "\r\nfo\to:ba\br"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("foo:bar", Org.Jsoup.Internal.StringUtil.Resolve
+                ("\nhttps://\texample.com/", "\r\nfo\to:ba\br"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void AllowsSpaceInUrl() {
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com/foo bar/", Org.Jsoup.Internal.StringUtil.Resolve
-                ("HTTPS://example.com/example/", "../foo bar/"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com/foo bar/", Org.Jsoup.Internal.StringUtil.Resolve
+                ("HTTPS://example.com/example/", "../foo bar/"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -263,28 +268,28 @@ namespace Org.Jsoup.Internal {
             Uri httpBase = new Uri("http://example.com/a/b");
             Uri httpsBase = new Uri("https://example.com/a/b");
             // http:/foo resolves from the origin root, not relative to /a/.
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", Org.Jsoup.Internal.StringUtil.Resolve
-                (httpBase, "http:/foo").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message, 
-                failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("https://example.com/foo/bar", Org.Jsoup.Internal.StringUtil.Resolve
-                (httpsBase, "https:/foo/bar").ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("http://example.com/foo", Org.Jsoup.Internal.StringUtil.Resolve
+                (httpBase, "http:/foo").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("https://example.com/foo/bar", Org.Jsoup.Internal.StringUtil.Resolve
+                (httpsBase, "https:/foo/bar").ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.Catch<UriFormatException>(() => Org.Jsoup.Internal.StringUtil.Resolve(httpBase, "https:/foo/bar"
                 ));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("http://example.com/a/b"
-                , "https:/foo/bar"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("http://example.com/a/b"
+                , "https:/foo/bar"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https:/foo/bar"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https://"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https://?query"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("tel:867-5309", Org.Jsoup.Internal.StringUtil.Resolve(""
-                , "tel:867-5309"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https:/foo/bar"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https://"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", Org.Jsoup.Internal.StringUtil.Resolve("", "https://?query"
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("tel:867-5309", Org.Jsoup.Internal.StringUtil.Resolve
+                ("", "tel:867-5309"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("file:/tmp/example", Org.Jsoup.Internal.StringUtil.Resolve
-                ("", "file:/tmp/example"), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("file:/tmp/example", Org.Jsoup.Internal.StringUtil.Resolve
+                ("", "file:/tmp/example"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 

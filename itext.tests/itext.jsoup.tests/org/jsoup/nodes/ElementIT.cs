@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using Org.Jsoup.Select;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     public class ElementIT {
@@ -20,11 +20,11 @@ namespace Org.Jsoup.Nodes {
             }
             String html = htmlBuf.ToString();
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            long start = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long start = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             Element wrapper = new Element("div");
             IList<Node> childNodes = doc.Body().ChildNodes();
             wrapper.InsertChildren(0, childNodes);
-            long runtime = SharpenRuntime.JavaSystem.CurrentTimeMillis() - start;
+            long runtime = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() - start;
             NUnit.Framework.Assert.AreEqual(rows, wrapper.childNodes.Count);
             NUnit.Framework.Assert.AreEqual(rows, childNodes.Count);
             // child nodes is a wrapper, so still there
@@ -32,12 +32,13 @@ namespace Org.Jsoup.Nodes {
             // but on a fresh look, all gone
             ((Element)doc.Body().Empty()).AppendChild(wrapper);
             Element wrapperAcutal = doc.Body().Children()[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(wrapper, wrapperAcutal, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("El-1", wrapperAcutal.Children()[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("El-" + rows, wrapperAcutal.Children()[rows - 1].Text()
-                , failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(wrapper, wrapperAcutal, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("El-1", wrapperAcutal.Children()[0].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("El-" + rows, wrapperAcutal.Children()[rows - 1]
+                .Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             NUnit.Framework.Assert.IsTrue(runtime <= 10000);
         }
 
@@ -50,14 +51,14 @@ namespace Org.Jsoup.Nodes {
             }
             String html = htmlBuf.ToString();
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            long start = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long start = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             Element wrapper = new Element("div");
             wrapper.Append("<p>Prior Content</p>");
             wrapper.Append("<p>End Content</p>");
             NUnit.Framework.Assert.AreEqual(2, wrapper.childNodes.Count);
             IList<Node> childNodes = doc.Body().ChildNodes();
             wrapper.InsertChildren(1, childNodes);
-            long runtime = SharpenRuntime.JavaSystem.CurrentTimeMillis() - start;
+            long runtime = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() - start;
             NUnit.Framework.Assert.AreEqual(rows + 2, wrapper.childNodes.Count);
             NUnit.Framework.Assert.AreEqual(rows, childNodes.Count);
             // child nodes is a wrapper, so still there
@@ -65,16 +66,17 @@ namespace Org.Jsoup.Nodes {
             // but on a fresh look, all gone
             ((Element)doc.Body().Empty()).AppendChild(wrapper);
             Element wrapperAcutal = doc.Body().Children()[0];
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(wrapper, wrapperAcutal, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Prior Content", wrapperAcutal.Children()[0].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("El-1", wrapperAcutal.Children()[1].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("El-" + rows, wrapperAcutal.Children()[rows].Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("End Content", wrapperAcutal.Children()[rows + 1].Text(
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(wrapper, wrapperAcutal, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Prior Content", wrapperAcutal.Children()[0].Text
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("El-1", wrapperAcutal.Children()[1].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("El-" + rows, wrapperAcutal.Children()[rows].Text
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("End Content", wrapperAcutal.Children()[rows + 1
+                ].Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
             NUnit.Framework.Assert.IsTrue(runtime <= 10000);
         }
 
@@ -90,8 +92,8 @@ namespace Org.Jsoup.Nodes {
             NUnit.Framework.Assert.IsFalse(doc.HasText());
             el.Text("Hello");
             NUnit.Framework.Assert.IsTrue(doc.HasText());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(el.Text(), doc.Text(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(el.Text(), doc.Text(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -106,10 +108,10 @@ namespace Org.Jsoup.Nodes {
             script.Text("script");
             // holds data nodes, so inserts as data, not text
             NUnit.Framework.Assert.IsFalse(script.HasText());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("script", script.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(el.Data(), doc.Data(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("script", script.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(el.Data(), doc.Data(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -124,8 +126,8 @@ namespace Org.Jsoup.Nodes {
             Elements parents = el.Parents();
             NUnit.Framework.Assert.AreEqual(num + 2, parents.Count);
             // +2 for html and body
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(doc, el.OwnerDocument(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(doc, el.OwnerDocument(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -154,7 +156,7 @@ namespace Org.Jsoup.Nodes {
             // Document#clone now correctly clones its parser.
             String templateHtml = "<html><body><div id='content'></div></body></html>";
             Document templateDoc = Org.Jsoup.Jsoup.Parse(templateHtml);
-            _T2078091413 merger = new _T2078091413(this, templateDoc);
+            _T792499293 merger = new _T792499293(this, templateDoc);
             ThreadStart mergeTask = () => {
                 try {
                     for (int i = 0; i < 1000; i++) {
@@ -165,8 +167,8 @@ namespace Org.Jsoup.Nodes {
                     }
                 }
                 catch (Exception e) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>(e, failure => new NUnit.Framework.AssertionException(failure.Message
-                        , failure.InnerException));
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(e, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                        , _failure_.InnerException));
                 }
             }
             ;
@@ -182,10 +184,10 @@ namespace Org.Jsoup.Nodes {
         }
 
 //\cond DO_NOT_DOCUMENT
-        internal class _T2078091413 {
+        internal class _T792499293 {
             private readonly Document templateDoc;
 
-            public _T2078091413(ElementIT _enclosing, Document template) {
+            public _T792499293(ElementIT _enclosing, Document template) {
                 this._enclosing = _enclosing;
                 this.templateDoc = template;
             }
@@ -237,7 +239,7 @@ namespace Org.Jsoup.Nodes {
             startLatch.CountDown();
             endLatch.Await();
             if (failure.Get() != null) {
-                throw SharpenRuntime.JavaExceptionFactory.New(failure.Get());
+                throw iText.Sharpen.Runtime.JavaExceptionFactory.New(failure.Get());
             }
         }
     }

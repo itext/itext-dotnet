@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -29,7 +29,7 @@ namespace Org.Jsoup.Select {
             Type evalClass = eval.GetType();
             Element el = new Element(evalClass.Name);
             el.Attr("css", eval.ToString());
-            el.Attr("cost", SharpenRuntime.JavaInteger.ToString(eval.Cost()));
+            el.Attr("cost", iText.Sharpen.Runtime.JavaInteger.ToString(eval.Cost()));
             if (eval is CombiningEvaluator) {
                 foreach (Evaluator inner in ((CombiningEvaluator)eval).sortedEvaluators) {
                     el.AppendChild(AsElement(inner));

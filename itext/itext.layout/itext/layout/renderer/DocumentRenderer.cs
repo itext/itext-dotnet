@@ -136,8 +136,7 @@ namespace iText.Layout.Renderer {
 
         protected internal override LayoutArea UpdateCurrentArea(LayoutResult overflowResult) {
             FlushWaitingDrawingElements(false);
-            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                ));
+            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
             if (taggingHelper != null) {
                 taggingHelper.ReleaseFinishedHints();
             }

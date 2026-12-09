@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -233,8 +233,8 @@ namespace Org.Jsoup.Nodes {
         public virtual String Title() {
             // title is a preserve whitespace tag (for document output), but normalised here
             Element titleEl = Head().SelectFirst(titleEval);
-            return titleEl != null ? SharpenRuntime.JavaString.Trim(StringUtil.NormaliseWhitespace(titleEl.Text())) : 
-                "";
+            return titleEl != null ? iText.Sharpen.Runtime.JavaString.Trim(StringUtil.NormaliseWhitespace(titleEl.Text
+                ())) : "";
         }
 
         private static readonly Evaluator titleEval = new Evaluator.Tag("title");
@@ -368,10 +368,10 @@ namespace Org.Jsoup.Nodes {
             if (syntax == Document.OutputSettings.Syntax.html) {
                 Element metaCharset = SelectFirst("meta[charset]");
                 if (metaCharset != null) {
-                    metaCharset.Attr("charset", SharpenRuntime.JavaCharsets.Name(Charset()));
+                    metaCharset.Attr("charset", iText.Sharpen.Runtime.JavaCharsets.Name(Charset()));
                 }
                 else {
-                    Head().AppendElement("meta").Attr("charset", SharpenRuntime.JavaCharsets.Name(Charset()));
+                    Head().AppendElement("meta").Attr("charset", iText.Sharpen.Runtime.JavaCharsets.Name(Charset()));
                 }
                 Select("meta[name=charset]").Remove();
             }
@@ -380,7 +380,7 @@ namespace Org.Jsoup.Nodes {
                 if (syntax == Document.OutputSettings.Syntax.xml) {
                     XmlDeclaration decl = EnsureXmlDecl();
                     decl.Attr("version", "1.0");
-                    decl.Attr("encoding", SharpenRuntime.JavaCharsets.Name(Charset()));
+                    decl.Attr("encoding", iText.Sharpen.Runtime.JavaCharsets.Name(Charset()));
                 }
             }
         }
@@ -500,7 +500,7 @@ namespace Org.Jsoup.Nodes {
             /// <param name="charset">the new charset (by name) to use.</param>
             /// <returns>the document's output settings, for chaining</returns>
             public virtual Document.OutputSettings Charset(String charset) {
-                Charset(SharpenRuntime.JavaCharsets.ForName(charset));
+                Charset(iText.Sharpen.Runtime.JavaCharsets.ForName(charset));
                 return this;
             }
 
@@ -615,20 +615,20 @@ namespace Org.Jsoup.Nodes {
                 return this;
             }
 
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
-
             public virtual Document.OutputSettings Clone() {
                 Document.OutputSettings clone = (Document.OutputSettings)MemberwiseClone();
                 // new charset, coreCharset, and charset encoder
-                clone.Charset(SharpenRuntime.JavaCharsets.Name(charset));
+                clone.Charset(iText.Sharpen.Runtime.JavaCharsets.Name(charset));
                 // indentAmount, maxPaddingWidth, and prettyPrint are primitives so MemberwiseClone() will handle
                 return clone;
             }
 
+
+#if !NETSTANDARD2_0
+            object System.ICloneable.Clone() {
+                return Clone();
+            }
+#endif
         }
 
         /// <summary>Get the document's current output settings.</summary>

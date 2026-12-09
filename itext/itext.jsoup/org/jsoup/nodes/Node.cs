@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -10,7 +10,7 @@ using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Parser;
 using Org.Jsoup.Select;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>The base, abstract Node model.</summary>
@@ -33,7 +33,7 @@ namespace Org.Jsoup.Nodes {
 #endif
  {
 //\cond DO_NOT_DOCUMENT
-        internal static readonly IList<Org.Jsoup.Nodes.Node> EmptyNodes = SharpenRuntime.JavaCollections.EmptyList
+        internal static readonly IList<Org.Jsoup.Nodes.Node> EmptyNodes = iText.Sharpen.Runtime.JavaCollections.EmptyList
             <Org.Jsoup.Nodes.Node>();
 //\endcond
 
@@ -168,7 +168,7 @@ namespace Org.Jsoup.Nodes {
             }
             else {
                 if (attributeKey.StartsWith("abs:", System.StringComparison.Ordinal)) {
-                    return AbsUrl(SharpenRuntime.JavaString.SubString(attributeKey, "abs:".Length));
+                    return AbsUrl(iText.Sharpen.Runtime.JavaString.SubString(attributeKey, "abs:".Length));
                 }
                 else {
                     return "";
@@ -214,7 +214,7 @@ namespace Org.Jsoup.Nodes {
                 return false;
             }
             if (attributeKey.StartsWith("abs:", System.StringComparison.Ordinal)) {
-                String key = SharpenRuntime.JavaString.SubString(attributeKey, "abs:".Length);
+                String key = iText.Sharpen.Runtime.JavaString.SubString(attributeKey, "abs:".Length);
                 if (Attributes().HasKeyIgnoreCase(key) && !String.IsNullOrEmpty(AbsUrl(key))) {
                     return true;
                 }
@@ -237,7 +237,7 @@ namespace Org.Jsoup.Nodes {
         /// <returns>this, for chaining</returns>
         public virtual Org.Jsoup.Nodes.Node ClearAttributes() {
             if (HasAttributes()) {
-                JavaIterator<Org.Jsoup.Nodes.Attribute> it = SharpenRuntime.JavaCollections.Iterator(Attributes());
+                JavaIterator<Org.Jsoup.Nodes.Attribute> it = iText.Sharpen.Runtime.JavaCollections.Iterator(Attributes());
                 while (it.HasNext()) {
                     it.Next();
                     it.Remove();
@@ -329,8 +329,8 @@ namespace Org.Jsoup.Nodes {
             IList<Org.Jsoup.Nodes.Node> children = EnsureChildNodes();
             IList<Org.Jsoup.Nodes.Node> rewrap = new List<Org.Jsoup.Nodes.Node>(children.Count);
             // wrapped so that looping and moving will not throw a CME as the source changes
-            SharpenRuntime.JavaList.AddAll(rewrap, children);
-            return SharpenRuntime.JavaCollections.UnmodifiableList(rewrap);
+            iText.Sharpen.Runtime.JavaList.AddAll(rewrap, children);
+            return iText.Sharpen.Runtime.JavaCollections.UnmodifiableList(rewrap);
         }
 
         /// <summary>Returns a deep copy of this node's children.</summary>
@@ -343,7 +343,7 @@ namespace Org.Jsoup.Nodes {
             IList<Org.Jsoup.Nodes.Node> nodes = EnsureChildNodes();
             List<Org.Jsoup.Nodes.Node> children = new List<Org.Jsoup.Nodes.Node>(nodes.Count);
             foreach (Org.Jsoup.Nodes.Node node in nodes) {
-                SharpenRuntime.JavaList.Add(children, node.Clone());
+                iText.Sharpen.Runtime.JavaList.Add(children, node.Clone());
             }
             return children;
         }
@@ -353,7 +353,7 @@ namespace Org.Jsoup.Nodes {
         public abstract int ChildNodeSize();
 
         protected internal virtual Org.Jsoup.Nodes.Node[] ChildNodesAsArray() {
-            return SharpenRuntime.JavaCollections.ToArray<Org.Jsoup.Nodes.Node>(EnsureChildNodes(), new Org.Jsoup.Nodes.Node
+            return iText.Sharpen.Runtime.JavaCollections.ToArray<Org.Jsoup.Nodes.Node>(EnsureChildNodes(), new Org.Jsoup.Nodes.Node
                 [0]);
         }
 
@@ -478,8 +478,8 @@ namespace Org.Jsoup.Nodes {
             Element context = parentNode is Element ? (Element)parentNode : null;
             IList<Org.Jsoup.Nodes.Node> nodes = NodeUtils.Parser(this).ParseFragmentInput(html, (Element)context, BaseUri
                 ());
-            parentNode.AddChildren(index, SharpenRuntime.JavaCollections.ToArray<Org.Jsoup.Nodes.Node>(nodes, new Org.Jsoup.Nodes.Node
-                [0]));
+            parentNode.AddChildren(index, iText.Sharpen.Runtime.JavaCollections.ToArray<Org.Jsoup.Nodes.Node>(nodes, new 
+                Org.Jsoup.Nodes.Node[0]));
         }
 
         /// <summary>Wrap the supplied HTML around this node.</summary>
@@ -644,10 +644,10 @@ namespace Org.Jsoup.Nodes {
             Element el = (Element)this;
             if (el.HasValidChildren()) {
                 // can remove by index
-                SharpenRuntime.JavaList.RemoveAt(EnsureChildNodes(), @out.siblingIndex);
+                iText.Sharpen.Runtime.JavaList.RemoveAt(EnsureChildNodes(), @out.siblingIndex);
             }
             else {
-                SharpenRuntime.JavaList.Remove(EnsureChildNodes(), @out);
+                iText.Sharpen.Runtime.JavaList.Remove(EnsureChildNodes(), @out);
             }
             // iterates, but potentially not every one
             el.InvalidateChildren();
@@ -662,7 +662,7 @@ namespace Org.Jsoup.Nodes {
             Element parent = (Element)this;
             foreach (Org.Jsoup.Nodes.Node child in children) {
                 child.SetParentNodeUnchecked(parent);
-                SharpenRuntime.JavaList.Add(nodes, child);
+                iText.Sharpen.Runtime.JavaList.Add(nodes, child);
                 child.SetSiblingIndex(nodes.Count - 1);
             }
         }
@@ -693,8 +693,8 @@ namespace Org.Jsoup.Nodes {
                 if (sameList) {
                     // moving, so OK to empty firstParent and short-circuit
                     firstParent.Empty();
-                    SharpenRuntime.JavaList.AddAll(nodes, index, SharpenRuntime.JavaList.AsList<Org.Jsoup.Nodes.Node>(children
-                        ));
+                    iText.Sharpen.Runtime.JavaList.AddAll(nodes, index, iText.Sharpen.Runtime.JavaList.AsList<Org.Jsoup.Nodes.Node
+                        >(children));
                     i = children.Length;
                     while (i-- > 0) {
                         children[i].SetParentNodeUnchecked(parent);
@@ -706,8 +706,8 @@ namespace Org.Jsoup.Nodes {
             foreach (Org.Jsoup.Nodes.Node child in children) {
                 child.SetParentNodeUnchecked(parent);
             }
-            SharpenRuntime.JavaList.AddAll(nodes, index, SharpenRuntime.JavaList.AsList<Org.Jsoup.Nodes.Node>(children
-                ));
+            iText.Sharpen.Runtime.JavaList.AddAll(nodes, index, iText.Sharpen.Runtime.JavaList.AsList<Org.Jsoup.Nodes.Node
+                >(children));
             parent.InvalidateChildren();
         }
 
@@ -725,13 +725,13 @@ namespace Org.Jsoup.Nodes {
         /// <returns>node siblings. If the node has no parent, returns an empty list.</returns>
         public virtual IList<Org.Jsoup.Nodes.Node> SiblingNodes() {
             if (parentNode == null) {
-                return SharpenRuntime.JavaCollections.EmptyList<Org.Jsoup.Nodes.Node>();
+                return iText.Sharpen.Runtime.JavaCollections.EmptyList<Org.Jsoup.Nodes.Node>();
             }
             IList<Org.Jsoup.Nodes.Node> nodes = parentNode.EnsureChildNodes();
             IList<Org.Jsoup.Nodes.Node> siblings = new List<Org.Jsoup.Nodes.Node>(nodes.Count - 1);
             foreach (Org.Jsoup.Nodes.Node node in nodes) {
                 if (node != this) {
-                    SharpenRuntime.JavaList.Add(siblings, node);
+                    iText.Sharpen.Runtime.JavaList.Add(siblings, node);
                 }
             }
             return siblings;
@@ -923,10 +923,10 @@ namespace Org.Jsoup.Nodes {
         /// </remarks>
         /// <param name="action">the function to perform on the node</param>
         /// <returns>this Node, for chaining</returns>
-        /// <seealso cref="SharpenRuntime.JavaCollections.ForEach(System.Action{T})"/>
+        /// <seealso cref="iText.Sharpen.Runtime.JavaCollections.ForEach(System.Action{T})"/>
         public virtual Org.Jsoup.Nodes.Node ForEachNode(Action<Org.Jsoup.Nodes.Node> action) {
             Validate.NotNull(action);
-            SharpenRuntime.JavaCollections.ForEach(NodeStream(), action);
+            iText.Sharpen.Runtime.JavaCollections.ForEach(NodeStream(), action);
             return this;
         }
 
@@ -1138,25 +1138,19 @@ namespace Org.Jsoup.Nodes {
             // splits for orphan
             // Queue up nodes that need their children cloned (BFS).
             JavaLinkedList<Org.Jsoup.Nodes.Node> nodesToProcess = new JavaLinkedList<Org.Jsoup.Nodes.Node>();
-            SharpenRuntime.JavaList.Add(nodesToProcess, thisClone);
-            while (!SharpenRuntime.JavaList.IsEmpty(nodesToProcess)) {
+            iText.Sharpen.Runtime.JavaList.Add(nodesToProcess, thisClone);
+            while (!iText.Sharpen.Runtime.JavaList.IsEmpty(nodesToProcess)) {
                 Org.Jsoup.Nodes.Node currParent = nodesToProcess.RemoveFirst();
                 int size = currParent.ChildNodeSize();
                 for (int i = 0; i < size; i++) {
                     IList<Org.Jsoup.Nodes.Node> childNodes = currParent.EnsureChildNodes();
                     Org.Jsoup.Nodes.Node childClone = childNodes[i].DoClone(currParent);
                     childNodes[i] = childClone;
-                    SharpenRuntime.JavaList.Add(nodesToProcess, childClone);
+                    iText.Sharpen.Runtime.JavaList.Add(nodesToProcess, childClone);
                 }
             }
             return thisClone;
         }
-
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
 
         /// <summary>Create a stand-alone, shallow copy of this node.</summary>
         /// <remarks>
@@ -1183,12 +1177,18 @@ namespace Org.Jsoup.Nodes {
                 if (doc != null) {
                     Document docClone = (Document)doc.ShallowClone();
                     clone.parentNode = docClone;
-                    SharpenRuntime.JavaList.Add(docClone.EnsureChildNodes(), clone);
+                    iText.Sharpen.Runtime.JavaList.Add(docClone.EnsureChildNodes(), clone);
                 }
             }
             return clone;
         }
 
+
+#if !NETSTANDARD2_0
+        object System.ICloneable.Clone() {
+            return Clone();
+        }
+#endif
         /*
         * Return a clone of the node using the given parent (which can be null).
         * Not a deep copy of children.

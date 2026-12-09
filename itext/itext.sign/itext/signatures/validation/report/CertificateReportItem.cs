@@ -134,7 +134,7 @@ namespace iText.Signatures.Validation.Report {
         /// deserialized
         /// <see cref="CertificateReportItem"/>
         /// </returns>
-        public static ReportItem FromJson(JsonValue jsonValue) {
+        public static iText.Signatures.Validation.Report.CertificateReportItem FromJson(JsonValue jsonValue) {
             ReportItem reportItemFromJson = ReportItem.FromJson(jsonValue);
             JsonObject certificateReportItemJson = (JsonObject)jsonValue;
             JsonObject certificateJson = (JsonObject)certificateReportItemJson.GetField("certificate");

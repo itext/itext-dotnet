@@ -58,9 +58,9 @@ namespace iText.Layout.Renderer {
             wrappedRenderer.SetProperty(Property.LEFT, 50);
             AbsolutelyPositionedRenderer absolutelyPositionedRenderer = new AbsolutelyPositionedRenderer(wrappedRenderer
                 , false, false);
-            NUnit.Framework.Assert.AreEqual(LayoutPosition.STATIC, ((int?)absolutelyPositionedRenderer.GetProperty<int?
-                >(Property.POSITION)));
-            NUnit.Framework.Assert.AreEqual(50, ((int?)absolutelyPositionedRenderer.GetProperty<int?>(Property.LEFT)));
+            NUnit.Framework.Assert.AreEqual(LayoutPosition.STATIC, absolutelyPositionedRenderer.GetProperty<int?>(Property
+                .POSITION));
+            NUnit.Framework.Assert.AreEqual(50, absolutelyPositionedRenderer.GetProperty<int?>(Property.LEFT));
         }
 
         [NUnit.Framework.Test]

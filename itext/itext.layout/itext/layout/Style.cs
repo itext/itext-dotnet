@@ -50,7 +50,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginLeft() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_LEFT));
+            return this.GetProperty<UnitValue>(Property.MARGIN_LEFT);
         }
 
         /// <summary>Sets the left margin width of the element.</summary>
@@ -73,7 +73,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginRight() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_RIGHT));
+            return this.GetProperty<UnitValue>(Property.MARGIN_RIGHT);
         }
 
         /// <summary>Sets the right margin width of the element.</summary>
@@ -96,7 +96,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginTop() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_TOP));
+            return this.GetProperty<UnitValue>(Property.MARGIN_TOP);
         }
 
         /// <summary>Sets the top margin width of the element.</summary>
@@ -119,7 +119,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetMarginBottom() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM));
+            return this.GetProperty<UnitValue>(Property.MARGIN_BOTTOM);
         }
 
         /// <summary>Sets the bottom margin width of the element.</summary>
@@ -172,7 +172,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingLeft() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_LEFT));
+            return this.GetProperty<UnitValue>(Property.PADDING_LEFT);
         }
 
         /// <summary>Sets the left padding width of the element.</summary>
@@ -195,7 +195,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingRight() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_RIGHT));
+            return this.GetProperty<UnitValue>(Property.PADDING_RIGHT);
         }
 
         /// <summary>Sets the right padding width of the element.</summary>
@@ -218,7 +218,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingTop() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_TOP));
+            return this.GetProperty<UnitValue>(Property.PADDING_TOP);
         }
 
         /// <summary>Sets the top padding width of the element.</summary>
@@ -241,7 +241,7 @@ namespace iText.Layout {
         /// object
         /// </returns>
         public virtual UnitValue GetPaddingBottom() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.PADDING_BOTTOM));
+            return this.GetProperty<UnitValue>(Property.PADDING_BOTTOM);
         }
 
         /// <summary>Sets the bottom padding width of the element.</summary>
@@ -333,7 +333,7 @@ namespace iText.Layout {
         /// property
         /// </returns>
         public virtual bool? IsKeepTogether() {
-            return ((bool?)this.GetProperty<bool?>(Property.KEEP_TOGETHER));
+            return this.GetProperty<bool?>(Property.KEEP_TOGETHER);
         }
 
         /// <summary>
@@ -448,7 +448,7 @@ namespace iText.Layout {
         /// <returns>the width of the element, with a value and a measurement unit.</returns>
         /// <seealso cref="iText.Layout.Properties.UnitValue"/>
         public virtual UnitValue GetWidth() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.WIDTH));
+            return this.GetProperty<UnitValue>(Property.WIDTH);
         }
 
         /// <summary>
@@ -486,7 +486,7 @@ namespace iText.Layout {
         /// <summary>Gets the height property of the element.</summary>
         /// <returns>the height of the element, as a floating point value. Null if the property is not present</returns>
         public virtual UnitValue GetHeight() {
-            return ((UnitValue)this.GetProperty<UnitValue>(Property.HEIGHT));
+            return this.GetProperty<UnitValue>(Property.HEIGHT);
         }
 
         /// <summary>Sets the max height of the element as point-unit value.</summary>

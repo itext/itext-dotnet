@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -8,19 +8,19 @@ using System.Text;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
 using Org.Jsoup.Select;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Helper {
     /// <summary>Internal static utilities for handling data.</summary>
     public sealed class DataUtil {
-        private static readonly System.Text.RegularExpressions.Regex charsetPattern = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex charsetPattern = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("(?i)\\bcharset=\\s*(?:[\"'])?([^\\s,;\"']*)");
 
-        public static readonly Encoding UTF_8 = SharpenRuntime.JavaCharsets.ForName("UTF-8");
+        public static readonly Encoding UTF_8 = iText.Sharpen.Runtime.JavaCharsets.ForName("UTF-8");
 
 //\cond DO_NOT_DOCUMENT
         // Don't use StandardCharsets, as those only appear in Android API 19, and we target 10.
-        internal static readonly String defaultCharsetName = SharpenRuntime.JavaCharsets.Name(UTF_8);
+        internal static readonly String defaultCharsetName = iText.Sharpen.Runtime.JavaCharsets.Name(UTF_8);
 //\endcond
 
         // used if not found in header or meta charset
@@ -140,15 +140,15 @@ namespace Org.Jsoup.Helper {
 
         /// <summary>Open an input stream from a file; if it's a gzip file, returns a GZIPInputStream to unzip it.</summary>
         private static ControllableInputStream OpenStream(String path) {
-            Stream byteChannel = SharpenRuntime.JavaFiles.NewByteChannel(path);
+            Stream byteChannel = iText.Sharpen.Runtime.JavaFiles.NewByteChannel(path);
             Stream stream = byteChannel;
-            String name = Normalizer.LowerCase(SharpenRuntime.JavaPath.GetFileName(path).ToString());
+            String name = Normalizer.LowerCase(iText.Sharpen.Runtime.JavaPath.GetFileName(path).ToString());
             if (name.EndsWith(".gz", System.StringComparison.Ordinal) || name.EndsWith(".z", System.StringComparison.Ordinal
                 )) {
                 try {
                     bool zipped = (stream.ReadByte() == 0x1f && stream.ReadByte() == 0x8b);
                     // gzip magic bytes
-                    SharpenRuntime.JavaIO.Position(byteChannel, 0);
+                    iText.Sharpen.Runtime.JavaIO.Position(byteChannel, 0);
                     // reset to start of file
                     if (zipped) {
                         stream = new JavaGZipInputStream(stream);
@@ -197,7 +197,7 @@ namespace Org.Jsoup.Helper {
         internal static void CrossStreams(Stream @in, Stream @out) {
             byte[] buffer = new byte[SharedConstants.DefaultBufferSize];
             int len;
-            while ((len = SharpenRuntime.JavaIO.Read(@in, buffer)) != -1) {
+            while ((len = iText.Sharpen.Runtime.JavaIO.Read(@in, buffer)) != -1) {
                 @out.Write(buffer, 0, len);
             }
         }
@@ -290,7 +290,7 @@ namespace Org.Jsoup.Helper {
                         input.Max(origMax);
                     }
                 }
-                catch (SharpenRuntime.JavaUncheckedIOException e) {
+                catch (iText.Sharpen.Runtime.JavaUncheckedIOException e) {
                     // reset for a full read if required
                     throw e.InnerException;
                 }
@@ -327,15 +327,16 @@ namespace Org.Jsoup.Helper {
                             }
                         }
                     }
-                    if (decl != null && SharpenRuntime.JavaString.EqualsIgnoreCase(decl.Name(), "xml")) {
+                    if (decl != null && iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(decl.Name(), "xml")) {
                         foundCharset = decl.Attr("encoding");
                     }
                 }
                 foundCharset = (String)ValidateCharset((String)foundCharset);
-                if (foundCharset != null && !SharpenRuntime.JavaString.EqualsIgnoreCase(foundCharset, defaultCharsetName)) {
+                if (foundCharset != null && !iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(foundCharset, defaultCharsetName
+                    )) {
                     // need to re-decode. (case-insensitive check here to match how validate works)
-                    foundCharset = SharpenRuntime.JavaString.ReplaceAll(SharpenRuntime.JavaString.Trim(foundCharset), "[\"']", 
-                        "");
+                    foundCharset = iText.Sharpen.Runtime.JavaString.ReplaceAll(iText.Sharpen.Runtime.JavaString.Trim(foundCharset
+                        ), "[\"']", "");
                     charsetName = (String)foundCharset;
                     doc = null;
                 }
@@ -359,8 +360,8 @@ namespace Org.Jsoup.Helper {
             if (charsetName == null) {
                 charsetName = (String)defaultCharsetName;
             }
-            Encoding charset = charsetName.Equals(defaultCharsetName) ? UTF_8 : SharpenRuntime.JavaCharsets.ForName(charsetName
-                );
+            Encoding charset = charsetName.Equals(defaultCharsetName) ? UTF_8 : iText.Sharpen.Runtime.JavaCharsets.ForName
+                (charsetName);
             return new DataUtil.CharsetDoc(charset, doc, input);
         }
 
@@ -379,12 +380,12 @@ namespace Org.Jsoup.Helper {
                 try {
                     doc = parser.ParseInput(reader, baseUri);
                 }
-                catch (SharpenRuntime.JavaUncheckedIOException e) {
+                catch (iText.Sharpen.Runtime.JavaUncheckedIOException e) {
                     // io exception when parsing (not seen before because reading the stream as we go)
                     throw e.InnerException;
                 }
                 doc.GetOutputSettings().Charset(charset);
-                if (!SharpenRuntime.JavaCharsets.CanEncode(charset)) {
+                if (!iText.Sharpen.Runtime.JavaCharsets.CanEncode(charset)) {
                     // some charsets can read but not encode; switch to an encodable charset and update the meta el
                     doc.Charset(UTF_8);
                 }
@@ -423,9 +424,10 @@ namespace Org.Jsoup.Helper {
             if (contentType == null) {
                 return null;
             }
-            SharpenRuntime.Regex.Matcher m = SharpenRuntime.Regex.Matcher.Match(charsetPattern, contentType);
+            iText.Sharpen.Runtime.Regex.Matcher m = iText.Sharpen.Runtime.Regex.Matcher.Match(charsetPattern, contentType
+                );
             if (m.Find()) {
-                String charset = SharpenRuntime.JavaString.Trim(m.Group(1));
+                String charset = iText.Sharpen.Runtime.JavaString.Trim(m.Group(1));
                 charset = charset.Replace("charset=", "");
                 return ValidateCharset((String)charset);
             }
@@ -437,13 +439,15 @@ namespace Org.Jsoup.Helper {
             if (cs == null || cs.Length == 0) {
                 return null;
             }
-            cs = (String)SharpenRuntime.JavaString.ReplaceAll(SharpenRuntime.JavaString.Trim(cs), "[\"']", "");
+            cs = (String)iText.Sharpen.Runtime.JavaString.ReplaceAll(iText.Sharpen.Runtime.JavaString.Trim(cs), "[\"']"
+                , "");
             try {
-                if (SharpenRuntime.JavaCharsets.IsSupported(cs)) {
+                if (iText.Sharpen.Runtime.JavaCharsets.IsSupported(cs)) {
                     return cs;
                 }
-                cs = (String)SharpenRuntime.JavaString.ToUpperCase(cs, System.Globalization.CultureInfo.InvariantCulture);
-                if (SharpenRuntime.JavaCharsets.IsSupported(cs)) {
+                cs = (String)iText.Sharpen.Runtime.JavaString.ToUpperCase(cs, System.Globalization.CultureInfo.InvariantCulture
+                    );
+                if (iText.Sharpen.Runtime.JavaCharsets.IsSupported(cs)) {
                     return cs;
                 }
             }
@@ -469,7 +473,7 @@ namespace Org.Jsoup.Helper {
             byte[] bom = new byte[4];
             input.Mark(bom.Length);
             //noinspection ResultOfMethodCallIgnored
-            SharpenRuntime.JavaIO.Read(input, bom, 0, 4);
+            iText.Sharpen.Runtime.JavaIO.Read(input, bom, 0, 4);
             input.Reset();
             // 16 and 32 decoders consume the BOM to determine be/le; utf-8 should be consumed here
             if (bom[0] == 0x00 && bom[1] == 0x00 && bom[2] == (byte)0xFE && bom[3] == (byte)0xFF || 
@@ -488,7 +492,7 @@ namespace Org.Jsoup.Helper {
                 else {
                     // in all Javas
                     if (bom[0] == (byte)0xEF && bom[1] == (byte)0xBB && bom[2] == (byte)0xBF) {
-                        SharpenRuntime.JavaIO.Read(input, bom, 0, 3);
+                        iText.Sharpen.Runtime.JavaIO.Read(input, bom, 0, 3);
                         // consume the UTF-8 BOM
                         return "UTF-8";
                     }

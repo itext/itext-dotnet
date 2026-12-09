@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -2942,7 +2942,7 @@ namespace Org.Jsoup.Parser {
 
                     case ']': {
                         if (context == None) {
-                            String ws = r.ConsumeMatching(new _LambdaAdapter64000((arg0) => StringUtil.IsWhitespace(arg0)));
+                            String ws = r.ConsumeMatching(new _LambdaAdapter64135((arg0) => StringUtil.IsWhitespace(arg0)));
                             if (r.Matches('>')) {
                                 r.Advance();
                                 t.EmitDoctypePending();
@@ -2978,10 +2978,10 @@ namespace Org.Jsoup.Parser {
             }
         }
 
-        private sealed class _LambdaAdapter64000 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter64135 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter64000(System.Func<char, bool> callback) {
+            public _LambdaAdapter64135(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 
@@ -2991,7 +2991,7 @@ namespace Org.Jsoup.Parser {
         }
 
         public override string ToString() {
-            return SharpenRuntime.JavaEnum.Name(this);
+            return iText.Sharpen.Runtime.JavaEnum.Name(this);
         }
     }
 //\endcond

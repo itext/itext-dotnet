@@ -1406,23 +1406,21 @@ namespace iText.Signatures {
             annotation.SetFormFieldElement(formFieldElement);
             // Apply default field properties:
             sigField.GetWidgets()[0].SetHighlightMode(PdfAnnotation.HIGHLIGHT_NONE);
-            sigField.SetJustification(((TextAlignment?)formFieldElement.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT
-                )));
+            sigField.SetJustification(formFieldElement.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT));
             Object retrievedFont = formFieldElement.GetProperty<Object>(Property.FONT);
             if (retrievedFont is PdfFont) {
                 sigField.SetFont((PdfFont)retrievedFont);
             }
-            UnitValue fontSize = ((UnitValue)formFieldElement.GetProperty<UnitValue>(Property.FONT_SIZE));
+            UnitValue fontSize = formFieldElement.GetProperty<UnitValue>(Property.FONT_SIZE);
             if (fontSize != null && fontSize.IsPointValue()) {
                 sigField.SetFontSize(fontSize.GetValue());
             }
-            TransparentColor color = ((TransparentColor)formFieldElement.GetProperty<TransparentColor>(Property.FONT_COLOR
-                ));
+            TransparentColor color = formFieldElement.GetProperty<TransparentColor>(Property.FONT_COLOR);
             if (color != null) {
                 sigField.SetColor(color.GetColor());
             }
             BorderStyleUtil.ApplyBorderProperty(formFieldElement, annotation);
-            Background background = ((Background)formFieldElement.GetProperty<Background>(Property.BACKGROUND));
+            Background background = formFieldElement.GetProperty<Background>(Property.BACKGROUND);
             ApplyAccessibilityProperties(sigField, formFieldElement, document);
             if (background != null) {
                 sigField.GetFirstFormAnnotation().SetBackgroundColor(background.GetColor());

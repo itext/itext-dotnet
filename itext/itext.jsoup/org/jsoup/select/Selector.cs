@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -216,8 +216,8 @@ namespace Org.Jsoup.Select {
             HashSet<Element> seenElements = new HashSet<Element>();
             // dedupe elements by identity, as .equals is ==
             foreach (Element root in roots) {
-                SharpenRuntime.JavaCollections.ForEach(SelectStream(evaluator, root).Where((arg0) => SharpenRuntime.JavaSet.Add
-                    (seenElements, arg0)), (arg0) => SharpenRuntime.JavaList.Add(elements, arg0));
+                iText.Sharpen.Runtime.JavaCollections.ForEach(SelectStream(evaluator, root).Where((arg0) => iText.Sharpen.Runtime.JavaSet.Add
+                    (seenElements, arg0)), (arg0) => iText.Sharpen.Runtime.JavaList.Add(elements, arg0));
             }
             return elements;
         }
@@ -235,7 +235,7 @@ namespace Org.Jsoup.Select {
                     }
                 }
                 if (!found) {
-                    SharpenRuntime.JavaList.Add(output, el);
+                    iText.Sharpen.Runtime.JavaList.Add(output, el);
                 }
             }
             return output;
@@ -324,11 +324,11 @@ namespace Org.Jsoup.Select {
             }
 
             public SelectorParseException(String msg, params Object[] msgArgs)
-                : base(SharpenRuntime.JavaString.Format(msg, msgArgs)) {
+                : base(iText.Sharpen.Runtime.JavaString.Format(msg, msgArgs)) {
             }
 
             public SelectorParseException(Exception cause, String msg, params Object[] msgArgs)
-                : base(SharpenRuntime.JavaString.Format(msg, msgArgs), cause) {
+                : base(iText.Sharpen.Runtime.JavaString.Format(msg, msgArgs), cause) {
             }
         }
     }

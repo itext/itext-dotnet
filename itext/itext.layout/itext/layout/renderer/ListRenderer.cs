@@ -371,8 +371,8 @@ namespace iText.Layout.Renderer {
                     listItemNum = (renderer.GetProperty<int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) != null) ? (int)(int)renderer
                         .GetProperty<int?>(Property.LIST_SYMBOL_ORDINAL_VALUE) : listItemNum;
                     IRenderer currentSymbolRenderer = MakeListSymbolRenderer(listItemNum, renderer);
-                    if (currentSymbolRenderer != null && BaseDirection.RIGHT_TO_LEFT == ((BaseDirection?)this.GetProperty<BaseDirection?
-                        >(Property.BASE_DIRECTION))) {
+                    if (currentSymbolRenderer != null && BaseDirection.RIGHT_TO_LEFT == this.GetProperty<BaseDirection?>(Property
+                        .BASE_DIRECTION)) {
                         currentSymbolRenderer.SetProperty(Property.BASE_DIRECTION, BaseDirection.RIGHT_TO_LEFT);
                     }
                     LayoutResult listSymbolLayoutResult = null;
@@ -442,8 +442,7 @@ namespace iText.Layout.Renderer {
                         }
                     }
                     if (symbolRenderer != null) {
-                        LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                            ));
+                        LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                         if (taggingHelper != null) {
                             if (symbolRenderer is LineRenderer) {
                                 taggingHelper.SetRoleHint(symbolRenderer.GetChildRenderers()[1], StandardRoles.LBL);

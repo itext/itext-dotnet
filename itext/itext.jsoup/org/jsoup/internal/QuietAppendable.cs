@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -46,13 +46,13 @@ namespace Org.Jsoup.Internal {
             }
 
             public override QuietAppendable Append(String csq) {
-                return Quiet(new _LambdaAdapter1211(() => a.Append(csq)));
+                return Quiet(new _LambdaAdapter1346(() => a.Append(csq)));
             }
 
-            private sealed class _LambdaAdapter1211 : QuietAppendable.BaseAppendable.Action {
+            private sealed class _LambdaAdapter1346 : QuietAppendable.BaseAppendable.Action {
                 private System.Action callback;
 
-                public _LambdaAdapter1211(System.Action callback) {
+                public _LambdaAdapter1346(System.Action callback) {
                     this.callback = callback;
                 }
 
@@ -62,13 +62,13 @@ namespace Org.Jsoup.Internal {
             }
 
             public override QuietAppendable Append(char c) {
-                return Quiet(new _LambdaAdapter1334(() => a.Append(c)));
+                return Quiet(new _LambdaAdapter1469(() => a.Append(c)));
             }
 
-            private sealed class _LambdaAdapter1334 : QuietAppendable.BaseAppendable.Action {
+            private sealed class _LambdaAdapter1469 : QuietAppendable.BaseAppendable.Action {
                 private System.Action callback;
 
-                public _LambdaAdapter1334(System.Action callback) {
+                public _LambdaAdapter1469(System.Action callback) {
                     this.callback = callback;
                 }
 
@@ -78,13 +78,13 @@ namespace Org.Jsoup.Internal {
             }
 
             public override QuietAppendable Append(char[] chars, int offset, int len) {
-                return Quiet(new _LambdaAdapter1483(() => a.Append(new String(chars, offset, len))));
+                return Quiet(new _LambdaAdapter1618(() => a.Append(new String(chars, offset, len))));
             }
 
-            private sealed class _LambdaAdapter1483 : QuietAppendable.BaseAppendable.Action {
+            private sealed class _LambdaAdapter1618 : QuietAppendable.BaseAppendable.Action {
                 private System.Action callback;
 
-                public _LambdaAdapter1483(System.Action callback) {
+                public _LambdaAdapter1618(System.Action callback) {
                     this.callback = callback;
                 }
 

@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -19,10 +19,10 @@ namespace Org.Jsoup.Integration {
         private static readonly FileInfo testDir = Org.Jsoup.Integration.ParseTest.GetFile("/fuzztests/");
 
         private static IEnumerable<FileInfo> TestFiles() {
-            FileInfo[] files = SharpenRuntime.JavaFile.ListFiles(testDir);
+            FileInfo[] files = iText.Sharpen.Runtime.JavaFile.ListFiles(testDir);
             NUnit.Framework.Assert.IsNotNull(files);
             NUnit.Framework.Assert.IsTrue(files.Length > 10);
-            return SharpenRuntime.JavaStreams.Of<FileInfo>(files);
+            return iText.Sharpen.Runtime.JavaStreams.Of<FileInfo>(files);
         }
 
         [NUnit.Framework.Test]

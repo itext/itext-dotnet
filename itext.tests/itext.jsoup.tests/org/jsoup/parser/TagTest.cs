@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -17,8 +17,8 @@ namespace Org.Jsoup.Parser {
         public virtual void IsCaseSensitive() {
             Org.Jsoup.Parser.Tag p1 = Org.Jsoup.Parser.Tag.ValueOf("P");
             Org.Jsoup.Parser.Tag p2 = Org.Jsoup.Parser.Tag.ValueOf("p");
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [MultiLocaleExtension.MultiLocaleTest]
@@ -28,56 +28,56 @@ namespace Org.Jsoup.Parser {
                 , ParseSettings.htmlDefault);
             Org.Jsoup.Parser.Tag script2 = Org.Jsoup.Parser.Tag.ValueOf("SCRIPT", Org.Jsoup.Parser.Parser.NamespaceHtml
                 , ParseSettings.htmlDefault);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(script1, script2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(script1, script2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             TagSet htmlTags = TagSet.Html();
             Org.Jsoup.Parser.Tag script3 = htmlTags.ValueOf("script", Org.Jsoup.Parser.Parser.NamespaceHtml, ParseSettings
                 .htmlDefault);
             Org.Jsoup.Parser.Tag script4 = htmlTags.ValueOf("SCRIPT", Org.Jsoup.Parser.Parser.NamespaceHtml, ParseSettings
                 .htmlDefault);
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(script3, script4, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(script3, script4, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void Trims() {
             Org.Jsoup.Parser.Tag p1 = Org.Jsoup.Parser.Tag.ValueOf("p");
             Org.Jsoup.Parser.Tag p2 = Org.Jsoup.Parser.Tag.ValueOf(" p ");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void Equality() {
             Org.Jsoup.Parser.Tag p1 = Org.Jsoup.Parser.Tag.ValueOf("p");
             Org.Jsoup.Parser.Tag p2 = Org.Jsoup.Parser.Tag.ValueOf("p");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // not same because Tag.valueOf creates new clone of the TagSet.Html, so changes don't clobber all
             TagSet html1 = TagSet.Html();
             TagSet html2 = TagSet.Html();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html1, html2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(html1, html2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html1, html2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(html1, html2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             Org.Jsoup.Parser.Tag p3 = html1.ValueOf("p", Org.Jsoup.Parser.Parser.NamespaceHtml);
             Org.Jsoup.Parser.Tag p4 = html1.ValueOf("p", Org.Jsoup.Parser.Parser.NamespaceHtml);
             Org.Jsoup.Parser.Tag p5 = html2.ValueOf("p", Org.Jsoup.Parser.Parser.NamespaceHtml);
             Org.Jsoup.Parser.Tag p6 = html2.ValueOf("p", Org.Jsoup.Parser.Parser.NamespaceHtml);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p1, p3, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p3, p4, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p4, p5, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(p3, p4, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(p5, p6, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(p3, p5, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p1, p3, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p3, p4, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p4, p5, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(p3, p4, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(p5, p6, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(p3, p5, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -125,8 +125,8 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Tag foo = Org.Jsoup.Parser.Tag.ValueOf("FOO");
             // not defined
             Org.Jsoup.Parser.Tag foo2 = Org.Jsoup.Parser.Tag.ValueOf("FOO");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(foo, foo2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(foo, foo2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(foo.IsKnownTag());
             NUnit.Framework.Assert.IsTrue(foo.IsInline());
             NUnit.Framework.Assert.IsFalse(foo.IsBlock());
@@ -156,10 +156,10 @@ namespace Org.Jsoup.Parser {
             // no namespace specified, defaults to html, so not the known tag
             Org.Jsoup.Parser.Tag svg = Org.Jsoup.Parser.Tag.ValueOf("svg", Org.Jsoup.Parser.Parser.NamespaceSvg, ParseSettings
                 .htmlDefault);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, svgHtml.Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svg.Namespace(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, svgHtml.Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, svg.Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(svgHtml.IsKnownTag());
             // generated
             NUnit.Framework.Assert.IsTrue(svg.IsKnownTag());
@@ -172,10 +172,10 @@ namespace Org.Jsoup.Parser {
             // no namespace specified, defaults to html
             Org.Jsoup.Parser.Tag foo = Org.Jsoup.Parser.Tag.ValueOf("foo", Org.Jsoup.Parser.Parser.NamespaceSvg, ParseSettings
                 .htmlDefault);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, fooHtml.Namespace
-                (), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, foo.Namespace(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceHtml, fooHtml.Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, foo.Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(fooHtml.IsKnownTag());
             // generated
             NUnit.Framework.Assert.IsFalse(foo.IsKnownTag());
@@ -206,18 +206,18 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Tag tag = new Org.Jsoup.Parser.Tag("foo", Org.Jsoup.Parser.Parser.NamespaceHtml);
             tag.Name("bar").Namespace(Org.Jsoup.Parser.Parser.NamespaceSvg);
             tag.Set(Org.Jsoup.Parser.Tag.Block);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar", tag.Name(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, tag.Namespace(), 
-                failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar", tag.Name(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceSvg, tag.Namespace
+                (), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(tag.IsBlock());
             // properties are unchanged
             // test in a doc
             Document doc = Org.Jsoup.Jsoup.Parse("<foo>One</foo><foo>Two</foo>");
             Org.Jsoup.Parser.Tag foo = doc.ExpectFirst("foo").Tag();
             foo.Name("BAR");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<BAR>One</BAR><BAR>Two</BAR>", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<BAR>One</BAR><BAR>Two</BAR>", doc.Body().Html(
+                ), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         // is case-sensitive
@@ -253,8 +253,8 @@ namespace Org.Jsoup.Parser {
             }
             Org.Jsoup.Parser.Tag data = new Org.Jsoup.Parser.Tag("custom-data").Set(Org.Jsoup.Parser.Tag.Data);
             NUnit.Framework.Assert.Catch<ValidationException>(() => data.Name("x<y"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("custom-data", data.Name(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("custom-data", data.Name(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -268,9 +268,9 @@ namespace Org.Jsoup.Parser {
             NUnit.Framework.Assert.AreEqual(-2074969810, img.GetHashCode());
             NUnit.Framework.Assert.AreEqual(-2075954866, IMG.GetHashCode());
             NUnit.Framework.Assert.AreEqual(-292873947, imgS.GetHashCode());
-            SharpenRuntime.JavaSet.Add(tags, img);
-            SharpenRuntime.JavaSet.Add(tags, IMG);
-            SharpenRuntime.JavaSet.Add(tags, imgS);
+            iText.Sharpen.Runtime.JavaSet.Add(tags, img);
+            iText.Sharpen.Runtime.JavaSet.Add(tags, IMG);
+            iText.Sharpen.Runtime.JavaSet.Add(tags, imgS);
             imgS.Set(Org.Jsoup.Parser.Tag.Block);
             NUnit.Framework.Assert.AreEqual(-292873947, imgS.GetHashCode());
             NUnit.Framework.Assert.IsTrue(tags.Contains(img));
@@ -282,20 +282,20 @@ namespace Org.Jsoup.Parser {
         public virtual void Prefix() {
             Org.Jsoup.Parser.Tag img = Org.Jsoup.Parser.Tag.ValueOf("img");
             Org.Jsoup.Parser.Tag book = Org.Jsoup.Parser.Tag.ValueOf("bk:book");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", img.Prefix(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bk", book.Prefix(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", img.Prefix(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bk", book.Prefix(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void Localname() {
             Org.Jsoup.Parser.Tag img = Org.Jsoup.Parser.Tag.ValueOf("img");
             Org.Jsoup.Parser.Tag book = Org.Jsoup.Parser.Tag.ValueOf("bk:book");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("img", img.LocalName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("book", book.LocalName(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("img", img.LocalName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("book", book.LocalName(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -303,23 +303,23 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Parser.Tag img1 = Org.Jsoup.Parser.Tag.ValueOf("img", ParseSettings.htmlDefault);
             Org.Jsoup.Parser.Tag img2 = Org.Jsoup.Parser.Tag.ValueOf("IMG", ParseSettings.htmlDefault);
             Org.Jsoup.Parser.Tag img3 = Org.Jsoup.Parser.Tag.ValueOf("IMG", ParseSettings.preserveCase);
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(img1, img2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(img1, img2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // because we are creating new TagSets with html()
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(img1, img3, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("IMG", img3.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("img", img1.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(img1, img3, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("IMG", img3.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("img", img1.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             TagSet tagSet = TagSet.Html();
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(tagSet.ValueOf("img", Org.Jsoup.Parser.Parser.NamespaceHtml
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(tagSet.ValueOf("img", Org.Jsoup.Parser.Parser.NamespaceHtml
                 , ParseSettings.htmlDefault), tagSet.ValueOf("IMG", Org.Jsoup.Parser.Parser.NamespaceHtml, ParseSettings
-                .htmlDefault), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                .htmlDefault), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(tagSet.ValueOf("img", Org.Jsoup.Parser.Parser.NamespaceHtml
-                ), tagSet.ValueOf("IMG", Org.Jsoup.Parser.Parser.NamespaceHtml), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(tagSet.ValueOf("img", Org.Jsoup.Parser.Parser.NamespaceHtml
+                ), tagSet.ValueOf("IMG", Org.Jsoup.Parser.Parser.NamespaceHtml), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -327,25 +327,25 @@ namespace Org.Jsoup.Parser {
             TagSet tags = TagSet.Html();
             Org.Jsoup.Parser.Tag p1 = tags.Get("p", Org.Jsoup.Parser.Parser.NamespaceHtml);
             Org.Jsoup.Parser.Tag p2 = p1.Clone();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, tags, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, tags, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p2.@namespace = "Other";
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p2.@namespace = p1.@namespace;
             p2.tagName = "P";
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p2.tagName = p1.tagName;
             p2.normalName = "pp";
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p2.normalName = p1.normalName;
             p2.options = 0;
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(p1, p2, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(p1, p2, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             p2.options = p1.options;
         }
     }

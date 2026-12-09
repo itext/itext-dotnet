@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -184,7 +184,7 @@ namespace Org.Jsoup.Parser {
                 // depending on context and the input html, content may have been added outside of the root el
                 // e.g. context=p, input=div, the div will have been pushed out.
                 IList<Node> nodes = contextElement.SiblingNodes();
-                if (!SharpenRuntime.JavaList.IsEmpty(nodes)) {
+                if (!iText.Sharpen.Runtime.JavaList.IsEmpty(nodes)) {
                     contextElement.InsertChildren(-1, nodes);
                 }
                 return contextElement.ChildNodes();
@@ -299,7 +299,7 @@ namespace Org.Jsoup.Parser {
         internal virtual bool UseCurrentOrForeignInsert(Token token) {
             // https://html.spec.whatwg.org/multipage/parsing.html#tree-construction
             // If the stack of open elements is empty
-            if (SharpenRuntime.JavaList.IsEmpty(stack)) {
+            if (iText.Sharpen.Runtime.JavaList.IsEmpty(stack)) {
                 return true;
             }
             Element el = CurrentElement();
@@ -451,7 +451,7 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         internal virtual void Error(HtmlTreeBuilderState state) {
             if (parser.GetErrors().CanAddError()) {
-                SharpenRuntime.JavaList.Add(parser.GetErrors(), new ParseError(reader, "Unexpected %s token [%s] when in state [%s]"
+                iText.Sharpen.Runtime.JavaList.Add(parser.GetErrors(), new ParseError(reader, "Unexpected %s token [%s] when in state [%s]"
                     , currentToken.GetTokenType(), currentToken, state));
             }
         }
@@ -698,7 +698,7 @@ namespace Org.Jsoup.Parser {
             for (int pos = stack.Count - 1; pos >= 0; pos--) {
                 Element next = stack[pos];
                 if (next == el) {
-                    SharpenRuntime.JavaList.RemoveAt(stack, pos);
+                    iText.Sharpen.Runtime.JavaList.RemoveAt(stack, pos);
                     OnNodeClosed(el);
                     return true;
                 }
@@ -830,11 +830,11 @@ namespace Org.Jsoup.Parser {
             int i = stack.LastIndexOf(after);
             if (i == -1) {
                 Error("Did not find element on stack to insert after");
-                SharpenRuntime.JavaList.Add(stack, @in);
+                iText.Sharpen.Runtime.JavaList.Add(stack, @in);
             }
             else {
                 // may happen on particularly malformed inputs during adoption
-                SharpenRuntime.JavaList.Add(stack, i + 1, @in);
+                iText.Sharpen.Runtime.JavaList.Add(stack, i + 1, @in);
             }
         }
 //\endcond
@@ -953,7 +953,7 @@ LOOP_break: ;
         ///     </summary>
         internal virtual void ResetBody() {
             if (!OnStack("body")) {
-                SharpenRuntime.JavaList.Add(stack, doc.Body());
+                iText.Sharpen.Runtime.JavaList.Add(stack, doc.Body());
             }
             // not onNodeInserted, as already seen
             Transition(HtmlTreeBuilderState.InBody);
@@ -1189,7 +1189,7 @@ LOOP_break: ;
         internal virtual void AddPendingTableCharacters(Token.Character c) {
             // make a copy of the token to maintain its state (as Tokens are otherwise reset)
             Token.Character copy = new Token.Character(c);
-            SharpenRuntime.JavaList.Add(pendingTableCharacters, copy);
+            iText.Sharpen.Runtime.JavaList.Add(pendingTableCharacters, copy);
         }
 //\endcond
 
@@ -1279,7 +1279,7 @@ LOOP_break: ;
         internal virtual Element RemoveLastFormattingElement() {
             int size = formattingElements.Count;
             if (size > 0) {
-                return SharpenRuntime.JavaList.RemoveAt(formattingElements, size - 1);
+                return iText.Sharpen.Runtime.JavaList.RemoveAt(formattingElements, size - 1);
             }
             else {
                 return null;
@@ -1291,7 +1291,7 @@ LOOP_break: ;
         // active formatting elements
         internal virtual void PushActiveFormattingElements(Element @in) {
             CheckActiveFormattingElements(@in);
-            SharpenRuntime.JavaList.Add(formattingElements, @in);
+            iText.Sharpen.Runtime.JavaList.Add(formattingElements, @in);
         }
 //\endcond
 
@@ -1300,10 +1300,10 @@ LOOP_break: ;
             CheckActiveFormattingElements(@in);
             // catch any range errors and assume bookmark is incorrect - saves a redundant range check.
             try {
-                SharpenRuntime.JavaList.Add(formattingElements, bookmark, @in);
+                iText.Sharpen.Runtime.JavaList.Add(formattingElements, bookmark, @in);
             }
             catch (ArgumentOutOfRangeException) {
-                SharpenRuntime.JavaList.Add(formattingElements, @in);
+                iText.Sharpen.Runtime.JavaList.Add(formattingElements, @in);
             }
         }
 //\endcond
@@ -1326,7 +1326,7 @@ LOOP_break: ;
                     numSeen++;
                 }
                 if (numSeen == 3) {
-                    SharpenRuntime.JavaList.RemoveAt(formattingElements, pos);
+                    iText.Sharpen.Runtime.JavaList.RemoveAt(formattingElements, pos);
                     break;
                 }
             }
@@ -1406,7 +1406,7 @@ LOOP_break: ;
 //\cond DO_NOT_DOCUMENT
         // limit how many elements get recreated
         internal virtual void ClearFormattingElementsToLastMarker() {
-            while (!SharpenRuntime.JavaList.IsEmpty(formattingElements)) {
+            while (!iText.Sharpen.Runtime.JavaList.IsEmpty(formattingElements)) {
                 Element el = RemoveLastFormattingElement();
                 if (el == null) {
                     break;
@@ -1420,7 +1420,7 @@ LOOP_break: ;
             for (int pos = formattingElements.Count - 1; pos >= 0; pos--) {
                 Element next = formattingElements[pos];
                 if (next == el) {
-                    SharpenRuntime.JavaList.RemoveAt(formattingElements, pos);
+                    iText.Sharpen.Runtime.JavaList.RemoveAt(formattingElements, pos);
                     break;
                 }
             }
@@ -1459,7 +1459,7 @@ LOOP_break: ;
 
 //\cond DO_NOT_DOCUMENT
         internal virtual void InsertMarkerToFormattingElements() {
-            SharpenRuntime.JavaList.Add(formattingElements, null);
+            iText.Sharpen.Runtime.JavaList.Add(formattingElements, null);
         }
 //\endcond
 
@@ -1495,14 +1495,14 @@ LOOP_break: ;
 //\cond DO_NOT_DOCUMENT
         // Template Insertion Mode stack
         internal virtual void PushTemplateMode(HtmlTreeBuilderState state) {
-            SharpenRuntime.JavaList.Add(tmplInsertMode, state);
+            iText.Sharpen.Runtime.JavaList.Add(tmplInsertMode, state);
         }
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
         internal virtual HtmlTreeBuilderState PopTemplateMode() {
             if (tmplInsertMode.Count > 0) {
-                return SharpenRuntime.JavaList.RemoveAt(tmplInsertMode, tmplInsertMode.Count - 1);
+                return iText.Sharpen.Runtime.JavaList.RemoveAt(tmplInsertMode, tmplInsertMode.Count - 1);
             }
             else {
                 return null;
@@ -1524,7 +1524,7 @@ LOOP_break: ;
 
         public override String ToString() {
             return "TreeBuilder{" + "currentToken=" + currentToken + ", state=" + state + ", currentElement=" + (HasCurrentElement
-                () ? CurrentElement().ToString() : "none") + '}';
+                () ? (Object)CurrentElement() : "none") + '}';
         }
     }
 }

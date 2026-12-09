@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Ports the jsoup submodule in java/ to the C# projects in this repository:
+        mvn clean package -Pwith-sharpen [-DskipTests] [-Dsharpen.version=<version>]
+        The submodule is first patched with sharpen/upstream-overlay.xml and then built with its own with-sharpen profile.
+    -->
+    <groupId>org.jsoup</groupId>
+    <artifactId>itext-jsoup-dotnet</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <sharpen.version>1.7</sharpen.version>
+        <java.executable>java</java.executable>
+        <mvn.executable>mvn</mvn.executable>
+        <skipTests>false</skipTests>
+    </properties>
+
+    <profiles>
+        <profile>
+            <id>windows</id>
+            <activation>
+                <os>
+                    <family>windows</family>
+                </os>
+            </activation>
+            <properties>
+                <java.executable>java.exe</java.executable>
+                <mvn.executable>mvn.cmd</mvn.executable>
+            </properties>
+        </profile>
+        <profile>
+            <id>with-sharpen</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.6.3</version>
+                        <executions>
+                            <execution>
+                                <id>patch-upstream</id>
+                                <phase>initialize</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${java.home}/bin/${java.executable}</executable>
+                                    <arguments>
+                                        <argument>${project.basedir}/sharpen/PatchUpstream.java</argument>
+                                        <argument>${project.basedir}/sharpen</argument>
+                                        <argument>${project.basedir}/java</argument>
+                                        <argument>${project.basedir}</argument>
+                                        <argument>${sharpen.version}</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                            <!--
+                                The jsoup pom is a single jar module, so the mapping can not be added to its reactor
+                                as a module, it is installed before the port instead.
+                            -->
+                            <execution>
+                                <id>install-mapping</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${maven.home}/bin/${mvn.executable}</executable>
+                                    <arguments>
+                                        <argument>-f</argument>
+                                        <argument>${project.basedir}/sharpen/sharpen-jsoup-mapping/pom.xml</argument>
+                                        <argument>clean</argument>
+                                        <argument>install</argument>
+                                        <argument>-Dsharpen.version=${sharpen.version}</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>port-upstream</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${maven.home}/bin/${mvn.executable}</executable>
+                                    <arguments>
+                                        <argument>-f</argument>
+                                        <argument>${project.basedir}/java/pom.xml</argument>
+                                        <argument>clean</argument>
+                                        <argument>install</argument>
+                                        <argument>-Pwith-sharpen</argument>
+                                        <argument>-DskipTests</argument>
+                                        <argument>-Dmaven.javadoc.skip=true</argument>
+                                        <argument>-Dsharpen.version=${sharpen.version}</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>dotnet-pack</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>dotnet</executable>
+                                    <arguments>
+                                        <argument>pack</argument>
+                                        <argument>${project.basedir}/../../iTextCore.sln</argument>
+                                        <argument>--configuration</argument>
+                                        <argument>Release</argument>
+                                        <argument>--no-build</argument>
+                                        <argument>--output</argument>
+                                        <argument>${project.basedir}/nupkgs</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-clean-plugin</artifactId>
+                        <configuration>
+                            <filesets>
+                                <!-- Drop the packages of an earlier pack, so the output only holds the current ones. -->
+                                <fileset>
+                                    <directory>${project.basedir}/nupkgs</directory>
+                                </fileset>
+                            </filesets>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

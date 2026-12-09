@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -183,7 +183,7 @@ namespace Org.Jsoup.Parser {
             }
             // if we have reached the end already, step by popping off the stack, to hit nodeRemoved callbacks:
             if (currentToken.type == Token.TokenType.EOF) {
-                if (SharpenRuntime.JavaList.IsEmpty(stack)) {
+                if (iText.Sharpen.Runtime.JavaList.IsEmpty(stack)) {
                     OnNodeClosed(doc);
                     // the root doc is not on the stack, so let this final step close it
                     parseComplete = true;
@@ -258,7 +258,7 @@ namespace Org.Jsoup.Parser {
         /// <returns/>
         internal virtual Element Pop() {
             int size = stack.Count;
-            Element removed = SharpenRuntime.JavaList.RemoveAt(stack, size - 1);
+            Element removed = iText.Sharpen.Runtime.JavaList.RemoveAt(stack, size - 1);
             OnNodeClosed(removed);
             return removed;
         }
@@ -268,7 +268,7 @@ namespace Org.Jsoup.Parser {
         /// <summary>Adds the specified Element to the end of the stack, and hits onNodeInserted.</summary>
         /// <param name="element"/>
         internal void Push(Element element) {
-            SharpenRuntime.JavaList.Add(stack, element);
+            iText.Sharpen.Runtime.JavaList.Add(stack, element);
             OnNodeInserted(element);
         }
 //\endcond
@@ -323,7 +323,7 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         /// <summary>Tests if there is a current open element.</summary>
         internal virtual bool HasCurrentElement() {
-            return !SharpenRuntime.JavaList.IsEmpty(stack);
+            return !iText.Sharpen.Runtime.JavaList.IsEmpty(stack);
         }
 //\endcond
 
@@ -377,7 +377,7 @@ namespace Org.Jsoup.Parser {
         internal virtual void Error(String msg, params Object[] args) {
             ParseErrorList errors = parser.GetErrors();
             if (errors.CanAddError()) {
-                SharpenRuntime.JavaList.Add(errors, new ParseError(reader, msg, args));
+                iText.Sharpen.Runtime.JavaList.Add(errors, new ParseError(reader, msg, args));
             }
         }
 //\endcond

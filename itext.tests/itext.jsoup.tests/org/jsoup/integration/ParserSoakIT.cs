@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -34,22 +34,22 @@ namespace Org.Jsoup.Integration {
 //\endcond
 
         private static IEnumerable<FileInfo> TestFiles() {
-            FileInfo[] files = SharpenRuntime.JavaFile.ListFiles(testDir);
+            FileInfo[] files = iText.Sharpen.Runtime.JavaFile.ListFiles(testDir);
             NUnit.Framework.Assert.IsNotNull(files);
             NUnit.Framework.Assert.IsTrue(files.Length > 10);
-            return SharpenRuntime.JavaStreams.Of<FileInfo>(files);
+            return iText.Sharpen.Runtime.JavaStreams.Of<FileInfo>(files);
         }
 
         [NUnit.Framework.TestCaseSource("TestFiles")]
         public virtual void TestHtmlParse(FileInfo file) {
-            long startTime = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long startTime = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             long completeBy = startTime + timeout * 1000L;
             for (int i = 0; i < numIters; i++) {
                 Document doc = Org.Jsoup.Jsoup.Parse(file, (String)"UTF-8", "https://example.com/");
                 NUnit.Framework.Assert.IsNotNull(doc);
-                if (SharpenRuntime.JavaSystem.CurrentTimeMillis() > completeBy) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>(SharpenRuntime.JavaString.Format("Timeout: only completed %d iters of [%s] in %d seconds"
-                        , i, file.Name, timeout), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                if (iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() > completeBy) {
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(iText.Sharpen.Runtime.JavaString.Format("Timeout: only completed %d iters of [%s] in %d seconds"
+                        , i, file.Name, timeout), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                         );
                 }
             }
@@ -57,15 +57,15 @@ namespace Org.Jsoup.Integration {
 
         [NUnit.Framework.TestCaseSource("TestFiles")]
         public virtual void TestXmlParse(FileInfo file) {
-            long startTime = SharpenRuntime.JavaSystem.CurrentTimeMillis();
+            long startTime = iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis();
             long completeBy = startTime + timeout * 1000L;
             for (int i = 0; i < numIters; i++) {
                 Document doc = Org.Jsoup.Jsoup.Parse(file, (String)"UTF-8", "https://example.com/", Org.Jsoup.Parser.Parser
                     .XmlParser());
                 NUnit.Framework.Assert.IsNotNull(doc);
-                if (SharpenRuntime.JavaSystem.CurrentTimeMillis() > completeBy) {
-                    SharpenRuntime.Testing.JavaAssertions.Fail<Object>(SharpenRuntime.JavaString.Format("Timeout: only completed %d iters of [%s] in %d seconds"
-                        , i, file.Name, timeout), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+                if (iText.Sharpen.Runtime.JavaSystem.CurrentTimeMillis() > completeBy) {
+                    iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(iText.Sharpen.Runtime.JavaString.Format("Timeout: only completed %d iters of [%s] in %d seconds"
+                        , i, file.Name, timeout), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                         );
                 }
             }

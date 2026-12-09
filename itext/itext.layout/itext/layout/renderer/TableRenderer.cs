@@ -212,14 +212,14 @@ namespace iText.Layout.Renderer {
             Table headerElement = table.GetHeader();
             bool isFirstHeader = rowRange.GetStartRow() == 0 && isOriginalNonSplitRenderer;
             bool headerShouldBeApplied = (table.IsComplete() || !rows.IsEmpty()) && (isFirstOnThePage && (!table.IsSkipFirstHeader
-                () || !isFirstHeader)) && !true.Equals(((bool?)this.GetOwnProperty<bool?>(Property.IGNORE_HEADER)));
+                () || !isFirstHeader)) && !true.Equals(this.GetOwnProperty<bool?>(Property.IGNORE_HEADER));
             if (headerElement != null && headerShouldBeApplied) {
                 headerRenderer = InitFooterOrHeaderRenderer(false, tableBorder);
             }
             Table footerElement = table.GetFooter();
             // footer can be skipped, but after the table content will be layouted
             bool footerShouldBeApplied = !(table.IsComplete() && !table.GetLastRowBottomBorder().IsEmpty() && table.IsSkipLastFooter
-                ()) && !true.Equals(((bool?)this.GetOwnProperty<bool?>(Property.IGNORE_FOOTER)));
+                ()) && !true.Equals(this.GetOwnProperty<bool?>(Property.IGNORE_FOOTER));
             if (footerElement != null && footerShouldBeApplied) {
                 footerRenderer = InitFooterOrHeaderRenderer(true, tableBorder);
             }
@@ -229,8 +229,7 @@ namespace iText.Layout.Renderer {
             if (isOriginalNonSplitRenderer && null != caption) {
                 captionRenderer = (DivRenderer)caption.CreateRendererSubTree();
                 captionRenderer.SetParent(this.parent);
-                LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                    ));
+                LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper != null) {
                     taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList<IRenderer>(captionRenderer));
                     LayoutTaggingHelper.AddTreeHints(taggingHelper, captionRenderer);
@@ -274,8 +273,8 @@ namespace iText.Layout.Renderer {
             bool isFirstOnThePage = 0 == rowRange.GetStartRow() || IsFirstOnRootArea(true);
             if (!IsFooterRenderer() && !IsHeaderRenderer()) {
                 if (isOriginalNonSplitRenderer) {
-                    bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(((BorderCollapsePropertyValue)this.GetProperty
-                        <BorderCollapsePropertyValue?>(Property.BORDER_COLLAPSE)));
+                    bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(this.GetProperty<BorderCollapsePropertyValue?
+                        >(Property.BORDER_COLLAPSE));
                     bordersHandler = isSeparated ? (TableBorders)new SeparatedTableBorders(rows, numberOfColumns, GetBorders()
                         , !isAndWasComplete ? rowRange.GetStartRow() : 0) : (TableBorders)new CollapsedTableBorders(rows, numberOfColumns
                         , GetBorders(), !isAndWasComplete ? rowRange.GetStartRow() : 0);
@@ -311,8 +310,7 @@ namespace iText.Layout.Renderer {
             IList<Rectangle> siblingFloatRendererAreas = layoutContext.GetFloatRendererAreas();
             float clearHeightCorrection = FloatingHelper.CalculateClearHeightCorrection(this, siblingFloatRendererAreas
                 , layoutBox);
-            FloatPropertyValue? floatPropertyValue = ((FloatPropertyValue?)this.GetProperty<FloatPropertyValue?>(Property
-                .FLOAT));
+            FloatPropertyValue? floatPropertyValue = this.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             if (FloatingHelper.IsRendererFloating(this, floatPropertyValue)) {
                 layoutBox.DecreaseHeight(clearHeightCorrection);
                 FloatingHelper.AdjustFloatedTableLayoutBox(this, layoutBox, tableWidth, siblingFloatRendererAreas, floatPropertyValue
@@ -344,8 +342,7 @@ namespace iText.Layout.Renderer {
                     return new LayoutResult(LayoutResult.NOTHING, null, null, this, captionLayoutResult.GetCauseOfNothing());
                 }
                 float captionHeight = captionLayoutResult.GetOccupiedArea().GetBBox().GetHeight();
-                if (CaptionSide.BOTTOM.Equals(((CaptionSide)tableModel.GetCaption().GetProperty<CaptionSide?>(Property.CAPTION_SIDE
-                    )))) {
+                if (CaptionSide.BOTTOM.Equals(tableModel.GetCaption().GetProperty<CaptionSide?>(Property.CAPTION_SIDE))) {
                     captionRenderer.Move(0, -(layoutBox.GetHeight() - captionHeight));
                     layoutBox.DecreaseHeight(captionHeight);
                     layoutBox.MoveUp(captionHeight);
@@ -444,8 +441,8 @@ namespace iText.Layout.Renderer {
                 IList<Rectangle> childFloatRendererAreas = new List<Rectangle>();
                 // if forced placement was earlier set, this means the element did not fit into the area, and in this case
                 // we only want to place the first row in a forced way, not the next ones, otherwise they will be invisible
-                if (row == 1 && true.Equals(((bool?)this.GetProperty<bool?>(Property.FORCED_PLACEMENT)))) {
-                    if (true.Equals(((bool?)this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT)))) {
+                if (row == 1 && true.Equals(this.GetProperty<bool?>(Property.FORCED_PLACEMENT))) {
+                    if (true.Equals(this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT))) {
                         DeleteOwnProperty(Property.FORCED_PLACEMENT);
                     }
                     else {
@@ -516,10 +513,9 @@ namespace iText.Layout.Renderer {
                     Rectangle cellLayoutBox = new Rectangle(layoutBox.GetX() + colOffset, cellLayoutBoxBottom, cellWidth, cellLayoutBoxHeight
                         );
                     LayoutArea cellArea = new LayoutArea(layoutContext.GetArea().GetPageNumber(), cellLayoutBox);
-                    VerticalAlignment? verticalAlignment = ((VerticalAlignment?)cell.GetProperty<VerticalAlignment?>(Property.
-                        VERTICAL_ALIGNMENT));
+                    VerticalAlignment? verticalAlignment = cell.GetProperty<VerticalAlignment?>(Property.VERTICAL_ALIGNMENT);
                     cell.SetProperty(Property.VERTICAL_ALIGNMENT, null);
-                    UnitValue cellWidthProperty = ((UnitValue)cell.GetProperty<UnitValue>(Property.WIDTH));
+                    UnitValue cellWidthProperty = cell.GetProperty<UnitValue>(Property.WIDTH);
                     if (cellWidthProperty != null && cellWidthProperty.IsPercentValue()) {
                         cell.SetProperty(Property.WIDTH, UnitValue.CreatePointValue(cellWidth));
                     }
@@ -564,8 +560,7 @@ namespace iText.Layout.Renderer {
                     // update cell width
                     cellWidth = cellArea.GetBBox().GetWidth();
                     // create hint for cell if not yet created
-                    LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                        ));
+                    LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                     if (taggingHelper != null) {
                         taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList<IRenderer>(cell));
                         LayoutTaggingHelper.AddTreeHints(taggingHelper, cell);
@@ -621,7 +616,7 @@ namespace iText.Layout.Renderer {
                                 // We check if we can fit all the rows right now and the split occurred only because we reserved
                                 // space for footer before, and if yes we skip footer and write all the content right now.
                                 bool skipLastFooter = null != footerRenderer && tableModel.IsSkipLastFooter() && tableModel.IsComplete() &&
-                                     !true.Equals(((bool?)this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT)));
+                                     !true.Equals(this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT));
                                 if (skipLastFooter) {
                                     LayoutArea potentialArea = new LayoutArea(area.GetPageNumber(), layoutBox.Clone());
                                     ApplySingleSpacing(potentialArea.GetBBox(), horizontalBorderSpacing, true, true);
@@ -738,9 +733,8 @@ namespace iText.Layout.Renderer {
                     }
                     bool skip = false;
                     if (null != footerRenderer && tableModel.IsComplete() && tableModel.IsSkipLastFooter() && !split && !true.
-                        Equals(((bool?)this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT)))) {
-                        LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                            ));
+                        Equals(this.GetOwnProperty<bool?>(Property.FORCED_PLACEMENT))) {
+                        LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                         if (taggingHelper != null) {
                             // marking as artifact to get rid of all tagging hints from this renderer
                             taggingHelper.MarkArtifactHint(footerRenderer);
@@ -798,8 +792,7 @@ namespace iText.Layout.Renderer {
                     currChildRenderers.Clear();
                 }
                 if (split && footerRenderer != null) {
-                    LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                        ));
+                    LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                     if (taggingHelper != null) {
                         taggingHelper.MarkArtifactHint(footerRenderer);
                     }
@@ -1101,8 +1094,7 @@ namespace iText.Layout.Renderer {
             ApplyMargins(occupiedArea.GetBBox(), true);
             // we should process incomplete table's footer only during splitting
             if (!tableModel.IsComplete() && null != footerRenderer) {
-                LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                    ));
+                LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper != null) {
                     // marking as artifact to get rid of all tagging hints from this renderer
                     taggingHelper.MarkArtifactHint(footerRenderer);
@@ -1129,7 +1121,7 @@ namespace iText.Layout.Renderer {
             bool isTagged = drawContext.IsTaggingEnabled();
             LayoutTaggingHelper taggingHelper = null;
             if (isTagged) {
-                taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER));
+                taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
                 if (taggingHelper == null) {
                     isTagged = false;
                 }
@@ -1150,8 +1142,8 @@ namespace iText.Layout.Renderer {
             BeginElementOpacityApplying(drawContext);
             float captionHeight = null != captionRenderer ? captionRenderer.GetOccupiedArea().GetBBox().GetHeight() : 
                 0;
-            bool isBottomCaption = CaptionSide.BOTTOM.Equals(0 != captionHeight ? ((CaptionSide)captionRenderer.GetProperty
-                <CaptionSide?>(Property.CAPTION_SIDE)) : (Object)null);
+            bool isBottomCaption = CaptionSide.BOTTOM.Equals(0 != captionHeight ? captionRenderer.GetProperty<CaptionSide?
+                >(Property.CAPTION_SIDE) : (Object)null);
             if (0 != captionHeight) {
                 occupiedArea.GetBBox().ApplyMargins(isBottomCaption ? 0 : captionHeight, 0, isBottomCaption ? captionHeight
                      : 0, 0, false);
@@ -1388,8 +1380,8 @@ namespace iText.Layout.Renderer {
         }
 
         private void InitializeTableLayoutBorders() {
-            bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(((BorderCollapsePropertyValue)this.GetProperty
-                <BorderCollapsePropertyValue?>(Property.BORDER_COLLAPSE)));
+            bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(this.GetProperty<BorderCollapsePropertyValue?
+                >(Property.BORDER_COLLAPSE));
             bordersHandler = isSeparated ? (TableBorders)new SeparatedTableBorders(rows, ((Table)GetModelElement()).GetNumberOfColumns
                 (), GetBorders()) : (TableBorders)new CollapsedTableBorders(rows, ((Table)GetModelElement()).GetNumberOfColumns
                 (), GetBorders());
@@ -1583,8 +1575,7 @@ namespace iText.Layout.Renderer {
             if (captionRenderer != null) {
                 float captionHeight = captionRenderer.GetOccupiedArea().GetBBox().GetHeight();
                 occupiedArea.GetBBox().MoveDown(captionHeight).IncreaseHeight(captionHeight);
-                if (CaptionSide.BOTTOM.Equals(((CaptionSide)captionRenderer.GetProperty<CaptionSide?>(Property.CAPTION_SIDE
-                    )))) {
+                if (CaptionSide.BOTTOM.Equals(captionRenderer.GetProperty<CaptionSide?>(Property.CAPTION_SIDE))) {
                     captionRenderer.Move(0, layoutBox.GetHeight() + verticalBorderSpacing);
                 }
                 else {
@@ -1766,8 +1757,8 @@ namespace iText.Layout.Renderer {
 
         private iText.Layout.Renderer.TableRenderer InitFooterOrHeaderRenderer(bool footer, Border[] tableBorders) {
             Table table = (Table)GetModelElement();
-            bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(((BorderCollapsePropertyValue)this.GetProperty
-                <BorderCollapsePropertyValue?>(Property.BORDER_COLLAPSE)));
+            bool isSeparated = BorderCollapsePropertyValue.SEPARATE.Equals(this.GetProperty<BorderCollapsePropertyValue?
+                >(Property.BORDER_COLLAPSE));
             Table footerOrHeader = footer ? table.GetFooter() : table.GetHeader();
             int innerBorder = footer ? 0 : 2;
             int outerBorder = footer ? 2 : 0;
@@ -1776,8 +1767,7 @@ namespace iText.Layout.Renderer {
             EnsureFooterOrHeaderHasTheSamePropertiesAsParentTableRenderer(renderer);
             renderer.SetProperty(Property.IGNORE_AREA_AND_SECTION_BREAKS, true);
             bool firstHeader = !footer && rowRange.GetStartRow() == 0 && isOriginalNonSplitRenderer;
-            LayoutTaggingHelper taggingHelper = ((LayoutTaggingHelper)this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER
-                ));
+            LayoutTaggingHelper taggingHelper = this.GetProperty<LayoutTaggingHelper>(Property.TAGGING_HELPER);
             if (taggingHelper != null) {
                 taggingHelper.AddKidsHint(this, JavaCollectionsUtil.SingletonList<IRenderer>(renderer));
                 LayoutTaggingHelper.AddTreeHints(taggingHelper, renderer);
@@ -1826,8 +1816,8 @@ namespace iText.Layout.Renderer {
 
         private void EnsureFooterOrHeaderHasTheSamePropertiesAsParentTableRenderer(iText.Layout.Renderer.TableRenderer
              headerOrFooterRenderer) {
-            headerOrFooterRenderer.SetProperty(Property.BORDER_COLLAPSE, ((BorderCollapsePropertyValue)this.GetProperty
-                <BorderCollapsePropertyValue?>(Property.BORDER_COLLAPSE)));
+            headerOrFooterRenderer.SetProperty(Property.BORDER_COLLAPSE, this.GetProperty<BorderCollapsePropertyValue?
+                >(Property.BORDER_COLLAPSE));
             if (bordersHandler is SeparatedTableBorders) {
                 headerOrFooterRenderer.SetProperty(Property.HORIZONTAL_BORDER_SPACING, this.GetPropertyAsFloat(Property.HORIZONTAL_BORDER_SPACING
                     ));

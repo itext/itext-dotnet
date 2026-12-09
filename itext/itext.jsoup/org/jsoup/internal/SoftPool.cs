@@ -1,10 +1,10 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Threading;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
     /// <summary>A SoftPool is a ThreadLocal that holds a SoftReference to a pool of initializable objects.</summary>
@@ -36,8 +36,8 @@ namespace Org.Jsoup.Internal {
         /// <param name="initializer">a supplier that creates a new object when one is needed.</param>
         public SoftPool(Func<T> initializer) {
             this.initializer = initializer;
-            this.threadLocalStack = SharpenRuntime.JavaThreadLocal.WithInitial<JavaSoftReference<JavaLinkedList<T>>>((
-                ) => new JavaSoftReference<JavaLinkedList<T>>(new JavaLinkedList<T>()));
+            this.threadLocalStack = iText.Sharpen.Runtime.JavaThreadLocal.WithInitial<JavaSoftReference<JavaLinkedList
+                <T>>>(() => new JavaSoftReference<JavaLinkedList<T>>(new JavaLinkedList<T>()));
         }
 
         /// <summary>Borrow an object from the pool, creating a new one if the pool is empty.</summary>
@@ -48,7 +48,7 @@ namespace Org.Jsoup.Internal {
         /// <returns>an object from the pool, as defined by the initializer.</returns>
         public virtual T Borrow() {
             JavaLinkedList<T> stack = GetStack();
-            if (!SharpenRuntime.JavaList.IsEmpty(stack)) {
+            if (!iText.Sharpen.Runtime.JavaList.IsEmpty(stack)) {
                 return stack.RemoveFirst();
             }
             return initializer();

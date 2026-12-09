@@ -232,7 +232,7 @@ namespace iText.Layout.Renderer {
         }
 
         private static void AdjustBBox(LineRenderer lineRenderer, float maxHeight, float maxTop, float minBottom) {
-            LineHeight lineHeight = ((LineHeight)lineRenderer.GetProperty<LineHeight>(Property.LINE_HEIGHT));
+            LineHeight lineHeight = lineRenderer.GetProperty<LineHeight>(Property.LINE_HEIGHT);
             float actualHeight = maxHeight;
             if (lineHeight != null) {
                 actualHeight = Math.Max(actualHeight, LineHeightHelper.CalculateLineHeight(lineRenderer));

@@ -252,9 +252,9 @@ namespace iText.Layout {
         /// <summary>Gets the left margin, measured in points</summary>
         /// <returns>a <c>float</c> containing the left margin value</returns>
         public virtual float GetLeftMargin() {
-            float? property = ((float?)this.GetProperty<float?>(Property.MARGIN_LEFT));
-            return (float)(float)((float)(property != null ? property : ((float?)this.GetDefaultProperty<float>(Property
-                .MARGIN_LEFT))));
+            float? property = this.GetProperty<float?>(Property.MARGIN_LEFT);
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_LEFT
+                )));
         }
 
         /// <summary>Sets the left margin, measured in points</summary>
@@ -266,9 +266,9 @@ namespace iText.Layout {
         /// <summary>Gets the right margin, measured in points</summary>
         /// <returns>a <c>float</c> containing the right margin value</returns>
         public virtual float GetRightMargin() {
-            float? property = ((float?)this.GetProperty<float?>(Property.MARGIN_RIGHT));
-            return (float)(float)((float)(property != null ? property : ((float?)this.GetDefaultProperty<float>(Property
-                .MARGIN_RIGHT))));
+            float? property = this.GetProperty<float?>(Property.MARGIN_RIGHT);
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_RIGHT
+                )));
         }
 
         /// <summary>Sets the right margin, measured in points</summary>
@@ -280,9 +280,9 @@ namespace iText.Layout {
         /// <summary>Gets the top margin, measured in points</summary>
         /// <returns>a <c>float</c> containing the top margin value</returns>
         public virtual float GetTopMargin() {
-            float? property = ((float?)this.GetProperty<float?>(Property.MARGIN_TOP));
-            return (float)(float)((float)(property != null ? property : ((float?)this.GetDefaultProperty<float>(Property
-                .MARGIN_TOP))));
+            float? property = this.GetProperty<float?>(Property.MARGIN_TOP);
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_TOP
+                )));
         }
 
         /// <summary>Sets the top margin, measured in points</summary>
@@ -294,9 +294,9 @@ namespace iText.Layout {
         /// <summary>Gets the bottom margin, measured in points</summary>
         /// <returns>a <c>float</c> containing the bottom margin value</returns>
         public virtual float GetBottomMargin() {
-            float? property = ((float?)this.GetProperty<float?>(Property.MARGIN_BOTTOM));
-            return (float)(float)((float)(property != null ? property : ((float?)this.GetDefaultProperty<float>(Property
-                .MARGIN_BOTTOM))));
+            float? property = this.GetProperty<float?>(Property.MARGIN_BOTTOM);
+            return (float)(float)((float)(property != null ? property : this.GetDefaultProperty<float>(Property.MARGIN_BOTTOM
+                )));
         }
 
         /// <summary>Sets the bottom margin, measured in points</summary>
@@ -461,10 +461,9 @@ namespace iText.Layout {
         /// specified for the document
         /// </returns>
         public virtual FootnotesProperties GetFootnotesProperties() {
-            FootnotesProperties property = ((FootnotesProperties)this.GetProperty<FootnotesProperties>(Property.FOOTNOTES_PROPERTIES
-                ));
-            return property != null ? property : ((FootnotesProperties)this.GetDefaultProperty<FootnotesProperties>(Property
-                .FOOTNOTES_PROPERTIES));
+            FootnotesProperties property = this.GetProperty<FootnotesProperties>(Property.FOOTNOTES_PROPERTIES);
+            return property != null ? property : this.GetDefaultProperty<FootnotesProperties>(Property.FOOTNOTES_PROPERTIES
+                );
         }
 
         /// <summary>

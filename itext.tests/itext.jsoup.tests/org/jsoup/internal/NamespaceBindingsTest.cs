@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -13,25 +13,26 @@ namespace Org.Jsoup.Internal {
             bindings.Put("p", "/base");
             bindings.PushScope();
             bindings.ApplyDeclarations(new Org.Jsoup.Nodes.Attributes().Put("xmlns:p", (String)"/one"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/one", bindings.Get("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/one", bindings.Get("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             bindings.PushScope();
             bindings.ApplyDeclarations(new Org.Jsoup.Nodes.Attributes().Put("xmlns:p", (String)""));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", bindings.Get("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", bindings.Get("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             bindings.Put("q", "/two");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/two", bindings.Get("q"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/two", bindings.Get("q"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             bindings.PopScope();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/one", bindings.Get("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNull(bindings.Get("q"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/one", bindings.Get("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNull(bindings.Get("q"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             bindings.PopScope();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("/base", bindings.Get("p"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceXml, bindings.Get("xml"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("/base", bindings.Get("p"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(Org.Jsoup.Parser.Parser.NamespaceXml, bindings.Get
+                ("xml"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]

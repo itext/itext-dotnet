@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -18,11 +18,11 @@ namespace Org.Jsoup.Integration {
             String html = "<p><opentag openattr>Hello</opentag></p>";
             String openClean = Org.Jsoup.Jsoup.Clean(html, openSafelist);
             String clean = Org.Jsoup.Jsoup.Clean(html, safelist);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p><opentag openattr=\"\">Hello</opentag></p>", TextUtil
-                .StripNewlines(openClean), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
-                );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<p>Hello</p>", clean, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p><opentag openattr=\"\">Hello</opentag></p>", 
+                TextUtil.StripNewlines(openClean), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<p>Hello</p>", clean, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // passes tags and attributes starting with "open"

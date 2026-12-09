@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -38,8 +38,8 @@ namespace Org.Jsoup.Parser {
                             tb.GetDocument().AppendChild(doctype);
                             tb.OnNodeInserted(doctype);
                             // todo: quirk state check on more doctype ids, if deemed useful (most are ancient legacy and presumably irrelevant)
-                            if (d.IsForceQuirks() || !doctype.Name().Equals("html") || SharpenRuntime.JavaString.EqualsIgnoreCase(doctype
-                                .GetPublicId(), "HTML")) {
+                            if (d.IsForceQuirks() || !doctype.Name().Equals("html") || iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase
+                                (doctype.GetPublicId(), "HTML")) {
                                 tb.GetDocument().GetQuirksMode(Document.QuirksMode.quirks);
                             }
                             tb.Transition(HtmlTreeBuilderState.BeforeHtml);
@@ -570,7 +570,7 @@ namespace Org.Jsoup.Parser {
                                 }
                                 // pop up to html element
                                 while (stack.Count > 1) {
-                                    SharpenRuntime.JavaList.RemoveAt(stack, stack.Count - 1);
+                                    iText.Sharpen.Runtime.JavaList.RemoveAt(stack, stack.Count - 1);
                                 }
                                 tb.InsertElementFor(startTag);
                                 tb.Transition(HtmlTreeBuilderState.InFrameset);
@@ -642,7 +642,7 @@ namespace Org.Jsoup.Parser {
                     case "input": {
                         tb.ReconstructFormattingElements();
                         el = tb.InsertEmptyElementFor(startTag);
-                        if (!SharpenRuntime.JavaString.EqualsIgnoreCase(el.Attr("type"), "hidden")) {
+                        if (!iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(el.Attr("type"), "hidden")) {
                             tb.FramesetOk(false);
                         }
                         break;
@@ -1442,8 +1442,8 @@ namespace Org.Jsoup.Parser {
                                                             }
                                                             else {
                                                                 if (name.Equals("input")) {
-                                                                    if (!(startTag.HasAttributes() && SharpenRuntime.JavaString.EqualsIgnoreCase(startTag.attributes.Get("type"
-                                                                        ), "hidden"))) {
+                                                                    if (!(startTag.HasAttributes() && iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(startTag.attributes.Get
+                                                                        ("type"), "hidden"))) {
                                                                         return this.AnythingElse(t, tb);
                                                                     }
                                                                     else {
@@ -2682,7 +2682,7 @@ namespace Org.Jsoup.Parser {
                         }
                         // Any other end tag
                         List<Element> stack = tb.GetStack();
-                        if (SharpenRuntime.JavaList.IsEmpty(stack)) {
+                        if (iText.Sharpen.Runtime.JavaList.IsEmpty(stack)) {
                             Validate.Wtf("Stack unexpectedly empty");
                         }
                         int i = stack.Count - 1;
@@ -2730,7 +2730,7 @@ namespace Org.Jsoup.Parser {
             /// <summary>Pops foreign elements, then reprocesses the breakout token as HTML.</summary>
             internal bool BreakoutToHtml(Token t, HtmlTreeBuilder tb) {
                 // https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign
-                while (!SharpenRuntime.JavaList.IsEmpty(tb.GetStack())) {
+                while (!iText.Sharpen.Runtime.JavaList.IsEmpty(tb.GetStack())) {
                     Element current = tb.CurrentElement();
                     if (Org.Jsoup.Parser.Parser.NamespaceHtml.Equals(current.Tag().Namespace()) || HtmlTreeBuilder.IsMathmlTextIntegration
                         (current) || HtmlTreeBuilder.IsHtmlIntegration(current)) {
@@ -2963,7 +2963,7 @@ namespace Org.Jsoup.Parser {
 //\endcond
 
         public override string ToString() {
-            return SharpenRuntime.JavaEnum.Name(this);
+            return iText.Sharpen.Runtime.JavaEnum.Name(this);
         }
     }
 //\endcond

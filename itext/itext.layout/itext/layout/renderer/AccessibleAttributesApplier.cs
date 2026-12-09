@@ -116,7 +116,7 @@ namespace iText.Layout.Renderer {
         }
 
         private static void ApplyCommonLayoutAttributes(AbstractRenderer renderer, PdfDictionary attributes) {
-            Background background = ((Background)renderer.GetProperty<Background>(Property.BACKGROUND));
+            Background background = renderer.GetProperty<Background>(Property.BACKGROUND);
             if (background != null && background.GetColor() is DeviceRgb) {
                 attributes.Put(PdfName.BackgroundColor, new PdfArray(background.GetColor().GetColorValue()));
             }
@@ -184,8 +184,7 @@ namespace iText.Layout.Renderer {
             if (firstLineIndent != null && (float)firstLineIndent != 0) {
                 attributes.Put(PdfName.TextIndent, new PdfNumber((float)(float)firstLineIndent));
             }
-            TextAlignment? textAlignment = ((TextAlignment?)renderer.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT
-                ));
+            TextAlignment? textAlignment = renderer.GetProperty<TextAlignment?>(Property.TEXT_ALIGNMENT);
             if (textAlignment != null && 
                         //for table cells there is an InlineAlign attribute (see below)
                         (!StandardRoles.TH.Equals(role) && !StandardRoles.TD.Equals(role))) {
@@ -202,19 +201,19 @@ namespace iText.Layout.Renderer {
                 // (even if user didn't explcitly specfied it). This is required due to specificity of large elements implementation,
                 // however in this case we cannot distinguish layout-specific and user-specified width properties.
                 if (!(renderer is TableRenderer) || ((Table)renderer.GetModelElement()).IsComplete()) {
-                    UnitValue width = ((UnitValue)renderer.GetProperty<UnitValue>(Property.WIDTH));
+                    UnitValue width = renderer.GetProperty<UnitValue>(Property.WIDTH);
                     if (width != null && width.IsPointValue()) {
                         attributes.Put(PdfName.Width, new PdfNumber(width.GetValue()));
                     }
                 }
-                UnitValue height = ((UnitValue)renderer.GetProperty<UnitValue>(Property.HEIGHT));
+                UnitValue height = renderer.GetProperty<UnitValue>(Property.HEIGHT);
                 if (height != null && height.IsPointValue()) {
                     attributes.Put(PdfName.Height, new PdfNumber(height.GetValue()));
                 }
             }
             if (StandardRoles.TH.Equals(role) || StandardRoles.TD.Equals(role)) {
-                HorizontalAlignment? horizontalAlignment = ((HorizontalAlignment?)renderer.GetProperty<HorizontalAlignment?
-                    >(Property.HORIZONTAL_ALIGNMENT));
+                HorizontalAlignment? horizontalAlignment = renderer.GetProperty<HorizontalAlignment?>(Property.HORIZONTAL_ALIGNMENT
+                    );
                 if (horizontalAlignment != null) {
                     attributes.Put(PdfName.BlockAlign, TransformBlockAlignToName(horizontalAlignment));
                 }
@@ -271,14 +270,14 @@ namespace iText.Layout.Renderer {
         private static void ApplyIllustrationLayoutAttributes(AbstractRenderer renderer, PdfDictionary attributes) {
             Rectangle bbox = renderer.GetOccupiedArea().GetBBox();
             attributes.Put(PdfName.BBox, new PdfArray(bbox));
-            UnitValue width = ((UnitValue)renderer.GetProperty<UnitValue>(Property.WIDTH));
+            UnitValue width = renderer.GetProperty<UnitValue>(Property.WIDTH);
             if (width != null && width.IsPointValue()) {
                 attributes.Put(PdfName.Width, new PdfNumber(width.GetValue()));
             }
             else {
                 attributes.Put(PdfName.Width, new PdfNumber(bbox.GetWidth()));
             }
-            UnitValue height = ((UnitValue)renderer.GetProperty<UnitValue>(Property.HEIGHT));
+            UnitValue height = renderer.GetProperty<UnitValue>(Property.HEIGHT);
             if (height != null) {
                 attributes.Put(PdfName.Height, new PdfNumber(height.GetValue()));
             }
@@ -330,9 +329,9 @@ namespace iText.Layout.Renderer {
         }
 
         private static void ApplyBorderAttributes(AbstractRenderer renderer, PdfDictionary attributes) {
-            bool borderPropertiesSet = ((Border)renderer.GetProperty<Border>(Property.BORDER_TOP)) != null || ((Border
-                )renderer.GetProperty<Border>(Property.BORDER_RIGHT)) != null || ((Border)renderer.GetProperty<Border>
-                (Property.BORDER_BOTTOM)) != null || ((Border)renderer.GetProperty<Border>(Property.BORDER_LEFT)) != null;
+            bool borderPropertiesSet = renderer.GetProperty<Border>(Property.BORDER_TOP) != null || renderer.GetProperty
+                <Border>(Property.BORDER_RIGHT) != null || renderer.GetProperty<Border>(Property.BORDER_BOTTOM) != null
+                 || renderer.GetProperty<Border>(Property.BORDER_LEFT) != null;
             if (borderPropertiesSet) {
                 PdfArray borderColors = new PdfArray();
                 PdfArray borderTypes = new PdfArray();

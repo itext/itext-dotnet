@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -49,7 +49,7 @@ namespace Org.Jsoup.Parser {
 
         /// <summary>Normalizes a tag name according to the case preservation setting.</summary>
         public virtual String NormalizeTag(String name) {
-            name = SharpenRuntime.JavaString.Trim(name);
+            name = iText.Sharpen.Runtime.JavaString.Trim(name);
             if (!preserveTagCase) {
                 name = Normalizer.LowerCase(name);
             }
@@ -58,7 +58,7 @@ namespace Org.Jsoup.Parser {
 
         /// <summary>Normalizes an attribute according to the case preservation setting.</summary>
         public virtual String NormalizeAttribute(String name) {
-            name = SharpenRuntime.JavaString.Trim(name);
+            name = iText.Sharpen.Runtime.JavaString.Trim(name);
             if (!preserveAttributeCase) {
                 name = Normalizer.LowerCase(name);
             }

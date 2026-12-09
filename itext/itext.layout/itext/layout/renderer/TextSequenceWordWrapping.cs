@@ -769,9 +769,9 @@ namespace iText.Layout.Renderer {
         }
 
         private static WritingMode? GetWritingMode(AbstractRenderer renderer) {
-            WritingMode? writingMode = ((WritingMode?)renderer.GetProperty<WritingMode?>(Property.WRITING_MODE));
-            if (writingMode != null && ((VerticalTextOrientation)renderer.GetProperty<VerticalTextOrientation?>(Property
-                .TEXT_ORIENTATION)) == VerticalTextOrientation.UPRIGHT) {
+            WritingMode? writingMode = renderer.GetProperty<WritingMode?>(Property.WRITING_MODE);
+            if (writingMode != null && renderer.GetProperty<VerticalTextOrientation?>(Property.TEXT_ORIENTATION) == VerticalTextOrientation
+                .UPRIGHT) {
                 return writingMode;
             }
             return WritingMode.HORIZONTAL_TB;

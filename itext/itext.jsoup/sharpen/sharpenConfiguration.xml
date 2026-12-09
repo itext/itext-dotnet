@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<configuration>
+    <!--
+      Paths are relative to src/main/java or src/test/java, a file is ignored when its path ends with one of them.
+    -->
+    <ignored>
+        <java>
+            <fileset reason="Command line examples, not part of the library jar">
+                <file path="org/jsoup/examples/HtmlToPlainText.java"/>
+                <file path="org/jsoup/examples/ListLinks.java"/>
+                <file path="org/jsoup/examples/Wikipedia.java"/>
+                <file path="org/jsoup/examples/package-info.java"/>
+            </fileset>
+            <fileset reason="HTTP layer (java.net, javax.net.ssl), fetching documents is not part of the .NET port">
+                <file path="org/jsoup/Connection.java"/>
+                <file path="org/jsoup/HttpStatusException.java"/>
+                <file path="org/jsoup/UnsupportedMimeTypeException.java"/>
+                <file path="org/jsoup/helper/AuthenticationHandler.java"/>
+                <file path="org/jsoup/helper/CookieUtil.java"/>
+                <file path="org/jsoup/helper/HttpConnection.java"/>
+                <file path="org/jsoup/helper/UrlBuilder.java"/>
+                <file path="org/jsoup/helper/RequestAuthenticator.java"/>
+                <file path="org/jsoup/helper/RequestDispatch.java"/>
+                <file path="org/jsoup/helper/RequestExecutor.java"/>
+                <file path="org/jsoup/helper/UrlConnectionExecutor.java"/>
+            </fileset>
+            <fileset reason="Tests and test servers of the HTTP layer">
+                <file path="org/jsoup/integration/netty/NettyProxyServer.java"/>
+                <file path="org/jsoup/integration/netty/NettySupport.java"/>
+                <file path="org/jsoup/integration/netty/NettyTestServer.java"/>
+                <file path="org/jsoup/integration/netty/RawResponseWriter.java"/>
+                <file path="org/jsoup/integration/netty/RouteHandler.java"/>
+                <file path="org/jsoup/integration/netty/TestPart.java"/>
+                <file path="org/jsoup/integration/netty/TestRequest.java"/>
+                <file path="org/jsoup/integration/netty/TestResponse.java"/>
+                <file path="org/jsoup/integration/netty/TestResponseTest.java"/>
+                <file path="org/jsoup/integration/routes/CookieRoute.java"/>
+                <file path="org/jsoup/integration/routes/DeflateRoute.java"/>
+                <file path="org/jsoup/integration/routes/EchoRoute.java"/>
+                <file path="org/jsoup/integration/routes/FileRoute.java"/>
+                <file path="org/jsoup/integration/routes/HelloRoute.java"/>
+                <file path="org/jsoup/integration/routes/InterruptedRoute.java"/>
+                <file path="org/jsoup/integration/routes/RedirectRoute.java"/>
+                <file path="org/jsoup/integration/routes/SlowRider.java"/>
+                <file path="org/jsoup/integration/ConnectIT.java"/>
+                <file path="org/jsoup/integration/ConnectTest.java"/>
+                <file path="org/jsoup/integration/SessionIT.java"/>
+                <file path="org/jsoup/integration/SessionTest.java"/>
+                <file path="org/jsoup/integration/ProxyTest.java"/>
+                <file path="org/jsoup/integration/TestAuth.java"/>
+                <file path="org/jsoup/integration/TestServer.java"/>
+                <file path="org/jsoup/integration/TestTls.java"/>
+                <file path="org/jsoup/helper/AuthenticationHandlerTest.java"/>
+                <file path="org/jsoup/helper/CookieUtilTest.java"/>
+                <file path="org/jsoup/helper/HttpConnectionTest.java"/>
+                <file path="org/jsoup/nodes/FormElementTest.java"/>
+            </fileset>
+            <fileset reason="Manual benchmark utility, not a test and not used by the tests">
+                <file path="org/jsoup/integration/Benchmark.java"/>
+            </fileset>
+            <fileset reason="Decodes an InputStream with java.nio, which System.IO.StreamReader does (see the mapping)">
+                <file path="org/jsoup/internal/SimpleStreamReader.java"/>
+            </fileset>
+            <fileset reason="Deprecated for removal and unused">
+                <file path="org/jsoup/internal/Functions.java"/>
+            </fileset>
+            <fileset reason="re2j is an optional java regex engine without a .NET counterpart">
+                <file path="org/jsoup/helper/Re2jRegex.java"/>
+            </fileset>
+            <fileset reason="Conversion to org.w3c.dom (javax.xml) and the xpath selection built on it">
+                <file path="org/jsoup/helper/W3CDom.java"/>
+                <file path="org/jsoup/helper/W3CDomTest.java"/>
+                <file path="org/jsoup/select/XpathTest.java"/>
+            </fileset>
+            <fileset reason="Not used by the jsoup copy embedded in iText core (styled-xml-parser)">
+                <file path="org/jsoup/parser/StreamParser.java"/>
+                <file path="org/jsoup/parser/StreamParserTest.java"/>
+            </fileset>
+            <fileset reason="Tool that downloads the entity definitions from w3.org">
+                <file path="org/jsoup/nodes/BuildEntities.java"/>
+            </fileset>
+        </java>
+    </ignored>
+</configuration>

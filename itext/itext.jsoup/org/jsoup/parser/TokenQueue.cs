@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -324,7 +324,7 @@ OUT_break: ;
         }
 
         private static void AppendEscapedCodepoint(StringBuilder @out, char c) {
-            @out.Append(Esc).Append(SharpenRuntime.JavaInteger.ToHexString(c)).Append(' ');
+            @out.Append(Esc).Append(iText.Sharpen.Runtime.JavaInteger.ToHexString(c)).Append(' ');
         }
 
         /// <summary>Pulls the next run of whitespace characters of the queue.</summary>
@@ -366,7 +366,7 @@ OUT_break: ;
                 throw new ArgumentException("CSS identifier expected, but end of input found");
             }
             // Fast path for CSS identifiers that don't contain escape sequences.
-            String identifier = reader.ConsumeMatching(new _LambdaAdapter12121((arg0) => Org.Jsoup.Parser.TokenQueue.IsIdent
+            String identifier = reader.ConsumeMatching(new _LambdaAdapter12256((arg0) => Org.Jsoup.Parser.TokenQueue.IsIdent
                 (arg0)));
             char c = Current();
             if (c != Esc && c != Unicode_Null) {
@@ -411,10 +411,10 @@ OUT_break: ;
             return StringUtil.ReleaseBuilder(@out);
         }
 
-        private sealed class _LambdaAdapter12121 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter12256 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter12121(System.Func<char, bool> callback) {
+            public _LambdaAdapter12256(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 
@@ -435,18 +435,18 @@ OUT_break: ;
             else {
                 reader.Unconsume();
                 // put back the first hex digit
-                String hexString = reader.ConsumeMatching(new _LambdaAdapter13899((arg0) => StringUtil.IsHexDigit(arg0)), 
+                String hexString = reader.ConsumeMatching(new _LambdaAdapter14034((arg0) => StringUtil.IsHexDigit(arg0)), 
                     6);
                 // consume up to 6 hex digits
                 int codePoint;
                 try {
-                    codePoint = SharpenRuntime.JavaInteger.ParseInt(hexString, 16);
+                    codePoint = iText.Sharpen.Runtime.JavaInteger.ParseInt(hexString, 16);
                 }
                 catch (FormatException e) {
                     throw new ArgumentException("Invalid escape sequence: " + hexString, e);
                 }
                 if (IsValidCodePoint(codePoint)) {
-                    SharpenRuntime.JavaStringBuilder.AppendCodePoint(@out, codePoint);
+                    iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(@out, codePoint);
                 }
                 else {
                     @out.Append(Replacement);
@@ -470,10 +470,10 @@ OUT_break: ;
             }
         }
 
-        private sealed class _LambdaAdapter13899 : CharacterReader.CharPredicate {
+        private sealed class _LambdaAdapter14034 : CharacterReader.CharPredicate {
             private System.Func<char, bool> callback;
 
-            public _LambdaAdapter13899(System.Func<char, bool> callback) {
+            public _LambdaAdapter14034(System.Func<char, bool> callback) {
                 this.callback = callback;
             }
 
@@ -506,8 +506,8 @@ OUT_break: ;
 
         // https://www.w3.org/TR/css-syntax-3/#consume-an-escaped-code-point
         private static bool IsValidCodePoint(int codePoint) {
-            return codePoint != 0 && SharpenRuntime.JavaCharacter.IsValidCodePoint(codePoint) && !Char.IsSurrogate((char
-                )codePoint);
+            return codePoint != 0 && iText.Sharpen.Runtime.JavaCharacter.IsValidCodePoint(codePoint) && !Char.IsSurrogate
+                ((char)codePoint);
         }
 
         private static readonly char[] CssIdentifierChars = new char[] { '-', '_' };

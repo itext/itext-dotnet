@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -29,7 +29,7 @@ namespace Org.Jsoup.Select {
         /// <param name="query">CSS query</param>
         private QueryParser(String query) {
             Validate.NotEmpty((String)query);
-            query = SharpenRuntime.JavaString.Trim(query);
+            query = iText.Sharpen.Runtime.JavaString.Trim(query);
             this.query = query;
             this.tq = new TokenQueue(query);
         }
@@ -441,7 +441,7 @@ namespace Org.Jsoup.Select {
         private Evaluator ByClass() {
             String className = tq.ConsumeCssIdentifier();
             Validate.NotEmpty((String)className);
-            return new Evaluator.Class(SharpenRuntime.JavaString.Trim(className));
+            return new Evaluator.Class(iText.Sharpen.Runtime.JavaString.Trim(className));
         }
 
         private Evaluator ByTag() {
@@ -453,14 +453,14 @@ namespace Org.Jsoup.Select {
             // namespaces:
             if (tagName.StartsWith("*|", System.StringComparison.Ordinal)) {
                 // namespaces: wildcard match equals(tagName) or ending in ":"+tagName
-                String plainTag = SharpenRuntime.JavaString.SubString(tagName, 2);
+                String plainTag = iText.Sharpen.Runtime.JavaString.SubString(tagName, 2);
                 // strip *|
                 return new CombiningEvaluator.Or(new Evaluator.Tag(plainTag), new Evaluator.TagEndsWith(":" + plainTag));
             }
             else {
                 if (tagName.EndsWith("|*", System.StringComparison.Ordinal)) {
                     // ns|*
-                    String ns = SharpenRuntime.JavaString.SubString(tagName, 0, tagName.Length - 2) + ":";
+                    String ns = iText.Sharpen.Runtime.JavaString.SubString(tagName, 0, tagName.Length - 2) + ":";
                     // strip |*, to ns:
                     return new Evaluator.TagStartsWith(ns);
                 }
@@ -490,7 +490,7 @@ namespace Org.Jsoup.Select {
             Evaluator eval;
             if (cq.IsEmpty()) {
                 if (key.StartsWith("^", System.StringComparison.Ordinal)) {
-                    eval = new Evaluator.AttributeStarting(SharpenRuntime.JavaString.SubString(key, 1));
+                    eval = new Evaluator.AttributeStarting(iText.Sharpen.Runtime.JavaString.SubString(key, 1));
                 }
                 else {
                     if (key.Equals("*")) {
@@ -540,10 +540,10 @@ namespace Org.Jsoup.Select {
         }
 
         //pseudo selectors :first-child, :last-child, :nth-child, ...
-        private static readonly System.Text.RegularExpressions.Regex NthStepOffset = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex NthStepOffset = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("(([+-])?(\\d+)?)n(\\s*([+-])?\\s*\\d+)?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-        private static readonly System.Text.RegularExpressions.Regex NthOffset = SharpenRuntime.Regex.StringUtil.RegexCompile
+        private static readonly System.Text.RegularExpressions.Regex NthOffset = iText.Sharpen.Runtime.Regex.StringUtil.RegexCompile
             ("([+-])?(\\d+)");
 
         private Evaluator CssNthChild(bool last, bool ofType) {
@@ -561,25 +561,25 @@ namespace Org.Jsoup.Select {
                     offset = 0;
                 }
                 else {
-                    SharpenRuntime.Regex.Matcher stepOffsetM;
-                    SharpenRuntime.Regex.Matcher stepM;
-                    if ((stepOffsetM = SharpenRuntime.Regex.Matcher.Match(NthStepOffset, arg)).Matches()) {
+                    iText.Sharpen.Runtime.Regex.Matcher stepOffsetM;
+                    iText.Sharpen.Runtime.Regex.Matcher stepM;
+                    if ((stepOffsetM = iText.Sharpen.Runtime.Regex.Matcher.Match(NthStepOffset, arg)).Matches()) {
                         if (stepOffsetM.Group(3) != null) {
                             // has digits, like 3n+2 or -3n+2
-                            step = Convert.ToInt32(SharpenRuntime.JavaString.ReplaceFirst(stepOffsetM.Group(1), "^\\+", ""), System.Globalization.CultureInfo.InvariantCulture
+                            step = Convert.ToInt32(iText.Sharpen.Runtime.JavaString.ReplaceFirst(stepOffsetM.Group(1), "^\\+", ""), System.Globalization.CultureInfo.InvariantCulture
                                 );
                         }
                         else {
                             // no digits, might be like n+2, or -n+2. if group(2) == "-", it’s -1;
                             step = "-".Equals(stepOffsetM.Group(2)) ? -1 : 1;
                         }
-                        offset = stepOffsetM.Group(4) != null ? Convert.ToInt32(SharpenRuntime.JavaString.ReplaceFirst(stepOffsetM
+                        offset = stepOffsetM.Group(4) != null ? Convert.ToInt32(iText.Sharpen.Runtime.JavaString.ReplaceFirst(stepOffsetM
                             .Group(4), "^\\+", ""), System.Globalization.CultureInfo.InvariantCulture) : 0;
                     }
                     else {
-                        if ((stepM = SharpenRuntime.Regex.Matcher.Match(NthOffset, arg)).Matches()) {
+                        if ((stepM = iText.Sharpen.Runtime.Regex.Matcher.Match(NthOffset, arg)).Matches()) {
                             step = 0;
-                            offset = Convert.ToInt32(SharpenRuntime.JavaString.ReplaceFirst(stepM.Group(), "^\\+", ""), System.Globalization.CultureInfo.InvariantCulture
+                            offset = Convert.ToInt32(iText.Sharpen.Runtime.JavaString.ReplaceFirst(stepM.Group(), "^\\+", ""), System.Globalization.CultureInfo.InvariantCulture
                                 );
                         }
                         else {
@@ -588,8 +588,9 @@ namespace Org.Jsoup.Select {
                     }
                 }
             }
-            return ofType ? (last ? (Evaluator)new Evaluator.IsNthLastOfType(step, offset) : new Evaluator.IsNthOfType(step, offset
-                )) : (last ? (Evaluator)new Evaluator.IsNthLastChild(step, offset) : new Evaluator.IsNthChild(step, offset));
+            return ofType ? (last ? (Evaluator)new Evaluator.IsNthLastOfType(step, offset) : new Evaluator.IsNthOfType
+                (step, offset)) : (last ? (Evaluator)new Evaluator.IsNthLastChild(step, offset) : new Evaluator.IsNthChild
+                (step, offset));
         }
 
         private String ConsumeParens() {
@@ -597,7 +598,7 @@ namespace Org.Jsoup.Select {
         }
 
         private int ConsumeIndex() {
-            String index = SharpenRuntime.JavaString.Trim(ConsumeParens());
+            String index = iText.Sharpen.Runtime.JavaString.Trim(ConsumeParens());
             Validate.IsTrue(StringUtil.IsNumeric(index), "Index must be numeric");
             return Convert.ToInt32(index, System.Globalization.CultureInfo.InvariantCulture);
         }
@@ -634,7 +635,8 @@ namespace Org.Jsoup.Select {
             String query = own ? ":containsWholeOwnText" : ":containsWholeText";
             String searchText = TokenQueue.Unescape(ConsumeParens());
             Validate.NotEmpty((String)searchText, query + "(text) query must not be empty");
-            return own ? (Evaluator)new Evaluator.ContainsWholeOwnText(searchText) : new Evaluator.ContainsWholeText(searchText);
+            return own ? (Evaluator)new Evaluator.ContainsWholeOwnText(searchText) : new Evaluator.ContainsWholeText(searchText
+                );
         }
 
         // pseudo selector :containsData(data)
@@ -664,7 +666,8 @@ namespace Org.Jsoup.Select {
             // don't unescape, as regex bits will be escaped
             Validate.NotEmpty((String)regex, query + "(regex) query must not be empty");
             Org.Jsoup.Helper.Regex pattern = Org.Jsoup.Helper.Regex.Compile(regex);
-            return own ? (Evaluator)new Evaluator.MatchesWholeOwnText(pattern) : new Evaluator.MatchesWholeText(pattern);
+            return own ? (Evaluator)new Evaluator.MatchesWholeOwnText(pattern) : new Evaluator.MatchesWholeText(pattern
+                );
         }
 
         // :not(selector)

@@ -157,7 +157,7 @@ namespace iText.Layout.Renderer {
                     // which calls AbstractRenderer#retrieveHeight where in case of BoxSizing we reduce the height for top
                     // padding and border. So to reduce the height for top + bottom border, padding and margin here we apply
                     // both top and bottom margin, but only bottom padding and border
-                    UnitValue paddingBottom = ((UnitValue)abstractRenderer.GetProperty<UnitValue>(Property.PADDING_BOTTOM));
+                    UnitValue paddingBottom = abstractRenderer.GetProperty<UnitValue>(Property.PADDING_BOTTOM);
                     if (paddingBottom.IsPointValue()) {
                         rectangle.DecreaseHeight(paddingBottom.GetValue());
                     }

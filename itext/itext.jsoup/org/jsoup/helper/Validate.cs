@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -23,8 +23,8 @@ namespace Org.Jsoup.Helper {
         /// <param name="param">the name of the parameter, for presentation in the validation exception.</param>
         public static void NotNullParam(Object obj, String param) {
             if (obj == null) {
-                throw new ValidationException(SharpenRuntime.JavaString.Format("The parameter '%s' must not be null.", param
-                    ));
+                throw new ValidationException(iText.Sharpen.Runtime.JavaString.Format("The parameter '%s' must not be null."
+                    , param));
             }
         }
 
@@ -68,7 +68,7 @@ namespace Org.Jsoup.Helper {
             )]
         public static Object EnsureNotNull(Object obj, String msg, params Object[] args) {
             if (obj == null) {
-                throw new ValidationException(SharpenRuntime.JavaString.Format(msg, args));
+                throw new ValidationException(iText.Sharpen.Runtime.JavaString.Format(msg, args));
             }
             else {
                 return obj;
@@ -102,7 +102,7 @@ namespace Org.Jsoup.Helper {
         /// <returns>the object, or throws an exception if it is null</returns>
         public static T ExpectNotNull<T>(T obj, String msg, params Object[] args) {
             if (obj == null) {
-                throw new ValidationException(SharpenRuntime.JavaString.Format(msg, args));
+                throw new ValidationException(iText.Sharpen.Runtime.JavaString.Format(msg, args));
             }
             else {
                 return obj;
@@ -173,8 +173,8 @@ namespace Org.Jsoup.Helper {
         /// <param name="param">the name of the parameter, for presentation in the validation exception.</param>
         public static void NotEmptyParam(String @string, String param) {
             if (@string == null || @string.Length == 0) {
-                throw new ValidationException(SharpenRuntime.JavaString.Format("The '%s' parameter must not be empty.", param
-                    ));
+                throw new ValidationException(iText.Sharpen.Runtime.JavaString.Format("The '%s' parameter must not be empty."
+                    , param));
             }
         }
 
@@ -213,7 +213,7 @@ namespace Org.Jsoup.Helper {
         /// <param name="msg">message to output.</param>
         /// <param name="args">the format arguments to the msg</param>
         public static void Fail(String msg, params Object[] args) {
-            throw new ValidationException(SharpenRuntime.JavaString.Format(msg, args));
+            throw new ValidationException(iText.Sharpen.Runtime.JavaString.Format(msg, args));
         }
     }
 }

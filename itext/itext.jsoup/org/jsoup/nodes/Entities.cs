@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -9,7 +9,7 @@ using System.Threading;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Parser;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>HTML entities, and escape routines.</summary>
@@ -70,14 +70,15 @@ namespace Org.Jsoup.Nodes {
 
             static EscapeMode() {
                 // sort the base names by length, for prefix matching
-                SharpenRuntime.JavaCollections.AddAll(baseSorted, Entities.EscapeMode.@base.nameKeys);
-                SharpenRuntime.JavaCollections.Sort(baseSorted, new _LambdaAdapter2140((a, b) => b.Length - a.Length));
+                iText.Sharpen.Runtime.JavaCollections.AddAll(baseSorted, Entities.EscapeMode.@base.nameKeys);
+                iText.Sharpen.Runtime.JavaCollections.Sort(baseSorted, new _LambdaAdapter2275((a, b) => b.Length - a.Length
+                    ));
             }
 
-            private sealed class _LambdaAdapter2140 : IComparer<String> {
+            private sealed class _LambdaAdapter2275 : IComparer<String> {
                 private System.Func<String, String, int> callback;
 
-                public _LambdaAdapter2140(System.Func<String, String, int> callback) {
+                public _LambdaAdapter2275(System.Func<String, String, int> callback) {
                     this.callback = callback;
                 }
 
@@ -155,22 +156,22 @@ namespace Org.Jsoup.Nodes {
         /// <param name="name">entity (e.g. "lt" or "amp")</param>
         /// <returns>the string value of the character(s) represented by this entity, or "" if not defined</returns>
         public static String GetByName(String name) {
-            String val = SharpenRuntime.JavaMap.Get(multipoints, name);
+            String val = iText.Sharpen.Runtime.JavaMap.Get(multipoints, name);
             if (val != null) {
                 return val;
             }
             int codepoint = Entities.EscapeMode.extended.CodepointForName(name);
             if (codepoint != empty) {
-                return SharpenRuntime.JavaString.FromCodePoints(new int[] { codepoint }, 0, 1);
+                return iText.Sharpen.Runtime.JavaString.FromCodePoints(new int[] { codepoint }, 0, 1);
             }
             return emptyName;
         }
 
         public static int CodepointsForName(String name, int[] codepoints) {
-            String val = SharpenRuntime.JavaMap.Get(multipoints, name);
+            String val = iText.Sharpen.Runtime.JavaMap.Get(multipoints, name);
             if (val != null) {
-                codepoints[0] = SharpenRuntime.JavaCharacter.CodePointAt(val, 0);
-                codepoints[1] = SharpenRuntime.JavaCharacter.CodePointAt(val, 1);
+                codepoints[0] = iText.Sharpen.Runtime.JavaCharacter.CodePointAt(val, 0);
+                codepoints[1] = iText.Sharpen.Runtime.JavaCharacter.CodePointAt(val, 1);
                 return 2;
             }
             int codepoint = Entities.EscapeMode.extended.CodepointForName(name);
@@ -248,15 +249,16 @@ namespace Org.Jsoup.Nodes {
 
         private static void DoEscape(String data, QuietAppendable accum, Entities.EscapeMode mode, Encoding charset
             , int options) {
-            Entities.CoreCharset coreCharset = Entities.CoreCharset.ByName(SharpenRuntime.JavaCharsets.Name(charset));
+            Entities.CoreCharset coreCharset = Entities.CoreCharset.ByName(iText.Sharpen.Runtime.JavaCharsets.Name(charset
+                ));
             Encoding fallback = EncoderFor(charset);
             int length = data.Length;
             int codePoint;
             bool lastWasWhite = false;
             bool reachedNonWhite = false;
             bool skipped = false;
-            for (int offset = 0; offset < length; offset += SharpenRuntime.JavaCharacter.CharCount(codePoint)) {
-                codePoint = SharpenRuntime.JavaCharacter.CodePointAt(data, offset);
+            for (int offset = 0; offset < length; offset += iText.Sharpen.Runtime.JavaCharacter.CharCount(codePoint)) {
+                codePoint = iText.Sharpen.Runtime.JavaCharacter.CodePointAt(data, offset);
                 if ((options & Normalise) != 0) {
                     if (StringUtil.IsWhitespace(codePoint)) {
                         if ((options & TrimLeading) != 0 && !reachedNonWhite) {
@@ -295,7 +297,7 @@ namespace Org.Jsoup.Nodes {
             }
             // surrogate pairs, split implementation for efficiency on single char common case (saves creating strings, char[]):
             char c = (char)codePoint;
-            if (codePoint < SharpenRuntime.JavaCharacter.MIN_SUPPLEMENTARY_CODE_POINT) {
+            if (codePoint < iText.Sharpen.Runtime.JavaCharacter.MIN_SUPPLEMENTARY_CODE_POINT) {
                 // html specific and required escapes:
                 switch (c) {
                     case '&': {
@@ -358,7 +360,7 @@ namespace Org.Jsoup.Nodes {
                 if (Entities.CanEncode(coreCharset, codePoint, fallback)) {
                     // reads into charBuf - we go through these steps to avoid GC objects as much as possible (would be a new String and a new char[2] for each character)
                     char[] chars = charBuf.Value;
-                    int len = SharpenRuntime.JavaCharacter.ToChars(codePoint, chars, 0);
+                    int len = iText.Sharpen.Runtime.JavaCharacter.ToChars(codePoint, chars, 0);
                     accum.Append(chars, 0, len);
                 }
                 else {
@@ -367,8 +369,8 @@ namespace Org.Jsoup.Nodes {
             }
         }
 
-        private static readonly ThreadLocal<char[]> charBuf = SharpenRuntime.JavaThreadLocal.WithInitial<char[]>((
-            ) => new char[2]);
+        private static readonly ThreadLocal<char[]> charBuf = iText.Sharpen.Runtime.JavaThreadLocal.WithInitial<char
+            []>(() => new char[2]);
 
         private static void AppendNbsp(QuietAppendable accum, Entities.EscapeMode escapeMode) {
             if (escapeMode != Entities.EscapeMode.xhtml) {
@@ -400,7 +402,7 @@ namespace Org.Jsoup.Nodes {
                 accum.Append('&').Append(name).Append(';');
             }
             else {
-                accum.Append("&#x").Append(SharpenRuntime.JavaInteger.ToHexString(codePoint)).Append(';');
+                accum.Append("&#x").Append(iText.Sharpen.Runtime.JavaInteger.ToHexString(codePoint)).Append(';');
             }
         }
 
@@ -433,16 +435,16 @@ namespace Org.Jsoup.Nodes {
             }
             if (charset == Entities.CoreCharset.utf) {
                 // reject unpaired UTF-16 surrogate code units; valid supplementary code points are outside this range
-                return codePoint < SharpenRuntime.JavaCharacter.MIN_SURROGATE
-                    || codePoint > SharpenRuntime.JavaCharacter.MAX_SURROGATE;
+                return codePoint < iText.Sharpen.Runtime.JavaCharacter.MIN_SURROGATE
+                    || codePoint > iText.Sharpen.Runtime.JavaCharacter.MAX_SURROGATE;
             }
-            if (codePoint < SharpenRuntime.JavaCharacter.MIN_SUPPLEMENTARY_CODE_POINT) {
-                return SharpenRuntime.JavaCharsets.CanEncode(fallback, (char)codePoint);
+            if (codePoint < iText.Sharpen.Runtime.JavaCharacter.MIN_SUPPLEMENTARY_CODE_POINT) {
+                return iText.Sharpen.Runtime.JavaCharsets.CanEncode(fallback, (char)codePoint);
             }
             // check the complete UTF-16 pair; checking only the low 16 bits could accept an unencodable code point
             char[] chars = charBuf.Value;
-            int len = SharpenRuntime.JavaCharacter.ToChars(codePoint, chars, 0);
-            return SharpenRuntime.JavaCharsets.CanEncode(fallback, SharpenRuntime.JavaCharsets.Wrap(chars, 0, len));
+            int len = iText.Sharpen.Runtime.JavaCharacter.ToChars(codePoint, chars, 0);
+            return iText.Sharpen.Runtime.JavaCharsets.CanEncode(fallback, iText.Sharpen.Runtime.JavaCharsets.Wrap(chars, 0, len));
         }
 
 
@@ -495,7 +497,7 @@ namespace Org.Jsoup.Nodes {
         private static Encoding EncoderFor(Encoding charset) {
             Encoding encoder = LocalEncoder.Value;
             if (encoder == null || !encoder.Equals(charset)) {
-                encoder = SharpenRuntime.JavaCharsets.NewEncoder(charset);
+                encoder = iText.Sharpen.Runtime.JavaCharsets.NewEncoder(charset);
                 LocalEncoder.Value = encoder;
             }
             return encoder;
@@ -512,27 +514,27 @@ namespace Org.Jsoup.Nodes {
                     // NotNestedLessLess=10913,824;1887&
                     String name = reader.ConsumeTo('=');
                     reader.Advance();
-                    int cp1 = SharpenRuntime.JavaInteger.ParseInt(reader.ConsumeToAny(codeDelims), codepointRadix);
+                    int cp1 = iText.Sharpen.Runtime.JavaInteger.ParseInt(reader.ConsumeToAny(codeDelims), codepointRadix);
                     char codeDelim = reader.Current();
                     reader.Advance();
                     int cp2;
                     if (codeDelim == ',') {
-                        cp2 = SharpenRuntime.JavaInteger.ParseInt(reader.ConsumeTo(';'), codepointRadix);
+                        cp2 = iText.Sharpen.Runtime.JavaInteger.ParseInt(reader.ConsumeTo(';'), codepointRadix);
                         reader.Advance();
                     }
                     else {
                         cp2 = empty;
                     }
                     String indexS = reader.ConsumeTo('&');
-                    int index = SharpenRuntime.JavaInteger.ParseInt(indexS, codepointRadix);
+                    int index = iText.Sharpen.Runtime.JavaInteger.ParseInt(indexS, codepointRadix);
                     reader.Advance();
                     e.nameKeys[i] = name;
                     e.codeVals[i] = cp1;
                     e.codeKeys[index] = cp1;
                     e.nameVals[index] = name;
                     if (cp2 != empty) {
-                        SharpenRuntime.JavaMap.Put(multipoints, name, SharpenRuntime.JavaString.FromCodePoints(new int[] { cp1, cp2
-                             }, 0, 2));
+                        iText.Sharpen.Runtime.JavaMap.Put(multipoints, name, iText.Sharpen.Runtime.JavaString.FromCodePoints(new int
+                            [] { cp1, cp2 }, 0, 2));
                     }
                     i++;
                 }

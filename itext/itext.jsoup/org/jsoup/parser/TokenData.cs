@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -68,15 +68,16 @@ namespace Org.Jsoup.Parser {
 //\cond DO_NOT_DOCUMENT
         internal virtual void AppendCodePoint(int codepoint) {
             if (builder != null) {
-                SharpenRuntime.JavaStringBuilder.AppendCodePoint(builder, codepoint);
+                iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(builder, codepoint);
             }
             else {
                 if (value != null) {
                     FlipToBuilder();
-                    SharpenRuntime.JavaStringBuilder.AppendCodePoint(builder, codepoint);
+                    iText.Sharpen.Runtime.JavaStringBuilder.AppendCodePoint(builder, codepoint);
                 }
                 else {
-                    value = (String)SharpenRuntime.JavaString.ValueOf(SharpenRuntime.JavaCharacter.ToChars(codepoint));
+                    value = (String)iText.Sharpen.Runtime.JavaString.ValueOf(iText.Sharpen.Runtime.JavaCharacter.ToChars(codepoint
+                        ));
                 }
             }
         }

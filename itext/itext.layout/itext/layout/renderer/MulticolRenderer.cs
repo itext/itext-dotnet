@@ -99,8 +99,8 @@ namespace iText.Layout.Renderer {
             }
             else {
                 if (layoutResult.GetOverflowRenderer() == null) {
-                    ContinuousContainer continuousContainer = ((ContinuousContainer)this.GetProperty<ContinuousContainer>(Property
-                        .TREAT_AS_CONTINUOUS_CONTAINER_RESULT));
+                    ContinuousContainer continuousContainer = this.GetProperty<ContinuousContainer>(Property.TREAT_AS_CONTINUOUS_CONTAINER_RESULT
+                        );
                     if (continuousContainer != null) {
                         continuousContainer.ReApplyProperties(this);
                     }
@@ -142,7 +142,7 @@ namespace iText.Layout.Renderer {
             base.DrawBorder(drawContext);
             Rectangle borderRect = ApplyMargins(occupiedArea.GetBBox().Clone(), GetMargins(), false);
             bool isAreaClipped = ClipBorderArea(drawContext, borderRect);
-            Border gap = ((Border)this.GetProperty<Border>(Property.COLUMN_GAP_BORDER));
+            Border gap = this.GetProperty<Border>(Property.COLUMN_GAP_BORDER);
             if (GetChildRenderers().IsEmpty() || gap == null || gap.GetWidth() <= ZERO_DELTA) {
                 return;
             }
@@ -288,9 +288,9 @@ namespace iText.Layout.Renderer {
 
         // Algorithm is based on pseudo algorithm from https://www.w3.org/TR/css-multicol-1/#propdef-column-span
         private void CalculateColumnCountAndWidth(float initialWidth) {
-            int? columnCountTemp = (int?)((int?)this.GetProperty<int?>(Property.COLUMN_COUNT));
-            float? columnWidthTemp = (float?)((float?)this.GetProperty<float?>(Property.COLUMN_WIDTH));
-            float? columnGapTemp = (float?)((float?)this.GetProperty<float?>(Property.COLUMN_GAP));
+            int? columnCountTemp = (int?)this.GetProperty<int?>(Property.COLUMN_COUNT);
+            float? columnWidthTemp = (float?)this.GetProperty<float?>(Property.COLUMN_WIDTH);
+            float? columnGapTemp = (float?)this.GetProperty<float?>(Property.COLUMN_GAP);
             this.columnGap = columnGapTemp == null ? 0f : columnGapTemp.Value;
             if ((columnCountTemp == null && columnWidthTemp == null) || (columnCountTemp != null && columnCountTemp.Value
                  < 0) || (columnWidthTemp != null && columnWidthTemp.Value < 0) || (this.columnGap < 0)) {

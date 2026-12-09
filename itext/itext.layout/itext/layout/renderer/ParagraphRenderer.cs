@@ -96,16 +96,15 @@ namespace iText.Layout.Renderer {
 
         /// <summary><inheritDoc/></summary>
         public override LayoutResult Layout(LayoutContext layoutContext) {
-            ParagraphOrphansControl orphansControl = ((ParagraphOrphansControl)this.GetProperty<ParagraphOrphansControl
-                >(Property.ORPHANS_CONTROL));
-            ParagraphWidowsControl widowsControl = ((ParagraphWidowsControl)this.GetProperty<ParagraphWidowsControl>(Property
-                .WIDOWS_CONTROL));
+            ParagraphOrphansControl orphansControl = this.GetProperty<ParagraphOrphansControl>(Property.ORPHANS_CONTROL
+                );
+            ParagraphWidowsControl widowsControl = this.GetProperty<ParagraphWidowsControl>(Property.WIDOWS_CONTROL);
             if (orphansControl != null || widowsControl != null) {
                 return OrphansWidowsLayoutHelper.OrphansWidowsAwareLayout(this, layoutContext, orphansControl, widowsControl
                     );
             }
-            if (RenderingMode.SVG_MODE == ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE)) 
-                && (!TypographyUtils.IsPdfCalligraphAvailable() || IsVerticalWriting())) {
+            if (RenderingMode.SVG_MODE == this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) && (!TypographyUtils
+                .IsPdfCalligraphAvailable() || IsVerticalWriting())) {
                 // BASE_DIRECTION property is always set to the SVG text since we can't easily check whether typography is
                 // available at svg module level, but it makes no sense without typography, so it is removed here.
                 this.DeleteProperty(Property.BASE_DIRECTION);
@@ -141,14 +140,12 @@ namespace iText.Layout.Renderer {
                 marginsCollapseHandler = new MarginsCollapseHandler(this, layoutContext.GetMarginsCollapseInfo());
             }
             ContinuousContainer.SetupContinuousContainerIfNeeded(this);
-            OverflowPropertyValue? overflowX = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property
-                .OVERFLOW_X));
+            OverflowPropertyValue? overflowX = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_X);
             bool? nowrapProp = this.GetPropertyAsBoolean(Property.NO_SOFT_WRAP_INLINE);
             currentRenderer.SetProperty(Property.NO_SOFT_WRAP_INLINE, nowrapProp);
             bool notAllKidsAreFloats = false;
             IList<Rectangle> floatRendererAreas = layoutContext.GetFloatRendererAreas();
-            FloatPropertyValue? floatPropertyValue = ((FloatPropertyValue?)this.GetProperty<FloatPropertyValue?>(Property
-                .FLOAT));
+            FloatPropertyValue? floatPropertyValue = this.GetProperty<FloatPropertyValue?>(Property.FLOAT);
             float clearHeightCorrection = FloatingHelper.CalculateClearHeightCorrection(this, floatRendererAreas, parentBBox
                 );
             FloatingHelper.ApplyClearance(parentBBox, marginsCollapseHandler, clearHeightCorrection, FloatingHelper.IsRendererFloating
@@ -167,8 +164,8 @@ namespace iText.Layout.Renderer {
             float? rotation = this.GetPropertyAsFloat(Property.ROTATION_ANGLE);
             float? blockMaxHeight = RetrieveMaxHeight();
             OverflowPropertyValue? overflowY = (null == blockMaxHeight || (float)blockMaxHeight > parentBBox.GetHeight
-                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : ((OverflowPropertyValue?)this.GetProperty
-                <OverflowPropertyValue?>(Property.OVERFLOW_Y));
+                ()) && !wasParentsHeightClipped ? OverflowPropertyValue.FIT : this.GetProperty<OverflowPropertyValue?>
+                (Property.OVERFLOW_Y);
             if (rotation != null && !FloatingHelper.IsRendererFloating(this)) {
                 blockWidth = RotationUtils.RetrieveRotatedLayoutWidth(parentBBox.GetWidth(), parentBBox.GetHeight(), this);
             }
@@ -249,7 +246,7 @@ namespace iText.Layout.Renderer {
                         float heightDifference = layoutBox.GetHeight() - (float)(float)parentRecursiveHeight;
                         layoutBox.SetHeight((float)(float)parentRecursiveHeight);
                         layoutBox.SetY(layoutBox.GetY() + heightDifference);
-                        overflowY = ((OverflowPropertyValue?)this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_Y));
+                        overflowY = this.GetProperty<OverflowPropertyValue?>(Property.OVERFLOW_Y);
                     }
                 }
             }
@@ -271,8 +268,8 @@ namespace iText.Layout.Renderer {
                     //relayouting the child for allowing the vertical overflow in order to take into account the negative
                     // leading adjustment in case of a clipped-height context
                     if (layoutContext.IsClippedHeight()) {
-                        OverflowPropertyValue? previousOverflowProperty = ((OverflowPropertyValue?)currentRenderer.GetProperty<OverflowPropertyValue?
-                            >(Property.OVERFLOW_Y));
+                        OverflowPropertyValue? previousOverflowProperty = currentRenderer.GetProperty<OverflowPropertyValue?>(Property
+                            .OVERFLOW_Y);
                         currentRenderer.SetProperty(Property.OVERFLOW_Y, OverflowPropertyValue.VISIBLE);
                         lineLayoutContext.SetClippedHeight(true);
                         result = (LineLayoutResult)((LineRenderer)currentRenderer.SetParent(this)).Layout(lineLayoutContext);
@@ -318,15 +315,15 @@ namespace iText.Layout.Renderer {
                     ApplyTextAlignment(textAlignment, result, processedRenderer, layoutBox, floatRendererAreas, onlyOverflowedFloatsLeft
                         , lineIndent, false);
                 }
-                Leading leading = RenderingMode.HTML_MODE.Equals(((RenderingMode?)this.GetProperty<RenderingMode?>(Property
-                    .RENDERING_MODE))) ? null : ((Leading)this.GetProperty<Leading>(Property.LEADING));
+                Leading leading = RenderingMode.HTML_MODE.Equals(this.GetProperty<RenderingMode?>(Property.RENDERING_MODE)
+                    ) ? null : this.GetProperty<Leading>(Property.LEADING);
                 // could be false if e.g. line contains only floats
                 bool lineHasContent = processedRenderer != null && processedRenderer.GetOccupiedArea().GetBBox().GetHeight
                     () > 0;
                 bool isFit = processedRenderer != null;
                 float deltaY = 0;
-                if (isFit && ((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE)) != RenderingMode.
-                    HTML_MODE && !isVerticalWriting) {
+                if (isFit && this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) != RenderingMode.HTML_MODE && !isVerticalWriting
+                    ) {
                     if (lineHasContent) {
                         float indentFromLastLine = previousDescent - lastLineBottomLeadingIndent - (leading != null ? processedRenderer
                             .GetTopLeadingIndent(leading) : 0) - processedRenderer.GetMaxAscent();
@@ -499,8 +496,7 @@ namespace iText.Layout.Renderer {
                     }
                 }
             }
-            if (((RenderingMode?)this.GetProperty<RenderingMode?>(Property.RENDERING_MODE)) != RenderingMode.HTML_MODE
-                ) {
+            if (this.GetProperty<RenderingMode?>(Property.RENDERING_MODE) != RenderingMode.HTML_MODE) {
                 float moveDown = lastLineBottomLeadingIndent;
                 if (IsOverflowFit(overflowY) && moveDown > occupiedArea.GetBBox().GetY() - layoutBox.GetY()) {
                     moveDown = occupiedArea.GetBBox().GetY() - layoutBox.GetY();
@@ -532,8 +528,8 @@ namespace iText.Layout.Renderer {
                 floatRendererAreas.RetainAll(nonChildFloatingRendererAreas);
                 return new LayoutResult(LayoutResult.NOTHING, null, null, this, this);
             }
-            ContinuousContainer continuousContainer = ((ContinuousContainer)this.GetProperty<ContinuousContainer>(Property
-                .TREAT_AS_CONTINUOUS_CONTAINER_RESULT));
+            ContinuousContainer continuousContainer = this.GetProperty<ContinuousContainer>(Property.TREAT_AS_CONTINUOUS_CONTAINER_RESULT
+                );
             if (continuousContainer != null && overflowRenderer_1 == null) {
                 continuousContainer.ReApplyProperties(this);
                 paddings = GetPaddings();
@@ -853,9 +849,8 @@ namespace iText.Layout.Renderer {
         }
 
         private void CorrectLinesForRtlMode() {
-            if (((WritingMode?)this.GetProperty<WritingMode?>(Property.WRITING_MODE)) == WritingMode.VERTICAL_RL && ((
-                VerticalTextOrientation)this.GetProperty<VerticalTextOrientation?>(Property.TEXT_ORIENTATION)) == VerticalTextOrientation
-                .UPRIGHT) {
+            if (this.GetProperty<WritingMode?>(Property.WRITING_MODE) == WritingMode.VERTICAL_RL && this.GetProperty<VerticalTextOrientation?
+                >(Property.TEXT_ORIENTATION) == VerticalTextOrientation.UPRIGHT) {
                 // Correct the lines for vertical-rl writing mode
                 // by mirroring them relative to the center of the occupied area.
                 float middleX = occupiedArea.GetBBox().GetX() + occupiedArea.GetBBox().GetWidth() / 2;
@@ -908,8 +903,7 @@ namespace iText.Layout.Renderer {
                         }
 
                         case TextAlignment.JUSTIFIED: {
-                            if (BaseDirection.RIGHT_TO_LEFT.Equals(((BaseDirection?)this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION
-                                )))) {
+                            if (BaseDirection.RIGHT_TO_LEFT.Equals(this.GetProperty<BaseDirection?>(Property.BASE_DIRECTION))) {
                                 AlignStaticKids(processedRenderer, extraSpace, isVerticalWriting);
                             }
                             break;

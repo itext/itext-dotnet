@@ -1,10 +1,10 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Collections.Generic;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests for Attributes.</summary>
@@ -22,22 +22,24 @@ namespace Org.Jsoup.Nodes {
             NUnit.Framework.Assert.IsTrue(a.HasKey("data-name"));
             NUnit.Framework.Assert.IsFalse(a.HasKey("tot"));
             NUnit.Framework.Assert.IsTrue(a.HasKeyIgnoreCase("tot"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("There", a.GetIgnoreCase("hEllo"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("There", a.GetIgnoreCase("hEllo"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             IDictionary<String, String> dataset = a.GetDataset();
             NUnit.Framework.Assert.AreEqual(1, dataset.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Jsoup", SharpenRuntime.JavaMap.Get(dataset, "name"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", a.Get("tot"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a&p", a.Get("Tot"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a&p", a.GetIgnoreCase("tot"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" Tot=\"a&amp;p\" Hello=\"There\" data-name=\"Jsoup\"", 
-                a.Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(a.Html(), a.ToString(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Jsoup", iText.Sharpen.Runtime.JavaMap.Get(dataset
+                , "name"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", a.Get("tot"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a&p", a.Get("Tot"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a&p", a.GetIgnoreCase("tot"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" Tot=\"a&amp;p\" Hello=\"There\" data-name=\"Jsoup\""
+                , a.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(a.Html(), a.ToString(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -46,8 +48,8 @@ namespace Org.Jsoup.Nodes {
             Org.Jsoup.Nodes.Attributes attributes = new Org.Jsoup.Nodes.Attributes();
             attributes.Put("A=B", (String)"one");
             attributes.Put("a_b", (String)"two");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" _A_B=\"one\" a_b=\"two\"", attributes.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" _A_B=\"one\" a_b=\"two\"", attributes.Html(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -57,21 +59,21 @@ namespace Org.Jsoup.Nodes {
             a.Put("Hello", (String)"There");
             a.Put("data-name", (String)"Jsoup");
             NUnit.Framework.Assert.IsTrue(a.HasKey("Tot"));
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = SharpenRuntime.JavaCollections.Iterator(a);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = iText.Sharpen.Runtime.JavaCollections.Iterator(a);
             Org.Jsoup.Nodes.Attribute attr = iterator.Next();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Tot", attr.Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Tot", attr.Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             iterator.Remove();
             NUnit.Framework.Assert.AreEqual(2, a.Size());
             attr = iterator.Next();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Hello", attr.Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("There", attr.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Hello", attr.Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("There", attr.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // make sure that's flowing to the underlying attributes object
             NUnit.Framework.Assert.AreEqual(2, a.Size());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("There", a.Get("Hello"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("There", a.Get("Hello"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(a.HasKey("Tot"));
         }
 
@@ -81,16 +83,16 @@ namespace Org.Jsoup.Nodes {
             a.Put("Tot", (String)"a&p");
             a.Put("Hello", (String)"There");
             NUnit.Framework.Assert.IsFalse(a.HasKey("Foo"));
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = SharpenRuntime.JavaCollections.Iterator(a);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = iText.Sharpen.Runtime.JavaCollections.Iterator(a);
             Org.Jsoup.Nodes.Attribute attr = iterator.Next();
             attr.SetKey("Foo");
             attr = iterator.Next();
             attr.SetKey("Bar");
             attr.SetValue((String)"Qux");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("a&p", a.Get("Foo"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Qux", a.Get("Bar"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("a&p", a.Get("Foo"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Qux", a.Get("Bar"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(a.HasKey("Tot"));
             NUnit.Framework.Assert.IsFalse(a.HasKey("Hello"));
         }
@@ -104,8 +106,8 @@ namespace Org.Jsoup.Nodes {
             int seen = 0;
             foreach (Org.Jsoup.Nodes.Attribute attribute in a) {
                 seen++;
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(seen.ToString(), attribute.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(seen.ToString(), attribute.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
             }
             NUnit.Framework.Assert.AreEqual(3, seen);
         }
@@ -118,14 +120,14 @@ namespace Org.Jsoup.Nodes {
             foreach (String[] atts in datas) {
                 a.Put(atts[0], (String)atts[1]);
             }
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = SharpenRuntime.JavaCollections.Iterator(a);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = iText.Sharpen.Runtime.JavaCollections.Iterator(a);
             NUnit.Framework.Assert.IsTrue(iterator.HasNext());
             int i = 0;
             foreach (Org.Jsoup.Nodes.Attribute attribute in a) {
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(datas[i][0], attribute.Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
-                SharpenRuntime.Testing.JavaAssertions.AssertEquals(datas[i][1], attribute.Value, failure => new NUnit.Framework.AssertionException(failure.Message
-                    , failure.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(datas[i][0], attribute.Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
+                iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(datas[i][1], attribute.Value, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                    , _failure_.InnerException));
                 i++;
             }
             NUnit.Framework.Assert.AreEqual(datas.Length, i);
@@ -138,13 +140,13 @@ namespace Org.Jsoup.Nodes {
             a.Put(Org.Jsoup.Nodes.Attributes.InternalKey("baseUri"), (String)"example.com");
             a.Put("Two", (String)"Two");
             a.Put(Org.Jsoup.Nodes.Attributes.InternalKey("another"), (String)"example.com");
-            JavaIterator<Org.Jsoup.Nodes.Attribute> it = SharpenRuntime.JavaCollections.Iterator(a);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> it = iText.Sharpen.Runtime.JavaCollections.Iterator(a);
             NUnit.Framework.Assert.IsTrue(it.HasNext());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", it.Next().Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", it.Next().Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsTrue(it.HasNext());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two", it.Next().Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two", it.Next().Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             NUnit.Framework.Assert.IsFalse(it.HasNext());
             int seen = 0;
             foreach (Org.Jsoup.Nodes.Attribute attribute in a) {
@@ -157,7 +159,7 @@ namespace Org.Jsoup.Nodes {
         public virtual void IteratorThrows() {
             Org.Jsoup.Nodes.Attributes attrs = new Org.Jsoup.Nodes.Attributes();
             attrs.Put("One", (String)"one").Put("Two", (String)"two");
-            JavaIterator<Org.Jsoup.Nodes.Attribute> it = SharpenRuntime.JavaCollections.Iterator(attrs);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> it = iText.Sharpen.Runtime.JavaCollections.Iterator(attrs);
             int seen = 0;
             while (it.HasNext()) {
                 it.Next();
@@ -186,10 +188,10 @@ namespace Org.Jsoup.Nodes {
             a.Put(Org.Jsoup.Nodes.Attributes.InternalKey("another"), (String)"example.com");
             IList<Org.Jsoup.Nodes.Attribute> attributes = a.AsList();
             NUnit.Framework.Assert.AreEqual(2, attributes.Count);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("One", attributes[0].Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Two", attributes[1].Key, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("One", attributes[0].Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Two", attributes[1].Key, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -199,14 +201,14 @@ namespace Org.Jsoup.Nodes {
             a.Put(Org.Jsoup.Nodes.Attributes.InternalKey("baseUri"), (String)"example.com");
             a.Put("Two", (String)"Two");
             a.Put(Org.Jsoup.Nodes.Attributes.InternalKey("another"), (String)"example.com");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" One=\"One\" Two=\"Two\"", a.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" One=\"One\" Two=\"Two\"", a.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void TestIteratorEmpty() {
             Org.Jsoup.Nodes.Attributes a = new Org.Jsoup.Nodes.Attributes();
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = SharpenRuntime.JavaCollections.Iterator(a);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iterator = iText.Sharpen.Runtime.JavaCollections.Iterator(a);
             NUnit.Framework.Assert.IsFalse(iterator.HasNext());
         }
 
@@ -216,7 +218,7 @@ namespace Org.Jsoup.Nodes {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element el = doc.ExpectFirst("div");
             Org.Jsoup.Nodes.Attributes attrs = el.Attributes();
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iter = SharpenRuntime.JavaCollections.Iterator(attrs);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iter = iText.Sharpen.Runtime.JavaCollections.Iterator(attrs);
             int seen = 0;
             while (iter.HasNext()) {
                 seen++;
@@ -234,7 +236,7 @@ namespace Org.Jsoup.Nodes {
             Document doc = Org.Jsoup.Jsoup.Parse(html);
             Element el = doc.ExpectFirst("div");
             Org.Jsoup.Nodes.Attributes attrs = el.Attributes();
-            JavaIterator<Org.Jsoup.Nodes.Attribute> iter = SharpenRuntime.JavaCollections.Iterator(attrs);
+            JavaIterator<Org.Jsoup.Nodes.Attribute> iter = iText.Sharpen.Runtime.JavaCollections.Iterator(attrs);
             int seen = 0;
             bool threw = false;
             try {
@@ -320,24 +322,24 @@ namespace Org.Jsoup.Nodes {
             a.Put("two", (String)"2");
             a.SourceRange("one", oneRange);
             a.SourceRange("two", twoRange);
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             a.Remove(Org.Jsoup.Nodes.Attributes.InternalKey("before"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             a.Remove(Org.Jsoup.Nodes.Attributes.InternalKey("middle"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(oneRange, a.SourceRange("one"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             a.Remove("one");
             NUnit.Framework.Assert.IsFalse(a.SourceRange("one").IsTracked());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(twoRange, a.SourceRange("two"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -345,8 +347,8 @@ namespace Org.Jsoup.Nodes {
             // want unknown=null, and known like async=null, async="", and async=async to collapse
             String html = "<a foo bar=\"\" async=async qux=qux defer=deferring ismap inert=\"\">";
             Element el = Org.Jsoup.Jsoup.Parse(html).SelectFirst("a");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" foo bar=\"\" async qux=\"qux\" defer=\"deferring\" ismap inert"
-                , el.Attributes().Html(), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException)
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" foo bar=\"\" async qux=\"qux\" defer=\"deferring\" ismap inert"
+                , el.Attributes().Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
@@ -354,33 +356,33 @@ namespace Org.Jsoup.Nodes {
         public virtual void BooleanNullAttributesConsistent() {
             Org.Jsoup.Nodes.Attributes attributes = new Org.Jsoup.Nodes.Attributes();
             attributes.Put("key", null);
-            Org.Jsoup.Nodes.Attribute attribute = SharpenRuntime.JavaCollections.Iterator(attributes).Next();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("key", attribute.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" key", attributes.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Org.Jsoup.Nodes.Attribute attribute = iText.Sharpen.Runtime.JavaCollections.Iterator(attributes).Next();
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("key", attribute.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" key", attributes.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void BooleanEmptyString() {
             Org.Jsoup.Nodes.Attributes attributes = new Org.Jsoup.Nodes.Attributes();
             attributes.Put("checked", (String)"");
-            Org.Jsoup.Nodes.Attribute attribute = SharpenRuntime.JavaCollections.Iterator(attributes).Next();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("checked", attribute.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" checked", attributes.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Org.Jsoup.Nodes.Attribute attribute = iText.Sharpen.Runtime.JavaCollections.Iterator(attributes).Next();
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("checked", attribute.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" checked", attributes.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void BooleanCaseInsensitive() {
             Org.Jsoup.Nodes.Attributes attributes = new Org.Jsoup.Nodes.Attributes();
             attributes.Put("checked", (String)"CHECKED");
-            Org.Jsoup.Nodes.Attribute attribute = SharpenRuntime.JavaCollections.Iterator(attributes).Next();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("checked", attribute.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(" checked", attributes.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            Org.Jsoup.Nodes.Attribute attribute = iText.Sharpen.Runtime.JavaCollections.Iterator(attributes).Next();
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("checked", attribute.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(" checked", attributes.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -393,26 +395,26 @@ namespace Org.Jsoup.Nodes {
                 , null).Add("Key1", (String)"Val1");
             Org.Jsoup.Nodes.Attributes four = new Org.Jsoup.Nodes.Attributes().Add("Key1", (String)"Val1").Add("Key2", 
                 (String)"Val2").Add("Key3", null).Add("Key4", (String)"Val4");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(one, one.Clone(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(one, two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(two, two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(one, three, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(two, three, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(three, three, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(three, three.Clone(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(four, four, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(four, four.Clone(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(one, four, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(one, one.Clone(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(one, two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(two, two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(one, three, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(two, three, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(three, three, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(three, three.Clone(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(four, four, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(four, four.Clone(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(one, four, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -421,15 +423,15 @@ namespace Org.Jsoup.Nodes {
                 (String)"Val2").Add("Key3", null);
             Org.Jsoup.Nodes.Attributes two = one.Clone();
             NUnit.Framework.Assert.AreEqual(3, two.Size());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("Val2", two.Get("Key2"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(one, two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("Val2", two.Get("Key2"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(one, two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             two.Add("Key4", (String)"Val4");
             NUnit.Framework.Assert.AreEqual(4, two.Size());
             NUnit.Framework.Assert.AreEqual(3, one.Size());
-            SharpenRuntime.Testing.JavaAssertions.AssertNotEquals(one, two, failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotEquals(one, two, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -438,10 +440,10 @@ namespace Org.Jsoup.Nodes {
             String data = "Hello";
             one.UserData("data", data);
             Org.Jsoup.Nodes.Attributes two = one.Clone();
-            SharpenRuntime.Testing.JavaAssertions.AssertSame(two.UserData("data"), one.UserData("data"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertNotSame(two.UserData(), one.UserData(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertSame(two.UserData("data"), one.UserData("data"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertNotSame(two.UserData(), one.UserData(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]

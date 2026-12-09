@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using Org.Jsoup.Internal;
@@ -177,8 +177,8 @@ namespace Org.Jsoup.Nodes {
                 else {
                     // trim trailing whitespace if the next non-empty TextNode has leading whitespace
                     next = (Node)NextNonBlank((Node)next);
-                    if (next is TextNode && StringUtil.IsWhitespace(SharpenRuntime.JavaCharacter.CodePointAt(next.NodeValue(), 
-                        0))) {
+                    if (next is TextNode && StringUtil.IsWhitespace(iText.Sharpen.Runtime.JavaCharacter.CodePointAt(next.NodeValue
+                        (), 0))) {
                         options |= Entities.TrimTrailing;
                     }
                 }

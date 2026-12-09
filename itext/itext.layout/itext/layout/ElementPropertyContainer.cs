@@ -611,7 +611,7 @@ namespace iText.Layout {
         /// <see cref="iText.Layout.Splitting.ISplitCharacters"/>
         /// </returns>
         public virtual ISplitCharacters GetSplitCharacters() {
-            return ((ISplitCharacters)this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS));
+            return this.GetProperty<ISplitCharacters>(Property.SPLIT_CHARACTERS);
         }
 
         /// <summary>
@@ -622,7 +622,7 @@ namespace iText.Layout {
         /// <returns>the current text rendering mode</returns>
         /// <seealso cref="iText.Kernel.Pdf.Canvas.PdfCanvasConstants.TextRenderingMode"/>
         public virtual int? GetTextRenderingMode() {
-            return ((int?)this.GetProperty<int?>(Property.TEXT_RENDERING_MODE));
+            return this.GetProperty<int?>(Property.TEXT_RENDERING_MODE);
         }
 
         /// <summary>
@@ -647,7 +647,7 @@ namespace iText.Layout {
         [System.ObsoleteAttribute(@"in favour of ElementPropertyContainer{T}.GetTransparentStrokeColor() which should be renamed to getStrokeColor after this method will be removed"
             )]
         public virtual Color GetStrokeColor() {
-            return ((TransparentColor)this.GetProperty<TransparentColor>(Property.STROKE_COLOR)).GetColor();
+            return this.GetProperty<TransparentColor>(Property.STROKE_COLOR).GetColor();
         }
 
         /// <summary>Gets the stroke color for the current element.</summary>
@@ -657,7 +657,7 @@ namespace iText.Layout {
         /// </remarks>
         /// <returns>the current stroke color</returns>
         public virtual TransparentColor GetTransparentStrokeColor() {
-            return ((TransparentColor)this.GetProperty<TransparentColor>(Property.STROKE_COLOR));
+            return this.GetProperty<TransparentColor>(Property.STROKE_COLOR);
         }
 
         /// <summary>Sets the stroke color for the current element.</summary>
@@ -743,7 +743,7 @@ namespace iText.Layout {
         /// </remarks>
         /// <returns>the current stroke width</returns>
         public virtual float? GetStrokeWidth() {
-            return ((float?)this.GetProperty<float?>(Property.STROKE_WIDTH));
+            return this.GetProperty<float?>(Property.STROKE_WIDTH);
         }
 
         /// <summary>Sets the stroke width for the current element.</summary>
@@ -769,7 +769,7 @@ namespace iText.Layout {
         /// </remarks>
         /// <returns>the current line cap style</returns>
         public virtual int? GetLineCapStyle() {
-            return ((int?)this.GetProperty<int?>(Property.LINE_CAP_STYLE));
+            return this.GetProperty<int?>(Property.LINE_CAP_STYLE);
         }
 
         /// <summary>Sets the line cap style for the current element.</summary>
@@ -799,7 +799,7 @@ namespace iText.Layout {
         /// </remarks>
         /// <returns>the current line join style</returns>
         public virtual int? GetLineJoinStyle() {
-            return ((int?)this.GetProperty<int?>(Property.LINE_JOIN_STYLE));
+            return this.GetProperty<int?>(Property.LINE_JOIN_STYLE);
         }
 
         /// <summary>Sets the line join style for the current element.</summary>
@@ -826,7 +826,7 @@ namespace iText.Layout {
         /// </remarks>
         /// <returns>the current miter limit</returns>
         public virtual float? GetMiterLimit() {
-            return ((float?)this.GetProperty<float?>(Property.MITER_LIMIT));
+            return this.GetProperty<float?>(Property.MITER_LIMIT);
         }
 
         /// <summary>Sets the miter limit for the current element.</summary>
@@ -1031,8 +1031,7 @@ namespace iText.Layout {
         /// <param name="destination">the destination name to be created</param>
         /// <returns>this Element.</returns>
         public virtual T SetDestination(String destination) {
-            ICollection<Object> existingDestinations = ((ICollection<Object>)this.GetProperty<ICollection<Object>>(Property
-                .DESTINATION));
+            ICollection<Object> existingDestinations = this.GetProperty<ICollection<Object>>(Property.DESTINATION);
             if (existingDestinations == null) {
                 existingDestinations = new HashSet<Object>();
             }

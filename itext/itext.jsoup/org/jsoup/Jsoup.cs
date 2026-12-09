@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -189,7 +189,7 @@ namespace Org.Jsoup {
         /// <param name="charsetName">(optional) character set of file contents, null to detect it.</param>
         /// <returns>sane HTML</returns>
         public static Document ParsePath(String path, String charsetName) {
-            return DataUtil.Load(path, charsetName, SharpenRuntime.JavaPath.ToAbsolutePath(path).ToString());
+            return DataUtil.Load(path, charsetName, iText.Sharpen.Runtime.JavaPath.ToAbsolutePath(path).ToString());
         }
 
 
@@ -197,7 +197,7 @@ namespace Org.Jsoup {
         /// <param name="path">the file to load HTML from. Supports gzipped files (ending in .z or .gz).</param>
         /// <returns>sane HTML</returns>
         public static Document ParsePath(String path) {
-            return DataUtil.Load(path, null, SharpenRuntime.JavaPath.ToAbsolutePath(path).ToString());
+            return DataUtil.Load(path, null, iText.Sharpen.Runtime.JavaPath.ToAbsolutePath(path).ToString());
         }
 
 

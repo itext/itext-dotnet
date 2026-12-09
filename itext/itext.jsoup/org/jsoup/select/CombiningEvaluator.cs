@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -7,7 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Org.Jsoup.Internal;
 using Org.Jsoup.Nodes;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Select {
     /// <summary>Base combining (and, or) evaluator.</summary>
@@ -45,13 +45,13 @@ namespace Org.Jsoup.Select {
 //\cond DO_NOT_DOCUMENT
         internal CombiningEvaluator(ICollection<Evaluator> evaluators)
             : this() {
-            SharpenRuntime.JavaList.AddAll(this.evaluators, evaluators);
+            iText.Sharpen.Runtime.JavaList.AddAll(this.evaluators, evaluators);
             UpdateEvaluators();
         }
 //\endcond
 
         public virtual void Add(Evaluator e) {
-            SharpenRuntime.JavaList.Add(evaluators, e);
+            iText.Sharpen.Runtime.JavaList.Add(evaluators, e);
             UpdateEvaluators();
         }
 
@@ -82,9 +82,9 @@ namespace Org.Jsoup.Select {
                 cost += evaluator.Cost();
             }
             sortedEvaluators.Clear();
-            SharpenRuntime.JavaList.AddAll(sortedEvaluators, evaluators);
-            SharpenRuntime.JavaCollections.Sort(sortedEvaluators, SharpenRuntime.JavaComparator.ComparingInt<Evaluator
-                >((arg0) => arg0.Cost()));
+            iText.Sharpen.Runtime.JavaList.AddAll(sortedEvaluators, evaluators);
+            iText.Sharpen.Runtime.JavaCollections.Sort(sortedEvaluators, iText.Sharpen.Runtime.JavaComparator.ComparingInt
+                <Evaluator>((arg0) => arg0.Cost()));
             // any want nodes?
             foreach (Evaluator evaluator in evaluators) {
                 if (evaluator.WantsNodes()) {
@@ -102,7 +102,7 @@ namespace Org.Jsoup.Select {
 
 //\cond DO_NOT_DOCUMENT
             internal And(params Evaluator[] evaluators)
-                : this(SharpenRuntime.JavaList.AsList<Evaluator>(evaluators)) {
+                : this(iText.Sharpen.Runtime.JavaList.AsList<Evaluator>(evaluators)) {
             }
 //\endcond
 
@@ -141,18 +141,18 @@ namespace Org.Jsoup.Select {
             public Or(ICollection<Evaluator> evaluators)
                 : base() {
                 if (num > 1) {
-                    SharpenRuntime.JavaList.Add(this.evaluators, new CombiningEvaluator.And(evaluators));
+                    iText.Sharpen.Runtime.JavaList.Add(this.evaluators, new CombiningEvaluator.And(evaluators));
                 }
                 else {
                     // 0 or 1
-                    SharpenRuntime.JavaList.AddAll(this.evaluators, evaluators);
+                    iText.Sharpen.Runtime.JavaList.AddAll(this.evaluators, evaluators);
                 }
                 UpdateEvaluators();
             }
 
 //\cond DO_NOT_DOCUMENT
             internal Or(params Evaluator[] evaluators)
-                : this(SharpenRuntime.JavaList.AsList<Evaluator>(evaluators)) {
+                : this(iText.Sharpen.Runtime.JavaList.AsList<Evaluator>(evaluators)) {
             }
 //\endcond
 

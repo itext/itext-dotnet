@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -18,20 +18,20 @@ namespace Org.Jsoup.Parser {
             Element el = Org.Jsoup.Jsoup.Parse(html).GetElementsByTag("a")[0];
             Org.Jsoup.Nodes.Attributes attr = el.Attributes();
             NUnit.Framework.Assert.AreEqual(7, attr.Size());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("123", attr.Get("id"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("baz = 'bar'", attr.Get("class"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("border: 2px", attr.Get("style"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", attr.Get("qux"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", attr.Get("zim"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("12", attr.Get("foo"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("18", attr.Get("mux"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("123", attr.Get("id"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("baz = 'bar'", attr.Get("class"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("border: 2px", attr.Get("style"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", attr.Get("qux"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", attr.Get("zim"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("12", attr.Get("foo"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("18", attr.Get("mux"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -39,11 +39,11 @@ namespace Org.Jsoup.Parser {
             String html = "<a\r\nfoo='bar\r\nqux'\r\nbar\r\n=\r\ntwo>One</a>";
             Element el = Org.Jsoup.Jsoup.Parse(html).Select("a").First();
             NUnit.Framework.Assert.AreEqual(2, el.Attributes().Size());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("bar\r\nqux", el.Attr("foo"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("bar\r\nqux", el.Attr("foo"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             // currently preserves newlines in quoted attributes. todo confirm if should.
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("two", el.Attr("bar"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("two", el.Attr("bar"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
@@ -63,42 +63,43 @@ namespace Org.Jsoup.Parser {
             Org.Jsoup.Nodes.Attributes attr = el.Attributes();
             NUnit.Framework.Assert.AreEqual(1, attr.Size());
             NUnit.Framework.Assert.IsTrue(attr.HasKey("=empty"));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", attr.Get("=empty"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", attr.Get("=empty"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void StrictAttributeUnescapes() {
             String html = "<a id=1 href='?foo=bar&mid&lt=true'>One</a> <a id=2 href='?foo=bar&lt;qux&lg=1'>Two</a>";
             Elements els = Org.Jsoup.Jsoup.Parse(html).Select("a");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("?foo=bar&mid&lt=true", els.First().Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("?foo=bar<qux&lg=1", els.Last().Attr("href"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("?foo=bar&mid&lt=true", els.First().Attr("href")
+                , _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("?foo=bar<qux&lg=1", els.Last().Attr("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         [NUnit.Framework.Test]
         public virtual void MoreAttributeUnescapes() {
             String html = "<a href='&wr_id=123&mid-size=true&ok=&wr'>Check</a>";
             Elements els = Org.Jsoup.Jsoup.Parse(html).Select("a");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("&wr_id=123&mid-size=true&ok=&wr", els.First().Attr("href"
-                ), failure => new NUnit.Framework.AssertionException(failure.Message, failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("&wr_id=123&mid-size=true&ok=&wr", els.First().Attr
+                ("href"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
+                );
         }
 
         [NUnit.Framework.Test]
         public virtual void ParsesBooleanAttributes() {
             String html = "<a normal=\"123\" boolean empty=\"\"></a>";
             Element el = Org.Jsoup.Jsoup.Parse(html).Select("a").First();
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("123", el.Attr("normal"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", el.Attr("boolean"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("", el.Attr("empty"), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("123", el.Attr("normal"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", el.Attr("boolean"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("", el.Attr("empty"), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
             IList<Org.Jsoup.Nodes.Attribute> attributes = el.Attributes().AsList();
             NUnit.Framework.Assert.AreEqual(3, attributes.Count, "There should be 3 attribute present");
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals(html, el.OuterHtml(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(html, el.OuterHtml(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
 
         // vets boolean syntax
@@ -106,13 +107,13 @@ namespace Org.Jsoup.Parser {
         public virtual void DropsSlashFromAttributeName() {
             String html = "<img /onerror='doMyJob'/>";
             Document doc = Org.Jsoup.Jsoup.Parse(html);
-            NUnit.Framework.Assert.IsFalse(SharpenRuntime.JavaList.IsEmpty(doc.Select("img[onerror]")), "SelfClosingStartTag ignores last character"
+            NUnit.Framework.Assert.IsFalse(iText.Sharpen.Runtime.JavaList.IsEmpty(doc.Select("img[onerror]")), "SelfClosingStartTag ignores last character"
                 );
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img onerror=\"doMyJob\">", doc.Body().Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img onerror=\"doMyJob\">", doc.Body().Html(), 
+                _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException));
             doc = Org.Jsoup.Jsoup.Parse(html, "", Org.Jsoup.Parser.Parser.XmlParser());
-            SharpenRuntime.Testing.JavaAssertions.AssertEquals("<img onerror=\"doMyJob\" />", doc.Html(), failure => new NUnit.Framework.AssertionException(failure.Message
-                , failure.InnerException));
+            iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<img onerror=\"doMyJob\" />", doc.Html(), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
+                , _failure_.InnerException));
         }
     }
 }

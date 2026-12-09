@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -102,7 +102,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("%s", tagName);
+                return iText.Sharpen.Runtime.JavaString.Format("%s", tagName);
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("%s|*", tagName);
+                return iText.Sharpen.Runtime.JavaString.Format("%s|*", tagName);
             }
         }
 
@@ -136,7 +136,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("*|%s", tagName);
+                return iText.Sharpen.Runtime.JavaString.Format("*|%s", tagName);
             }
         }
 
@@ -157,7 +157,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("#%s", id);
+                return iText.Sharpen.Runtime.JavaString.Format("#%s", id);
             }
         }
 
@@ -179,7 +179,7 @@ namespace Org.Jsoup.Select {
 
             // does whitespace scanning; more than .contains()
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(".%s", className);
+                return iText.Sharpen.Runtime.JavaString.Format(".%s", className);
             }
         }
 
@@ -200,7 +200,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s]", key);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s]", key);
             }
         }
 
@@ -229,7 +229,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[^%s]", keyPrefix);
+                return iText.Sharpen.Runtime.JavaString.Format("[^%s]", keyPrefix);
             }
         }
 
@@ -240,7 +240,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override bool GetMatches(Element root, Element element) {
-                return element.HasAttr(key) && SharpenRuntime.JavaString.EqualsIgnoreCase(value, element.Attr(key));
+                return element.HasAttr(key) && iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(value, element.Attr(key));
             }
 
             protected internal override int Cost() {
@@ -248,7 +248,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s=%s]", key, value);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s=%s]", key, value);
             }
         }
 
@@ -259,7 +259,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override bool GetMatches(Element root, Element element) {
-                return !SharpenRuntime.JavaString.EqualsIgnoreCase(value, element.Attr(key));
+                return !iText.Sharpen.Runtime.JavaString.EqualsIgnoreCase(value, element.Attr(key));
             }
 
             protected internal override int Cost() {
@@ -267,7 +267,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s!=%s]", key, value);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s!=%s]", key, value);
             }
         }
 
@@ -288,7 +288,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s^=%s]", key, value);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s^=%s]", key, value);
             }
         }
 
@@ -309,7 +309,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s$=%s]", key, value);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s$=%s]", key, value);
             }
         }
 
@@ -329,7 +329,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s*=%s]", key, value);
+                return iText.Sharpen.Runtime.JavaString.Format("[%s*=%s]", key, value);
             }
         }
 
@@ -362,7 +362,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format("[%s~=%s]", key, pattern.ToString());
+                return iText.Sharpen.Runtime.JavaString.Format("[%s~=%s]", key, pattern.ToString());
             }
         }
 
@@ -385,7 +385,7 @@ namespace Org.Jsoup.Select {
                     );
                 if (quoted) {
                     Validate.IsTrue(value.Length > 1, "Quoted value must have content");
-                    value = SharpenRuntime.JavaString.SubString(value, 1, value.Length - 1);
+                    value = iText.Sharpen.Runtime.JavaString.SubString(value, 1, value.Length - 1);
                 }
                 this.value = Normalizer.LowerCase(value);
             }
@@ -428,7 +428,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":lt(%d)", index);
+                return iText.Sharpen.Runtime.JavaString.Format(":lt(%d)", index);
             }
         }
 
@@ -447,7 +447,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":gt(%d)", index);
+                return iText.Sharpen.Runtime.JavaString.Format(":gt(%d)", index);
             }
         }
 
@@ -462,7 +462,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":eq(%d)", index);
+                return iText.Sharpen.Runtime.JavaString.Format(":eq(%d)", index);
             }
         }
 
@@ -533,7 +533,7 @@ namespace Org.Jsoup.Select {
                                 // only step (a)
                                 ":%s(%2$dn%3$+d)";
                 // step, offset
-                return SharpenRuntime.JavaString.Format(format, GetPseudoClass(), a, b);
+                return iText.Sharpen.Runtime.JavaString.Format(format, GetPseudoClass(), a, b);
             }
 
             protected internal abstract String GetPseudoClass();
@@ -664,7 +664,7 @@ namespace Org.Jsoup.Select {
         public sealed class IsOnlyChild : Evaluator {
             public override bool GetMatches(Element root, Element element) {
                 Element p = ((Element)element.Parent());
-                return p != null && !(p is Document) && SharpenRuntime.JavaList.IsEmpty(element.SiblingElements());
+                return p != null && !(p is Document) && iText.Sharpen.Runtime.JavaList.IsEmpty(element.SiblingElements());
             }
 
             public override String ToString() {
@@ -750,7 +750,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":contains(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":contains(%s)", searchText);
             }
         }
 
@@ -776,7 +776,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":containsWholeText(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":containsWholeText(%s)", searchText);
             }
         }
 
@@ -798,7 +798,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":containsWholeOwnText(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":containsWholeOwnText(%s)", searchText);
             }
         }
 
@@ -816,7 +816,7 @@ namespace Org.Jsoup.Select {
 
             // not whitespace normalized
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":containsData(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":containsData(%s)", searchText);
             }
         }
 
@@ -833,7 +833,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":containsOwn(%s)", searchText);
+                return iText.Sharpen.Runtime.JavaString.Format(":containsOwn(%s)", searchText);
             }
         }
 
@@ -858,7 +858,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":matches(%s)", pattern);
+                return iText.Sharpen.Runtime.JavaString.Format(":matches(%s)", pattern);
             }
         }
 
@@ -883,7 +883,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":matchesOwn(%s)", pattern);
+                return iText.Sharpen.Runtime.JavaString.Format(":matchesOwn(%s)", pattern);
             }
         }
 
@@ -909,7 +909,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":matchesWholeText(%s)", pattern);
+                return iText.Sharpen.Runtime.JavaString.Format(":matchesWholeText(%s)", pattern);
             }
         }
 
@@ -936,7 +936,7 @@ namespace Org.Jsoup.Select {
             }
 
             public override String ToString() {
-                return SharpenRuntime.JavaString.Format(":matchesWholeOwnText(%s)", pattern);
+                return iText.Sharpen.Runtime.JavaString.Format(":matchesWholeOwnText(%s)", pattern);
             }
         }
 

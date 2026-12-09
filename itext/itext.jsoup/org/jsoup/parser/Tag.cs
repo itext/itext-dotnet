@@ -1,5 +1,5 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
@@ -204,7 +204,7 @@ namespace Org.Jsoup.Parser {
                 return "";
             }
             else {
-                return SharpenRuntime.JavaString.SubString(tagName, 0, pos);
+                return iText.Sharpen.Runtime.JavaString.SubString(tagName, 0, pos);
             }
         }
 
@@ -226,7 +226,7 @@ namespace Org.Jsoup.Parser {
                 return tagName;
             }
             else {
-                return SharpenRuntime.JavaString.SubString(tagName, pos + 1);
+                return iText.Sharpen.Runtime.JavaString.SubString(tagName, pos + 1);
             }
         }
 
@@ -452,13 +452,14 @@ namespace Org.Jsoup.Parser {
                 return false;
             }
             Org.Jsoup.Parser.Tag tag = (Org.Jsoup.Parser.Tag)o;
-            return SharpenRuntime.JavaObjects.Equals(tagName, tag.tagName) && SharpenRuntime.JavaObjects.Equals(@namespace
-                , tag.@namespace) && SharpenRuntime.JavaObjects.Equals(normalName, tag.normalName) && options == tag.options;
+            return iText.Sharpen.Runtime.JavaObjects.Equals(tagName, tag.tagName) && iText.Sharpen.Runtime.JavaObjects.Equals
+                (@namespace, tag.@namespace) && iText.Sharpen.Runtime.JavaObjects.Equals(normalName, tag.normalName) &&
+                 options == tag.options;
         }
 
         /// <summary>Hashcode of this Tag, consisting of the tag name and namespace.</summary>
         public override int GetHashCode() {
-            return SharpenRuntime.JavaObjects.Hash(tagName, @namespace);
+            return iText.Sharpen.Runtime.JavaObjects.Hash(tagName, @namespace);
         }
 
         // options not included so that mutations do not prevent use as a key
@@ -466,15 +467,15 @@ namespace Org.Jsoup.Parser {
             return tagName;
         }
 
-#if !NETSTANDARD2_0
-        object ICloneable.Clone() {
-            return Clone();
-        }
-#endif
-
-        public virtual Org.Jsoup.Parser.Tag Clone() {
+        protected internal virtual Org.Jsoup.Parser.Tag Clone() {
             return (Org.Jsoup.Parser.Tag)MemberwiseClone();
         }
 
+
+#if !NETSTANDARD2_0
+        object System.ICloneable.Clone() {
+            return Clone();
+        }
+#endif
     }
 }

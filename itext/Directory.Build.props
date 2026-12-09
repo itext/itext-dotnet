@@ -19,7 +19,7 @@
         <WarningLevel>0</WarningLevel>
 
         <!-- Autoported code -->
-        <SharpenVersion>1.6-SNAPSHOT</SharpenVersion>
+        <SharpenVersion>1.7</SharpenVersion>
 
         <!-- Warnings -->
         <NoWarn>1701;1702;1591;1570;1572;1573;1574;1580;1584;1658</NoWarn>

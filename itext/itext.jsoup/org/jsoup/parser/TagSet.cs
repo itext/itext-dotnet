@@ -1,12 +1,12 @@
 /*
-This file is part of jsoup, see NOTICE.txt in the root of the repository.
+This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
 using System.Collections.Generic;
 using Org.Jsoup.Helper;
 using Org.Jsoup.Internal;
-using SharpenRuntime;
+using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
     /// <summary>
@@ -62,16 +62,16 @@ namespace Org.Jsoup.Parser {
             : this(template.source, CopyCustomizers(template)) {
             // copy tags eagerly; any lazy pull-through should come only from the root source (which would be the HTML defaults), not the template itself.
             // that way the template tagset is not mutated when we do read through
-            if (SharpenRuntime.JavaMap.IsEmpty(template.tags)) {
+            if (iText.Sharpen.Runtime.JavaMap.IsEmpty(template.tags)) {
                 return;
             }
             foreach (KeyValuePair<String, IDictionary<String, Org.Jsoup.Parser.Tag>> namespaceEntry in template.tags) {
                 IDictionary<String, Org.Jsoup.Parser.Tag> nsTags = new JavaDictionary<String, Org.Jsoup.Parser.Tag>(namespaceEntry
                     .Value.Count);
                 foreach (KeyValuePair<String, Org.Jsoup.Parser.Tag> tagEntry in namespaceEntry.Value) {
-                    SharpenRuntime.JavaMap.Put(nsTags, tagEntry.Key, tagEntry.Value.Clone());
+                    iText.Sharpen.Runtime.JavaMap.Put(nsTags, tagEntry.Key, tagEntry.Value.Clone());
                 }
-                SharpenRuntime.JavaMap.Put(tags, namespaceEntry.Key, nsTags);
+                iText.Sharpen.Runtime.JavaMap.Put(tags, namespaceEntry.Key, nsTags);
             }
         }
 
@@ -105,8 +105,8 @@ namespace Org.Jsoup.Parser {
                 }
             }
             tag.SetParserOptions();
-            SharpenRuntime.JavaMap.Put(SharpenRuntime.JavaMap.ComputeIfAbsent(tags, tag.@namespace, (ns) => new JavaDictionary
-                <String, Org.Jsoup.Parser.Tag>()), tag.tagName, tag);
+            iText.Sharpen.Runtime.JavaMap.Put(iText.Sharpen.Runtime.JavaMap.ComputeIfAbsent(tags, tag.@namespace, (ns) =>
+                 new JavaDictionary<String, Org.Jsoup.Parser.Tag>()), tag.tagName, tag);
         }
 
         /// <summary>Get an existing Tag from this TagSet by tagName and namespace.</summary>
@@ -121,9 +121,9 @@ namespace Org.Jsoup.Parser {
             Validate.NotNull(tagName);
             Validate.NotNull(@namespace);
             // get from our tags
-            IDictionary<String, Org.Jsoup.Parser.Tag> nsTags = SharpenRuntime.JavaMap.Get(tags, @namespace);
+            IDictionary<String, Org.Jsoup.Parser.Tag> nsTags = iText.Sharpen.Runtime.JavaMap.Get(tags, @namespace);
             if (nsTags != null) {
-                Org.Jsoup.Parser.Tag tag = SharpenRuntime.JavaMap.Get(nsTags, tagName);
+                Org.Jsoup.Parser.Tag tag = iText.Sharpen.Runtime.JavaMap.Get(nsTags, tagName);
                 if (tag != null) {
                     return tag;
                 }
@@ -151,7 +151,7 @@ namespace Org.Jsoup.Parser {
             Validate.NotNull(tagName);
             Validate.NotNull(@namespace);
             if (normalName == null) {
-                tagName = SharpenRuntime.JavaString.Trim(tagName);
+                tagName = iText.Sharpen.Runtime.JavaString.Trim(tagName);
             }
             // public API input; tokenizer names are already delimited
             Validate.NotEmpty((String)tagName);
@@ -240,7 +240,7 @@ namespace Org.Jsoup.Parser {
             if (customizers == null) {
                 customizers = (List<Action<Org.Jsoup.Parser.Tag>>)new List<Action<Org.Jsoup.Parser.Tag>>();
             }
-            SharpenRuntime.JavaList.Add(customizers, customizer);
+            iText.Sharpen.Runtime.JavaList.Add(customizers, customizer);
             return this;
         }
 
@@ -249,11 +249,11 @@ namespace Org.Jsoup.Parser {
                 return false;
             }
             Org.Jsoup.Parser.TagSet tagSet = (Org.Jsoup.Parser.TagSet)o;
-            return SharpenRuntime.JavaObjects.Equals(tags, tagSet.tags);
+            return iText.Sharpen.Runtime.JavaObjects.Equals(tags, tagSet.tags);
         }
 
         public override int GetHashCode() {
-            return SharpenRuntime.JavaObjects.HashCode(tags);
+            return iText.Sharpen.Runtime.JavaObjects.HashCode(tags);
         }
 
 //\cond DO_NOT_DOCUMENT

@@ -149,11 +149,11 @@ namespace iText.Layout.Tagging {
                 return;
             }
             CaptionSide captionSide;
-            if (((CaptionSide)captionDiv.GetProperty<CaptionSide?>(Property.CAPTION_SIDE)) == null) {
+            if (captionDiv.GetProperty<CaptionSide?>(Property.CAPTION_SIDE) == null) {
                 captionSide = CaptionSide.TOP;
             }
             else {
-                captionSide = (CaptionSide)((CaptionSide)captionDiv.GetProperty<CaptionSide?>(Property.CAPTION_SIDE));
+                captionSide = (CaptionSide)captionDiv.GetProperty<CaptionSide?>(Property.CAPTION_SIDE);
             }
             if (CaptionSide.TOP.Equals(captionSide)) {
                 taggingHelper.MoveKidHint(caption, tableHintKey, 0);
