@@ -95,6 +95,8 @@ namespace iText.Kernel.Logs {
 
         public const String DUPLICATE_STRUCT_PARENT_INDEX_IN_TAGGED_OBJECT_REFERENCES = "Duplicate StructParent index is encountered in tagged object references. The reference is ignored.";
 
+        public const String LAYER_HIERARCHY_CYCLE_SKIPPED = "Layer hierarchy contains a cycle: layer {0} is " + "its own ancestor. The repeated nesting is skipped in the /Order array.";
+
         [Obsolete]
         public const String DUPLICATE_ENTRIES_IN_ORDER_ARRAY_REMOVED = "Duplicated entries in order array are " + 
             "removed";

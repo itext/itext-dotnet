@@ -167,7 +167,7 @@ namespace iText.Kernel.Pdf.Layer {
             }
             PdfArray order = new PdfArray();
             foreach (PdfLayer element in docOrder) {
-                GetOCGOrder(order, element);
+                GetOCGOrder(order, element, new HashSet<PdfLayer>());
             }
             filledDDictionary.Put(PdfName.Order, order);
             PdfArray off = new PdfArray();
@@ -267,7 +267,7 @@ namespace iText.Kernel.Pdf.Layer {
         /// Gets the order of the layers in which they will be displayed in the layer view panel,
         /// including nesting.
         /// </summary>
-        private static void GetOCGOrder(PdfArray order, PdfLayer layer) {
+        private static void GetOCGOrder(PdfArray order, PdfLayer layer, ICollection<PdfLayer> ancestorsPath) {
             if (!layer.IsOnPanel()) {
                 return;
             }
@@ -282,12 +282,58 @@ namespace iText.Kernel.Pdf.Layer {
             if (layer.GetTitle() != null) {
                 kids.Add(new PdfString(layer.GetTitle(), PdfEncodings.UNICODE_BIG));
             }
+            ancestorsPath.Add(layer);
             foreach (PdfLayer child in children) {
-                GetOCGOrder(kids, child);
+                if (ancestorsPath.Contains(child)) {
+                    LOGGER.Warn(() => MessageFormatUtil.Format(KernelLogMessageConstant.LAYER_HIERARCHY_CYCLE_SKIPPED, GetLayerDisplayName
+                        (child)));
+                    continue;
+                }
+                GetOCGOrder(kids, child, ancestorsPath);
             }
+            ancestorsPath.Remove(layer);
             if (!kids.IsEmpty()) {
                 order.Add(kids);
             }
+        }
+
+        private static bool IsLayerOrItsAncestor(PdfLayer candidate, PdfLayer layer) {
+            ICollection<PdfLayer> visited = new HashSet<PdfLayer>();
+            IList<PdfLayer> toVisit = new List<PdfLayer>();
+            toVisit.Add(layer);
+            while (!toVisit.IsEmpty()) {
+                PdfLayer current = toVisit.JRemoveAt(toVisit.Count - 1);
+                if (current == candidate) {
+                    return true;
+                }
+                bool contains = visited.Contains(current);
+                visited.Add(current);
+                if (!contains && current.GetParents() != null) {
+                    toVisit.AddAll(current.GetParents());
+                }
+            }
+            return false;
+        }
+
+        private static PdfLayer FindTitleChild(PdfLayer parent, String title) {
+            IList<PdfLayer> children = parent.GetChildren();
+            if (children == null) {
+                return null;
+            }
+            foreach (PdfLayer child in children) {
+                if (title.Equals(child.GetTitle())) {
+                    return child;
+                }
+            }
+            return null;
+        }
+
+        private static String GetLayerDisplayName(PdfLayer layer) {
+            if (layer.GetTitle() != null) {
+                return layer.GetTitle();
+            }
+            PdfString name = layer.GetPdfObject().GetAsString(PdfName.Name);
+            return name == null ? layer.GetIndirectReference().ToString() : name.ToUnicodeString();
         }
 
         private static void CopyDDictionaryField(PdfName fieldToAdd, PdfDictionary fromDictionary, PdfDictionary toDictionary
@@ -431,7 +477,14 @@ namespace iText.Kernel.Pdf.Layer {
                         layer.onPanel = true;
                     }
                     if (parent != null) {
-                        parent.AddChild(layer);
+                        if (IsLayerOrItsAncestor(layer, parent)) {
+                            // Nesting the layer here would create a cycle, the layer is already present on this branch.
+                            LOGGER.Warn(() => MessageFormatUtil.Format(KernelLogMessageConstant.LAYER_HIERARCHY_CYCLE_SKIPPED, GetLayerDisplayName
+                                (layer)));
+                        }
+                        else {
+                            parent.AddChild(layer);
+                        }
                     }
                     if (i + 1 < orderArray.Size() && orderArray.Get(i + 1).GetObjectType() == PdfObject.ARRAY) {
                         PdfArray nextArray = orderArray.GetAsArray(i + 1);
@@ -456,6 +509,19 @@ namespace iText.Kernel.Pdf.Layer {
                                 titleLayer.onPanel = true;
                                 layers.Add(titleLayer);
                                 titleLayers.Put(title, titleLayer);
+                            }
+                            else {
+                                if (parent != null && IsLayerOrItsAncestor(titleLayer, parent)) {
+                                    // Title folders have no identity in PDF, they are only labels. Reusing the existing title
+                                    // layer here would make it its own ancestor, so a folder with the same title under the
+                                    // current parent is reused, or a separate one is created if there is none yet.
+                                    titleLayer = FindTitleChild(parent, title.ToUnicodeString());
+                                    if (titleLayer == null) {
+                                        titleLayer = PdfLayer.CreateTitleSilent(title.ToUnicodeString(), GetDocument());
+                                        titleLayer.onPanel = true;
+                                        layers.Add(titleLayer);
+                                    }
+                                }
                             }
                             if (parent != null) {
                                 parent.AddChild(titleLayer);
