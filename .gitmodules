@@ -1,0 +1,5 @@
+[submodule "itext/itext.jsoup/java"]
+	path = itext/itext.jsoup/java
+	url = https://github.com/itext/jsoup-java.git
+	# The pom is patched before every port, see sharpen/upstream-overlay.xml
+	ignore = dirty
