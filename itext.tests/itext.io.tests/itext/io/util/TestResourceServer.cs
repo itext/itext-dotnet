@@ -115,7 +115,7 @@ public class TestResourceServer
 
     private volatile Exception _exception;
     private readonly Action<Socket, Request>[] _connectionHandlers;
-    private readonly long TIMEOUT_TICKS = 5000;
+    private readonly long TIMEOUT_TICKS = TimeSpan.TicksPerSecond * 50;
     private Thread _serverThread;
 
     public TestResourceServer(params Action<Socket, Request>[] connectionHandlers)

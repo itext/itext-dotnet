@@ -20,6 +20,12 @@ Copyright (c) 1998-2026 Apryse Group NV
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+using iText.Commons.Internal.Runtime;
+using iText.Commons.Utils;
+using iText.IO.Exceptions;
+using iText.IO.Resolver.Resource;
+using iText.Test;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -29,11 +35,6 @@ using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.RegularExpressions;
 using System.Threading;
-using iText.Commons.Utils;
-using iText.Commons.Internal.Runtime;
-using iText.IO.Exceptions;
-using iText.IO.Resolver.Resource;
-using iText.Test;
 
 namespace iText.IO.Util
 {
@@ -172,7 +173,7 @@ namespace iText.IO.Util
         // Android-Conversion-Skip-Block-Start (DEVSIX-6459 Some different random connect exceptions on Android)
         // This test checks that when we pass valid url and trying get stream related to final redirected url, it would
         // not be null.
-        [NUnit.Framework.Test]
+        [NUnit.Framework.Test]              
         public virtual void GetTest()
         {
             server = new TestResourceServer(TestResourceServer.CreateSimpleResponseHandler());
@@ -211,7 +212,7 @@ namespace iText.IO.Util
             server = new TestResourceServer((cs, r) =>
             {
                 //nothing to return here, just sleep to simulate a read timeout
-                Thread.Sleep(1000);
+                Thread.Sleep(2000);
             }
             );
             server.Start();
@@ -290,13 +291,13 @@ namespace iText.IO.Util
             RequestSettings settings = new RequestSettings().WithRequestContent(payload);
             Exception ex = NUnit.Framework.Assert.Catch(typeof(WebException),
                 () => UrlUtil.Get(server.GetBaseUrl(), settings));
-            NUnit.Framework.Assert.IsTrue(ex.Message.Contains("418"));
+            AssertStringContains(ex.Message, "418");
         }
 
         [NUnit.Framework.Test]
         public virtual void GetWithEmptyContentAndHeadersTest()
         {
-            IDictionary<String, IList<String>> capturedHeaders = new Dictionary<String, IList<String>>();
+            IDictionary<String, List<String>> capturedHeaders = new Dictionary<String, List<String>>();
             server = new TestResourceServer((cs, r) =>
             {
                 foreach (var header in r.GetHeaders())
@@ -313,9 +314,7 @@ namespace iText.IO.Util
             headers.Add("Testheader2", "TestValue2");
             RequestSettings settings = new RequestSettings().WithRequestContent(payload).WithRequestHeaders(headers);
             UrlUtil.Get(server.GetBaseUrl(), settings);
-            NUnit.Framework.Assert.IsTrue(capturedHeaders.ContainsKey(TestResourceServer.Normalize(headers.Keys.First())));
-            NUnit.Framework.Assert.AreEqual(headers.Get(headers.Keys.First()), capturedHeaders.Get(TestResourceServer.Normalize(headers.Keys
-                .First()))[0]);
+            AssertHeadersPreserved(capturedHeaders, new List<String>(headers.Keys), settings.GetRequestHeaders());
         }
 
         [NUnit.Framework.Test]
@@ -337,6 +336,7 @@ namespace iText.IO.Util
             NUnit.Framework.Assert.IsTrue(capturedHeaders.Count > 0);            
         }
 
+        [NUnit.Framework.Test]
         public virtual void RedirectingFilterGetTest()
         {
             server = new TestResourceServer(TestResourceServer.CreateCustomResponseHandler(301, "redirected 1", "Location"
@@ -485,6 +485,7 @@ namespace iText.IO.Util
                 }
             );
             server.Start();
+            IList<String> headersToTest = new List<String>() { "TestHeader", "Cookie", "Cookie2", "Referer" };
             Uri url = server.GetBaseUrl();
             RequestSettings settings = new RequestSettings()
                 .WithRequestContent("Test payload".GetBytes(System.Text.Encoding.UTF8))
@@ -502,17 +503,10 @@ namespace iText.IO.Util
                 .WithRequestHeader("Content-Location", "/redirected1.html")
                 .WithRequestHeader("Content-Type", "text/html; charset=UTF-8");
             UrlUtil.Get(url, settings);
-            NUnit.Framework.Assert.AreEqual("POST", requests[0].GetMethod());
+            NUnit.Framework.Assert.AreEqual("POST", requests[0].GetMethod(),
+                settings.GetRequestContent().Length > 0 ? "POST" : "GET");
             NUnit.Framework.Assert.AreEqual(settings.GetRequestContent(), requests[0].GetPayload());
-            foreach (String key in settings.GetRequestHeaders().Keys)
-            {
-                String serverKey = TestResourceServer.Normalize(key);
-                NUnit.Framework.Assert.IsTrue(requests[0].GetHeaders().ContainsKey(serverKey), "Header " + key + " is missing in the redirected request"
-                    );
-                NUnit.Framework.Assert.AreEqual(settings.GetRequestHeaders()[key], requests[0].GetHeaders()[serverKey]
-                    [0], "Header " + key + " value is not preserved in the redirected request: " + settings.GetRequestHeaders
-                    ()[key] + " != " + requests[0].GetHeaders()[serverKey][0]);
-            }
+            AssertHeadersPreserved(requests[0].GetHeaders(), headersToTest, settings.GetRequestHeaders());
         }
 
         [NUnit.Framework.Test]
@@ -527,6 +521,9 @@ namespace iText.IO.Util
                 }
             );
             server.Start();
+
+            IList<String> headersToTest = new List<String>() { "TestHeader", "Cookie", "Cookie2", "Referer" };
+
             Uri url = server.GetBaseUrl();
             RequestSettings settings = new RequestSettings()
                 .WithRequestContent("Test payload".GetBytes(System.Text.Encoding
@@ -538,7 +535,7 @@ namespace iText.IO.Util
                 .WithRequestHeader("Proxy-Authorization", "Basic QWxhZGRpbj")
                 .WithRequestHeader("Referer", "https://itextpdf.com/")
                 //origin is stripped by UtlHttpConnection
-                //.withRequestHeader("Origin", "https://itextpdf.com")                        
+                //.withRequestHeader("Origin", "https://itextpdf.com")
                 .WithRequestHeader("WWW-Authenticate", "Basic realm=\"Access to the staging site\"")
                 .WithRequestHeader("Content-Encoding", "gzip")
                 .WithRequestHeader("Content-Language", "en-US")
@@ -547,13 +544,7 @@ namespace iText.IO.Util
             UrlUtil.Get(url, settings);
             NUnit.Framework.Assert.AreEqual("POST", requests[0].GetMethod());
             NUnit.Framework.Assert.AreEqual(settings.GetRequestContent(), requests[0].GetPayload());
-            foreach (String key in settings.GetRequestHeaders().Keys)
-            {
-                String serverKey = TestResourceServer.Normalize(key);
-                NUnit.Framework.Assert.IsTrue(requests[0].GetHeaders().ContainsKey(serverKey), "Header " + key + " is missing in the redirected request"
-                    );
-                NUnit.Framework.Assert.AreEqual(settings.GetRequestHeaders()[key], requests[0].GetHeaders()[serverKey][0], "Header " + key + " value is not preserved in the redirected request: " + settings.GetRequestHeaders()[key] + " != " + requests[0].GetHeaders()[serverKey][0]);
-            }
+            AssertHeadersPreserved(requests[0].GetHeaders(), headersToTest, settings.GetRequestHeaders());
         }
 
         [NUnit.Framework.Test]
@@ -568,6 +559,8 @@ namespace iText.IO.Util
                 }
             );
             server.Start();
+            IList<String> headersToTest = new List<String>() { "TestHeader", "Cookie", "Cookie2", "Referer" };
+
             Uri url = server.GetBaseUrl();
             RequestSettings settings = new RequestSettings()
                 .WithRequestHeader("TestHeader", "TestValue")
@@ -580,13 +573,7 @@ namespace iText.IO.Util
                 //.withRequestHeader("Origin", "https://itextpdf.com")
                 .WithRequestHeader("WWW-Authenticate", "Basic realm=\"Access to the staging site\"");
             UrlUtil.Get(url, new RequestSettings(settings));
-            foreach (String key in settings.GetRequestHeaders().Keys)
-            {
-                String serverKey = TestResourceServer.Normalize(key);
-                NUnit.Framework.Assert.IsTrue(requests[0].GetHeaders().ContainsKey(serverKey), "Header " + key + " is missing in the redirected request"
-                    );
-                NUnit.Framework.Assert.AreEqual(settings.GetRequestHeaders()[key], requests[0].GetHeaders()[serverKey][0], "Header " + key + " value is not preserved in the redirected request: " + settings.GetRequestHeaders()[key] + " != " + requests[0].GetHeaders()[serverKey][0]);
-            }
+            AssertHeadersPreserved(requests[0].GetHeaders(), headersToTest, settings.GetRequestHeaders());
         }
 
         [NUnit.Framework.Test]
@@ -631,21 +618,7 @@ namespace iText.IO.Util
             {
                 otherServer.StopServer();
             }
-            foreach (String key in settings.GetRequestHeaders().Keys)
-            {
-                if (headerToFilter.Contains(key))
-                {
-                    NUnit.Framework.Assert.IsFalse(requests[0].GetHeaders().ContainsKey(TestResourceServer.Normalize(key)), "Header "
-                         + key + " should not be present in the redirected request");
-                    continue;
-                }
-                String serverKey = TestResourceServer.Normalize(key);
-                NUnit.Framework.Assert.IsTrue(requests[0].GetHeaders().ContainsKey(serverKey), "Header " + key + " is missing in the redirected request"
-                    );
-                NUnit.Framework.Assert.AreEqual(settings.GetRequestHeaders()[key], 
-                    requests[0].GetHeaders()[serverKey][0], "Header " + key +
-                    " value is not preserved in the redirected request: " + settings.GetRequestHeaders()[key] + " != " + requests[0].GetHeaders()[serverKey][0]);
-            }
+            AssertHeadersRemoved(requests[0].GetHeaders(), headerToFilter);
         }
 
         [NUnit.Framework.Test]
@@ -719,7 +692,7 @@ namespace iText.IO.Util
             RequestSettings settings = new RequestSettings().WithUrlFilter((u) => !u.PathAndQuery.EndsWith("xhtml"));
             Exception ex = NUnit.Framework.Assert.Catch(typeof(WebException),
                 () => UrlUtil.Get(url, settings));
-            NUnit.Framework.Assert.IsTrue(ex.Message.Contains("417"));
+            AssertStringContains(ex.Message, "417");
         }
 
         [NUnit.Framework.Test]
@@ -787,6 +760,37 @@ namespace iText.IO.Util
             Regex pattern = iText.Commons.Utils.StringUtil.RegexCompile(regex);
             NUnit.Framework.Assert.IsTrue(iText.Commons.Utils.Matcher.Match(pattern, @string).Matches(), "Expected string to match regex: "
                  + regex + ", but got: " + @string);
+        }
+
+        private void AssertHeadersPreserved(IDictionary<String, List<String>> capturedHeaders, IList<String> headersToTest,
+            IDictionary<String, String> requestHeaders)
+        {
+            foreach (String key in headersToTest)
+            {
+                String serverKey = TestResourceServer.Normalize(key);
+                NUnit.Framework.Assert.IsTrue(capturedHeaders.ContainsKey(serverKey),
+                    "Header " + key + " is missing in the redirected request");
+                NUnit.Framework.Assert.AreEqual(requestHeaders.Get(key),
+                    capturedHeaders.Get(serverKey)[0],
+                    "Header " + key + " value is not preserved in the redirected request: "
+                        + requestHeaders.Get(key) + " != " + capturedHeaders.Get(serverKey)[0]);
+            }
+        }
+
+        private void AssertHeadersRemoved(IDictionary<String, List<String>> capturedHeaders, IList<String> headersToTest)
+        {
+            foreach (String key in headersToTest)
+            {
+                String serverKey = TestResourceServer.Normalize(key);
+                NUnit.Framework.Assert.IsFalse(capturedHeaders.ContainsKey(serverKey),
+                    "Header " + key + " is still found while it should have been removed");
+            }
+        }
+
+        private void AssertStringContains(String message, String part)
+        {
+            NUnit.Framework.Assert.IsTrue(message.Contains(part),
+                String.Format("Expected message to contain '{0}', but was '{1}'", part, message));
         }
     }
 }

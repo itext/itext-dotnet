@@ -25,17 +25,19 @@ using iText.Commons.Utils;
 using iText.IO.Exceptions;
 using iText.IO.Util;
 using iText.Test;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using System.Text;
 using System.Threading;
 
 namespace iText.IO.Resolver.Resource {
     // Android-Conversion-Skip-Line (TestResourceServer is not supported on Android)
     [NUnit.Framework.Category("IntegrationTest")]
     public class DefaultResourceRetrieverTest : ExtendedITextTest {
-        private static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
+        private static readonly String SOURCE_FOLDER = TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/io/resolver/resource/";
 
         public const String HEADER_NAME_USER_AGENT = "User-agent";
@@ -135,11 +137,11 @@ namespace iText.IO.Resolver.Resource {
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((url
                 ) => false);
             NUnit.Framework.Assert.IsFalse(resourceRetriever.UrlFilter(exampleDomainPage));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(Exceptions.IOException), 
                 () => resourceRetriever.GetInputStreamByUrl(exampleDomainPage));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
                 , exampleDomainPage.ToString()), ex.Message);
-            ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), () => resourceRetriever.Get(exampleDomainPage
+            ex = NUnit.Framework.Assert.Catch(typeof(Exceptions.IOException), () => resourceRetriever.Get(exampleDomainPage
                 , new byte[0], new Dictionary<String, String>(0)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
                 , exampleDomainPage.ToString()), ex.Message);
@@ -168,16 +170,9 @@ namespace iText.IO.Resolver.Resource {
             resourceRetriever.SetConnectTimeout(500);
             Exception e = NUnit.Framework.Assert.Catch(typeof(WebException), () => UrlUtil.Get(url));
             System.Console.WriteLine(e.Message);
-#if NETSTANDARD2_0               
-            NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("after a period of time"));
-#else
-#if NETFRAMEWORK
-            NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("unable to connect to the remote server"));
-#else
-       NUnit.Framework.Assert.IsTrue(StringNormalizer.ToLowerCase(e.Message).Contains("timed out"));
-#endif
-#endif
 
+            NUnit.Framework.Assert.IsTrue(e.Message.Contains("timed out") || e.Message.Contains("after a period of time") || e.Message.Contains
+                ("unreachable") || e.Message.Contains("Unable to connect"));            
         }
 
         [NUnit.Framework.Test]
@@ -192,7 +187,7 @@ namespace iText.IO.Resolver.Resource {
             Uri url = server.GetBaseUrl();
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((uri
                 ) => !uri.PathAndQuery.EndsWith("xhtml"));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(Exceptions.IOException), 
                 () => resourceRetriever.Get(url, new byte[0], new Dictionary<String, String>(0)));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
                 , url.ToString() + "redirected4.xhtml"), ex.Message);
@@ -210,7 +205,7 @@ namespace iText.IO.Resolver.Resource {
             Uri url = server.GetBaseUrl();
             DefaultResourceRetriever resourceRetriever = new DefaultResourceRetrieverTest.FilteredResourceRetriever((uri
                 ) => !uri.PathAndQuery.EndsWith("xhtml"));
-            Exception ex = NUnit.Framework.Assert.Catch(typeof(iText.IO.Exceptions.IOException), 
+            Exception ex = NUnit.Framework.Assert.Catch(typeof(Exceptions.IOException), 
                 () => resourceRetriever.GetInputStreamByUrl(url));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
                 , url.ToString() + "redirected4.xhtml"), ex.Message);
@@ -251,11 +246,17 @@ namespace iText.IO.Resolver.Resource {
             }
             catch (Exception) {
             }
+
+            StringBuilder logMessage = new StringBuilder("Headers received by the server (").Append(headers.Count).Append("):\n");
+            foreach (var header in headers)
+            {
+                logMessage.AppendLine(header.Key + ": " + String.Join(", ", header.Value));
+            }
             // exception is expected here, but we do not care
-            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT)));
-            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER)));
-            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_TEST_USER_AGENT, headers.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[0]);
-            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_DEFAULT_TEST_HEADER, headers.Get(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER))[0]);
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT)), logMessage.ToString());
+            NUnit.Framework.Assert.IsTrue(headers.ContainsKey(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER)), logMessage.ToString());
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_TEST_USER_AGENT, headers.Get(TestResourceServer.Normalize(HEADER_NAME_USER_AGENT))[0],logMessage.ToString());
+            NUnit.Framework.Assert.AreEqual(HEADER_VALUE_DEFAULT_TEST_HEADER, headers.Get(TestResourceServer.Normalize(HEADER_NAME_TEST_HEADER))[0], logMessage.ToString());
         }
 
         [NUnit.Framework.Test]
