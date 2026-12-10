@@ -30,8 +30,6 @@ using iText.IO.Font;
 
 namespace iText.IO.Font.Cmap {
     public abstract class AbstractCMap {
-        private static readonly ILogger LOGGER = ITextLogManager.GetLogger(typeof(AbstractCMap));
-
         /// <summary>
         /// Maximum number of character codes a single range (
         /// <c>begincidrange</c>
@@ -116,7 +114,7 @@ namespace iText.IO.Font.Cmap {
             long end = ByteArrayToInt(a2) & 0xFFFFFFFFL;
             long rangeSize = end - start + 1;
             if (rangeSize > MAX_RANGE_SIZE) {
-                LOGGER.LogError(MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.CMAP_RANGE_IS_TOO_LARGE, rangeSize, 
+                ITextLogManager.GetLogger(typeof(AbstractCMap)).LogError(MessageFormatUtil.Format(iText.IO.Logs.IoLogMessageConstant.CMAP_RANGE_IS_TOO_LARGE, rangeSize, 
                     MAX_RANGE_SIZE));
                 return;
             }

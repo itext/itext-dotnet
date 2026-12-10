@@ -56,9 +56,6 @@ namespace iText.Forms.Fields {
         private static readonly PdfName[] TERMINAL_FIELDS = new PdfName[] { PdfName.Btn, PdfName.Tx, PdfName.Ch, PdfName
             .Sig };
 
-        private static readonly ILogger LOGGER = ITextLogManager.GetLogger(typeof(iText.Forms.Fields.AbstractPdfFormField
-            ));
-
         /// <summary>Index of font value in default appearance element.</summary>
         private const int DA_FONT = 0;
 
@@ -498,7 +495,8 @@ namespace iText.Forms.Fields {
                     }
                 }
                 else {
-                    LOGGER.LogWarning(FormsLogMessageConstants.FORM_FIELD_HAS_CYCLED_PARENT_STRUCTURE);
+                    ITextLogManager.GetLogger(typeof(iText.Forms.Fields.AbstractPdfFormField)).LogWarning(FormsLogMessageConstants
+                        .FORM_FIELD_HAS_CYCLED_PARENT_STRUCTURE);
                     Remove(PdfName.Parent);
                     this.parent = null;
                 }
