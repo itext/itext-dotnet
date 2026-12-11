@@ -25,6 +25,7 @@ using Microsoft.Extensions.Logging;
 using iText.Commons;
 using iText.IO.Font;
 using iText.IO.Font.Cmap;
+using iText.IO.Font.Constants;
 using iText.IO.Font.Otf;
 using iText.Kernel.Pdf;
 
@@ -47,7 +48,8 @@ namespace iText.Kernel.Font {
         internal static Type1Font CreateFontProgram(PdfDictionary fontDictionary, FontEncoding fontEncoding, CMapToUnicode
              toUnicode) {
             String baseFont = GetBaseFont(fontDictionary);
-            if (!fontDictionary.ContainsKey(PdfName.FontDescriptor)) {
+            // Only standard fonts are looked up by name, other names would be opened as files or URLs
+            if (!fontDictionary.ContainsKey(PdfName.FontDescriptor) && StandardFonts.IsStandardFont(baseFont)) {
                 Type1Font type1StdFont = GetType1Font(baseFont);
                 if (type1StdFont != null) {
                     type1StdFont.InitializeGlyphs(fontEncoding);
