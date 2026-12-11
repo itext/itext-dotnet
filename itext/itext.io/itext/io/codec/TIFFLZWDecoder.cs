@@ -45,10 +45,13 @@
 */
 using System;
 using iText.IO.Exceptions;
+using iText.IO.Image;
 
 namespace iText.IO.Codec {
     /// <summary>A class for performing LZW decoding.</summary>
     public class TIFFLZWDecoder {
+        private ImageMemoryQuota imageMemoryQuota;
+
 //\cond DO_NOT_DOCUMENT
         internal byte[][] stringTable;
 //\endcond
@@ -109,10 +112,25 @@ namespace iText.IO.Codec {
         internal int[] andTable = new int[] { 511, 1023, 2047, 4095 };
 //\endcond
 
-        public TIFFLZWDecoder(int w, int predictor, int samplesPerPixel) {
+        /// <summary>Creates a decoder sharing cumulative quota with the containing image.</summary>
+        /// <param name="w">width</param>
+        /// <param name="predictor">predictor</param>
+        /// <param name="samplesPerPixel">samples per pixel</param>
+        /// <param name="quota">shared quota</param>
+        public TIFFLZWDecoder(int w, int predictor, int samplesPerPixel, ImageMemoryQuota quota) {
             this.w = w;
             this.predictor = predictor;
             this.samplesPerPixel = samplesPerPixel;
+            imageMemoryQuota = quota;
+        }
+
+        /// <summary>Creates a decoder with an independent default (1 GB) memory quota.</summary>
+        /// <param name="w">width</param>
+        /// <param name="predictor">predictor</param>
+        /// <param name="samplesPerPixel">samples per pixel</param>
+        [System.ObsoleteAttribute(@"use TIFFLZWDecoder(int, int, int, iText.IO.Image.ImageMemoryQuota)  instead")]
+        public TIFFLZWDecoder(int w, int predictor, int samplesPerPixel)
+            : this(w, predictor, samplesPerPixel, new ImageMemoryQuota()) {
         }
 
         /// <summary>Method to decode LZW compressed data.</summary>
@@ -125,7 +143,7 @@ namespace iText.IO.Codec {
                 throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.TIFF_50_STYLE_LZW_CODES_ARE_NOT_SUPPORTED
                     );
             }
-            InitializeStringTable();
+            InitializeStringTable(false);
             this.data = data;
             this.h = h;
             this.uncompData = uncompData;
@@ -140,7 +158,7 @@ namespace iText.IO.Codec {
             byte[] str;
             while (((code = GetNextCode()) != 257) && dstIndex < uncompData.Length) {
                 if (code == 256) {
-                    InitializeStringTable();
+                    InitializeStringTable(true);
                     code = GetNextCode();
                     if (code == 257) {
                         break;
@@ -179,14 +197,9 @@ namespace iText.IO.Codec {
         }
 
         /// <summary>Initialize the string table.</summary>
+        [System.ObsoleteAttribute(@"Use InitializeStringTable(bool) instead.")]
         public virtual void InitializeStringTable() {
-            stringTable = new byte[4096][];
-            for (int i = 0; i < 256; i++) {
-                stringTable[i] = new byte[1];
-                stringTable[i][0] = (byte)i;
-            }
-            tableIndex = 258;
-            bitsToGet = 9;
+            InitializeStringTable(false);
         }
 
         /// <summary>Write out the string just uncompressed.</summary>
@@ -209,6 +222,7 @@ namespace iText.IO.Codec {
         /// <param name="newString">the byte to be written to the end of the old string</param>
         public virtual void AddStringToTable(byte[] oldString, byte newString) {
             int length = oldString.Length;
+            imageMemoryQuota.AcquireMemory(length + 1 + TIFFField.ARRAY_HEADER_SIZE);
             byte[] str = new byte[length + 1];
             Array.Copy(oldString, 0, str, 0, length);
             str[length] = newString;
@@ -255,6 +269,7 @@ namespace iText.IO.Codec {
         /// <returns>the byte string which is the sum of the new string and the old string</returns>
         public virtual byte[] ComposeString(byte[] oldString, byte newString) {
             int length = oldString.Length;
+            imageMemoryQuota.AcquireMemory(length + 1 + TIFFField.ARRAY_HEADER_SIZE);
             byte[] str = new byte[length + 1];
             Array.Copy(oldString, 0, str, 0, length);
             str[length] = newString;
@@ -282,6 +297,20 @@ namespace iText.IO.Codec {
                 // Strip not terminated as expected: return EndOfInformation code.
                 return 257;
             }
+        }
+
+        private void InitializeStringTable(bool onReset) {
+            if (!onReset) {
+                imageMemoryQuota.AcquireMemory(4096 * 8 + TIFFField.ARRAY_HEADER_SIZE);
+                imageMemoryQuota.AcquireMemory(256 * (TIFFField.ARRAY_HEADER_SIZE + 1));
+            }
+            stringTable = new byte[4096][];
+            for (int i = 0; i < 256; i++) {
+                stringTable[i] = new byte[1];
+                stringTable[i][0] = (byte)i;
+            }
+            tableIndex = 258;
+            bitsToGet = 9;
         }
     }
 }

@@ -24,6 +24,8 @@ using System;
 using System.IO;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
+using iText.IO.Exceptions;
+using iText.IO.Source;
 using iText.IO.Util;
 using iText.Test;
 
@@ -32,6 +34,18 @@ namespace iText.IO.Image {
     public class PngTest : ExtendedITextTest {
         private static readonly String sourceFolder = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/io/image/PngTest/";
+
+        [NUnit.Framework.Test]
+        public virtual void InvalidBitDepthImageTest() {
+            byte[] imageBytes;
+            using (Stream inputStream = FileUtil.GetInputStreamForFile(sourceFolder + "grayscale8Bpc.png")) {
+                imageBytes = StreamUtil.InputStreamToArray(inputStream);
+            }
+            imageBytes[24] = 3;
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => ImageDataFactory.CreatePng(imageBytes));
+            NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.INVALID_IMAGE_HEADER, exception.Message);
+        }
 
         [NUnit.Framework.Test]
         public virtual void Grayscale8BpcDepthImageTest() {
@@ -268,7 +282,8 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void Size300Px72DpiImageTest() {
-            ImageData img = ImageDataFactory.Create(sourceFolder + "size300Px72Dpi.png");
+            ImageData img = ImageDataFactory.Create(sourceFolder + "size300Px72Dpi.png", new ImageMemoryLimit(1024 * 1024
+                 * 1024));
             NUnit.Framework.Assert.AreEqual(ImageType.PNG, img.GetOriginalType());
             NUnit.Framework.Assert.AreEqual(300, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(300, img.GetHeight(), 0);
@@ -279,7 +294,8 @@ namespace iText.IO.Image {
         [NUnit.Framework.Test]
         public virtual void Size300Px300DpiImageTest() {
             // Test a more specific entry point
-            ImageData img = ImageDataFactory.CreatePng(UrlUtil.ToURL(sourceFolder + "size300Px300Dpi.png"));
+            ImageData img = ImageDataFactory.CreatePng(UrlUtil.ToURL(sourceFolder + "size300Px300Dpi.png"), new ImageMemoryLimit
+                (1024 * 1024 * 1024));
             NUnit.Framework.Assert.AreEqual(ImageType.PNG, img.GetOriginalType());
             NUnit.Framework.Assert.AreEqual(300, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(300, img.GetHeight(), 0);
@@ -309,6 +325,69 @@ namespace iText.IO.Image {
                 NUnit.Framework.Assert.AreEqual(0.15f, pngChromaticities.GetXB(), 0.0001f);
                 NUnit.Framework.Assert.AreEqual(0.06f, pngChromaticities.GetYB(), 0.0001f);
             }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void AllPngFiltersAreDecodedTest() {
+            byte[] scanlines = new byte[] { 0, 1, 2, 3, 4, 1, 3, 2, 1, 1, 2, 1, 1, 1, 1, 3, 1, 1, 1, 1, 4, 1, 1, 1, 1 };
+            byte[] imageBytes = Png(Ihdr(1, 5, 8, 2), Chunk("IDAT", Deflate(scanlines)), Chunk("IEND", new byte[0]));
+            ImageData image = ImageDataFactory.CreatePng(imageBytes);
+            NUnit.Framework.Assert.AreEqual(26, image.GetData().Length);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TruncatedIccpProfileNameIsRejectedTest() {
+            // The iCCP profile name is never NUL-terminated and the stream ends inside it.
+            byte[] imageBytes = Png(Ihdr(1, 1, 8, 0), Chunk("iCCP", "profile".GetBytes(System.Text.Encoding.ASCII)));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ImageDataFactory.CreatePng(imageBytes)
+                );
+        }
+
+        private static byte[] Deflate(byte[] data) {
+            MemoryStream @out = new MemoryStream();
+            using (DeflaterOutputStream deflater = new DeflaterOutputStream(@out)) {
+                deflater.Write(data);
+            }
+            return @out.ToArray();
+        }
+
+        private static byte[] Png(params byte[][] chunks) {
+            MemoryStream @out = new MemoryStream();
+            byte[] signature = new byte[] { (byte)0x89, (byte)'P', (byte)'N', (byte)'G', 0x0D, 0x0A, 0x1A, 0x0A };
+            @out.Write(signature, 0, signature.Length);
+            foreach (byte[] chunk in chunks) {
+                @out.Write(chunk, 0, chunk.Length);
+            }
+            return @out.ToArray();
+        }
+
+        private static byte[] Ihdr(int width, int height, int bitDepth, int colorType) {
+            MemoryStream data = new MemoryStream(13);
+            WriteInt(data, width);
+            WriteInt(data, height);
+            data.Write(bitDepth);
+            data.Write(colorType);
+            data.Write(0);
+            data.Write(0);
+            data.Write(0);
+            return Chunk("IHDR", data.ToArray());
+        }
+
+        private static byte[] Chunk(String type, byte[] data) {
+            MemoryStream buffer = new MemoryStream(4 + 4 + data.Length + 4);
+            WriteInt(buffer, data.Length);
+            byte[] typeBytes = type.GetBytes(System.Text.Encoding.ASCII);
+            buffer.Write(typeBytes, 0, typeBytes.Length);
+            buffer.Write(data, 0, data.Length);
+            WriteInt(buffer, -1);
+            return buffer.ToArray();
+        }
+
+        private static void WriteInt(MemoryStream output, int value) {
+            output.Write((int)(((uint)value) >> 24));
+            output.Write((int)(((uint)value) >> 16));
+            output.Write((int)(((uint)value) >> 8));
+            output.Write(value);
         }
     }
 }

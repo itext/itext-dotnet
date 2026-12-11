@@ -42,8 +42,23 @@ namespace iText.IO.Image {
         /// <param name="recoverFromImageError">whether decoding should recover from malformed image data</param>
         /// <param name="page">one-based TIFF page number</param>
         /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
+        [System.ObsoleteAttribute(@"use TiffImageData(System.Uri, bool, int, bool, ImageMemoryLimit) instead")]
         protected internal TiffImageData(Uri url, bool recoverFromImageError, int page, bool direct)
-            : base(url, ImageType.TIFF) {
+            : this(url, recoverFromImageError, page, direct, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates TIFF image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="recoverFromImageError">whether decoding should recover from malformed image data</param>
+        /// <param name="page">one-based TIFF page number</param>
+        /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal TiffImageData(Uri url, bool recoverFromImageError, int page, bool direct, ImageMemoryLimit
+             limits)
+            : base(url, ImageType.TIFF, limits) {
             this.recoverFromImageError = recoverFromImageError;
             this.page = page;
             this.direct = direct;
@@ -54,19 +69,23 @@ namespace iText.IO.Image {
         /// <param name="recoverFromImageError">whether decoding should recover from malformed image data</param>
         /// <param name="page">one-based TIFF page number</param>
         /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
+        [System.ObsoleteAttribute(@"use TiffImageData(byte[], bool, int, bool, ImageMemoryLimit) instead")]
         protected internal TiffImageData(byte[] bytes, bool recoverFromImageError, int page, bool direct)
-            : base(bytes, ImageType.TIFF) {
+            : this(bytes, recoverFromImageError, page, direct, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates TIFF image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded TIFF bytes; the array is retained</param>
+        /// <param name="recoverFromImageError">whether decoding should recover from malformed image data</param>
+        /// <param name="page">one-based TIFF page number</param>
+        /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal TiffImageData(byte[] bytes, bool recoverFromImageError, int page, bool direct, ImageMemoryLimit
+             limits)
+            : base(bytes, ImageType.TIFF, limits) {
             this.recoverFromImageError = recoverFromImageError;
             this.page = page;
             this.direct = direct;
-        }
-
-        private static ImageData GetImage(Uri url, bool recoverFromImageError, int page, bool direct) {
-            return new iText.IO.Image.TiffImageData(url, recoverFromImageError, page, direct);
-        }
-
-        private static ImageData GetImage(byte[] bytes, bool recoverFromImageError, int page, bool direct) {
-            return new iText.IO.Image.TiffImageData(bytes, recoverFromImageError, page, direct);
         }
 
         /// <summary>Gets the number of pages the TIFF document has.</summary>

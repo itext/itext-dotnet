@@ -105,6 +105,10 @@ namespace iText.IO.Exceptions {
 
         public const String DIRECTORY_NUMBER_IS_TOO_LARGE = "Directory number is too large.";
 
+        public const String DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED = "During decompression a single stream occupied more memory than allowed ({0} bytes).";
+
+        public const String DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_THAN_MAX_INTEGER_VALUE = "During decompression a single stream occupied more than a maximum integer value.";
+
         public const String EOL_CODE_WORD_ENCOUNTERED_IN_BLACK_RUN = "EOL code word encountered in Black run.";
 
         public const String EOL_CODE_WORD_ENCOUNTERED_IN_WHITE_RUN = "EOL code word encountered in White run.";
@@ -150,6 +154,12 @@ namespace iText.IO.Exceptions {
         public const String ILLEGAL_VALUE_FOR_PREDICTOR_IN_TIFF_FILE = "Illegal value for predictor in TIFF file.";
 
         public const String IMAGE_FORMAT_CANNOT_BE_RECOGNIZED = "Image format cannot be recognized.";
+
+        public const String IMAGE_ALLOCATION_EXCEEDS_LIMIT = "Image decoder allocation exceeds the allowed memory limit ({0} bytes).";
+
+        public const String IMAGE_ALLOCATION_EXCEEDS_INT_CALCULATION = "Image decoder calculation exceeds max integer value.";
+
+        public const String INVALID_IMAGE_HEADER = "Invalid image header dimensions, count or length.";
 
         public const String IMAGE_IS_NOT_A_MASK_YOU_MUST_CALL_IMAGE_DATA_MAKE_MASK = "Image is not a mask. You must call ImageData#makeMask().";
 

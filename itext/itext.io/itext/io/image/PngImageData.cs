@@ -35,8 +35,16 @@ namespace iText.IO.Image {
 
         /// <summary>Creates PNG image data from encoded bytes.</summary>
         /// <param name="bytes">encoded PNG bytes; the array is retained</param>
+        [System.ObsoleteAttribute(@"use PngImageData(byte[], ImageMemoryLimit) instead")]
         protected internal PngImageData(byte[] bytes)
-            : base(bytes, ImageType.PNG) {
+            : this(bytes, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates PNG image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded PNG bytes; the array is retained</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal PngImageData(byte[] bytes, ImageMemoryLimit limits)
+            : base(bytes, ImageType.PNG, limits) {
         }
 
         /// <summary>Creates PNG image data to be loaded from a URL.</summary>
@@ -44,8 +52,19 @@ namespace iText.IO.Image {
         /// source URL, not
         /// <see langword="null"/>
         /// </param>
+        [System.ObsoleteAttribute(@"use PngImageData(System.Uri, ImageMemoryLimit) instead")]
         protected internal PngImageData(Uri url)
-            : base(url, ImageType.PNG) {
+            : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates PNG image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal PngImageData(Uri url, ImageMemoryLimit limits)
+            : base(url, ImageType.PNG, limits) {
         }
 
         /// <summary>Gets the indexed-color palette.</summary>

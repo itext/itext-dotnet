@@ -22,9 +22,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
-using System.IO;
 using iText.Commons.Utils;
 using iText.IO.Codec;
+using iText.IO.Image;
+using iText.IO.Source;
 using iText.Kernel.Actions.Data;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Pdf;
@@ -109,14 +110,16 @@ namespace iText.Kernel.Pdf.Xobject {
             if (transparencyMask != null) {
                 data = Applytransparency(data);
             }
+            ImageMemoryLimit imageMemoryLimit = properties.GetImageMemoryLimit();
+            ImageMemoryQuota imageMemoryQuota = new ImageMemoryQuota(imageMemoryLimit.GetMaxAllocationSize());
             ImagePdfBytesInfo.ImageProcesser proc;
             if (outputFileType == ImagePdfBytesInfo.OutputFileType.PNG) {
                 proc = new ImagePdfBytesInfo.PngImageProcessor(data, transparencyMask, palette, iccData, targetColorSpace, 
-                    colorDepth, width, height);
+                    colorDepth, width, height, imageMemoryQuota);
             }
             else {
                 proc = new ImagePdfBytesInfo.TiffImageProcessor(data, transparencyMask, palette, iccData, targetColorSpace
-                    , colorDepth, width, height);
+                    , colorDepth, width, height, imageMemoryQuota);
             }
             return proc.ProcessImage();
         }
@@ -126,7 +129,7 @@ namespace iText.Kernel.Pdf.Xobject {
         internal virtual int GetPngColorType() {
             if (outputFileType == ImagePdfBytesInfo.OutputFileType.PNG) {
                 ImagePdfBytesInfo.PngImageProcessor proc = new ImagePdfBytesInfo.PngImageProcessor(new byte[0], transparencyMask
-                    , palette, iccData, targetColorSpace, colorDepth, width, height);
+                    , palette, iccData, targetColorSpace, colorDepth, width, height, null);
                 return (int)(proc.GetColorTypeFromColorSpace(targetColorSpace));
             }
             return -1;
@@ -447,19 +450,23 @@ namespace iText.Kernel.Pdf.Xobject {
 
             private readonly byte[] iccProfile;
 
+            private readonly ImageMemoryQuota imageMemoryQuota;
+
             public TiffImageProcessor(byte[] imageData, PdfImageXObject transparencyMask, ImagePdfBytesInfo.Palette palette
-                , byte[] iccProfile, PdfColorSpace colorSpace, int colorDepth, int width, int height) {
+                , byte[] iccProfile, PdfColorSpace colorSpace, int colorDepth, int width, int height, ImageMemoryQuota
+                 imageMemoryQuota) {
                 this.imageData = imageData;
                 this.transparencyMask = transparencyMask;
                 this.iccProfile = iccProfile;
                 this.colorSpace = colorSpace;
+                this.imageMemoryQuota = imageMemoryQuota;
                 this.colorDepth = colorDepth;
                 this.width = width;
                 this.height = height;
             }
 
             public virtual byte[] ProcessImage() {
-                MemoryStream ms = new MemoryStream();
+                MemoryLimitOutputStream ms = new MemoryLimitOutputStream(imageMemoryQuota);
                 int samples = colorSpace.GetNumberOfComponents();
                 if (transparencyMask != null) {
                     samples++;
@@ -485,7 +492,7 @@ namespace iText.Kernel.Pdf.Xobject {
                 wr.AddField(new TiffWriter.FieldRational(TIFFConstants.TIFFTAG_YRESOLUTION, new int[] { 300, 1 }));
                 wr.AddField(new TiffWriter.FieldShort(TIFFConstants.TIFFTAG_RESOLUTIONUNIT, TIFFConstants.RESUNIT_INCH));
                 wr.AddField(new TiffWriter.FieldAscii(TIFFConstants.TIFFTAG_SOFTWARE, TIFFTAG_SOFTWARE_VALUE));
-                MemoryStream comp = new MemoryStream();
+                MemoryLimitOutputStream comp = new MemoryLimitOutputStream(imageMemoryQuota);
                 TiffWriter.CompressLZW(comp, 2, imageData, height, samples, stride);
                 byte[] buf = comp.ToArray();
                 wr.AddField(new TiffWriter.FieldImage(buf));
@@ -515,13 +522,17 @@ namespace iText.Kernel.Pdf.Xobject {
 
             private readonly ImagePdfBytesInfo.Palette palette;
 
+            private readonly ImageMemoryQuota imageMemoryQuota;
+
             public PngImageProcessor(byte[] imageData, PdfImageXObject transparencyMask, ImagePdfBytesInfo.Palette palette
-                , byte[] iccProfile, PdfColorSpace colorSpace, int colorDepth, int width, int height) {
+                , byte[] iccProfile, PdfColorSpace colorSpace, int colorDepth, int width, int height, ImageMemoryQuota
+                 imageMemoryQuota) {
                 this.imageData = imageData;
                 this.transparencyMask = transparencyMask;
                 this.palette = palette;
                 this.iccProfile = iccProfile;
                 this.colorSpace = colorSpace;
+                this.imageMemoryQuota = imageMemoryQuota;
                 this.colorDepth = colorDepth;
                 this.width = width;
                 this.height = height;
@@ -562,8 +573,9 @@ namespace iText.Kernel.Pdf.Xobject {
             }
 
             public virtual byte[] ProcessImage() {
-                MemoryStream ms = new MemoryStream();
-                PngWriter png = new PngWriter(ms);
+                ImageMemoryQuota quota = imageMemoryQuota;
+                MemoryLimitOutputStream ms = new MemoryLimitOutputStream(quota);
+                PngWriter png = new PngWriter(ms, quota);
                 ImagePdfBytesInfo.PngColorType colorType = GetColorTypeFromColorSpace(colorSpace);
                 png.WriteHeader(width, height, colorDepth, (int)(colorType));
                 if (iccProfile != null) {

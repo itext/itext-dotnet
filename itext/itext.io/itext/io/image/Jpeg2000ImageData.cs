@@ -27,6 +27,69 @@ using iText.Commons.Logs;
 namespace iText.IO.Image {
     /// <summary>Image data and parsed metadata for a JPEG 2000 image.</summary>
     public class Jpeg2000ImageData : ImageData {
+        /// <summary>
+        /// Parsed JPEG 2000 parameters, or
+        /// <see langword="null"/>
+        /// before processing.
+        /// </summary>
+        protected internal Jpeg2000ImageData.Parameters parameters;
+
+        /// <summary>Creates JPEG 2000 image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        [System.ObsoleteAttribute(@"use Jpeg2000ImageData(System.Uri, ImageMemoryLimit) instead")]
+        protected internal Jpeg2000ImageData(Uri url)
+            : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JPEG 2000 image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal Jpeg2000ImageData(Uri url, ImageMemoryLimit limits)
+            : base(url, ImageType.JPEG2000, limits) {
+        }
+
+        /// <summary>Creates JPEG 2000 image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded JPEG 2000 bytes; the array is retained</param>
+        [System.ObsoleteAttribute(@"use Jpeg2000ImageData(byte[], ImageMemoryLimit) instead")]
+        protected internal Jpeg2000ImageData(byte[] bytes)
+            : this(bytes, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JPEG 2000 image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded JPEG 2000 bytes; the array is retained</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal Jpeg2000ImageData(byte[] bytes, ImageMemoryLimit limits)
+            : base(bytes, ImageType.JPEG2000, limits) {
+        }
+
+        /// <summary><inheritDoc/></summary>
+        /// <returns>
+        /// 
+        /// <see langword="false"/>
+        /// , because JPEG 2000 images require a JPXDecode filter
+        /// </returns>
+        public override bool CanImageBeInline() {
+            LazyLogger logger = new LazyLogger(typeof(ImageData));
+            logger.Warn(() => iText.IO.Logs.IoLogMessageConstant.IMAGE_HAS_JPXDECODE_FILTER);
+            return false;
+        }
+
+        /// <summary>Gets metadata parsed from the JPEG 2000 image.</summary>
+        /// <returns>
+        /// parsed parameters, or
+        /// <see langword="null"/>
+        /// before processing
+        /// </returns>
+        public virtual Jpeg2000ImageData.Parameters GetParameters() {
+            return parameters;
+        }
+
         /// <summary>Holds metadata parsed from a JPEG 2000 codestream or JP2 container.</summary>
         public class Parameters {
             private int numOfComps;
@@ -159,50 +222,6 @@ namespace iText.IO.Image {
                 this.colorProfile = colorProfile;
             }
 //\endcond
-        }
-
-        /// <summary>
-        /// Parsed JPEG 2000 parameters, or
-        /// <see langword="null"/>
-        /// before processing.
-        /// </summary>
-        protected internal Jpeg2000ImageData.Parameters parameters;
-
-        /// <summary>Creates JPEG 2000 image data to be loaded from a URL.</summary>
-        /// <param name="url">
-        /// source URL, not
-        /// <see langword="null"/>
-        /// </param>
-        protected internal Jpeg2000ImageData(Uri url)
-            : base(url, ImageType.JPEG2000) {
-        }
-
-        /// <summary>Creates JPEG 2000 image data from encoded bytes.</summary>
-        /// <param name="bytes">encoded JPEG 2000 bytes; the array is retained</param>
-        protected internal Jpeg2000ImageData(byte[] bytes)
-            : base(bytes, ImageType.JPEG2000) {
-        }
-
-        /// <summary><inheritDoc/></summary>
-        /// <returns>
-        /// 
-        /// <see langword="false"/>
-        /// , because JPEG 2000 images require a JPXDecode filter
-        /// </returns>
-        public override bool CanImageBeInline() {
-            LazyLogger logger = new LazyLogger(typeof(ImageData));
-            logger.Warn(() => iText.IO.Logs.IoLogMessageConstant.IMAGE_HAS_JPXDECODE_FILTER);
-            return false;
-        }
-
-        /// <summary>Gets metadata parsed from the JPEG 2000 image.</summary>
-        /// <returns>
-        /// parsed parameters, or
-        /// <see langword="null"/>
-        /// before processing
-        /// </returns>
-        public virtual Jpeg2000ImageData.Parameters GetParameters() {
-            return parameters;
         }
     }
 }

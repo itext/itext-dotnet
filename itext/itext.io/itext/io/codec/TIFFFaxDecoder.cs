@@ -43,7 +43,9 @@
 * use in the design, construction, operation or maintenance of any
 * nuclear facility.
 */
+using System;
 using iText.IO.Exceptions;
+using iText.IO.Image;
 
 namespace iText.IO.Codec {
     /// <summary>Class that can decode TIFF files.</summary>
@@ -618,13 +620,25 @@ namespace iText.IO.Codec {
         /// <param name="fillOrder">The fill order of the compressed data bytes.</param>
         /// <param name="w">width</param>
         /// <param name="h">height</param>
-        public TIFFFaxDecoder(int fillOrder, int w, int h) {
+        [System.ObsoleteAttribute(@"use TIFFFaxDecoder(int, int, int, iText.IO.Image.ImageMemoryQuota) instead")]
+        public TIFFFaxDecoder(int fillOrder, int w, int h)
+            : this(fillOrder, w, h, new ImageMemoryQuota()) {
+        }
+
+        /// <summary>Creates a decoder sharing cumulative quota with the containing image.</summary>
+        /// <param name="fillOrder">The fill order of the compressed data bytes.</param>
+        /// <param name="w">width</param>
+        /// <param name="h">height</param>
+        /// <param name="quota">shared image memory quota</param>
+        public TIFFFaxDecoder(int fillOrder, int w, int h, ImageMemoryQuota quota) {
             this.fillOrder = fillOrder;
             this.w = w;
             this.h = h;
             this.bitPointer = 0;
             this.bytePointer = 0;
+            quota.AcquireMemory((long)2 * w, 4);
             this.prevChangingElems = new int[2 * w];
+            quota.AcquireMemory((long)2 * w, 4);
             this.currChangingElems = new int[2 * w];
         }
 
@@ -1133,6 +1147,10 @@ escape_break: ;
             }
         }
 
+        public virtual void SetRecoverFromImageError(bool recoverFromImageError) {
+            this.recoverFromImageError = recoverFromImageError;
+        }
+
         private void SetToBlack(byte[] buffer, int lineOffset, int bitOffset, int numBits) {
             int bitNum = 8 * lineOffset + bitOffset;
             int lastBit = bitNum + numBits;
@@ -1500,10 +1518,6 @@ escape_break: ;
                 bitPointer = 0;
             }
             return true;
-        }
-
-        public virtual void SetRecoverFromImageError(bool recoverFromImageError) {
-            this.recoverFromImageError = recoverFromImageError;
         }
     }
 }

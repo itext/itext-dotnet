@@ -40,6 +40,15 @@ namespace iText.IO.Image {
     /// <see cref="ImageData"/>
     /// instances from encoded image sources.
     /// </summary>
+    /// <remarks>
+    /// Creates
+    /// <see cref="ImageData"/>
+    /// instances from encoded image sources.
+    /// <para />
+    /// Use the overloads that accept
+    /// <see cref="ImageMemoryLimit"/>
+    /// to set an image memory limit.
+    /// </remarks>
     public sealed class ImageDataFactory {
         private static AbstractWebPLoader webpLoader = null;
 
@@ -72,12 +81,8 @@ namespace iText.IO.Image {
             }
         }
 
-        /// <summary>
-        /// Sets
-        /// <see cref="AbstractWebPLoader"/>
-        /// instance to use.
-        /// </summary>
-        /// <param name="newInstance">the instance to set</param>
+        /// <summary>Sets the WebP loader used by this factory.</summary>
+        /// <param name="newInstance">WebP loader</param>
         public static void SetWebPLoaderInstance(AbstractWebPLoader newInstance) {
             webpLoader = newInstance;
         }
@@ -87,7 +92,24 @@ namespace iText.IO.Image {
         /// <param name="recoverImage">whether to recover from a image error (for TIFF-images)</param>
         /// <returns>The created ImageData object.</returns>
         public static ImageData Create(byte[] bytes, bool recoverImage) {
-            return CreateImageInstance(bytes, recoverImage);
+            return Create(bytes, recoverImage, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads an encoded image using allocation limits.</summary>
+        /// <param name="bytes">encoded image bytes</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(byte[] bytes, ImageMemoryLimit limits) {
+            return Create(bytes, false, limits);
+        }
+
+        /// <summary>Reads an encoded image using allocation limits.</summary>
+        /// <param name="bytes">encoded image bytes</param>
+        /// <param name="recoverImage">whether to recover TIFF decoding errors</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(byte[] bytes, bool recoverImage, ImageMemoryLimit limits) {
+            return CreateImageInstance(bytes, recoverImage, limits);
         }
 
         /// <summary>Create an ImageData instance representing the image from the image bytes.</summary>
@@ -102,7 +124,24 @@ namespace iText.IO.Image {
         /// <param name="recoverImage">whether to recover from a image error (for TIFF-images)</param>
         /// <returns>The created ImageData object.</returns>
         public static ImageData Create(Uri url, bool recoverImage) {
-            return CreateImageInstance(url, recoverImage);
+            return Create(url, recoverImage, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads an image URL using allocation limits.</summary>
+        /// <param name="url">source URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(Uri url, ImageMemoryLimit limits) {
+            return Create(url, false, limits);
+        }
+
+        /// <summary>Reads an image URL using allocation limits.</summary>
+        /// <param name="url">source URL</param>
+        /// <param name="recoverImage">whether to recover TIFF decoding errors</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(Uri url, bool recoverImage, ImageMemoryLimit limits) {
+            return CreateImageInstance(url, recoverImage, limits);
         }
 
         /// <summary>Create an ImageData instance representing the image from the file located at the specified url.</summary>
@@ -125,6 +164,23 @@ namespace iText.IO.Image {
         /// <returns>The created ImageData object.</returns>
         public static ImageData Create(String filename) {
             return Create(filename, false);
+        }
+
+        /// <summary>Reads an image file using allocation limits.</summary>
+        /// <param name="filename">source filename</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(String filename, ImageMemoryLimit limits) {
+            return Create(filename, false, limits);
+        }
+
+        /// <summary>Reads an image file using per-operation allocation limits.</summary>
+        /// <param name="filename">source filename</param>
+        /// <param name="recoverImage">whether to recover TIFF decoding errors</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded or embeddable image data</returns>
+        public static ImageData Create(String filename, bool recoverImage, ImageMemoryLimit limits) {
+            return Create(UrlUtil.ToURL(filename), recoverImage, limits);
         }
 
         /// <summary>Create an ImageData instance from the passed parameters.</summary>
@@ -150,7 +206,7 @@ namespace iText.IO.Image {
             if (reverseBits) {
                 TIFFFaxDecoder.ReverseBits(data);
             }
-            RawImageData image = new RawImageData(data, ImageType.RAW);
+            RawImageData image = new RawImageData(data, ImageType.RAW, ImageMemoryLimit.DEFAULT);
             image.SetTypeCcitt(typeCCITT);
             image.height = height;
             image.width = width;
@@ -178,7 +234,7 @@ namespace iText.IO.Image {
                 return iText.IO.Image.ImageDataFactory.Create(width, height, false, RawImageData.CCITTG4, RawImageData.CCITT_BLACKIS1
                     , g4, transparency);
             }
-            RawImageData image = new RawImageData(data, ImageType.RAW);
+            RawImageData image = new RawImageData(data, ImageType.RAW, ImageMemoryLimit.DEFAULT);
             image.height = height;
             image.width = width;
             if (components != 1 && components != 3 && components != 4) {
@@ -223,8 +279,17 @@ namespace iText.IO.Image {
         /// <param name="noHeader">whether the image contains a header</param>
         /// <returns>created ImageData</returns>
         public static ImageData CreateBmp(Uri url, bool noHeader) {
+            return CreateBmp(url, noHeader, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads BMP data with explicit allocation limits.</summary>
+        /// <param name="url">source URL</param>
+        /// <param name="noHeader">whether the file header is absent</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateBmp(Uri url, bool noHeader, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.BMP);
-            ImageData image = new BmpImageData(url, noHeader);
+            ImageData image = new BmpImageData(url, noHeader, limits);
             BmpImageHelper.ProcessImage(image);
             return image;
         }
@@ -234,8 +299,17 @@ namespace iText.IO.Image {
         /// <param name="noHeader">Whether the image contains a header.</param>
         /// <returns>created ImageData</returns>
         public static ImageData CreateBmp(byte[] bytes, bool noHeader) {
+            return CreateBmp(bytes, noHeader, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads BMP bytes with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="noHeader">whether the file header is absent</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateBmp(byte[] bytes, bool noHeader, ImageMemoryLimit limits) {
             if (noHeader || ImageTypeDetector.DetectImageType(bytes) == ImageType.BMP) {
-                ImageData image = new BmpImageData(bytes, noHeader);
+                ImageData image = new BmpImageData(bytes, noHeader, limits);
                 BmpImageHelper.ProcessImage(image);
                 return image;
             }
@@ -247,8 +321,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">array containing the raw image data</param>
         /// <returns>GifImageData instance.</returns>
         public static GifImageData CreateGif(byte[] bytes) {
+            return CreateGif(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads all GIF frames with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>GIF data</returns>
+        public static GifImageData CreateGif(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.GIF);
-            GifImageData image = new GifImageData(bytes);
+            GifImageData image = new GifImageData(bytes, limits);
             GifImageHelper.ProcessImage(image);
             return image;
         }
@@ -261,6 +343,15 @@ namespace iText.IO.Image {
             return CreateGifFrames(url, new int[] { frame })[0];
         }
 
+        /// <summary>Reads a GIF frame with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="frame">one-based frame number</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>frame image</returns>
+        public static ImageData CreateGifFrame(Uri url, int frame, ImageMemoryLimit limits) {
+            return CreateGifFrames(url, new int[] { frame }, limits)[0];
+        }
+
         /// <summary>Returns a specified frame of the gif image.</summary>
         /// <param name="bytes">byte array of gif image</param>
         /// <param name="frame">number of frame to be returned, 1-based</param>
@@ -269,13 +360,31 @@ namespace iText.IO.Image {
             return CreateGifFrames(bytes, new int[] { frame })[0];
         }
 
+        /// <summary>Reads a GIF frame with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="frame">one-based frame number</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>frame image</returns>
+        public static ImageData CreateGifFrame(byte[] bytes, int frame, ImageMemoryLimit limits) {
+            return CreateGifFrames(bytes, new int[] { frame }, limits)[0];
+        }
+
         /// <summary>Returns <c>List</c> of gif image frames.</summary>
         /// <param name="bytes">byte array of gif image</param>
         /// <param name="frameNumbers">array of frame numbers of gif image, 1-based</param>
         /// <returns>all frames of gif image</returns>
         public static IList<ImageData> CreateGifFrames(byte[] bytes, int[] frameNumbers) {
+            return CreateGifFrames(bytes, frameNumbers, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads selected GIF frames with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="frameNumbers">one-based frame numbers</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>selected frames</returns>
+        public static IList<ImageData> CreateGifFrames(byte[] bytes, int[] frameNumbers, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.GIF);
-            GifImageData image = new GifImageData(bytes);
+            GifImageData image = new GifImageData(bytes, limits);
             return ProcessGifImageAndExtractFrames(frameNumbers, image);
         }
 
@@ -284,8 +393,17 @@ namespace iText.IO.Image {
         /// <param name="frameNumbers">array of frame numbers of gif image, 1-based</param>
         /// <returns>all frames of gif image</returns>
         public static IList<ImageData> CreateGifFrames(Uri url, int[] frameNumbers) {
+            return CreateGifFrames(url, frameNumbers, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads selected GIF frames with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="frameNumbers">one-based frame numbers</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>selected frames</returns>
+        public static IList<ImageData> CreateGifFrames(Uri url, int[] frameNumbers, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.GIF);
-            GifImageData image = new GifImageData(url);
+            GifImageData image = new GifImageData(url, limits);
             return ProcessGifImageAndExtractFrames(frameNumbers, image);
         }
 
@@ -293,8 +411,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">byte array of gif image</param>
         /// <returns>all frames of gif image</returns>
         public static IList<ImageData> CreateGifFrames(byte[] bytes) {
+            return CreateGifFrames(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads all GIF frames with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded frames</returns>
+        public static IList<ImageData> CreateGifFrames(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.GIF);
-            GifImageData image = new GifImageData(bytes);
+            GifImageData image = new GifImageData(bytes, limits);
             GifImageHelper.ProcessImage(image);
             return image.GetFrames();
         }
@@ -303,8 +429,16 @@ namespace iText.IO.Image {
         /// <param name="url">url of gif image</param>
         /// <returns>all frames of gif image</returns>
         public static IList<ImageData> CreateGifFrames(Uri url) {
+            return CreateGifFrames(url, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads all GIF frames with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>decoded frames</returns>
+        public static IList<ImageData> CreateGifFrames(Uri url, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.GIF);
-            GifImageData image = new GifImageData(url);
+            GifImageData image = new GifImageData(url, limits);
             GifImageHelper.ProcessImage(image);
             return image.GetFrames();
         }
@@ -314,11 +448,20 @@ namespace iText.IO.Image {
         /// <param name="page">page number</param>
         /// <returns>processed image data for the requested page</returns>
         public static ImageData CreateJbig2(Uri url, int page) {
+            return CreateJbig2(url, page, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads a JBIG2 page with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="page">one-based page number</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJbig2(Uri url, int page, ImageMemoryLimit limits) {
             if (page < 1) {
                 throw new ArgumentException("The page number must be greater than 0");
             }
             ValidateImageType(url, ImageType.JBIG2);
-            ImageData image = new Jbig2ImageData(url, page);
+            ImageData image = new Jbig2ImageData(url, page, limits);
             Jbig2ImageHelper.ProcessImage(image);
             return image;
         }
@@ -328,11 +471,20 @@ namespace iText.IO.Image {
         /// <param name="page">one-based page number</param>
         /// <returns>processed image data for the requested page</returns>
         public static ImageData CreateJbig2(byte[] bytes, int page) {
+            return CreateJbig2(bytes, page, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads a JBIG2 page with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="page">one-based page number</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJbig2(byte[] bytes, int page, ImageMemoryLimit limits) {
             if (page < 1) {
                 throw new ArgumentException("The page number must be greater than 0");
             }
             ValidateImageType(bytes, ImageType.JBIG2);
-            ImageData image = new Jbig2ImageData(bytes, page);
+            ImageData image = new Jbig2ImageData(bytes, page, limits);
             Jbig2ImageHelper.ProcessImage(image);
             return image;
         }
@@ -345,8 +497,16 @@ namespace iText.IO.Image {
         /// <param name="url">URL to create JPEG image data from</param>
         /// <returns>the created JPEG image</returns>
         public static ImageData CreateJpeg(Uri url) {
+            return CreateJpeg(url, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads JPEG data with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJpeg(Uri url, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.JPEG);
-            ImageData image = new JpegImageData(url);
+            ImageData image = new JpegImageData(url, limits);
             JpegImageHelper.ProcessImage(image);
             return image;
         }
@@ -359,8 +519,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">raw bytes to create JPEG image data from</param>
         /// <returns>the created JPEG image</returns>
         public static ImageData CreateJpeg(byte[] bytes) {
+            return CreateJpeg(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads JPEG data with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJpeg(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.JPEG);
-            ImageData image = new JpegImageData(bytes);
+            ImageData image = new JpegImageData(bytes, limits);
             JpegImageHelper.ProcessImage(image);
             return image;
         }
@@ -373,8 +541,16 @@ namespace iText.IO.Image {
         /// <param name="url">URL to create JPEG2000 image data from</param>
         /// <returns>the created JPEG2000 image</returns>
         public static ImageData CreateJpeg2000(Uri url) {
+            return CreateJpeg2000(url, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads JPEG 2000 data with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJpeg2000(Uri url, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.JPEG2000);
-            ImageData image = new Jpeg2000ImageData(url);
+            ImageData image = new Jpeg2000ImageData(url, limits);
             Jpeg2000ImageHelper.ProcessImage(image);
             return image;
         }
@@ -387,8 +563,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">raw bytes to create JPEG2000 image data from</param>
         /// <returns>the created JPEG2000 image</returns>
         public static ImageData CreateJpeg2000(byte[] bytes) {
+            return CreateJpeg2000(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads JPEG 2000 data with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateJpeg2000(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.JPEG2000);
-            ImageData image = new Jpeg2000ImageData(bytes);
+            ImageData image = new Jpeg2000ImageData(bytes, limits);
             Jpeg2000ImageHelper.ProcessImage(image);
             return image;
         }
@@ -401,8 +585,16 @@ namespace iText.IO.Image {
         /// <param name="url">URL to create PNG image data from</param>
         /// <returns>the created PNG image</returns>
         public static ImageData CreatePng(Uri url) {
+            return CreatePng(url, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads PNG data with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreatePng(Uri url, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.PNG);
-            ImageData image = new PngImageData(url);
+            ImageData image = new PngImageData(url, limits);
             PngImageHelper.ProcessImage(image);
             return image;
         }
@@ -415,8 +607,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">raw bytes to create PNG image data from</param>
         /// <returns>the created PNG image</returns>
         public static ImageData CreatePng(byte[] bytes) {
+            return CreatePng(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads PNG data with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreatePng(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.PNG);
-            ImageData image = new PngImageData(bytes);
+            ImageData image = new PngImageData(bytes, limits);
             PngImageHelper.ProcessImage(image);
             return image;
         }
@@ -428,8 +628,20 @@ namespace iText.IO.Image {
         /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
         /// <returns>processed image data for the requested page</returns>
         public static ImageData CreateTiff(Uri url, bool recoverFromImageError, int page, bool direct) {
+            return CreateTiff(url, recoverFromImageError, page, direct, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads a TIFF page with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="recoverFromImageError">whether to recover decoding errors</param>
+        /// <param name="page">one-based page number</param>
+        /// <param name="direct">whether to retain directly embeddable data</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateTiff(Uri url, bool recoverFromImageError, int page, bool direct, ImageMemoryLimit
+             limits) {
             ValidateImageType(url, ImageType.TIFF);
-            ImageData image = new TiffImageData(url, recoverFromImageError, page, direct);
+            ImageData image = new TiffImageData(url, recoverFromImageError, page, direct, limits);
             TiffImageHelper.ProcessImage(image);
             return image;
         }
@@ -441,8 +653,20 @@ namespace iText.IO.Image {
         /// <param name="direct">whether to preserve directly embeddable TIFF data</param>
         /// <returns>processed image data for the requested page</returns>
         public static ImageData CreateTiff(byte[] bytes, bool recoverFromImageError, int page, bool direct) {
+            return CreateTiff(bytes, recoverFromImageError, page, direct, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads a TIFF page with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="recoverFromImageError">whether to recover decoding errors</param>
+        /// <param name="page">one-based page number</param>
+        /// <param name="direct">whether to retain directly embeddable data</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateTiff(byte[] bytes, bool recoverFromImageError, int page, bool direct, ImageMemoryLimit
+             limits) {
             ValidateImageType(bytes, ImageType.TIFF);
-            ImageData image = new TiffImageData(bytes, recoverFromImageError, page, direct);
+            ImageData image = new TiffImageData(bytes, recoverFromImageError, page, direct, limits);
             TiffImageHelper.ProcessImage(image);
             return image;
         }
@@ -451,7 +675,23 @@ namespace iText.IO.Image {
         /// <param name="bytes">raw image bytes; the array is retained</param>
         /// <returns>raw image data with no dimensions or color information set</returns>
         public static ImageData CreateRawImage(byte[] bytes) {
-            return new RawImageData(bytes, ImageType.RAW);
+            return CreateRawImage(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Creates unprocessed raw data retaining limits for subsequent image processing.</summary>
+        /// <param name="bytes">raw image bytes; may be null until populated</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>raw image data</returns>
+        public static ImageData CreateRawImage(byte[] bytes, ImageMemoryLimit limits) {
+            return new RawImageData(bytes, ImageType.RAW, limits);
+        }
+
+        /// <summary>Creates unprocessed raw data sharing an existing quota with a parent image.</summary>
+        /// <param name="bytes">raw image bytes; the array is retained</param>
+        /// <param name="quota">quota to share with the parent image</param>
+        /// <returns>raw image data</returns>
+        public static ImageData CreateRawImage(byte[] bytes, ImageMemoryQuota quota) {
+            return new RawImageData(bytes, ImageType.RAW, quota);
         }
 
         /// <summary>
@@ -462,8 +702,16 @@ namespace iText.IO.Image {
         /// <param name="url">URL to create WebP image data from</param>
         /// <returns>the created WebP image</returns>
         public static ImageData CreateWebP(Uri url) {
+            return CreateWebP(url, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads WebP data with explicit allocation limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateWebP(Uri url, ImageMemoryLimit limits) {
             ValidateImageType(url, ImageType.WEBP);
-            return webpLoader.GetImageData(url);
+            return webpLoader.GetImageData(url, limits);
         }
 
         /// <summary>
@@ -474,8 +722,16 @@ namespace iText.IO.Image {
         /// <param name="bytes">raw bytes to create WebP image data from</param>
         /// <returns>the created WebP image</returns>
         public static ImageData CreateWebP(byte[] bytes) {
+            return CreateWebP(bytes, ImageMemoryLimit.DEFAULT);
+        }
+
+        /// <summary>Reads WebP data with explicit allocation limits.</summary>
+        /// <param name="bytes">encoded image</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        public static ImageData CreateWebP(byte[] bytes, ImageMemoryLimit limits) {
             ValidateImageType(bytes, ImageType.WEBP);
-            return webpLoader.GetImageData(bytes);
+            return webpLoader.GetImageData(bytes, limits);
         }
 
         /// <summary>Checks if the type of image (based on first 8 bytes) is supported by factory.</summary>
@@ -554,53 +810,53 @@ namespace iText.IO.Image {
                 .JBIG2 || (imageType == ImageType.WEBP && webpLoader.IsWebPSupported());
         }
 
-        private static ImageData CreateImageInstance(Uri source, bool recoverImage) {
+        private static ImageData CreateImageInstance(Uri source, bool recoverImage, ImageMemoryLimit limits) {
             ImageType imageType = ImageTypeDetector.DetectImageType(source);
             switch (imageType) {
                 case ImageType.GIF: {
-                    GifImageData image = new GifImageData(source);
+                    GifImageData image = new GifImageData(source, limits);
                     GifImageHelper.ProcessImage(image, 0);
                     return image.GetFrames()[0];
                 }
 
                 case ImageType.JPEG: {
-                    ImageData image = new JpegImageData(source);
+                    ImageData image = new JpegImageData(source, limits);
                     JpegImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.JPEG2000: {
-                    ImageData image = new Jpeg2000ImageData(source);
+                    ImageData image = new Jpeg2000ImageData(source, limits);
                     Jpeg2000ImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.PNG: {
-                    ImageData image = new PngImageData(source);
+                    ImageData image = new PngImageData(source, limits);
                     PngImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.BMP: {
-                    ImageData image = new BmpImageData(source, false);
+                    ImageData image = new BmpImageData(source, false, limits);
                     BmpImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.TIFF: {
-                    ImageData image = new TiffImageData(source, recoverImage, 1, false);
+                    ImageData image = new TiffImageData(source, recoverImage, 1, false, limits);
                     TiffImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.JBIG2: {
-                    ImageData image = new Jbig2ImageData(source, 1);
+                    ImageData image = new Jbig2ImageData(source, 1, limits);
                     Jbig2ImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.WEBP: {
-                    return webpLoader.GetImageData(source);
+                    return webpLoader.GetImageData(source, limits);
                 }
 
                 default: {
@@ -609,53 +865,53 @@ namespace iText.IO.Image {
             }
         }
 
-        private static ImageData CreateImageInstance(byte[] bytes, bool recoverImage) {
+        private static ImageData CreateImageInstance(byte[] bytes, bool recoverImage, ImageMemoryLimit limits) {
             ImageType imageType = ImageTypeDetector.DetectImageType(bytes);
             switch (imageType) {
                 case ImageType.GIF: {
-                    GifImageData image = new GifImageData(bytes);
+                    GifImageData image = new GifImageData(bytes, limits);
                     GifImageHelper.ProcessImage(image, 0);
                     return image.GetFrames()[0];
                 }
 
                 case ImageType.JPEG: {
-                    ImageData image = new JpegImageData(bytes);
+                    ImageData image = new JpegImageData(bytes, limits);
                     JpegImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.JPEG2000: {
-                    ImageData image = new Jpeg2000ImageData(bytes);
+                    ImageData image = new Jpeg2000ImageData(bytes, limits);
                     Jpeg2000ImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.PNG: {
-                    ImageData image = new PngImageData(bytes);
+                    ImageData image = new PngImageData(bytes, limits);
                     PngImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.BMP: {
-                    ImageData image = new BmpImageData(bytes, false);
+                    ImageData image = new BmpImageData(bytes, false, limits);
                     BmpImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.TIFF: {
-                    ImageData image = new TiffImageData(bytes, recoverImage, 1, false);
+                    ImageData image = new TiffImageData(bytes, recoverImage, 1, false, limits);
                     TiffImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.JBIG2: {
-                    ImageData image = new Jbig2ImageData(bytes, 1);
+                    ImageData image = new Jbig2ImageData(bytes, 1, limits);
                     Jbig2ImageHelper.ProcessImage(image);
                     return image;
                 }
 
                 case ImageType.WEBP: {
-                    return webpLoader.GetImageData(bytes);
+                    return webpLoader.GetImageData(bytes, limits);
                 }
 
                 default: {

@@ -29,6 +29,10 @@ using iText.IO.Util;
 namespace iText.IO.Image {
     /// <summary>Holds the logical screen properties and decoded frames of a GIF image.</summary>
     public class GifImageData {
+        private ImageMemoryQuota imageMemoryQuota;
+
+        private ImageMemoryLimit limits;
+
         private float logicalHeight;
 
         private float logicalWidth;
@@ -44,14 +48,37 @@ namespace iText.IO.Image {
         /// source URL, not
         /// <see langword="null"/>
         /// </param>
-        protected internal GifImageData(Uri url) {
+        [System.ObsoleteAttribute(@"use GifImageData(System.Uri, ImageMemoryLimit) instead")]
+        protected internal GifImageData(Uri url)
+            : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates GIF data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal GifImageData(Uri url, ImageMemoryLimit limits) {
             this.url = url;
+            this.limits = limits;
+            imageMemoryQuota = ImageMemoryQuota.ForSourceRead(limits);
         }
 
         /// <summary>Creates GIF data from encoded bytes.</summary>
         /// <param name="data">encoded GIF bytes; the array is retained</param>
-        protected internal GifImageData(byte[] data) {
+        [System.ObsoleteAttribute(@"use GifImageData(byte[], ImageMemoryLimit) instead")]
+        protected internal GifImageData(byte[] data)
+            : this(data, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates GIF data from encoded bytes.</summary>
+        /// <param name="data">encoded GIF bytes; the array is retained</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal GifImageData(byte[] data, ImageMemoryLimit limits) {
             this.data = data;
+            this.limits = limits;
+            imageMemoryQuota = new ImageMemoryQuota(data.Length, limits, ImageType.GIF);
         }
 
         /// <summary>Gets the logical screen height.</summary>
@@ -111,6 +138,12 @@ namespace iText.IO.Image {
         }
 
 //\cond DO_NOT_DOCUMENT
+        internal virtual ImageMemoryQuota GetImageMemoryQuota() {
+            return imageMemoryQuota;
+        }
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
         /// <summary>Load data by URL.</summary>
         /// <remarks>
         /// Load data by URL. url must be not null.
@@ -120,7 +153,7 @@ namespace iText.IO.Image {
             Stream input = null;
             try {
                 input = UrlUtil.Get(url);
-                ByteArrayOutputStream stream = new ByteArrayOutputStream();
+                MemoryLimitOutputStream stream = new MemoryLimitOutputStream(imageMemoryQuota);
                 StreamUtil.TransferBytes(input, stream);
                 data = stream.ToArray();
             }
@@ -129,6 +162,7 @@ namespace iText.IO.Image {
                     input.Dispose();
                 }
             }
+            imageMemoryQuota = imageMemoryQuota.FinishSourceRead(data.Length, limits, ImageType.GIF);
         }
 //\endcond
     }

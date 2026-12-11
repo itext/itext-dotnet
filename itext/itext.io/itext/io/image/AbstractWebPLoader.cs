@@ -44,6 +44,8 @@ namespace iText.IO.Image {
         /// <see cref="ImageData"/>
         /// from raw bytes
         /// </returns>
+        [System.ObsoleteAttribute(@"Use GetImageData(byte[], ImageMemoryLimit) , which will be become abstract in the future, instead"
+            )]
         protected internal abstract ImageData GetImageData(byte[] bytes);
 
         /// <summary>
@@ -57,7 +59,25 @@ namespace iText.IO.Image {
         /// <see cref="ImageData"/>
         /// from URL
         /// </returns>
+        [System.ObsoleteAttribute(@"Use GetImageData(System.Uri, ImageMemoryLimit) , which will be become abstract in the future, instead"
+            )]
         protected internal abstract ImageData GetImageData(Uri url);
+
+        /// <summary>Reads WebP bytes with explicit limits.</summary>
+        /// <param name="bytes">encoded input</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        protected internal virtual ImageData GetImageData(byte[] bytes, ImageMemoryLimit limits) {
+            return GetImageData(bytes);
+        }
+
+        /// <summary>Reads a WebP URL with explicit limits.</summary>
+        /// <param name="url">input URL</param>
+        /// <param name="limits">allocation limit</param>
+        /// <returns>image data</returns>
+        protected internal virtual ImageData GetImageData(Uri url, ImageMemoryLimit limits) {
+            return GetImageData(url);
+        }
 
         /// <summary>Checks if webp-image-support module is loaded.</summary>
         /// <returns>

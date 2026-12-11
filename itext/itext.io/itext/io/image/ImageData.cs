@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using System.IO;
 using iText.Commons.Logs;
 using iText.IO.Colors;
 using iText.IO.Exceptions;
@@ -31,6 +32,10 @@ using iText.IO.Util;
 namespace iText.IO.Image {
     /// <summary>Describes encoded image data and the attributes needed to embed it in a document.</summary>
     public abstract class ImageData {
+        private ImageMemoryQuota imageMemoryQuota;
+
+        private ImageMemoryLimit limits = ImageMemoryLimit.DEFAULT;
+
         private static readonly LazyLogger LOGGER = new LazyLogger(typeof(iText.IO.Image.ImageData));
 
         /// <summary>a static that is used for attributing a unique id to each image.</summary>
@@ -167,17 +172,52 @@ namespace iText.IO.Image {
         /// <see langword="null"/>
         /// </param>
         /// <param name="type">source image format</param>
-        protected internal ImageData(Uri url, ImageType type) {
+        [System.ObsoleteAttribute(@"use ImageData(System.Uri, ImageType, ImageMemoryLimit) instead")]
+        protected internal ImageData(Uri url, ImageType type)
+            : this(url, type, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates image data whose bytes are available from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="type">source image format</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal ImageData(Uri url, ImageType type, ImageMemoryLimit limits) {
             this.url = url;
             this.originalType = type;
+            this.limits = limits;
+            imageMemoryQuota = ImageMemoryQuota.ForSourceRead(limits);
         }
 
         /// <summary>Creates image data from encoded bytes.</summary>
         /// <param name="bytes">encoded image bytes; the array is retained</param>
         /// <param name="type">source image format</param>
-        protected internal ImageData(byte[] bytes, ImageType type) {
+        [System.ObsoleteAttribute(@"use ImageData(byte[], ImageType, ImageMemoryLimit) instead")]
+        protected internal ImageData(byte[] bytes, ImageType type)
+            : this(bytes, type, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded image bytes; the array is retained</param>
+        /// <param name="type">source image format</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal ImageData(byte[] bytes, ImageType type, ImageMemoryLimit limits) {
             this.data = bytes;
             this.originalType = type;
+            this.limits = limits;
+            this.imageMemoryQuota = bytes == null ? null : new ImageMemoryQuota(bytes.Length, limits, originalType);
+        }
+
+        /// <summary>Creates image data from encoded bytes using an existing memory quota.</summary>
+        /// <param name="bytes">encoded image bytes; the array is retained</param>
+        /// <param name="type">source image format</param>
+        /// <param name="quota">memory quota shared with another image</param>
+        protected internal ImageData(byte[] bytes, ImageType type, ImageMemoryQuota quota) {
+            this.data = bytes;
+            this.originalType = type;
+            this.imageMemoryQuota = quota;
         }
 
         /// <summary>Indicates whether this instance represents raw sample data.</summary>
@@ -582,18 +622,30 @@ namespace iText.IO.Image {
             return true;
         }
 
+        /// <summary>Gets this image cumulative quota.</summary>
+        /// <returns>memory accounting for specific image type</returns>
+        public virtual ImageMemoryQuota GetImageMemoryQuota() {
+            if (imageMemoryQuota == null) {
+                imageMemoryQuota = data == null ? ImageMemoryQuota.ForSourceRead(limits) : new ImageMemoryQuota(data.Length
+                    , limits, originalType);
+            }
+            return imageMemoryQuota;
+        }
+
         /// <summary>Load data from URL.</summary>
         /// <remarks>
         /// Load data from URL. url must be not null.
         /// Note, this method doesn't check if data or url is null.
         /// </remarks>
         protected internal virtual void LoadData() {
-            RandomAccessFileOrArray raf = new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource(url
-                ));
-            ByteArrayOutputStream stream = new ByteArrayOutputStream();
-            StreamUtil.TransferBytes(raf, stream);
-            raf.Close();
-            data = stream.ToArray();
+            ImageMemoryQuota sourceQuota = GetImageMemoryQuota();
+            using (Stream input = UrlUtil.Get(url)) {
+                using (MemoryLimitOutputStream stream = new MemoryLimitOutputStream(sourceQuota)) {
+                    StreamUtil.TransferBytes(input, stream);
+                    data = stream.ToArray();
+                }
+            }
+            imageMemoryQuota = sourceQuota.FinishSourceRead(data.Length, limits, originalType);
         }
 
         /// <summary>Creates a new serial id.</summary>

@@ -20,8 +20,10 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using System;
 using System.IO;
 using iText.Commons.Internal.Runtime;
+using iText.IO.Image;
 using iText.IO.Source;
 
 namespace iText.IO.Codec {
@@ -43,13 +45,24 @@ namespace iText.IO.Codec {
 
         private Stream outp;
 
-        public PngWriter(Stream outp) {
-            this.outp = outp;
-            outp.Write(PNG_SIGNTURE);
+        private readonly ImageMemoryQuota imageMemoryQuota;
+
+        [Obsolete]
+        public PngWriter(Stream outp)
+            : this(outp, new ImageMemoryQuota()) {
+        }
+
+        /// <summary>Creates a PNG writer sharing maximum size with image extraction.</summary>
+        /// <param name="outputStream">output stream</param>
+        /// <param name="quota">shared quota or null for standalone writing</param>
+        public PngWriter(Stream outputStream, ImageMemoryQuota quota) {
+            this.outp = outputStream;
+            imageMemoryQuota = quota;
+            outputStream.Write(PNG_SIGNTURE);
         }
 
         public virtual void WriteHeader(int width, int height, int bitDepth, int colorType) {
-            MemoryStream ms = new MemoryStream();
+            MemoryStream ms = new MemoryLimitOutputStream(imageMemoryQuota);
             OutputInt(width, ms);
             OutputInt(height, ms);
             ms.Write(bitDepth);
@@ -65,7 +78,7 @@ namespace iText.IO.Codec {
         }
 
         public virtual void WriteData(byte[] data, int stride) {
-            MemoryStream stream = new MemoryStream();
+            MemoryStream stream = new MemoryLimitOutputStream(imageMemoryQuota);
             DeflaterOutputStream zip = new DeflaterOutputStream(stream);
             int k;
             for (k = 0; k < data.Length - stride; k += stride) {
@@ -77,7 +90,7 @@ namespace iText.IO.Codec {
                 zip.Write(0);
                 zip.Write(data, k, remaining);
             }
-            zip.Dispose();
+            zip.Finish();
             WriteChunk(IDAT, stream.ToArray());
         }
 
@@ -86,7 +99,7 @@ namespace iText.IO.Codec {
         }
 
         public virtual void WriteIccProfile(byte[] data) {
-            MemoryStream stream = new MemoryStream();
+            MemoryStream stream = new MemoryLimitOutputStream(imageMemoryQuota);
             stream.Write((byte)'I');
             stream.Write((byte)'C');
             stream.Write((byte)'C');
@@ -94,7 +107,7 @@ namespace iText.IO.Codec {
             stream.Write(0);
             DeflaterOutputStream zip = new DeflaterOutputStream(stream);
             zip.Write(data);
-            zip.Dispose();
+            zip.Finish();
             WriteChunk(iCCP, stream.ToArray());
         }
 

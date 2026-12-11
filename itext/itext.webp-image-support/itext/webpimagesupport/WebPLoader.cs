@@ -37,13 +37,25 @@ namespace iText.Webpimagesupport {
         }
 
         /// <summary><inheritDoc/></summary>
+        [Obsolete]
         protected override ImageData GetImageData(byte[] bytes) {
             return new WebPImageData(bytes);
         }
 
         /// <summary><inheritDoc/></summary>
+        [Obsolete]
         protected override ImageData GetImageData(Uri url) {
             return new WebPImageData(url);
+        }
+
+        /// <summary><inheritDoc/></summary>
+        protected override ImageData GetImageData(byte[] bytes, ImageMemoryLimit limits) {
+            return new WebPImageData(bytes, limits);
+        }
+
+        /// <summary><inheritDoc/></summary>
+        protected override ImageData GetImageData(Uri url, ImageMemoryLimit limits) {
+            return new WebPImageData(url, limits);
         }
 
         /// <summary><inheritDoc/></summary>

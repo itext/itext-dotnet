@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using iText.IO.Image;
 using iText.Kernel.Pdf;
 using iText.Kernel.Utils;
 using iText.Test;
@@ -80,6 +81,18 @@ namespace iText.Kernel.Pdf.Xobject {
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "calgray.pdf"))) {
                 int pngColorType = GetPngColorTypeFromObject(pdfDoc, 1, "Im0");
                 NUnit.Framework.Assert.AreEqual(0, pngColorType);
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void CustomImageMemoryLimitAllowsExtractionTest() {
+            using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "calRgb16bpc.pdf"))) {
+                PdfImageXObject img = GetPdfImageCObject(pdfDoc, 1, "Im0");
+                PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
+                    ();
+                properties.SetImageMemoryLimit(new ImageMemoryLimit(1024 * 1024));
+                byte[] imageBytes = img.GetImageBytes(properties);
+                NUnit.Framework.Assert.IsTrue(imageBytes.Length > 0);
             }
         }
 

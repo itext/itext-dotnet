@@ -29,23 +29,47 @@ namespace iText.IO.Image {
 
         /// <summary>
         /// Creates instance of
-        /// <see cref="BmpImageData"/>
+        /// <see cref="BmpImageData"/>.
         /// </summary>
         /// <param name="url">url of the image</param>
         /// <param name="noHeader">indicates that the source image does not have a header</param>
+        [System.ObsoleteAttribute(@"use BmpImageData(System.Uri, bool, ImageMemoryLimit) instead")]
         protected internal BmpImageData(Uri url, bool noHeader)
-            : base(url, ImageType.BMP) {
+            : this(url, noHeader, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>
+        /// Creates instance of
+        /// <see cref="BmpImageData"/>.
+        /// </summary>
+        /// <param name="url">url of the image</param>
+        /// <param name="noHeader">indicates that the source image does not have a header</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal BmpImageData(Uri url, bool noHeader, ImageMemoryLimit limits)
+            : base(url, ImageType.BMP, limits) {
             this.noHeader = noHeader;
         }
 
         /// <summary>
         /// Creates instance of
-        /// <see cref="BmpImageData"/>
+        /// <see cref="BmpImageData"/>.
         /// </summary>
         /// <param name="bytes">contents of the image</param>
         /// <param name="noHeader">indicates that the source image does not have a header</param>
+        [System.ObsoleteAttribute(@"use BmpImageData(byte[], bool, ImageMemoryLimit) instead")]
         protected internal BmpImageData(byte[] bytes, bool noHeader)
-            : base(bytes, ImageType.BMP) {
+            : this(bytes, noHeader, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>
+        /// Creates instance of
+        /// <see cref="BmpImageData"/>.
+        /// </summary>
+        /// <param name="bytes">contents of the image</param>
+        /// <param name="noHeader">indicates that the source image does not have a header</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal BmpImageData(byte[] bytes, bool noHeader, ImageMemoryLimit limits)
+            : base(bytes, ImageType.BMP, limits) {
             this.noHeader = noHeader;
         }
 

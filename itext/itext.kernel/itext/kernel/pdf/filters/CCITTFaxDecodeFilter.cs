@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using iText.IO.Codec;
+using iText.IO.Image;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Pdf;
 
@@ -74,7 +75,7 @@ namespace iText.Kernel.Pdf.Filters {
             else {
                 long tiffT6Options = 0;
                 tiffT6Options |= byteAlign ? TIFFConstants.GROUP4OPT_FILLBITS : 0;
-                TIFFFaxDecoder deca = new TIFFFaxDecoder(1, width, height);
+                TIFFFaxDecoder deca = new TIFFFaxDecoder(1, width, height, new ImageMemoryQuota());
                 deca.DecodeT6(outBuf, b, 0, height, tiffT6Options);
             }
             if (!blackIs1) {

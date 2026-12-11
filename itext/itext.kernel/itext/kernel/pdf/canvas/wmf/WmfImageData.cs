@@ -34,15 +34,29 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
         private static readonly byte[] wmf = new byte[] { (byte)0xD7, (byte)0xCD };
 
         /// <summary>Creates a WmfImage from a file.</summary>
-        /// <param name="fileName">pah to the file</param>
+        /// <param name="fileName">path to the file</param>
         public WmfImageData(String fileName)
-            : this(UrlUtil.ToURL(fileName)) {
+            : this(fileName, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates a WmfImage from a file.</summary>
+        /// <param name="fileName">path to the file</param>
+        /// <param name="limits">memory limits for the image</param>
+        public WmfImageData(String fileName, ImageMemoryLimit limits)
+            : this(UrlUtil.ToURL(fileName), limits) {
         }
 
         /// <summary>Creates a WmfImage from a URL.</summary>
         /// <param name="url">URL to the file</param>
         public WmfImageData(Uri url)
-            : base(url, ImageType.WMF) {
+            : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates a WmfImage from a URL.</summary>
+        /// <param name="url">URL to the file</param>
+        /// <param name="limits">memory limits for the image</param>
+        public WmfImageData(Uri url, ImageMemoryLimit limits)
+            : base(url, ImageType.WMF, limits) {
             byte[] imageType = ReadImageType(url);
             if (!ImageTypeIs(imageType, wmf)) {
                 throw new PdfException(KernelExceptionMessageConstant.NOT_A_WMF_IMAGE);
@@ -52,7 +66,14 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
         /// <summary>Creates a WmfImage from a byte[].</summary>
         /// <param name="bytes">the image bytes</param>
         public WmfImageData(byte[] bytes)
-            : base(bytes, ImageType.WMF) {
+            : this(bytes, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates a WmfImage from a byte[].</summary>
+        /// <param name="bytes">the image bytes</param>
+        /// <param name="limits">memory limits for the image</param>
+        public WmfImageData(byte[] bytes, ImageMemoryLimit limits)
+            : base(bytes, ImageType.WMF, limits) {
             byte[] imageType = ReadImageType(bytes);
             if (!ImageTypeIs(imageType, wmf)) {
                 throw new PdfException(KernelExceptionMessageConstant.NOT_A_WMF_IMAGE);

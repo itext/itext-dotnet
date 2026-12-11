@@ -48,6 +48,7 @@ using System.Collections.Generic;
 using System.IO;
 using iText.Commons.Internal.Runtime;
 using iText.IO.Exceptions;
+using iText.IO.Image;
 using iText.IO.Source;
 
 namespace iText.IO.Codec {
@@ -76,6 +77,8 @@ namespace iText.IO.Codec {
     /// </remarks>
     /// <seealso cref="TIFFField"/>
     public class TIFFDirectory {
+        private ImageMemoryQuota imageMemoryQuota;
+
 //\cond DO_NOT_DOCUMENT
         /// <summary>A boolean storing the endianness of the stream.</summary>
         internal bool isBigEndian;
@@ -106,12 +109,6 @@ namespace iText.IO.Codec {
         internal long nextIFDOffset = 0;
 //\endcond
 
-//\cond DO_NOT_DOCUMENT
-        /// <summary>The default constructor.</summary>
-        internal TIFFDirectory() {
-        }
-//\endcond
-
         private static bool IsValidEndianTag(int endian) {
             return endian == 0x4949 || endian == 0x4d4d;
         }
@@ -121,12 +118,23 @@ namespace iText.IO.Codec {
         /// Constructs a TIFFDirectory from a SeekableStream.
         /// The directory parameter specifies which directory to read from
         /// the linked list present in the stream; directory 0 is normally
-        /// read but it is possible to store multiple images in a single
+        /// read, but it is possible to store multiple images in a single
         /// TIFF file by maintaining multiple directories.
         /// </remarks>
         /// <param name="stream">a SeekableStream to read from.</param>
         /// <param name="directory">the index of the directory to read.</param>
-        public TIFFDirectory(RandomAccessFileOrArray stream, int directory) {
+        [System.ObsoleteAttribute(@"use TIFFDirectory(iText.IO.Source.RandomAccessFileOrArray, int, iText.IO.Image.ImageMemoryQuota) instead"
+            )]
+        public TIFFDirectory(RandomAccessFileOrArray stream, int directory)
+            : this(stream, directory, new ImageMemoryQuota(stream.Length(), ImageMemoryLimit.DEFAULT)) {
+        }
+
+        /// <summary>Reads a directory as part of an existing image quota.</summary>
+        /// <param name="stream">encoded input</param>
+        /// <param name="directory">directory index</param>
+        /// <param name="quota">shared image quota</param>
+        public TIFFDirectory(RandomAccessFileOrArray stream, int directory, ImageMemoryQuota quota) {
+            this.imageMemoryQuota = quota;
             long global_save_offset = stream.GetPosition();
             long ifd_offset;
             // Read the TIFF header
@@ -164,14 +172,17 @@ namespace iText.IO.Codec {
         /// private IFDs within a TIFF file that are not part of the normal
         /// sequence of IFDs.
         /// </remarks>
-        /// <param name="stream">a SeekableStream to read from.</param>
-        /// <param name="ifd_offset">the long byte offset of the directory.</param>
+        /// <param name="stream">a SeekableStream to read from</param>
+        /// <param name="ifd_offset">the long byte offset of the directory</param>
         /// <param name="directory">
         /// the index of the directory to read beyond the
         /// one at the current stream offset; zero indicates the IFD
-        /// at the current offset.
+        /// at the current offset
         /// </param>
+        [System.ObsoleteAttribute(@"use TIFFDirectory(iText.IO.Source.RandomAccessFileOrArray, int, iText.IO.Image.ImageMemoryQuota) instead"
+            )]
         public TIFFDirectory(RandomAccessFileOrArray stream, long ifd_offset, int directory) {
+            this.imageMemoryQuota = new ImageMemoryQuota(stream.Length(), ImageMemoryLimit.DEFAULT);
             long global_save_offset = stream.GetPosition();
             stream.Seek(0L);
             int endian = stream.ReadUnsignedShort();
@@ -234,18 +245,25 @@ namespace iText.IO.Codec {
             int j;
             IFDOffset = stream.GetPosition();
             numEntries = ReadUnsignedShort(stream);
+            // Account for the array of field references. Each field's structural
+            // overhead and value storage are charged once its type is known.
+            imageMemoryQuota.AcquireMemory(TIFFField.ARRAY_HEADER_SIZE);
+            imageMemoryQuota.AcquireMemory(numEntries, 8);
             fields = new TIFFField[numEntries];
             for (i = 0; i < numEntries && nextTagOffset < maxOffset; i++) {
                 int tag = ReadUnsignedShort(stream);
                 int type = ReadUnsignedShort(stream);
                 int count = (int)ReadUnsignedInt(stream);
                 bool processTag = true;
-                // The place to return to to read the next tag
+                // The place to return to read the next tag
                 nextTagOffset = stream.GetPosition() + 4;
                 try {
                     // If the tag data can't fit in 4 bytes, the next 4 bytes
                     // contain the starting offset of the data
-                    if (count * sizeOfType[type] > 4) {
+                    if (type <= 0 || type >= sizeOfType.Length) {
+                        processTag = false;
+                    }
+                    if (processTag && count * sizeOfType[type] > 4) {
                         long valueOffset = ReadUnsignedInt(stream);
                         // bounds check offset for EOF
                         if (valueOffset < maxOffset) {
@@ -262,6 +280,7 @@ namespace iText.IO.Codec {
                     processTag = false;
                 }
                 if (processTag) {
+                    imageMemoryQuota.AcquireMemory(TIFFField.SizeOf(type, count));
                     fieldIndex.Put(tag, i);
                     Object obj = null;
                     switch (type) {
@@ -283,9 +302,9 @@ namespace iText.IO.Codec {
                                     v.Add(iText.Commons.Utils.JavaUtil.GetStringForBytes(bvalues, prevIndex, (index - prevIndex)));
                                     prevIndex = index;
                                 }
-                                count = v.Count;
-                                String[] strings = new String[count];
-                                for (int c = 0; c < count; c++) {
+                                int numOfStrings = v.Count;
+                                String[] strings = new String[numOfStrings];
+                                for (int c = 0; c < numOfStrings; c++) {
                                     strings[c] = v[c];
                                 }
                                 obj = strings;

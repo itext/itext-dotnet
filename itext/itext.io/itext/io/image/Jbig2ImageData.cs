@@ -37,16 +37,37 @@ namespace iText.IO.Image {
         /// <see langword="null"/>
         /// </param>
         /// <param name="page">one-based JBIG2 page number</param>
+        [System.ObsoleteAttribute(@"use Jbig2ImageData(System.Uri, int, ImageMemoryLimit) instead")]
         protected internal Jbig2ImageData(Uri url, int page)
-            : base(url, ImageType.JBIG2) {
+            : this(url, page, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JBIG2 image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="page">one-based JBIG2 page number</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal Jbig2ImageData(Uri url, int page, ImageMemoryLimit limits)
+            : base(url, ImageType.JBIG2, limits) {
             this.page = page;
         }
 
         /// <summary>Creates JBIG2 image data from encoded bytes.</summary>
         /// <param name="bytes">encoded JBIG2 bytes; the array is retained</param>
         /// <param name="page">one-based JBIG2 page number</param>
+        [System.ObsoleteAttribute(@"use Jbig2ImageData(byte[], int, ImageMemoryLimit) instead")]
         protected internal Jbig2ImageData(byte[] bytes, int page)
-            : base(bytes, ImageType.JBIG2) {
+            : this(bytes, page, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JBIG2 image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded JBIG2 bytes; the array is retained</param>
+        /// <param name="page">one-based JBIG2 page number</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal Jbig2ImageData(byte[] bytes, int page, ImageMemoryLimit limits)
+            : base(bytes, ImageType.JBIG2, limits) {
             this.page = page;
         }
 
@@ -73,7 +94,8 @@ namespace iText.IO.Image {
         /// <returns>the number of pages</returns>
         public static int GetNumberOfPages(RandomAccessFileOrArray raf) {
             try {
-                Jbig2SegmentReader sr = new Jbig2SegmentReader(raf);
+                Jbig2SegmentReader sr = new Jbig2SegmentReader(raf, new ImageMemoryQuota(raf.Length(), ImageMemoryLimit.DEFAULT
+                    ));
                 sr.Read();
                 return sr.NumberOfPages();
             }

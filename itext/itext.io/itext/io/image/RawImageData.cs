@@ -73,15 +73,44 @@ namespace iText.IO.Image {
         /// <see langword="null"/>
         /// </param>
         /// <param name="type">declared source image type</param>
+        [System.ObsoleteAttribute(@"use RawImageData(System.Uri, ImageType, ImageMemoryLimit) instead")]
         protected internal RawImageData(Uri url, ImageType type)
-            : base(url, type) {
+            : this(url, type, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates raw image data whose bytes are available from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="type">declared source image type</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal RawImageData(Uri url, ImageType type, ImageMemoryLimit limits)
+            : base(url, type, limits) {
         }
 
         /// <summary>Creates raw image data from encoded bytes.</summary>
         /// <param name="bytes">encoded image bytes; the array is retained</param>
         /// <param name="type">declared source image type</param>
+        [System.ObsoleteAttribute(@"use RawImageData(byte[], ImageType, ImageMemoryLimit) instead")]
         protected internal RawImageData(byte[] bytes, ImageType type)
-            : base(bytes, type) {
+            : this(bytes, type, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates raw image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded image bytes; the array is retained</param>
+        /// <param name="type">declared source image type</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal RawImageData(byte[] bytes, ImageType type, ImageMemoryLimit limits)
+            : base(bytes, type, limits) {
+        }
+
+        /// <summary>Creates raw image data from encoded bytes sharing an existing quota.</summary>
+        /// <param name="bytes">encoded image bytes; the array is retained</param>
+        /// <param name="type">declared source image type</param>
+        /// <param name="quota">quota to share with a parent image</param>
+        protected internal RawImageData(byte[] bytes, ImageType type, ImageMemoryQuota quota)
+            : base(bytes, type, quota) {
         }
 
         /// <summary><inheritDoc/></summary>

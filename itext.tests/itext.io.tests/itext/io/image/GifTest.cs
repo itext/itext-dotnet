@@ -66,6 +66,23 @@ namespace iText.IO.Image {
         }
 
         [NUnit.Framework.Test]
+        public virtual void GifImageSpecificFrameWithLimitTest() {
+            String imageFilePath = sourceFolder + "image-2frames.gif";
+            ImageMemoryLimit limits = new ImageMemoryLimit(200 * 1024 * 1024);
+            using (Stream file = FileUtil.GetInputStreamForFile(imageFilePath)) {
+                byte[] fileContent = StreamUtil.InputStreamToArray(file);
+                ImageData imageFromBytes = ImageDataFactory.CreateGifFrame(fileContent, 2, limits);
+                ImageData imageFromUrl = ImageDataFactory.CreateGifFrame(UrlUtil.ToURL(imageFilePath), 2, limits);
+                NUnit.Framework.Assert.AreEqual(100, (int)imageFromBytes.GetWidth());
+                NUnit.Framework.Assert.AreEqual(100, (int)imageFromUrl.GetHeight());
+                NUnit.Framework.Assert.AreEqual(limits.GetMaxAllocationSize(), imageFromBytes.GetImageMemoryQuota().GetMaxSize
+                    ());
+                NUnit.Framework.Assert.AreEqual(limits.GetMaxAllocationSize(), imageFromUrl.GetImageMemoryQuota().GetMaxSize
+                    ());
+            }
+        }
+
+        [NUnit.Framework.Test]
         public virtual void GifImageReadingAllFramesTest() {
             String imageFilePath = sourceFolder + "image-2frames.gif";
             using (Stream file = FileUtil.GetInputStreamForFile(imageFilePath)) {

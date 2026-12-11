@@ -30,27 +30,6 @@ using iText.IO.Source;
 namespace iText.IO.Image {
 //\cond DO_NOT_DOCUMENT
     internal class Jbig2ImageHelper {
-        private byte[] globals;
-
-//\cond DO_NOT_DOCUMENT
-        /// <summary>
-        /// Gets a byte array that can be used as a /JBIG2Globals,
-        /// or null if not applicable to the given jbig2.
-        /// </summary>
-        /// <param name="ra">an random access file or array</param>
-        /// <returns>a byte array</returns>
-        internal static byte[] GetGlobalSegment(RandomAccessFileOrArray ra) {
-            try {
-                Jbig2SegmentReader sr = new Jbig2SegmentReader(ra);
-                sr.Read();
-                return sr.GetGlobal(true);
-            }
-            catch (Exception) {
-                return null;
-            }
-        }
-//\endcond
-
 //\cond DO_NOT_DOCUMENT
         /// <summary>Parses the selected page of a JBIG2 image and populates its image attributes.</summary>
         /// <param name="jbig2">JBIG2 image data to process</param>
@@ -66,7 +45,7 @@ namespace iText.IO.Image {
                 }
                 ras = new RandomAccessSourceFactory().CreateSource(image.GetData());
                 RandomAccessFileOrArray raf = new RandomAccessFileOrArray(ras);
-                Jbig2SegmentReader sr = new Jbig2SegmentReader(raf);
+                Jbig2SegmentReader sr = new Jbig2SegmentReader(raf, image.GetImageMemoryQuota());
                 sr.Read();
                 Jbig2SegmentReader.Jbig2Page p = sr.GetPage(image.GetPage());
                 raf.Close();

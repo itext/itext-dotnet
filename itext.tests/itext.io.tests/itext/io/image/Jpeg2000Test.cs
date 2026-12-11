@@ -21,9 +21,13 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.Collections.Generic;
+using iText.Commons.Internal.Runtime;
+using iText.Commons.Utils;
 using iText.IO.Exceptions;
 using iText.IO.Util;
 using iText.Test;
+using iText.Test.Attributes;
 
 namespace iText.IO.Image {
     [NUnit.Framework.Category("UnitTest")]
@@ -40,6 +44,49 @@ namespace iText.IO.Image {
             catch (iText.IO.Exceptions.IOException e) {
                 NUnit.Framework.Assert.AreEqual(IoExceptionMessageConstant.UNSUPPORTED_BOX_SIZE_EQ_EQ_0, e.Message);
             }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ParsedParametersAreExposedTest() {
+            Jpeg2000ImageData image = (Jpeg2000ImageData)ImageDataFactory.Create(sourceFolder + "bee.jpc");
+            NUnit.Framework.Assert.IsNotNull(image.GetParameters());
+            NUnit.Framework.Assert.AreEqual(3, image.GetParameters().GetNumOfComps());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ParametersAccessorsTest() {
+            Jpeg2000ImageData.Parameters parameters = new Jpeg2000ImageData.Parameters();
+            IList<Jpeg2000ImageData.ColorSpecBox> colorSpecBoxes = JavaUtil.ArraysAsList(new Jpeg2000ImageData.ColorSpecBox
+                ());
+            byte[] bpcBoxData = new byte[] { 1, 2 };
+            parameters.SetNumOfComps(3);
+            parameters.SetColorSpecBoxes(colorSpecBoxes);
+            parameters.SetJp2(true);
+            parameters.SetJpxBaseline(true);
+            parameters.SetBpcBoxData(bpcBoxData);
+            NUnit.Framework.Assert.AreEqual(3, parameters.GetNumOfComps());
+            NUnit.Framework.Assert.AreSame(colorSpecBoxes, parameters.GetColorSpecBoxes());
+            NUnit.Framework.Assert.IsTrue(parameters.IsJp2());
+            NUnit.Framework.Assert.IsTrue(parameters.IsJpxBaseline());
+            NUnit.Framework.Assert.AreSame(bpcBoxData, parameters.GetBpcBoxData());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ColorSpecBoxAccessorsTest() {
+            Jpeg2000ImageData.ColorSpecBox colorSpecBox = new Jpeg2000ImageData.ColorSpecBox();
+            colorSpecBox.AddAll(JavaUtil.ArraysAsList<int>(1, 2, 3, 4));
+            NUnit.Framework.Assert.AreEqual(1, colorSpecBox.GetMeth());
+            NUnit.Framework.Assert.AreEqual(2, colorSpecBox.GetPrec());
+            NUnit.Framework.Assert.AreEqual(3, colorSpecBox.GetApprox());
+            NUnit.Framework.Assert.AreEqual(4, colorSpecBox.GetEnumCs());
+            NUnit.Framework.Assert.IsNull(colorSpecBox.GetColorProfile());
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.IMAGE_HAS_JPXDECODE_FILTER)]
+        public virtual void Jpeg2000ImageCannotBeInlineTest() {
+            ImageData image = ImageDataFactory.Create(sourceFolder + "bee.jpc");
+            NUnit.Framework.Assert.IsFalse(image.CanImageBeInline());
         }
 
         [NUnit.Framework.Test]

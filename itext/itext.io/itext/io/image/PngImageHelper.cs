@@ -41,6 +41,7 @@ namespace iText.IO.Image {
 //\cond DO_NOT_DOCUMENT
             internal PngParameters(PngImageData image) {
                 this.image = image;
+                idat = new MemoryLimitOutputStream(image.GetImageMemoryQuota());
             }
 //\endcond
 
@@ -85,6 +86,10 @@ namespace iText.IO.Image {
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
+            internal byte[] idatBytes;
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
             internal byte[] smask;
 //\endcond
 
@@ -93,7 +98,7 @@ namespace iText.IO.Image {
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
-            internal ByteArrayOutputStream idat = new ByteArrayOutputStream();
+            internal MemoryLimitOutputStream idat;
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
@@ -309,6 +314,7 @@ namespace iText.IO.Image {
                         break;
                     }
                 }
+                png.idatBytes = png.idat.ToArray();
                 if (needDecode) {
                     DecodeIdat(png);
                 }
@@ -330,8 +336,7 @@ namespace iText.IO.Image {
                     }
                 }
                 else {
-                    RawImageHelper.UpdateRawImageParameters(png.image, png.width, png.height, components, bpc, png.idat.ToArray
-                        ());
+                    RawImageHelper.UpdateRawImageParameters(png.image, png.width, png.height, components, bpc, png.idatBytes);
                     png.image.SetDeflated(true);
                     IDictionary<String, Object> decodeparms = new Dictionary<String, Object>();
                     decodeparms.Put(PngImageHelperConstants.BITS_PER_COMPONENT, png.bitDepth);
@@ -348,13 +353,13 @@ namespace iText.IO.Image {
                     png.image.SetProfile(png.iccProfile);
                 }
                 if (png.palShades) {
-                    RawImageData im2 = (RawImageData)ImageDataFactory.CreateRawImage(null);
+                    RawImageData im2 = (RawImageData)ImageDataFactory.CreateRawImage(null, png.image.GetImageMemoryQuota());
                     RawImageHelper.UpdateRawImageParameters(im2, png.width, png.height, 1, 8, png.smask);
                     im2.MakeMask();
                     png.image.SetImageMask(im2);
                 }
                 if (png.genBWMask) {
-                    RawImageData im2 = (RawImageData)ImageDataFactory.CreateRawImage(null);
+                    RawImageData im2 = (RawImageData)ImageDataFactory.CreateRawImage(null, png.image.GetImageMemoryQuota());
                     RawImageHelper.UpdateRawImageParameters(im2, png.width, png.height, 1, 1, png.smask);
                     im2.MakeMask();
                     png.image.SetImageMask(im2);
@@ -377,6 +382,7 @@ namespace iText.IO.Image {
                     throw new System.IO.IOException("file.is.not.a.valid.png");
                 }
             }
+            png.image.GetImageMemoryQuota().AcquireMemory(TRANSFERSIZE);
             byte[] buffer = new byte[TRANSFERSIZE];
             while (true) {
                 int len = GetInt(pngStream);
@@ -433,6 +439,7 @@ namespace iText.IO.Image {
 
                             case 3: {
                                 if (len > 0) {
+                                    png.image.GetImageMemoryQuota().AcquireMemory(len);
                                     png.trans = new byte[len];
                                     for (int k = 0; k < len; ++k) {
                                         png.trans[k] = (byte)pngStream.ReadByte();
@@ -450,6 +457,14 @@ namespace iText.IO.Image {
                             png.height = GetInt(pngStream);
                             png.bitDepth = pngStream.ReadByte();
                             png.image.SetColorType(pngStream.ReadByte());
+                            if (png.bitDepth != 1 && png.bitDepth != 2 && png.bitDepth != 4 && png.bitDepth != 8 && png.bitDepth != 16
+                                ) {
+                                throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INVALID_IMAGE_HEADER);
+                            }
+                            int colorType = png.image.GetColorType();
+                            if (colorType != 0 && colorType != 2 && colorType != 3 && colorType != 4 && colorType != 6) {
+                                throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INVALID_IMAGE_HEADER);
+                            }
                             png.compressionMethod = pngStream.ReadByte();
                             png.filterMethod = pngStream.ReadByte();
                             png.interlaceMethod = pngStream.ReadByte();
@@ -457,11 +472,17 @@ namespace iText.IO.Image {
                         else {
                             if (PLTE.Equals(marker)) {
                                 if (png.image.IsIndexed()) {
-                                    ByteBuffer colorTableBuf = new ByteBuffer();
-                                    while ((len--) > 0) {
-                                        colorTableBuf.Append(pngStream.ReadByte());
+                                    png.image.GetImageMemoryQuota().AcquireMemory(len);
+                                    byte[] colorTable = new byte[len];
+                                    int p = 0;
+                                    while (p < len) {
+                                        int r = pngStream.JRead(colorTable, p, len - p);
+                                        if (r < 0) {
+                                            throw new System.IO.IOException("unexpected.end.of.file");
+                                        }
+                                        p += r;
                                     }
-                                    png.image.SetColorPalette(colorTableBuf.ToByteArray());
+                                    png.image.SetColorPalette(colorTable);
                                 }
                                 else {
                                     StreamUtil.Skip(pngStream, len);
@@ -517,12 +538,21 @@ namespace iText.IO.Image {
                                             }
                                             else {
                                                 if (iCCP.Equals(marker)) {
+                                                    // Skip the profile name and its NUL terminator, staying inside the chunk.
+                                                    int nameByte;
                                                     do {
-                                                        --len;
+                                                        if (--len < 0) {
+                                                            throw new System.IO.IOException("corrupted.png.file");
+                                                        }
+                                                        nameByte = pngStream.ReadByte();
+                                                        if (nameByte < 0) {
+                                                            throw new System.IO.IOException("premature.end.of.file");
+                                                        }
                                                     }
-                                                    while (pngStream.ReadByte() != 0);
+                                                    while (nameByte != 0);
                                                     pngStream.ReadByte();
                                                     --len;
+                                                    png.image.GetImageMemoryQuota().AcquireMemory(len);
                                                     byte[] icccom = new byte[len];
                                                     int p = 0;
                                                     while (len > 0) {
@@ -533,7 +563,7 @@ namespace iText.IO.Image {
                                                         p += r;
                                                         len -= r;
                                                     }
-                                                    byte[] iccp = FilterUtil.FlateDecode(icccom, true);
+                                                    byte[] iccp = FilterUtil.FlateDecode(icccom, true, png.image.GetImageMemoryQuota());
                                                     icccom = null;
                                                     try {
                                                         png.iccProfile = IccProfile.GetInstance(iccp);
@@ -584,32 +614,32 @@ namespace iText.IO.Image {
             png.bytesPerPixel = (png.bitDepth == 16) ? 2 : 1;
             switch (png.image.GetColorType()) {
                 case 0: {
-                    size = (nbitDepth * png.width + 7) / 8 * png.height;
+                    size = png.image.GetImageMemoryQuota().AcquireMemory(((long)nbitDepth * png.width + 7) / 8 * png.height);
                     break;
                 }
 
                 case 2: {
-                    size = png.width * 3 * png.height;
+                    size = png.image.GetImageMemoryQuota().AcquireMemory((long)png.width * png.height * 3);
                     png.bytesPerPixel *= 3;
                     break;
                 }
 
                 case 3: {
                     if (png.interlaceMethod == 1) {
-                        size = (nbitDepth * png.width + 7) / 8 * png.height;
+                        size = png.image.GetImageMemoryQuota().AcquireMemory(((long)nbitDepth * png.width + 7) / 8 * png.height);
                     }
                     png.bytesPerPixel = 1;
                     break;
                 }
 
                 case 4: {
-                    size = png.width * png.height;
+                    size = png.image.GetImageMemoryQuota().AcquireMemory((long)png.width * png.height);
                     png.bytesPerPixel *= 2;
                     break;
                 }
 
                 case 6: {
-                    size = png.width * 3 * png.height;
+                    size = png.image.GetImageMemoryQuota().AcquireMemory((long)png.width * png.height * 3);
                     png.bytesPerPixel *= 4;
                     break;
                 }
@@ -618,14 +648,17 @@ namespace iText.IO.Image {
                 png.imageData = new byte[size];
             }
             if (png.palShades) {
-                png.smask = new byte[png.width * png.height];
+                int softMaskSize = png.image.GetImageMemoryQuota().AcquireMemory((long)png.width * png.height);
+                png.smask = new byte[softMaskSize];
             }
             else {
                 if (png.genBWMask) {
-                    png.smask = new byte[(png.width + 7) / 8 * png.height];
+                    int blackAndWhiteMaskSize = png.image.GetImageMemoryQuota().AcquireMemory((long)(png.width + 7) / 8 * png.
+                        height);
+                    png.smask = new byte[blackAndWhiteMaskSize];
                 }
             }
-            MemoryStream bai = new MemoryStream(png.idat.ToArray());
+            MemoryStream bai = new MemoryStream(png.idatBytes);
             png.dataStream = FilterUtil.GetInflaterInputStream(bai);
             if (png.interlaceMethod != 1) {
                 DecodePass(0, 0, 1, 1, png.width, png.height, png);
@@ -646,9 +679,17 @@ namespace iText.IO.Image {
             if ((passWidth == 0) || (passHeight == 0)) {
                 return;
             }
-            int bytesPerRow = (png.inputBands * passWidth * png.bitDepth + 7) / 8;
+            int bytesPerRow = png.image.GetImageMemoryQuota().AcquireMemory(((long)png.inputBands * passWidth * png.bitDepth
+                 + 7) / 8, 2);
+            // One int per sample of a row. Allocated once per pass and reused for every row, so the
+            // memory charged here is the memory actually held.
+            int pixelCount = png.image.GetImageMemoryQuota().AcquireMemory(png.bitDepth == 8 ? bytesPerRow : png.bitDepth
+                 == 16 ? bytesPerRow / 2 : bytesPerRow * 8L / png.bitDepth, 4);
+            int[] pixels = new int[pixelCount];
             byte[] curr = new byte[bytesPerRow];
             byte[] prior = new byte[bytesPerRow];
+            //For pixels processing
+            png.image.GetImageMemoryQuota().AcquireMemory(1, 4);
             // Decode the (sub)image row-by-row
             int srcY;
             int dstY;
@@ -692,7 +733,7 @@ namespace iText.IO.Image {
                         throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.UNKNOWN_PNG_FILTER);
                     }
                 }
-                ProcessPixels(curr, xOffset, xStep, dstY, passWidth, png);
+                ProcessPixels(curr, xOffset, xStep, dstY, passWidth, png, pixels);
                 // Swap curr and prior
                 byte[] tmp = prior;
                 prior = curr;
@@ -701,11 +742,11 @@ namespace iText.IO.Image {
         }
 
         private static void ProcessPixels(byte[] curr, int xOffset, int step, int y, int width, PngImageHelper.PngParameters
-             png) {
+             png, int[] outPixel) {
             int srcX;
             int dstX;
             int colorType = png.image.GetColorType();
-            int[] outPixel = GetPixel(curr, png);
+            FillPixels(curr, png, outPixel);
             int sizes = 0;
             switch (colorType) {
                 case 0:
@@ -846,26 +887,23 @@ namespace iText.IO.Image {
         }
 //\endcond
 
-        private static int[] GetPixel(byte[] curr, PngImageHelper.PngParameters png) {
+        private static void FillPixels(byte[] curr, PngImageHelper.PngParameters png, int[] res) {
             switch (png.bitDepth) {
                 case 8: {
-                    int[] res = new int[curr.Length];
                     for (int k = 0; k < res.Length; ++k) {
                         res[k] = curr[k] & 0xff;
                     }
-                    return res;
+                    return;
                 }
 
                 case 16: {
-                    int[] res = new int[curr.Length / 2];
                     for (int k = 0; k < res.Length; ++k) {
                         res[k] = ((curr[k * 2] & 0xff) << 8) + (curr[k * 2 + 1] & 0xff);
                     }
-                    return res;
+                    return;
                 }
 
                 default: {
-                    int[] res = new int[curr.Length * 8 / png.bitDepth];
                     int idx = 0;
                     int passes = 8 / png.bitDepth;
                     int mask = (1 << png.bitDepth) - 1;
@@ -874,7 +912,7 @@ namespace iText.IO.Image {
                             res[idx++] = (curr[k] >> (png.bitDepth * j)) & mask;
                         }
                     }
-                    return res;
+                    return;
                 }
             }
         }

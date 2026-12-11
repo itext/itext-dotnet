@@ -23,6 +23,9 @@ Copyright (c) 1998-2026 Apryse Group NV
 using System;
 using System.IO;
 using System.util.zlib;
+using iText.IO.Exceptions;
+using iText.IO.Image;
+using iText.IO.Source;
 
 namespace iText.IO.Util {
     /// <summary>
@@ -37,37 +40,52 @@ namespace iText.IO.Util {
         /// to try to read a corrupted stream
         /// </param>
         /// <returns>the decoded data</returns>
+        [System.ObsoleteAttribute("Use FlateDecode(byte[], bool, ImageMemoryQuota) instead")]
         public static byte[] FlateDecode(byte[] input, bool strict) {
-            using (MemoryStream stream = new MemoryStream(input)) {
-                using (ZInflaterInputStream zip = new ZInflaterInputStream(stream)) {
-                    MemoryStream output = new MemoryStream();
-                    byte[] b = new byte[strict ? 4092 : 1];
-                    try {
-                        int n;
-                        while ((n = zip.Read(b, 0, b.Length)) > 0) {
-                            output.Write(b, 0, n);
-                        }
-                        zip.Dispose();
-                        output.Dispose();
-                        return output.ToArray();
+            return FlateDecode(input, strict, new ImageMemoryQuota(input.Length, ImageMemoryLimit.DEFAULT));
+        }
+
+        /// <summary>Decodes deflate data using the same cumulative quota as the surrounding image decoder.</summary>
+        /// <param name="input">compressed bytes</param>
+        /// <param name="strict">whether malformed data should be rejected</param>
+        /// <param name="quota">image scoped quota</param>
+        /// <returns>decoded bytes, or <see langword="null"/> for malformed data in strict mode</returns>
+        public static byte[] FlateDecode(byte[] input, bool strict, ImageMemoryQuota quota) {
+            using (MemoryStream stream = new MemoryStream(input))
+            using (ZInflaterInputStream zip = new ZInflaterInputStream(stream)) {
+                MemoryLimitOutputStream output = new MemoryLimitOutputStream(quota);
+                int bufferSize = strict ? 1024 : 1;
+                quota.AcquireMemory(bufferSize);
+                byte[] b = new byte[bufferSize];
+                try {
+                    int n;
+                    while ((n = zip.Read(b, 0, b.Length)) > 0) {
+                        output.Write(b, 0, n);
                     }
-                    catch {
-                        if (strict)
-                            return null;
-                        return output.ToArray();
-                    }
+                    return output.ToArray();
+                }
+                catch (iText.IO.Exceptions.IOException) {
+                    throw;
+                }
+                catch (Exception) {
+                    return strict ? null : output.ToArray();
                 }
             }
         }
-    
 
         /// <summary>Decodes a stream that has the FlateDecode filter.</summary>
         /// <param name="input">the input data</param>
         /// <returns>the decoded data</returns>
+        [System.ObsoleteAttribute("Use FlateDecode(byte[], bool, ImageMemoryQuota) instead")]
         public static byte[] FlateDecode(byte[] input) {
-            byte[] b = FlateDecode(input, true);
+            if (input.Length == 0) {
+                return new byte[0];
+            }
+
+            ImageMemoryQuota quota = new ImageMemoryQuota(input.Length, ImageMemoryLimit.DEFAULT);
+            byte[] b = FlateDecode(input, true, quota);
             if (b == null) {
-                return FlateDecode(input, false);
+                return FlateDecode(input, false, quota);
             }
             return b;
         }
@@ -79,8 +97,11 @@ namespace iText.IO.Util {
         /// <param name="deflated">the input data bytes</param>
         /// <param name="inflated">the buffer for the uncompressed data</param>
         public static void InflateData(byte[] deflated, byte[] inflated) {
-            byte[] outp = FlateDecode(deflated);
-            System.Array.Copy(outp, 0, inflated, 0, Math.Min(outp.Length, inflated.Length));
+            byte[] outp = FlateDecode(deflated, true, new ImageMemoryQuota(deflated.Length, ImageMemoryLimit.DEFAULT));
+            if (outp == null || outp.Length != inflated.Length) {
+                throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.CANNOT_INFLATE_TIFF_IMAGE);
+            }
+            System.Array.Copy(outp, 0, inflated, 0, inflated.Length);
         }
 
         /// <summary>

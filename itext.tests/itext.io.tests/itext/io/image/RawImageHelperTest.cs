@@ -28,7 +28,7 @@ namespace iText.IO.Image {
     public class RawImageHelperTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void OneBitBlackPixelsTest() {
-            PngImageData pngImageData1 = new PngImageData(new byte[1]);
+            PngImageData pngImageData1 = new PngImageData(new byte[1], ImageMemoryLimit.DEFAULT);
             pngImageData1.SetTypeCcitt(256);
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_BLACKIS1);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
@@ -38,7 +38,7 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void ExtraZeroBitsBeforeEncodedLineTest() {
-            PngImageData pngImageData1 = new PngImageData(new byte[1]);
+            PngImageData pngImageData1 = new PngImageData(new byte[1], ImageMemoryLimit.DEFAULT);
             pngImageData1.SetTypeCcitt(256);
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENCODEDBYTEALIGN);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
@@ -48,7 +48,7 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void EndOfLineBitsPresentTest() {
-            PngImageData pngImageData1 = new PngImageData(new byte[1]);
+            PngImageData pngImageData1 = new PngImageData(new byte[1], ImageMemoryLimit.DEFAULT);
             pngImageData1.SetTypeCcitt(256);
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENDOFLINE);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);
@@ -58,7 +58,7 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void EndOfBlockPatternFalseTest() {
-            PngImageData pngImageData1 = new PngImageData(new byte[1]);
+            PngImageData pngImageData1 = new PngImageData(new byte[1], ImageMemoryLimit.DEFAULT);
             pngImageData1.SetTypeCcitt(256);
             pngImageData1.SetColorEncodingComponentsNumber(RawImageData.CCITT_ENDOFBLOCK);
             RawImageHelper.UpdateImageAttributes(pngImageData1, null);

@@ -67,8 +67,8 @@ namespace iText.Kernel.Pdf.Canvas {
                 [] { 180 }, new Object[] { 270 }, new Object[] { 360 } });
         }
 
-        private sealed class _ContentProvider_111 : PdfCanvasTest.ContentProvider {
-            public _ContentProvider_111() {
+        private sealed class _ContentProvider_112 : PdfCanvasTest.ContentProvider {
+            public _ContentProvider_112() {
             }
 
             public void DrawOnCanvas(PdfCanvas canvas, int pageNumber) {
@@ -78,7 +78,7 @@ namespace iText.Kernel.Pdf.Canvas {
             }
         }
 
-        private static readonly PdfCanvasTest.ContentProvider DEFAULT_CONTENT_PROVIDER = new _ContentProvider_111(
+        private static readonly PdfCanvasTest.ContentProvider DEFAULT_CONTENT_PROVIDER = new _ContentProvider_112(
             );
 
         [NUnit.Framework.OneTimeSetUp]
@@ -253,12 +253,12 @@ namespace iText.Kernel.Pdf.Canvas {
             int pageCount = 1000;
             String filename = DESTINATION_FOLDER + "1000PagesDocumentWithText.pdf";
             PdfWriter writer = CompareTool.CreateTestPdfWriter(filename);
-            CreateStandardDocument(writer, pageCount, new _ContentProvider_412());
+            CreateStandardDocument(writer, pageCount, new _ContentProvider_413());
             AssertStandardDocument(filename, pageCount);
         }
 
-        private sealed class _ContentProvider_412 : PdfCanvasTest.ContentProvider {
-            public _ContentProvider_412() {
+        private sealed class _ContentProvider_413 : PdfCanvasTest.ContentProvider {
+            public _ContentProvider_413() {
             }
 
             public void DrawOnCanvas(PdfCanvas canvas, int pageNumber) {
@@ -677,7 +677,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            ImageData img = new WmfImageData(SOURCE_FOLDER + "example.wmf");
+            ImageData img = new WmfImageData(SOURCE_FOLDER + "example.wmf", ImageMemoryLimit.DEFAULT);
             canvas.AddImageFittedIntoRectangle(img, new Rectangle(0, 0, 0.1f, 0.1f), false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "wmfImageTest01.pdf"
@@ -690,7 +690,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            ImageData img = new WmfImageData(SOURCE_FOLDER + "butterfly.wmf");
+            ImageData img = new WmfImageData(SOURCE_FOLDER + "butterfly.wmf", ImageMemoryLimit.DEFAULT);
             canvas.AddImageFittedIntoRectangle(img, new Rectangle(0, 0, 1, 1), false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "wmfImageTest02.pdf"
@@ -703,7 +703,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            ImageData img = new WmfImageData(SOURCE_FOLDER + "type1.wmf");
+            ImageData img = new WmfImageData(SOURCE_FOLDER + "type1.wmf", ImageMemoryLimit.DEFAULT);
             canvas.AddImageFittedIntoRectangle(img, new Rectangle(0, 0, 1, 1), false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "wmfImageTest03.pdf"
@@ -716,7 +716,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            ImageData img = new WmfImageData(SOURCE_FOLDER + "type0.wmf");
+            ImageData img = new WmfImageData(SOURCE_FOLDER + "type0.wmf", ImageMemoryLimit.DEFAULT);
             canvas.AddImageFittedIntoRectangle(img, new Rectangle(0, 0, 1, 1), false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "wmfImageTest04.pdf"
@@ -732,11 +732,23 @@ namespace iText.Kernel.Pdf.Canvas {
             Stream stream = UrlUtil.Get(UrlUtil.ToURL(SOURCE_FOLDER + "example2.wmf"));
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             StreamUtil.TransferBytes(stream, baos);
-            ImageData img = new WmfImageData(baos.ToArray());
+            ImageData img = new WmfImageData(baos.ToArray(), ImageMemoryLimit.DEFAULT);
             canvas.AddImageFittedIntoRectangle(img, new Rectangle(0, 0, 1, 1), false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "wmfImageTest05.pdf"
                 , SOURCE_FOLDER + "cmp_wmfImageTest05.pdf", DESTINATION_FOLDER, "diff_"));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void WmfImageMemoryLimitTest() {
+            Stream stream = FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "example.wmf");
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            StreamUtil.TransferBytes(stream, bytes);
+            byte[] imageBytes = bytes.ToArray();
+            ImageData image = new WmfImageData(imageBytes, ImageMemoryLimit.DEFAULT);
+            NUnit.Framework.Assert.AreEqual(imageBytes.Length, image.GetImageMemoryQuota().GetUsedSize());
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WmfImageData(imageBytes, new ImageMemoryLimit
+                (imageBytes.Length - 1)));
         }
 
         [NUnit.Framework.Test]
@@ -871,7 +883,7 @@ namespace iText.Kernel.Pdf.Canvas {
         [NUnit.Framework.Test]
         public virtual void CanvasStreamFlushedNoException() {
             PdfDocument doc = new PdfDocument(new PdfWriter(new ByteArrayOutputStream()));
-            PdfStream stream = new _PdfStream_1147();
+            PdfStream stream = new _PdfStream_1161();
             stream.Put(PdfName.Filter, new PdfName("FlateDecode"));
             NUnit.Framework.Assert.DoesNotThrow(() => {
                 new PdfCanvas(stream, new PdfResources(), doc);
@@ -879,8 +891,8 @@ namespace iText.Kernel.Pdf.Canvas {
             );
         }
 
-        private sealed class _PdfStream_1147 : PdfStream {
-            public _PdfStream_1147() {
+        private sealed class _PdfStream_1161 : PdfStream {
+            public _PdfStream_1161() {
                 this.isFlushed = false;
             }
 
@@ -900,7 +912,7 @@ namespace iText.Kernel.Pdf.Canvas {
         public virtual void CanvasInitializationStampingExistingStreamMemoryLimitAware() {
             String srcFile = SOURCE_FOLDER + "pageWithContent.pdf";
             ReaderProperties properties = new ReaderProperties();
-            MemoryLimitsAwareHandler handler = new _MemoryLimitsAwareHandler_1170();
+            MemoryLimitsAwareHandler handler = new _MemoryLimitsAwareHandler_1184();
             handler.SetMaxSizeOfSingleDecompressedPdfStream(1);
             properties.SetMemoryLimitsAwareHandler(handler);
             PdfDocument document = new PdfDocument(new PdfReader(srcFile, properties));
@@ -911,8 +923,8 @@ namespace iText.Kernel.Pdf.Canvas {
             );
         }
 
-        private sealed class _MemoryLimitsAwareHandler_1170 : MemoryLimitsAwareHandler {
-            public _MemoryLimitsAwareHandler_1170() {
+        private sealed class _MemoryLimitsAwareHandler_1184 : MemoryLimitsAwareHandler {
+            public _MemoryLimitsAwareHandler_1184() {
             }
 
             public override bool IsMemoryLimitsAwarenessRequiredOnDecompression(PdfArray filters) {
@@ -967,7 +979,7 @@ namespace iText.Kernel.Pdf.Canvas {
                 ));
             PdfPage page = document.AddNewPage();
             PdfCanvas canvas = new PdfCanvas(page);
-            ImageData img = new WmfImageData(SOURCE_FOLDER + "example2.wmf");
+            ImageData img = new WmfImageData(SOURCE_FOLDER + "example2.wmf", ImageMemoryLimit.DEFAULT);
             canvas.AddImageAt(img, 0, 0, false);
             document.Close();
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(DESTINATION_FOLDER + "addWmfImage.pdf", SOURCE_FOLDER

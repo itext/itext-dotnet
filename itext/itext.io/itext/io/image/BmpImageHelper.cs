@@ -600,44 +600,6 @@ namespace iText.IO.Image {
             // When number of bitsPerPixel is <= 8, we use IndexColorModel.
             if (bmp.bitsPerPixel == 1 || bmp.bitsPerPixel == 4 || bmp.bitsPerPixel == 8) {
                 bmp.numBands = 1;
-                // Create IndexColorModel from the palette.
-                byte[] r;
-                byte[] g;
-                byte[] b;
-                int sizep;
-                if (bmp.imageType == VERSION_2_1_BIT || bmp.imageType == VERSION_2_4_BIT || bmp.imageType == VERSION_2_8_BIT
-                    ) {
-                    sizep = bmp.palette.Length / 3;
-                    if (sizep > 256) {
-                        sizep = 256;
-                    }
-                    int off;
-                    r = new byte[sizep];
-                    g = new byte[sizep];
-                    b = new byte[sizep];
-                    for (int i = 0; i < sizep; i++) {
-                        off = 3 * i;
-                        b[i] = bmp.palette[off];
-                        g[i] = bmp.palette[off + 1];
-                        r[i] = bmp.palette[off + 2];
-                    }
-                }
-                else {
-                    sizep = bmp.palette.Length / 4;
-                    if (sizep > 256) {
-                        sizep = 256;
-                    }
-                    int off;
-                    r = new byte[sizep];
-                    g = new byte[sizep];
-                    b = new byte[sizep];
-                    for (int i = 0; i < sizep; i++) {
-                        off = 4 * i;
-                        b[i] = bmp.palette[off];
-                        g[i] = bmp.palette[off + 1];
-                        r[i] = bmp.palette[off + 2];
-                    }
-                }
             }
             else {
                 if (bmp.bitsPerPixel == 16) {
@@ -660,7 +622,8 @@ namespace iText.IO.Image {
             if (bmp.palette == null) {
                 return null;
             }
-            byte[] np = new byte[bmp.palette.Length / group * 3];
+            int paletteSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.palette.Length / group * 3);
+            byte[] np = new byte[paletteSize];
             int e = bmp.palette.Length / group;
             for (int k = 0; k < e; ++k) {
                 int src = k * group;
@@ -703,7 +666,8 @@ namespace iText.IO.Image {
 
                 case VERSION_2_24_BIT: {
                     // no compression
-                    bdata = new byte[bmp.width * bmp.height * 3];
+                    int version2ImageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height * 3);
+                    bdata = new byte[version2ImageSize];
                     Read24Bit(bdata, bmp);
                     RawImageHelper.UpdateRawImageParameters(bmp.image, bmp.width, bmp.height, 3, 8, bdata);
                     return true;
@@ -755,7 +719,8 @@ namespace iText.IO.Image {
 
                 case VERSION_3_24_BIT: {
                     // 24-bit images are not compressed
-                    bdata = new byte[bmp.width * bmp.height * 3];
+                    int version3ImageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height * 3);
+                    bdata = new byte[version3ImageSize];
                     Read24Bit(bdata, bmp);
                     RawImageHelper.UpdateRawImageParameters(bmp.image, bmp.width, bmp.height, 3, 8, bdata);
                     return true;
@@ -820,7 +785,8 @@ namespace iText.IO.Image {
                 }
 
                 case VERSION_4_24_BIT: {
-                    bdata = new byte[bmp.width * bmp.height * 3];
+                    int version4ImageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height * 3);
+                    bdata = new byte[version4ImageSize];
                     Read24Bit(bdata, bmp);
                     RawImageHelper.UpdateRawImageParameters(bmp.image, bmp.width, bmp.height, 3, 8, bdata);
                     return true;
@@ -848,14 +814,18 @@ namespace iText.IO.Image {
             bmp.additional.Put("ColorSpace", colorSpace);
         }
 
-        private static void ReadPalette(int sizeOfPalette, BmpImageHelper.BmpParameters bmp) {
-            if (sizeOfPalette == 0) {
+        private static void ReadPalette(int paletteSize, BmpImageHelper.BmpParameters bmp) {
+            if (paletteSize == 0) {
+                if (bmp.bitsPerPixel == 1 || bmp.bitsPerPixel == 4 || bmp.bitsPerPixel == 8) {
+                    throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INCOMPLETE_PALETTE);
+                }
                 return;
             }
-            bmp.palette = new byte[sizeOfPalette];
+            bmp.image.GetImageMemoryQuota().AcquireMemory(paletteSize);
+            bmp.palette = new byte[paletteSize];
             int bytesRead = 0;
-            while (bytesRead < sizeOfPalette) {
-                int r = bmp.inputStream.JRead(bmp.palette, bytesRead, sizeOfPalette - bytesRead);
+            while (bytesRead < paletteSize) {
+                int r = bmp.inputStream.JRead(bmp.palette, bytesRead, paletteSize - bytesRead);
                 if (r < 0) {
                     throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INCOMPLETE_PALETTE);
                 }
@@ -866,14 +836,16 @@ namespace iText.IO.Image {
 
         // Deal with 1 Bit images using IndexColorModels
         private static void Read1Bit(int paletteEntries, BmpImageHelper.BmpParameters bmp) {
-            byte[] bdata = new byte[(bmp.width + 7) / 8 * bmp.height];
+            int imageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bmp.width + 7) / 8 * bmp.height);
+            byte[] bdata = new byte[imageSize];
             int padding = 0;
             int bytesPerScanline = (int)Math.Ceiling(bmp.width / 8.0d);
             int remainder = bytesPerScanline % 4;
             if (remainder != 0) {
                 padding = 4 - remainder;
             }
-            int imSize = (bytesPerScanline + padding) * bmp.height;
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bytesPerScanline + padding) * bmp.height
+                );
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -898,7 +870,8 @@ namespace iText.IO.Image {
 
         // Method to read a 4 bit BMP image data
         private static void Read4Bit(int paletteEntries, BmpImageHelper.BmpParameters bmp) {
-            byte[] bdata = new byte[(bmp.width + 1) / 2 * bmp.height];
+            int imageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bmp.width + 1) / 2 * bmp.height);
+            byte[] bdata = new byte[imageSize];
             // Padding bytes at the end of each scanline
             int padding = 0;
             int bytesPerScanline = (int)Math.Ceiling(bmp.width / 2.0d);
@@ -906,7 +879,8 @@ namespace iText.IO.Image {
             if (remainder != 0) {
                 padding = 4 - remainder;
             }
-            int imSize = (bytesPerScanline + padding) * bmp.height;
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bytesPerScanline + padding) * bmp.height
+                );
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -931,7 +905,8 @@ namespace iText.IO.Image {
 
         // Method to read 8 bit BMP image data
         private static void Read8Bit(int paletteEntries, BmpImageHelper.BmpParameters bmp) {
-            byte[] bdata = new byte[bmp.width * bmp.height];
+            int imageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height);
+            byte[] bdata = new byte[imageSize];
             // Padding bytes at the end of each scanline
             int padding = 0;
             // width * bitsPerPixel should be divisible by 32
@@ -940,7 +915,7 @@ namespace iText.IO.Image {
                 padding = (bitsPerScanline / 32 + 1) * 32 - bitsPerScanline;
                 padding = (int)Math.Ceiling(padding / 8.0);
             }
-            int imSize = (bmp.width + padding) * bmp.height;
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bmp.width + padding) * bmp.height);
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -972,7 +947,7 @@ namespace iText.IO.Image {
                 padding = (bitsPerScanline / 32 + 1) * 32 - bitsPerScanline;
                 padding = (int)Math.Ceiling(padding / 8.0);
             }
-            int imSize = (bmp.width * 3 + 3) / 4 * 4 * bmp.height;
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory(((long)bmp.width * 3 + 3) / 4 * 4 * bmp.height);
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -1045,7 +1020,8 @@ namespace iText.IO.Image {
             int blue_mask = FindMask(bmp.blueMask);
             int blue_shift = FindShift(bmp.blueMask);
             int blue_factor = blue_mask + 1;
-            byte[] bdata = new byte[bmp.width * bmp.height * 3];
+            int imageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height * 3);
+            byte[] bdata = new byte[imageSize];
             // Padding bytes at the end of each scanline
             int padding = 0;
             if (!is32) {
@@ -1055,10 +1031,6 @@ namespace iText.IO.Image {
                     padding = (bitsPerScanline / 32 + 1) * 32 - bitsPerScanline;
                     padding = (int)Math.Ceiling(padding / 8.0);
                 }
-            }
-            int imSize = (int)bmp.imageSize;
-            if (imSize == 0) {
-                imSize = (int)(bmp.bitmapFileSize - bmp.bitmapOffset);
             }
             int l = 0;
             int v;
@@ -1104,10 +1076,8 @@ namespace iText.IO.Image {
 
         private static void ReadRLE8(BmpImageHelper.BmpParameters bmp) {
             // If imageSize field is not provided, calculate it.
-            int imSize = (int)bmp.imageSize;
-            if (imSize == 0) {
-                imSize = (int)(bmp.bitmapFileSize - bmp.bitmapOffset);
-            }
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bmp.imageSize == 0 ? bmp.bitmapFileSize 
+                - bmp.bitmapOffset : bmp.imageSize));
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -1122,6 +1092,7 @@ namespace iText.IO.Image {
                 // Convert the bottom up image to a top down format by copying
                 // one scanline from the bottom to the top at a time.
                 // int bytesPerScanline = (int)Math.ceil((double)width/8.0);
+                bmp.image.GetImageMemoryQuota().AcquireMemory(val.Length);
                 byte[] temp = new byte[val.Length];
                 int bytesPerScanline = bmp.width;
                 for (int i = 0; i < bmp.height; i++) {
@@ -1134,10 +1105,8 @@ namespace iText.IO.Image {
 
         private static void ReadRLE4(BmpImageHelper.BmpParameters bmp) {
             // If imageSize field is not specified, calculate it.
-            int imSize = (int)bmp.imageSize;
-            if (imSize == 0) {
-                imSize = (int)(bmp.bitmapFileSize - bmp.bitmapOffset);
-            }
+            int imSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)(bmp.imageSize == 0 ? bmp.bitmapFileSize 
+                - bmp.bitmapOffset : bmp.imageSize));
             // Read till we have the whole image
             byte[] values = new byte[imSize];
             int bytesRead = 0;
@@ -1149,7 +1118,8 @@ namespace iText.IO.Image {
             // Invert it as it is bottom up format.
             if (bmp.isBottomUp) {
                 byte[] inverted = val;
-                val = new byte[bmp.width * bmp.height];
+                int decodedSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height);
+                val = new byte[decodedSize];
                 int l = 0;
                 int index;
                 int lineEnd;
@@ -1162,7 +1132,8 @@ namespace iText.IO.Image {
                 }
             }
             int stride = (bmp.width + 1) / 2;
-            byte[] bdata = new byte[stride * bmp.height];
+            int imageSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)stride * bmp.height);
+            byte[] bdata = new byte[imageSize];
             int ptr = 0;
             int sh = 0;
             for (int h = 0; h < bmp.height; ++h) {
@@ -1180,7 +1151,8 @@ namespace iText.IO.Image {
         }
 
         private static byte[] DecodeRLE(bool is8, byte[] values, BmpImageHelper.BmpParameters bmp) {
-            byte[] val = new byte[bmp.width * bmp.height];
+            int decodedSize = bmp.image.GetImageMemoryQuota().AcquireMemory((long)bmp.width * bmp.height);
+            byte[] val = new byte[decodedSize];
             try {
                 int ptr = 0;
                 int x = 0;

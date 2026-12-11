@@ -135,7 +135,9 @@ namespace iText.IO.Image {
                     StreamUtil.Skip(jpeg2000Stream, 3);
                     Jp2_read_boxhdr(box, jpeg2000Stream);
                     if (box.type == JP2_BPCC) {
-                        jp2.parameters.SetBpcBoxData(new byte[box.length - 8]);
+                        int bpcBoxDataSize = box.length - 8;
+                        jp2.GetImageMemoryQuota().AcquireMemory(bpcBoxDataSize);
+                        jp2.parameters.SetBpcBoxData(new byte[bpcBoxDataSize]);
                         jpeg2000Stream.JRead(jp2.parameters.GetBpcBoxData(), 0, box.length - 8);
                     }
                     else {
@@ -145,7 +147,7 @@ namespace iText.IO.Image {
                                     jp2.parameters.SetColorSpecBoxes(new List<Jpeg2000ImageData.ColorSpecBox>());
                                 }
                                 IList<Jpeg2000ImageData.ColorSpecBox> colorSpecBoxes = jp2.parameters.GetColorSpecBoxes();
-                                colorSpecBoxes.Add(Jp2_read_colr(box, jpeg2000Stream));
+                                colorSpecBoxes.Add(Jp2_read_colr(box, jpeg2000Stream, jp2.GetImageMemoryQuota()));
                                 jp2.parameters.SetColorSpecBoxes(colorSpecBoxes);
                                 try {
                                     Jp2_read_boxhdr(box, jpeg2000Stream);
@@ -182,7 +184,7 @@ namespace iText.IO.Image {
         }
 
         private static Jpeg2000ImageData.ColorSpecBox Jp2_read_colr(Jpeg2000ImageHelper.Jpeg2000Box box, Stream jpeg2000Stream
-            ) {
+            , ImageMemoryQuota quota) {
             int readBytes = 8;
             Jpeg2000ImageData.ColorSpecBox colorSpecBox = new Jpeg2000ImageData.ColorSpecBox();
             for (int i = 0; i < 3; i++) {
@@ -197,7 +199,9 @@ namespace iText.IO.Image {
                 colorSpecBox.Add(0);
             }
             if (box.length - readBytes > 0) {
-                byte[] colorProfile = new byte[box.length - readBytes];
+                int colorProfileSize = box.length - readBytes;
+                quota.AcquireMemory(colorProfileSize);
+                byte[] colorProfile = new byte[colorProfileSize];
                 jpeg2000Stream.JRead(colorProfile, 0, box.length - readBytes);
                 colorSpecBox.SetColorProfile(colorProfile);
             }
@@ -227,7 +231,11 @@ namespace iText.IO.Image {
         private static int Cio_read(int n, Stream jpeg2000Stream) {
             int v = 0;
             for (int i = n - 1; i >= 0; i--) {
-                v += jpeg2000Stream.ReadByte() << (i << 3);
+                int next = jpeg2000Stream.ReadByte();
+                if (next < 0) {
+                    throw new EndOfStreamException();
+                }
+                v += next << (i << 3);
             }
             return v;
         }

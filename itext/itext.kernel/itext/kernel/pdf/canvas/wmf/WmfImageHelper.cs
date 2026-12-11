@@ -43,10 +43,6 @@ namespace iText.Kernel.Pdf.Canvas.Wmf {
 
         private WmfImageData wmf;
 
-        private float plainWidth;
-
-        private float plainHeight;
-
         /// <summary>Creates a helper instance.</summary>
         /// <param name="wmf">
         /// the

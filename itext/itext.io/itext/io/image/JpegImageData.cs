@@ -30,14 +30,33 @@ namespace iText.IO.Image {
         /// source URL, not
         /// <see langword="null"/>
         /// </param>
+        [System.ObsoleteAttribute(@"use JpegImageData(System.Uri, ImageMemoryLimit) instead")]
         protected internal JpegImageData(Uri url)
-            : base(url, ImageType.JPEG) {
+            : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JPEG image data to be loaded from a URL.</summary>
+        /// <param name="url">
+        /// source URL, not
+        /// <see langword="null"/>
+        /// </param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal JpegImageData(Uri url, ImageMemoryLimit limits)
+            : base(url, ImageType.JPEG, limits) {
         }
 
         /// <summary>Creates JPEG image data from encoded bytes.</summary>
         /// <param name="bytes">encoded JPEG bytes; the array is retained</param>
+        [System.ObsoleteAttribute(@"use JpegImageData(byte[], ImageMemoryLimit) instead")]
         protected internal JpegImageData(byte[] bytes)
-            : base(bytes, ImageType.JPEG) {
+            : this(bytes, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates JPEG image data from encoded bytes.</summary>
+        /// <param name="bytes">encoded JPEG bytes; the array is retained</param>
+        /// <param name="limits">memory limits for the image</param>
+        protected internal JpegImageData(byte[] bytes, ImageMemoryLimit limits)
+            : base(bytes, ImageType.JPEG, limits) {
         }
     }
 }

@@ -59,7 +59,7 @@ namespace iText.Kernel.Pdf {
 
         [NUnit.Framework.TestCaseSource("BombImagesSource")]
         public virtual void BombImagesTest(String fileName) {
-            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ProcessImage(fileName));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ProcessImage(fileName));
         }
 
         [NUnit.Framework.TestCaseSource("LargeHeaderSmallDataSource")]
@@ -68,7 +68,7 @@ namespace iText.Kernel.Pdf {
             // decompression bombs rather than the one shown in processImage.
             // Images tested here can be read without OOM, but we still throw and can't distinguish them from the ones
             // tested in bombImagesTest.
-            NUnit.Framework.Assert.Catch<System.IO.IOException>(() => ProcessImage(fileName));
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => ProcessImage(fileName));
         }
 
         [NUnit.Framework.Ignore("DEVSIX-9835: OutOfMemoryError when processing PNG images with small reported dimensions but large actual data"
@@ -98,7 +98,8 @@ namespace iText.Kernel.Pdf {
             long height = (long)imageData.GetHeight();
             long pixels = width * height;
             if (pixels > 2_000_000L) {
-                throw new System.IO.IOException("Image is too large to be processed safely: " + pixels + " pixels");
+                throw new iText.IO.Exceptions.IOException("Image is too large to be processed safely: " + pixels + " pixels"
+                    );
             }
             // It really fails only for png and tiff
             xObject.GetImageBytes();

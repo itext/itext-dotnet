@@ -21,6 +21,8 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using iText.Commons.Internal.Runtime;
+using iText.IO.Image;
 using iText.IO.Source;
 
 namespace iText.IO.Codec {
@@ -36,7 +38,7 @@ namespace iText.IO.Codec {
 
         private byte[] refline;
 
-        private ByteBuffer outBuf = new ByteBuffer(1024);
+        private MemoryLimitOutputStream outBuf;
 
         private byte[] dataBp;
 
@@ -46,9 +48,19 @@ namespace iText.IO.Codec {
 
         /// <summary>Creates a new encoder.</summary>
         /// <param name="width">the line width</param>
-        public CCITTG4Encoder(int width) {
+        [System.ObsoleteAttribute(@"Use CCITTG4Encoder(int, iText.IO.Image.ImageMemoryQuota) instead")]
+        public CCITTG4Encoder(int width)
+            : this(width, new ImageMemoryQuota()) {
+        }
+
+        /// <summary>Creates an encoder sharing cumulative accounting with an image decoder.</summary>
+        /// <param name="width">line width</param>
+        /// <param name="quota">shared quota</param>
+        public CCITTG4Encoder(int width, ImageMemoryQuota quota) {
             rowpixels = width;
-            rowbytes = (rowpixels + 7) / 8;
+            rowbytes = ((rowpixels + 7) / 8);
+            outBuf = new MemoryLimitOutputStream(quota);
+            quota.AcquireMemory(rowbytes);
             refline = new byte[rowbytes];
         }
 
@@ -74,7 +86,7 @@ namespace iText.IO.Codec {
         /// <param name="height">the image height</param>
         /// <returns>the encoded image</returns>
         public static byte[] Compress(byte[] data, int width, int height) {
-            iText.IO.Codec.CCITTG4Encoder g4 = new iText.IO.Codec.CCITTG4Encoder(width);
+            iText.IO.Codec.CCITTG4Encoder g4 = new iText.IO.Codec.CCITTG4Encoder(width, new ImageMemoryQuota());
             g4.Fax4Encode(data, 0, g4.rowbytes * height);
             return g4.Close();
         }
@@ -116,14 +128,14 @@ namespace iText.IO.Codec {
             while (length > bit) {
                 data |= bits >> (length - bit);
                 length -= bit;
-                outBuf.Append((byte)data);
+                outBuf.Write(data);
                 data = 0;
                 bit = 8;
             }
             data |= (bits & msbmask[length]) << (bit - length);
             bit -= length;
             if (bit == 0) {
-                outBuf.Append((byte)data);
+                outBuf.Write(data);
                 data = 0;
                 bit = 8;
             }
@@ -177,7 +189,7 @@ namespace iText.IO.Codec {
             PutBits(EOL, 12);
             PutBits(EOL, 12);
             if (bit != 8) {
-                outBuf.Append((byte)data);
+                outBuf.Write(data);
                 data = 0;
                 bit = 8;
             }
@@ -187,7 +199,7 @@ namespace iText.IO.Codec {
         /// <returns>the encoded data</returns>
         public virtual byte[] Close() {
             Fax4PostEncode();
-            return outBuf.ToByteArray();
+            return outBuf.ToArray();
         }
 
         private int Pixel(byte[] data, int offset, int bit) {

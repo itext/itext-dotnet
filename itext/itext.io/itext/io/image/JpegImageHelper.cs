@@ -127,6 +127,7 @@ namespace iText.IO.Image {
                     }
                     total += value.Length - 14;
                 }
+                image.GetImageMemoryQuota().AcquireMemory(total);
                 byte[] ficc = new byte[total];
                 total = 0;
                 foreach (byte[] bytes in icc) {
@@ -214,6 +215,7 @@ namespace iText.IO.Image {
                     }
                     if (marker == M_APPE) {
                         len = GetShort(jpegStream) - 2;
+                        image.GetImageMemoryQuota().AcquireMemory(len);
                         byte[] byteappe = new byte[len];
                         for (int k = 0; k < len; ++k) {
                             byteappe[k] = (byte)jpegStream.ReadByte();
@@ -228,6 +230,7 @@ namespace iText.IO.Image {
                     }
                     if (marker == M_APP2) {
                         len = GetShort(jpegStream) - 2;
+                        image.GetImageMemoryQuota().AcquireMemory(len);
                         byte[] byteapp2 = new byte[len];
                         for (int k = 0; k < len; ++k) {
                             byteapp2[k] = (byte)jpegStream.ReadByte();
@@ -244,7 +247,11 @@ namespace iText.IO.Image {
                                 if (count < 1) {
                                     count = 1;
                                 }
+                                if (order > count || icc != null && count != icc.Length) {
+                                    throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INVALID_ICC_PROFILE);
+                                }
                                 if (icc == null) {
+                                    image.GetImageMemoryQuota().AcquireMemory(count, 8);
                                     icc = new byte[count][];
                                 }
                                 icc[order - 1] = byteapp2;
@@ -254,6 +261,7 @@ namespace iText.IO.Image {
                     }
                     if (marker == M_APPD) {
                         len = GetShort(jpegStream) - 2;
+                        image.GetImageMemoryQuota().AcquireMemory(len);
                         byte[] byteappd = new byte[len];
                         for (int k = 0; k < len; k++) {
                             byteappd[k] = (byte)jpegStream.ReadByte();

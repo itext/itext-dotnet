@@ -28,6 +28,7 @@ using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.IO.Codec;
 using iText.IO.Exceptions;
+using iText.IO.Image;
 using iText.IO.Source;
 using iText.Kernel.Exceptions;
 using iText.Kernel.Pdf;
@@ -88,6 +89,28 @@ namespace iText.Kernel.Pdf.Xobject {
         [NUnit.Framework.Test]
         public virtual void TestFlateCmyk() {
             TestFile("img_cmyk.pdf", "Im1", "tif");
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void CustomImageMemoryLimitIsAppliedToTiffTest() {
+            PdfImageXObject.ImageBytesRetrievalProperties properties = PdfImageXObject.ImageBytesRetrievalProperties.GetApplyFiltersOnly
+                ();
+            properties.SetImageMemoryLimit(new ImageMemoryLimit(1));
+            PdfStream stream = new PdfStream(new byte[] { 0, 0, 0, 0 });
+            stream.Put(PdfName.Type, PdfName.XObject);
+            stream.Put(PdfName.Subtype, PdfName.Image);
+            stream.Put(PdfName.Width, new PdfNumber(1));
+            stream.Put(PdfName.Height, new PdfNumber(1));
+            stream.Put(PdfName.ColorSpace, PdfName.DeviceCMYK);
+            stream.Put(PdfName.BitsPerComponent, new PdfNumber(8));
+            PdfImageXObject img = new PdfImageXObject(stream);
+            ImagePdfBytesInfo imagePdfBytesInfo = new ImagePdfBytesInfo(img, properties);
+            Exception exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => {
+                imagePdfBytesInfo.GetProcessedImageData(img.GetPdfObject().GetBytes(false));
+            }
+            );
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
+                , 1), exception.Message);
         }
 
         [NUnit.Framework.Test]
@@ -1238,10 +1261,14 @@ namespace iText.Kernel.Pdf.Xobject {
                 ().CreateSource(resultBytes)));
             NUnit.Framework.Assert.AreEqual(cmpNumDirectories, resultNumDirectories);
             for (int dirNum = 0; dirNum < cmpNumDirectories; ++dirNum) {
-                TIFFDirectory cmpDir = new TIFFDirectory(new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource
-                    (cmpBytes)), dirNum);
-                TIFFDirectory resultDir = new TIFFDirectory(new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource
-                    (resultBytes)), dirNum);
+                RandomAccessFileOrArray cmpStream = new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource
+                    (cmpBytes));
+                RandomAccessFileOrArray resultStream = new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource
+                    (resultBytes));
+                TIFFDirectory cmpDir = new TIFFDirectory(cmpStream, dirNum, new ImageMemoryQuota(cmpStream.Length(), ImageMemoryLimit
+                    .DEFAULT));
+                TIFFDirectory resultDir = new TIFFDirectory(resultStream, dirNum, new ImageMemoryQuota(resultStream.Length
+                    (), ImageMemoryLimit.DEFAULT));
                 NUnit.Framework.Assert.AreEqual(cmpDir.GetNumEntries(), resultDir.GetNumEntries());
                 NUnit.Framework.Assert.AreEqual(cmpDir.GetIFDOffset(), resultDir.GetIFDOffset());
                 NUnit.Framework.Assert.AreEqual(cmpDir.GetNextIFDOffset(), resultDir.GetNextIFDOffset());

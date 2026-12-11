@@ -816,6 +816,8 @@ namespace iText.Kernel.Pdf.Xobject {
 
             private bool applyFilters;
 
+            private ImageMemoryLimit imageMemoryLimit = ImageMemoryLimit.DEFAULT;
+
             private ImageBytesRetrievalProperties() {
             }
 
@@ -933,6 +935,18 @@ namespace iText.Kernel.Pdf.Xobject {
             /// <param name="applyFilters">whether to apply the bytestreams filters</param>
             public void SetApplyFilters(bool applyFilters) {
                 this.applyFilters = applyFilters;
+            }
+
+            /// <summary>Gets the memory limit used while extracting decoded image bytes.</summary>
+            /// <returns>the image memory limit</returns>
+            public ImageMemoryLimit GetImageMemoryLimit() {
+                return imageMemoryLimit;
+            }
+
+            /// <summary>Sets the memory limit used while extracting decoded image bytes.</summary>
+            /// <param name="imageMemoryLimit">the image memory limit</param>
+            public void SetImageMemoryLimit(ImageMemoryLimit imageMemoryLimit) {
+                this.imageMemoryLimit = imageMemoryLimit;
             }
         }
 

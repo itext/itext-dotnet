@@ -279,7 +279,8 @@ namespace iText.IO.Image {
             int ncolors = 1 << bpc;
             int nbytes = 3 * ncolors;
             bpc = NewBpc(bpc);
-            byte[] table = new byte[(1 << bpc) * 3];
+            int tableSize = gif.image.GetImageMemoryQuota().AcquireMemory(((long)1 << bpc) * 3);
+            byte[] table = new byte[tableSize];
             StreamUtil.ReadFully(gif.input, table, 0, nbytes);
             return table;
         }
@@ -385,7 +386,9 @@ namespace iText.IO.Image {
             }
             // Acrobat 5.05 doesn't like this combination
             if (gif.transparency && gif.m_bpc == 1) {
-                byte[] tp = new byte[12];
+                int transparencyTableSize = 12;
+                gif.image.GetImageMemoryQuota().AcquireMemory(transparencyTableSize);
+                byte[] tp = new byte[transparencyTableSize];
                 Array.Copy(gif.m_curr_table, 0, tp, 0, 6);
                 gif.m_curr_table = tp;
                 gif.m_bpc = 2;
@@ -404,7 +407,7 @@ namespace iText.IO.Image {
                 colorspace[3] = PdfEncodings.ConvertToString(gif.m_curr_table, null);
                 IDictionary<String, Object> ad = new Dictionary<String, Object>();
                 ad.Put("ColorSpace", colorspace);
-                RawImageData img = new RawImageData(gif.m_out, ImageType.GIF);
+                RawImageData img = new RawImageData(gif.m_out, ImageType.GIF, gif.image.GetImageMemoryQuota());
                 RawImageHelper.UpdateRawImageParameters(img, gif.iw, gif.ih, 1, gif.m_bpc, gif.m_out);
                 RawImageHelper.UpdateImageAttributes(img, ad);
                 gif.image.AddFrame(img);
@@ -430,7 +433,6 @@ namespace iText.IO.Image {
             int bits;
             int code;
             int count;
-            int i;
             int datum;
             int data_size;
             int first;
@@ -438,22 +440,29 @@ namespace iText.IO.Image {
             int bi;
             bool skipZero = false;
             if (gif.prefix == null) {
+                gif.image.GetImageMemoryQuota().AcquireMemory(MAX_STACK_SIZE, 2);
                 gif.prefix = new short[MAX_STACK_SIZE];
             }
             if (gif.suffix == null) {
+                gif.image.GetImageMemoryQuota().AcquireMemory(MAX_STACK_SIZE);
                 gif.suffix = new byte[MAX_STACK_SIZE];
             }
             if (gif.pixelStack == null) {
+                gif.image.GetImageMemoryQuota().AcquireMemory(MAX_STACK_SIZE + 1);
                 gif.pixelStack = new byte[MAX_STACK_SIZE + 1];
             }
             gif.m_line_stride = (gif.iw * gif.m_bpc + 7) / 8;
-            gif.m_out = new byte[gif.m_line_stride * gif.ih];
+            int outputSize = gif.image.GetImageMemoryQuota().AcquireMemory((long)gif.m_line_stride * gif.ih);
+            gif.m_out = new byte[outputSize];
             int pass = 1;
             int inc = gif.interlace ? 8 : 1;
             int line = 0;
             int xpos = 0;
             //  Initialize GIF data stream decoder.
             data_size = gif.input.ReadByte();
+            if (data_size < 2 || data_size > 8) {
+                throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.INVALID_IMAGE_HEADER);
+            }
             clear = 1 << data_size;
             end_of_information = clear + 1;
             available = clear + 2;
@@ -466,7 +475,7 @@ namespace iText.IO.Image {
             }
             //  Decode GIF pixel stream.
             datum = bits = count = first = top = bi = 0;
-            for (i = 0; i < npix; ) {
+            for (int i = 0; i < npix; ) {
                 if (top == 0) {
                     if (bits < code_size) {
                         //  Load bytes until there are enough bits for a code.

@@ -46,6 +46,16 @@ namespace iText.IO.Image {
             return null;
         }
 
+        protected internal override ImageData GetImageData(byte[] bytes, ImageMemoryLimit limits) {
+            LOGGER.Warn(() => WebPLogMessageConstant.WEBP_NOT_FOUND);
+            return null;
+        }
+
+        protected internal override ImageData GetImageData(Uri url, ImageMemoryLimit limits) {
+            LOGGER.Warn(() => WebPLogMessageConstant.WEBP_NOT_FOUND);
+            return null;
+        }
+
         /// <summary><inheritDoc/></summary>
         protected internal override bool IsWebPSupported() {
             LOGGER.Warn(() => WebPLogMessageConstant.WEBP_NOT_FOUND);

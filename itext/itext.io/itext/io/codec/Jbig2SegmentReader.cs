@@ -25,6 +25,7 @@ using System.Collections.Generic;
 using System.IO;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Logs;
+using iText.IO.Image;
 using iText.IO.Source;
 
 namespace iText.IO.Codec {
@@ -119,6 +120,8 @@ namespace iText.IO.Codec {
             >();
 
         private RandomAccessFileOrArray ra;
+
+        private readonly ImageMemoryQuota imageMemoryQuota;
 
         private bool sequential;
 
@@ -305,6 +308,58 @@ namespace iText.IO.Codec {
             }
         }
 
+        /// <summary>Creates a segment reader with an independent default (1 GB) memory quota.</summary>
+        /// <param name="raf">encoded input</param>
+        [System.ObsoleteAttribute(@"use Jbig2SegmentReader(iText.IO.Source.RandomAccessFileOrArray, iText.IO.Image.ImageMemoryQuota)  instead"
+            )]
+        public Jbig2SegmentReader(RandomAccessFileOrArray raf)
+            : this(raf, new ImageMemoryQuota(raf.Length(), ImageMemoryLimit.DEFAULT)) {
+        }
+
+        /// <summary>Creates a segment reader as part of an image's existing cumulative quota.</summary>
+        /// <param name="raf">encoded input</param>
+        /// <param name="quota">shared quota</param>
+        public Jbig2SegmentReader(RandomAccessFileOrArray raf, ImageMemoryQuota quota) {
+            this.ra = raf;
+            this.imageMemoryQuota = quota;
+        }
+
+        public static byte[] CopyByteArray(byte[] b) {
+            byte[] bc = new byte[b.Length];
+            Array.Copy(b, 0, bc, 0, b.Length);
+            return bc;
+        }
+
+        public virtual void Read() {
+            if (this.read) {
+                throw new InvalidOperationException("already.attempted.a.read.on.this.jbig2.file");
+            }
+            this.read = true;
+            ReadFileHeader();
+            // Annex D
+            if (this.sequential) {
+                // D.1
+                do {
+                    Jbig2SegmentReader.Jbig2Segment tmp = ReadHeader();
+                    ReadSegment(tmp);
+                    segments.Put(tmp.GetSegmentNumber(), tmp);
+                }
+                while (this.ra.GetPosition() < this.ra.Length());
+            }
+            else {
+                // D.2
+                Jbig2SegmentReader.Jbig2Segment tmp;
+                do {
+                    tmp = ReadHeader();
+                    segments.Put(tmp.GetSegmentNumber(), tmp);
+                }
+                while (tmp.GetType() != END_OF_FILE);
+                foreach (int integer in segments.Keys) {
+                    ReadSegment(segments.Get(integer));
+                }
+            }
+        }
+
         /// <summary>Inner class that holds information about a JBIG2 page.</summary>
         public class Jbig2Page {
             private readonly int page;
@@ -365,7 +420,7 @@ namespace iText.IO.Codec {
             /// <param name="for_embedding">True if the bytes represents embedded data, false otherwise</param>
             /// <returns>a byte array</returns>
             public virtual byte[] GetData(bool for_embedding) {
-                MemoryStream os = new MemoryStream();
+                MemoryStream os = new MemoryLimitOutputStream(sr.imageMemoryQuota);
                 foreach (int sn in segs.Keys) {
                     Jbig2SegmentReader.Jbig2Segment s = segs.Get(sn);
                     // pdf reference 1.4, section 3.3.6 Jbig2Decode Filter
@@ -375,6 +430,7 @@ namespace iText.IO.Codec {
                     }
                     if (for_embedding) {
                         // change the page association to page 1
+                        sr.imageMemoryQuota.AcquireMemory(s.GetHeaderData().Length);
                         byte[] headerDataEmb = CopyByteArray(s.GetHeaderData());
                         if (s.IsPageAssociationSize()) {
                             headerDataEmb[s.GetPageAssociationOffset()] = 0x0;
@@ -392,52 +448,11 @@ namespace iText.IO.Codec {
                     }
                     os.Write(s.GetData());
                 }
-                os.Dispose();
                 return os.ToArray();
             }
 
             public virtual void AddSegment(Jbig2SegmentReader.Jbig2Segment s) {
                 segs.Put(s.GetSegmentNumber(), s);
-            }
-        }
-
-        public Jbig2SegmentReader(RandomAccessFileOrArray ra) {
-            this.ra = ra;
-        }
-
-        public static byte[] CopyByteArray(byte[] b) {
-            byte[] bc = new byte[b.Length];
-            Array.Copy(b, 0, bc, 0, b.Length);
-            return bc;
-        }
-
-        public virtual void Read() {
-            if (this.read) {
-                throw new InvalidOperationException("already.attempted.a.read.on.this.jbig2.file");
-            }
-            this.read = true;
-            ReadFileHeader();
-            // Annex D
-            if (this.sequential) {
-                // D.1
-                do {
-                    Jbig2SegmentReader.Jbig2Segment tmp = ReadHeader();
-                    ReadSegment(tmp);
-                    segments.Put(tmp.GetSegmentNumber(), tmp);
-                }
-                while (this.ra.GetPosition() < this.ra.Length());
-            }
-            else {
-                // D.2
-                Jbig2SegmentReader.Jbig2Segment tmp;
-                do {
-                    tmp = ReadHeader();
-                    segments.Put(tmp.GetSegmentNumber(), tmp);
-                }
-                while (tmp.GetType() != END_OF_FILE);
-                foreach (int integer in segments.Keys) {
-                    ReadSegment(segments.Get(integer));
-                }
             }
         }
 
@@ -448,8 +463,10 @@ namespace iText.IO.Codec {
             if (s.GetDataLength() == unchecked((long)(0xffffffffl))) {
                 return;
             }
-            byte[] data = new byte[(int)s.GetDataLength()];
-            ra.Read(data);
+            int dataSize = (int)s.GetDataLength();
+            imageMemoryQuota.AcquireMemory(dataSize);
+            byte[] data = new byte[dataSize];
+            ra.ReadFully(data);
             s.SetData(data);
             if (s.GetType() == PAGE_INFORMATION) {
                 int last = (int)ra.GetPosition();
@@ -490,7 +507,9 @@ namespace iText.IO.Codec {
                 // at least five bytes
                 ra.Seek(ra.GetPosition() - 1);
                 count_of_referred_to_segments = ra.ReadInt() & 0x1fffffff;
-                segment_retention_flags = new bool[count_of_referred_to_segments + 1];
+                int referredSegmentsSize = count_of_referred_to_segments + 1;
+                imageMemoryQuota.AcquireMemory(referredSegmentsSize);
+                segment_retention_flags = new bool[referredSegmentsSize];
                 int i = 0;
                 int referred_to_current_byte = 0;
                 do {
@@ -506,7 +525,9 @@ namespace iText.IO.Codec {
             else {
                 if (count_of_referred_to_segments <= 4) {
                     // only one byte
-                    segment_retention_flags = new bool[count_of_referred_to_segments + 1];
+                    int retentionFlagsSize = count_of_referred_to_segments + 1;
+                    imageMemoryQuota.AcquireMemory(retentionFlagsSize);
+                    segment_retention_flags = new bool[retentionFlagsSize];
                     referred_to_byte0 &= 0x1f;
                     for (int i = 0; i <= count_of_referred_to_segments; i++) {
                         segment_retention_flags[i] = (0x1 << i & referred_to_byte0) >> i == 0x1;
@@ -522,6 +543,7 @@ namespace iText.IO.Codec {
             s.SetSegmentRetentionFlags(segment_retention_flags);
             s.SetCountOfReferredToSegments(count_of_referred_to_segments);
             // 7.2.5
+            imageMemoryQuota.AcquireMemory(count_of_referred_to_segments + 1, 4);
             referred_to_segment_numbers = new int[count_of_referred_to_segments + 1];
             for (int i = 1; i <= count_of_referred_to_segments; i++) {
                 if (segment_number <= 256) {
@@ -569,9 +591,11 @@ namespace iText.IO.Codec {
             s.SetDataLength(segment_data_length);
             int end_ptr = (int)ra.GetPosition();
             ra.Seek(ptr);
-            byte[] header_data = new byte[end_ptr - ptr];
-            ra.Read(header_data);
-            s.SetHeaderData(header_data);
+            int headerDataSize = end_ptr - ptr;
+            imageMemoryQuota.AcquireMemory(headerDataSize);
+            byte[] headerData = new byte[headerDataSize];
+            ra.Read(headerData);
+            s.SetHeaderData(headerData);
             return s;
         }
 //\endcond
@@ -617,7 +641,7 @@ namespace iText.IO.Codec {
         }
 
         public virtual byte[] GetGlobal(bool for_embedding) {
-            MemoryStream os = new MemoryStream();
+            MemoryStream os = new MemoryLimitOutputStream(imageMemoryQuota);
             byte[] streamBytes = null;
             try {
                 foreach (Object element in globals) {
@@ -631,7 +655,6 @@ namespace iText.IO.Codec {
                 if (os.Length > 0) {
                     streamBytes = os.ToArray();
                 }
-                os.Dispose();
             }
             catch (System.IO.IOException e) {
                 LOGGER.Debug(() => e.Message);

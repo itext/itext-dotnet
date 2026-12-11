@@ -38,15 +38,29 @@ namespace iText.Webpimagesupport {
     /// </summary>
     public class WebPImageData : ImageData
     {
-        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from a WebP image raw bytes.</summary>
+        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from WebP image raw bytes.</summary>
         /// <param name="bytes">raw bytes to create WebP image data from</param>
-        public WebPImageData(byte[] bytes): base(bytes, ImageType.WEBP) {
+        [Obsolete("Use WebPImageData(byte[], ImageMemoryLimit) instead")]
+        public WebPImageData(byte[] bytes): this(bytes, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from WebP image raw bytes using the given limits.</summary>
+        /// <param name="bytes">raw bytes to create WebP image data from</param>
+        /// <param name="limits">memory limits for the image</param>
+        public WebPImageData(byte[] bytes, ImageMemoryLimit limits): base(bytes, ImageType.WEBP, limits) {
             ProcessImage();
         }
 
-        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from a WebP image raw bytes.</summary>
+        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from a WebP image URL.</summary>
         /// <param name="url">URL to create WebP image data from</param>
-        public WebPImageData(Uri url) : base(url, ImageType.WEBP) {
+        [Obsolete("Use WebPImageData(Uri, ImageMemoryLimit) instead")]
+        public WebPImageData(Uri url) : this(url, ImageMemoryLimit.DEFAULT) {
+        }
+
+        /// <summary>Creates an <see cref="iText.IO.Image.ImageData">image data</see> instance from a WebP image URL using the given limits.</summary>
+        /// <param name="url">URL to create WebP image data from</param>
+        /// <param name="limits">memory limits for the image</param>
+        public WebPImageData(Uri url, ImageMemoryLimit limits) : base(url, ImageType.WEBP, limits) {
             ProcessImage();
         }
 
@@ -68,6 +82,7 @@ namespace iText.Webpimagesupport {
                     }
 
                     var info = codec.Info;
+                    GetImageMemoryQuota().AcquireMemory((long)info.Width * info.Height, 4);
 
                     // Convert to a known format RGBA8888
                     var imageInfo = new SKImageInfo(
@@ -78,6 +93,7 @@ namespace iText.Webpimagesupport {
                         SKColorSpace.CreateSrgb());
 
                     using (var bitmap = new SKBitmap(imageInfo)) {
+                        GetImageMemoryQuota().AcquireMemory((long)info.Width * info.Height, 4);
                         var result = codec.GetPixels(bitmap.Info, bitmap.GetPixels());
 
                         if (result != SKCodecResult.Success && result != SKCodecResult.IncompleteInput) {
@@ -94,7 +110,11 @@ namespace iText.Webpimagesupport {
                             bitmap.ByteCount);
 
                         this.data = new byte[bitmap.ByteCount / 4 * 3];
-                        byte[] alpha = new byte[bitmap.ByteCount / 4];
+                        GetImageMemoryQuota().AcquireMemory(this.data.Length);
+                        byte[] alpha = codec.Info.AlphaType != SKAlphaType.Opaque ? new byte[bitmap.ByteCount / 4] : null;
+                        if (alpha != null) {
+                            GetImageMemoryQuota().AcquireMemory(alpha.Length);
+                        }
                         for (int i = 0, j = 0, t = 0; i < bitmap.ByteCount; i += 4) {
                             this.data[j] = rasterData[i];
                             ++j;
@@ -103,18 +123,24 @@ namespace iText.Webpimagesupport {
                             this.data[j] = rasterData[i + 2];
                             ++j;
 
-                            alpha[t] = rasterData[i + 3];
-                            ++t;
+                            if (alpha != null) {
+                                alpha[t] = rasterData[i + 3];
+                                ++t;
+                            }
                         }
 
-                        this.imageSize = bitmap.ByteCount;
+                        this.imageSize = this.data.Length;
                         this.SetHeight(bitmap.Height);
                         this.SetWidth(bitmap.Width);
                         this.SetBpc(8);
                         this.SetColorEncodingComponentsNumber(3);
 
-                        if (codec.Info.AlphaType != SKAlphaType.Opaque) {
-                            ImageData softMask = ImageDataFactory.Create(bitmap.Width, bitmap.Height, 1, 8, alpha, null);
+                        if (alpha != null) {
+                            ImageData softMask = ImageDataFactory.CreateRawImage(alpha, GetImageMemoryQuota());
+                            softMask.SetWidth(bitmap.Width);
+                            softMask.SetHeight(bitmap.Height);
+                            softMask.SetColorEncodingComponentsNumber(1);
+                            softMask.SetBpc(8);
                             softMask.MakeMask();
                             this.SetImageMask(softMask);
                         }

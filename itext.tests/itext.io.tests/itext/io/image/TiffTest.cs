@@ -34,15 +34,44 @@ namespace iText.IO.Image {
     public class TiffTest : ExtendedITextTest {
         private const double DELTA = 1e-5;
 
+        private static readonly ImageMemoryLimit TRUSTED_LZW_LIMITS = new ImageMemoryLimit(512 * 1024 * 1024);
+
         public static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/io/image/TiffTest/";
+
+        [NUnit.Framework.Test]
+        public virtual void ProcessImageRejectsNonTiffImageTest() {
+            ImageData image = ImageDataFactory.CreateRawImage(new byte[0]);
+            NUnit.Framework.Assert.Catch<ArgumentException>(() => TiffImageHelper.ProcessImage(image));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ProcessImageRejectsInvalidPageTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER, "group4CompressionImage.tif"));
+            TiffImageData image = new TiffImageData(bytes, false, 0, false);
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => TiffImageHelper.ProcessImage(image));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.PAGE_NUMBER_MUST_BE_GT_EQ_1
+                ), exception.Message);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ProcessDirectTiffImageTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER, "group4CompressionImage.tif"));
+            TiffImageData image = new TiffImageData(bytes, false, 1, true);
+            TiffImageHelper.ProcessImage(image);
+            NUnit.Framework.Assert.AreEqual(1024, image.GetWidth(), 0);
+            NUnit.Framework.Assert.AreEqual(768, image.GetHeight(), 0);
+            NUnit.Framework.Assert.IsTrue(image.IsInverted());
+            NUnit.Framework.Assert.AreEqual(RawImageData.CCITTG4, image.GetTypeCcitt());
+        }
 
         [NUnit.Framework.Test]
         public virtual void OpenTiff1() {
             byte[] imageBytes = StreamUtil.InputStreamToArray(FileUtil.GetInputStreamForFile(SOURCE_FOLDER + "WP_20140410_001.tif"
                 ));
             // Test a more specific entry point
-            ImageData img = ImageDataFactory.CreateTiff(imageBytes, false, 1, false);
+            ImageData img = ImageDataFactory.CreateTiff(imageBytes, false, 1, false, TRUSTED_LZW_LIMITS);
             NUnit.Framework.Assert.AreEqual(2592, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(1456, img.GetHeight(), 0);
             NUnit.Framework.Assert.AreEqual(8, img.GetBpc());
@@ -65,7 +94,7 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void OpenTiff4() {
-            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_negate.tiff");
+            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_negate.tiff", TRUSTED_LZW_LIMITS);
             NUnit.Framework.Assert.AreEqual(2592, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(1456, img.GetHeight(), 0);
             NUnit.Framework.Assert.AreEqual(8, img.GetBpc());
@@ -73,7 +102,8 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void OpenTiff5() {
-            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_year1900.tiff");
+            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_year1900.tiff", TRUSTED_LZW_LIMITS
+                );
             NUnit.Framework.Assert.AreEqual(2592, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(1456, img.GetHeight(), 0);
             NUnit.Framework.Assert.AreEqual(8, img.GetBpc());
@@ -81,20 +111,77 @@ namespace iText.IO.Image {
 
         [NUnit.Framework.Test]
         public virtual void OpenTiff6() {
-            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_year1980.tiff");
+            ImageData img = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_year1980.tiff", TRUSTED_LZW_LIMITS
+                );
             NUnit.Framework.Assert.AreEqual(2592, img.GetWidth(), 0);
             NUnit.Framework.Assert.AreEqual(1456, img.GetHeight(), 0);
             NUnit.Framework.Assert.AreEqual(8, img.GetBpc());
         }
 
         [NUnit.Framework.Test]
+        public virtual void CumulativeLzwAllocationsStayWithinConfiguredQuotaTest() {
+            ImageData image = ImageDataFactory.Create(SOURCE_FOLDER + "WP_20140410_001_negate.tiff", new ImageMemoryLimit
+                (200 * 1024 * 1024));
+            NUnit.Framework.Assert.IsTrue(image.GetImageMemoryQuota().GetUsedSize() <= 200 * 1024 * 1024);
+            NUnit.Framework.Assert.AreEqual(2592, image.GetWidth(), 0);
+            NUnit.Framework.Assert.AreEqual(1456, image.GetHeight(), 0);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void GetStringDataFromTiff() {
             byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER, "img_cmyk.tif"));
-            TIFFDirectory dir = new TIFFDirectory(new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource
-                (bytes)), 0);
+            RandomAccessFileOrArray stream = new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource(
+                bytes));
+            TIFFDirectory dir = new TIFFDirectory(stream, 0, new ImageMemoryQuota(stream.Length(), ImageMemoryLimit.DEFAULT
+                ));
             String[] stringArray = new String[] { "iText? 7.1.7-SNAPSHOT ?2000-2019 iText Group NV (AGPL-version)\u0000"
                  };
             NUnit.Framework.Assert.AreEqual(stringArray, dir.GetField(305).GetAsStrings());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TiffFieldShortAccessorTest() {
+            TIFFField shortField = new TIFFField(2, TIFFField.TIFF_SHORT, 1, new char[] { (char)0xffff });
+            NUnit.Framework.Assert.AreEqual(65535, shortField.GetAsInt(0));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TiffFieldRationalAccessorTest() {
+            TIFFField rationalField = new TIFFField(3, TIFFField.TIFF_RATIONAL, 1, new long[][] { new long[] { 3, 2 } }
+                );
+            NUnit.Framework.Assert.AreEqual(1.5, rationalField.GetAsDouble(0), DELTA);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TiffFieldSignedRationalAccessorTest() {
+            TIFFField signedRationalField = new TIFFField(4, TIFFField.TIFF_SRATIONAL, 1, new int[][] { new int[] { -3
+                , 2 } });
+            NUnit.Framework.Assert.AreEqual(-1.5f, signedRationalField.GetAsFloat(0), DELTA);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TiffDirectoryMetadataAndPageCountTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER, "img_cmyk.tif"));
+            RandomAccessFileOrArray stream = new RandomAccessFileOrArray(new RandomAccessSourceFactory().CreateSource(
+                bytes));
+            TIFFDirectory directory = new TIFFDirectory(stream, 0, new ImageMemoryQuota(stream.Length(), ImageMemoryLimit
+                .DEFAULT));
+            NUnit.Framework.Assert.AreEqual(1, TiffImageData.GetNumberOfPages(bytes));
+            NUnit.Framework.Assert.IsTrue(directory.GetNumEntries() > 0);
+            NUnit.Framework.Assert.IsTrue(directory.IsTagPresent(305));
+            NUnit.Framework.Assert.IsNotNull(directory.GetField(305));
+            NUnit.Framework.Assert.AreEqual(directory.GetNumEntries(), directory.GetFields().Length);
+            NUnit.Framework.Assert.AreEqual(4, directory.GetFieldAsLong(277));
+            NUnit.Framework.Assert.IsTrue(directory.GetTags().Length > 0);
+            NUnit.Framework.Assert.AreEqual(0, directory.GetNextIFDOffset());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TiffImageHelperLoadsAdditionalFixture() {
+            ImageData image = ImageDataFactory.Create(SOURCE_FOLDER + "img_cmyk.tif");
+            NUnit.Framework.Assert.AreEqual(ImageType.TIFF, image.GetOriginalType());
+            NUnit.Framework.Assert.AreEqual(8, image.GetBpc());
+            NUnit.Framework.Assert.AreEqual(4, image.GetColorEncodingComponentsNumber());
         }
 
         [NUnit.Framework.Test]

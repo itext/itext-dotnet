@@ -89,7 +89,7 @@ namespace iText.IO.Image {
                 throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.PAGE_NUMBER_MUST_BE_GT_EQ_1);
             }
             try {
-                TIFFDirectory dir = new TIFFDirectory(s, page - 1);
+                TIFFDirectory dir = new TIFFDirectory(s, page - 1, tiff.image.GetImageMemoryQuota());
                 if (dir.IsTagPresent(TIFFConstants.TIFFTAG_TILEWIDTH)) {
                     throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.TILES_ARE_NOT_SUPPORTED);
                 }
@@ -153,8 +153,10 @@ namespace iText.IO.Image {
                 if (rowsStrip <= 0 || rowsStrip > h) {
                     rowsStrip = h;
                 }
-                long[] offset = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPOFFSETS);
-                long[] size = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPBYTECOUNTS);
+                long[] offset = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPOFFSETS, tiff.image.GetImageMemoryQuota(
+                    ));
+                long[] size = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPBYTECOUNTS, tiff.image.GetImageMemoryQuota
+                    ());
                 // some TIFF producers are really lousy, so...
                 if ((size == null || (size.Length == 1 && (size[0] == 0 || size[0] + offset[0] > s.Length()))) && h == rowsStrip
                     ) {
@@ -209,7 +211,8 @@ namespace iText.IO.Image {
                 }
                 //single strip, direct
                 if (direct && rowsStrip == h) {
-                    byte[] im = new byte[(int)size[0]];
+                    int imageSize = tiff.image.GetImageMemoryQuota().AcquireMemory(size[0]);
+                    byte[] im = new byte[imageSize];
                     s.Seek(offset[0]);
                     s.ReadFully(im);
                     RawImageHelper.UpdateRawImageParameters(tiff.image, w, h, false, imagecomp, parameters, im, null);
@@ -217,15 +220,17 @@ namespace iText.IO.Image {
                 }
                 else {
                     int rowsLeft = h;
-                    CCITTG4Encoder g4 = new CCITTG4Encoder(w);
+                    CCITTG4Encoder g4 = new CCITTG4Encoder(w, tiff.image.GetImageMemoryQuota());
                     for (int k = 0; k < offset.Length; ++k) {
-                        byte[] im = new byte[(int)size[k]];
+                        int imageSize = tiff.image.GetImageMemoryQuota().AcquireMemory(size[k]);
+                        byte[] im = new byte[imageSize];
                         s.Seek(offset[k]);
                         s.ReadFully(im);
                         int height = Math.Min(rowsStrip, rowsLeft);
-                        TIFFFaxDecoder decoder = new TIFFFaxDecoder(fillOrder, w, height);
+                        TIFFFaxDecoder decoder = new TIFFFaxDecoder(fillOrder, w, height, tiff.image.GetImageMemoryQuota());
                         decoder.SetRecoverFromImageError(recoverFromImageError);
-                        byte[] outBuf = new byte[(w + 7) / 8 * height];
+                        int outputSize = tiff.image.GetImageMemoryQuota().AcquireMemory((long)(w + 7) / 8 * height);
+                        byte[] outBuf = new byte[outputSize];
                         switch (compression) {
                             case TIFFConstants.COMPRESSION_CCITTRLEW:
                             case TIFFConstants.COMPRESSION_CCITTRLE: {
@@ -253,7 +258,8 @@ namespace iText.IO.Image {
                                         }
                                         // repeat of reading the tiff directly (the if section of this if else structure)
                                         // copy pasted to avoid making a method with 10 tiff
-                                        im = new byte[(int)size[0]];
+                                        imageSize = tiff.image.GetImageMemoryQuota().AcquireMemory(size[0]);
+                                        im = new byte[imageSize];
                                         s.Seek(offset[0]);
                                         s.ReadFully(im);
                                         RawImageHelper.UpdateRawImageParameters(tiff.image, w, h, false, imagecomp, parameters, im, null);
@@ -425,8 +431,10 @@ namespace iText.IO.Image {
                 if (rowsStrip <= 0 || rowsStrip > h) {
                     rowsStrip = h;
                 }
-                long[] offset = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPOFFSETS);
-                long[] size = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPBYTECOUNTS);
+                long[] offset = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPOFFSETS, tiff.image.GetImageMemoryQuota(
+                    ));
+                long[] size = GetArrayLongShort(dir, TIFFConstants.TIFFTAG_STRIPBYTECOUNTS, tiff.image.GetImageMemoryQuota
+                    ());
                 // some TIFF producers are really lousy, so...
                 if ((size == null || (size.Length == 1 && (size[0] == 0 || size[0] + offset[0] > s.Length()))) && h == rowsStrip
                     ) {
@@ -448,23 +456,23 @@ namespace iText.IO.Image {
                     }
                 }
                 if (compression == TIFFConstants.COMPRESSION_LZW) {
-                    lzwDecoder = new TIFFLZWDecoder(w, predictor, samplePerPixel);
+                    lzwDecoder = new TIFFLZWDecoder(w, predictor, samplePerPixel, tiff.image.GetImageMemoryQuota());
                 }
                 int rowsLeft = h;
-                ByteArrayOutputStream stream = null;
-                ByteArrayOutputStream mstream = null;
+                MemoryLimitOutputStream stream = null;
+                MemoryLimitOutputStream mstream = null;
                 DeflaterOutputStream zip = null;
                 DeflaterOutputStream mzip = null;
                 if (extraSamples > 0) {
-                    mstream = new ByteArrayOutputStream();
+                    mstream = new MemoryLimitOutputStream(tiff.image.GetImageMemoryQuota());
                     mzip = new DeflaterOutputStream(mstream);
                 }
                 CCITTG4Encoder g4 = null;
                 if (bitsPerSample == 1 && samplePerPixel == 1 && photometric != TIFFConstants.PHOTOMETRIC_PALETTE) {
-                    g4 = new CCITTG4Encoder(w);
+                    g4 = new CCITTG4Encoder(w, tiff.image.GetImageMemoryQuota());
                 }
                 else {
-                    stream = new ByteArrayOutputStream();
+                    stream = new MemoryLimitOutputStream(tiff.image.GetImageMemoryQuota());
                     if (compression != TIFFConstants.COMPRESSION_OJPEG && compression != TIFFConstants.COMPRESSION_JPEG) {
                         zip = new DeflaterOutputStream(stream);
                     }
@@ -480,7 +488,9 @@ namespace iText.IO.Image {
                     if (dir.IsTagPresent(TIFFConstants.TIFFTAG_JPEGIFBYTECOUNT)) {
                         jpegLength = (int)dir.GetFieldAsLong(TIFFConstants.TIFFTAG_JPEGIFBYTECOUNT) + (int)size[0];
                     }
-                    byte[] jpeg = new byte[Math.Min(jpegLength, (int)s.Length() - jpegOffset)];
+                    int jpegDataSize = Math.Min(jpegLength, (int)(s.Length() - jpegOffset));
+                    tiff.image.GetImageMemoryQuota().AcquireMemory(jpegDataSize);
+                    byte[] jpeg = new byte[jpegDataSize];
                     int posFilePointer = (int)s.GetPosition();
                     posFilePointer += jpegOffset;
                     s.Seek(posFilePointer);
@@ -496,7 +506,9 @@ namespace iText.IO.Image {
                             throw new iText.IO.Exceptions.IOException(IoExceptionMessageConstant.COMPRESSION_JPEG_IS_ONLY_SUPPORTED_WITH_A_SINGLE_STRIP_THIS_IMAGE_HAS_STRIPS
                                 ).SetMessageParams(size.Length);
                         }
-                        byte[] jpeg = new byte[(int)size[0]];
+                        int jpegDataSize = (int)size[0];
+                        tiff.image.GetImageMemoryQuota().AcquireMemory(jpegDataSize);
+                        byte[] jpeg = new byte[jpegDataSize];
                         s.Seek(offset[0]);
                         s.ReadFully(jpeg);
                         // if quantization and/or Huffman tables are stored separately in the tiff,
@@ -515,9 +527,11 @@ namespace iText.IO.Image {
                             if (temp[temp.Length - 2] == (byte)0xFF && temp[temp.Length - 1] == (byte)0xD9) {
                                 tablelength -= 2;
                             }
+                            tiff.image.GetImageMemoryQuota().AcquireMemory(tablelength);
                             byte[] tables = new byte[tablelength];
                             Array.Copy(temp, tableoffset, tables, 0, tablelength);
-                            byte[] jpegwithtables = new byte[jpeg.Length + tables.Length];
+                            int jpegWithTablesSize = tiff.image.GetImageMemoryQuota().AcquireMemory((long)jpeg.Length + tables.Length);
+                            byte[] jpegwithtables = new byte[jpegWithTablesSize];
                             Array.Copy(jpeg, 0, jpegwithtables, 0, 2);
                             Array.Copy(tables, 0, jpegwithtables, 2, tables.Length);
                             Array.Copy(jpeg, 2, jpegwithtables, tables.Length + 2, jpeg.Length - 2);
@@ -533,13 +547,16 @@ namespace iText.IO.Image {
                     }
                     else {
                         for (int k = 0; k < offset.Length; ++k) {
-                            byte[] im = new byte[(int)size[k]];
+                            int imageSize = tiff.image.GetImageMemoryQuota().AcquireMemory(size[k]);
+                            byte[] im = new byte[imageSize];
                             s.Seek(offset[k]);
                             s.ReadFully(im);
                             int height = Math.Min(rowsStrip, rowsLeft);
                             byte[] outBuf = null;
                             if (compression != TIFFConstants.COMPRESSION_NONE) {
-                                outBuf = new byte[(w * bitsPerSample * samplePerPixel + 7) / 8 * height];
+                                int outputSize = tiff.image.GetImageMemoryQuota().AcquireMemory((long)(w * bitsPerSample * samplePerPixel 
+                                    + 7) / 8 * height);
+                                outBuf = new byte[outputSize];
                             }
                             if (reverse) {
                                 TIFFFaxDecoder.ReverseBits(im);
@@ -572,7 +589,8 @@ namespace iText.IO.Image {
                             }
                             else {
                                 if (extraSamples > 0) {
-                                    ProcessExtraSamples(zip, mzip, outBuf, samplePerPixel, bitsPerSample, w, height);
+                                    ProcessExtraSamples(zip, mzip, outBuf, samplePerPixel, bitsPerSample, w, height, tiff.image.GetImageMemoryQuota
+                                        ());
                                 }
                                 else {
                                     zip.Write(outBuf);
@@ -585,7 +603,7 @@ namespace iText.IO.Image {
                                 .PHOTOMETRIC_MINISBLACK ? RawImageData.CCITT_BLACKIS1 : 0, g4.Close(), null);
                         }
                         else {
-                            zip.Dispose();
+                            zip.Finish();
                             RawImageHelper.UpdateRawImageParameters(tiff.image, w, h, samplePerPixel - extraSamples, bitsPerSample, stream
                                 .ToArray());
                             tiff.image.SetDeflated(true);
@@ -609,7 +627,8 @@ namespace iText.IO.Image {
                     if (dir.IsTagPresent(TIFFConstants.TIFFTAG_COLORMAP)) {
                         TIFFField fd = dir.GetField(TIFFConstants.TIFFTAG_COLORMAP);
                         char[] rgb = fd.GetAsChars();
-                        byte[] palette = new byte[rgb.Length];
+                        int paletteSize = tiff.image.GetImageMemoryQuota().AcquireMemory(rgb.Length);
+                        byte[] palette = new byte[paletteSize];
                         int gColor = rgb.Length / 3;
                         int bColor = gColor * 2;
                         for (int k = 0; k < gColor; ++k) {
@@ -651,8 +670,8 @@ namespace iText.IO.Image {
                     tiff.image.SetRotation(rotation);
                 }
                 if (extraSamples > 0) {
-                    mzip.Dispose();
-                    RawImageData mimg = (RawImageData)ImageDataFactory.CreateRawImage(null);
+                    mzip.Finish();
+                    RawImageData mimg = (RawImageData)ImageDataFactory.CreateRawImage(null, tiff.image.GetImageMemoryQuota());
                     RawImageHelper.UpdateRawImageParameters(mimg, w, h, 1, bitsPerSample, mstream.ToArray());
                     mimg.MakeMask();
                     mimg.SetDeflated(true);
@@ -687,9 +706,10 @@ namespace iText.IO.Image {
         }
 
         private static void ProcessExtraSamples(DeflaterOutputStream zip, DeflaterOutputStream mzip, byte[] outBuf
-            , int samplePerPixel, int bitsPerSample, int width, int height) {
+            , int samplePerPixel, int bitsPerSample, int width, int height, ImageMemoryQuota limits) {
             if (bitsPerSample == 8) {
-                byte[] mask = new byte[width * height];
+                int maskSize = limits.AcquireMemory((long)width * height);
+                byte[] mask = new byte[maskSize];
                 int mptr = 0;
                 int optr = 0;
                 int total = width * height * samplePerPixel;
@@ -707,7 +727,7 @@ namespace iText.IO.Image {
             }
         }
 
-        private static long[] GetArrayLongShort(TIFFDirectory dir, int tag) {
+        private static long[] GetArrayLongShort(TIFFDirectory dir, int tag, ImageMemoryQuota quota) {
             TIFFField field = dir.GetField(tag);
             if (field == null) {
                 return null;
@@ -719,6 +739,7 @@ namespace iText.IO.Image {
             else {
                 // must be short
                 char[] temp = field.GetAsChars();
+                quota.AcquireMemory(temp.Length, 8);
                 offset = new long[temp.Length];
                 for (int k = 0; k < temp.Length; ++k) {
                     offset[k] = temp[k];

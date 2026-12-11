@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.IO;
 using iText.Commons.Utils;
 using iText.IO.Exceptions;
 using iText.IO.Image;
@@ -34,11 +35,31 @@ namespace iText.Webpimagesupport {
             .CurrentContext.TestDirectory) + "/resources/itext/webpimagesupport/image/";
 
         [NUnit.Framework.Test]
+        public virtual void OversizedCanvasTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER + "oversizedCanvas.webp"));
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => ImageDataFactory.Create(bytes));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.IMAGE_ALLOCATION_EXCEEDS_LIMIT
+                , 1024 * 1024 * 1024), exception.Message);
+            NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(UrlUtil.ToURL(SOURCE_FOLDER
+                 + "oversizedCanvas.webp"), ImageMemoryLimit.DEFAULT));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void FixedLimitGeneratedWebpTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER + "8400x8400.webp"));
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => ImageDataFactory.Create(bytes));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.IMAGE_ALLOCATION_EXCEEDS_LIMIT
+                , 200L * 1024 * 1024), exception.Message);
+        }
+
+        [NUnit.Framework.Test]
         public virtual void WebpExceptionTest() {
             byte[] rawWebPBytes = new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', 0x00, 0x00, 0x00, 0x00, (byte
                 )'W', (byte)'E', (byte)'B', (byte)'P', 55 };
             Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawWebPBytes
-                ));
+                , ImageMemoryLimit.DEFAULT));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -47,7 +68,7 @@ namespace iText.Webpimagesupport {
         public virtual void ZeroBytesWebpExceptionTest() {
             byte[] rawWebPBytes = new byte[] {  };
             Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawWebPBytes
-                ));
+                , ImageMemoryLimit.DEFAULT));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -55,7 +76,8 @@ namespace iText.Webpimagesupport {
         [NUnit.Framework.Test]
         public virtual void UrlWebpExceptionTest() {
             Uri url = new Uri("https://someNonsense");
-            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(url));
+            Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(url, ImageMemoryLimit
+                .DEFAULT));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -65,7 +87,7 @@ namespace iText.Webpimagesupport {
             byte[] rawNotWebpBytes = new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', 0x00, 0x00, 0x00, 0x00, 
                 (byte)'W', (byte)'E', (byte)'B' };
             Exception e = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(() => new WebPImageData(rawNotWebpBytes
-                ));
+                , ImageMemoryLimit.DEFAULT));
             NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.WEBP_IMAGE_EXCEPTION), 
                 e.Message);
         }
@@ -73,13 +95,33 @@ namespace iText.Webpimagesupport {
         [NUnit.Framework.Test]
         public virtual void WebpTest() {
             String imageFileName = SOURCE_FOLDER + "lossyWebPImage.webp";
-            WebPImageData webpImage = new WebPImageData(UrlUtil.ToURL(imageFileName));
+            WebPImageData webpImage = new WebPImageData(UrlUtil.ToURL(imageFileName), ImageMemoryLimit.DEFAULT);
             NUnit.Framework.Assert.IsNotNull(webpImage);
             NUnit.Framework.Assert.AreEqual(512, webpImage.GetHeight());
             NUnit.Framework.Assert.AreEqual(512, webpImage.GetWidth());
             NUnit.Framework.Assert.AreEqual(8, webpImage.GetBpc());
             NUnit.Framework.Assert.AreEqual(786432, webpImage.GetData().Length);
             NUnit.Framework.Assert.IsNotNull(webpImage.GetImageMask());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void ConfigurableRasterLimitTest() {
+            byte[] bytes = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER + "lossyWebPImage.webp"));
+            ImageData measured = ImageDataFactory.Create(bytes);
+            int cumulative = (int)measured.GetImageMemoryQuota().GetUsedSize();
+            NUnit.Framework.Assert.AreEqual(3157436, cumulative);
+            NUnit.Framework.Assert.AreEqual(512, ImageDataFactory.CreateWebP(UrlUtil.ToURL(SOURCE_FOLDER + "lossyWebPImage.webp"
+                ), ImageMemoryLimit.DEFAULT).GetWidth());
+            ImageMemoryLimit customLimit = new ImageMemoryLimit(200 * 1024 * 1024 - 1);
+            NUnit.Framework.Assert.AreEqual(512, ImageDataFactory.Create(bytes, customLimit).GetWidth());
+            NUnit.Framework.Assert.AreEqual(customLimit.GetMaxAllocationSize(), ImageDataFactory.Create(bytes, customLimit
+                ).GetImageMemoryQuota().GetMaxSize());
+            NUnit.Framework.Assert.AreEqual(512, ImageDataFactory.Create(bytes).GetWidth());
+            int restrictiveLimit = cumulative - 1;
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => ImageDataFactory.Create(bytes, new ImageMemoryLimit(restrictiveLimit)));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.IMAGE_ALLOCATION_EXCEEDS_LIMIT
+                , restrictiveLimit), exception.Message);
         }
 
         [NUnit.Framework.Test]
