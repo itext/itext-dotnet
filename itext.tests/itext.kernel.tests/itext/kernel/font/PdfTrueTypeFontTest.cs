@@ -21,10 +21,13 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.IO;
+using iText.Commons.Utils;
 using iText.IO.Font;
 using iText.IO.Font.Constants;
 using iText.Kernel.Pdf;
 using iText.Test;
+using iText.Test.Attributes;
 
 namespace iText.Kernel.Font {
     [NUnit.Framework.Category("UnitTest")]
@@ -60,6 +63,24 @@ namespace iText.Kernel.Font {
             PdfFont font = PdfFontFactory.CreateFont(FONTS_FOLDER + "NotoSans-Regular.ttf", PdfEncodings.WINANSI);
             NUnit.Framework.Assert.IsTrue(font is PdfTrueTypeFont);
             NUnit.Framework.Assert.IsFalse(((PdfTrueTypeFont)font).IsBuiltInFont());
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.FONT_DICTIONARY_WITH_NO_FONT_DESCRIPTOR)]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.FONT_DICTIONARY_WITH_NO_WIDTHS)]
+        public virtual void TtfPathAsBaseFontIsNotOpenedTest() {
+            // Only standard font names are looked up by name, other names would be opened as files or URLs
+            String ttfPath = new FileInfo(FONTS_FOLDER + "NotoSans-Regular.ttf").FullName;
+            NUnit.Framework.Assert.IsTrue(FileUtil.FileExists(ttfPath), "Test font is not found: " + ttfPath);
+            NUnit.Framework.Assert.IsNotNull(FontProgramFactory.CreateFont(ttfPath, false));
+            PdfDictionary fontDictionary = new PdfDictionary();
+            fontDictionary.Put(PdfName.Type, PdfName.Font);
+            fontDictionary.Put(PdfName.Subtype, PdfName.TrueType);
+            fontDictionary.Put(PdfName.BaseFont, new PdfName(ttfPath));
+            PdfFont font = PdfFontFactory.CreateFont(fontDictionary);
+            NUnit.Framework.Assert.IsTrue(font is PdfTrueTypeFont);
+            NUnit.Framework.Assert.IsTrue(font.GetFontProgram() is DocTrueTypeFont);
+            NUnit.Framework.Assert.AreEqual(ttfPath, font.GetFontProgram().GetFontNames().GetFontName());
         }
 
         private static PdfDictionary CreateTrueTypeFontDictionaryWithStandardHelveticaFont() {

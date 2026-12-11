@@ -50,8 +50,8 @@ namespace iText.Kernel.Font {
         internal static Type1Font CreateFontProgram(PdfDictionary fontDictionary, FontEncoding fontEncoding, CMapToUnicode
              toUnicode) {
             String baseFont = GetBaseFont(fontDictionary);
-            // Only standard fonts are looked up by name, other names would be opened as files or URLs
-            if (!fontDictionary.ContainsKey(PdfName.FontDescriptor) && StandardFonts.IsStandardFont(baseFont)) {
+            if (!fontDictionary.ContainsKey(PdfName.FontDescriptor)) {
+                // Only standard fonts are resolved by name, see getType1Font
                 Type1Font type1StdFont = GetType1Font(baseFont, fontEncoding);
                 if (type1StdFont != null) {
                     return type1StdFont;
@@ -113,6 +113,9 @@ namespace iText.Kernel.Font {
 
 //\cond DO_NOT_DOCUMENT
         internal static Type1Font GetType1Font(String baseFont, FontEncoding fontEncoding) {
+            if (!StandardFonts.IsStandardFont(baseFont)) {
+                return null;
+            }
             try {
                 return (Type1Font)FontProgramFactory.CreateType1Font(baseFont, fontEncoding, true);
             }
