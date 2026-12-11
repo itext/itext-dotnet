@@ -359,6 +359,9 @@ namespace iText.Layout.Renderer {
                 splitRenderer_1 = CreateSplitRenderer(layoutResult_1);
                 splitRenderer_1.childRenderers = new List<IRenderer>(childRenderers);
                 ReplaceSplitRendererKidFloats(waitingFloatsSplitRenderers, splitRenderer_1);
+                if (overflowRenderer_1 != null) {
+                    HandlePositionedRenderers(layoutResult_1, splitRenderer_1, overflowRenderer_1);
+                }
                 float usedHeight = occupiedArea.GetBBox().GetHeight();
                 if (!includeFloatsInOccupiedArea) {
                     Rectangle commonRectangle = Rectangle.GetCommonRectangle(layoutBox, occupiedArea.GetBBox());

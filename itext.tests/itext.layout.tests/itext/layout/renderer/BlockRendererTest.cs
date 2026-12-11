@@ -248,6 +248,36 @@ namespace iText.Layout.Renderer {
                 );
         }
 
+        [NUnit.Framework.Test]
+        public virtual void AbsolutePositionedChildIsAnchoredToFirstFragmentWhenFloatSplitsTest() {
+            String cmpFileName = SOURCE_FOLDER + "cmp_absolutePositionedChildIsAnchoredToFirstFragmentWhenFloatSplits.pdf";
+            String outFile = DESTINATION_FOLDER + "absolutePositionedChildIsAnchoredToFirstFragmentWhenFloatSplits.pdf";
+            using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile))) {
+                using (Document doc = new Document(pdfDoc)) {
+                    Div container = new Div();
+                    container.SetProperty(Property.POSITION, LayoutPosition.RELATIVE);
+                    // Float that is taller than a page, so it is split and its remainder overflows to the next page
+                    StringBuilder floatText = new StringBuilder();
+                    for (int i = 0; i < 150; ++i) {
+                        floatText.Append("Float line ").Append(i).Append(". ");
+                    }
+                    Div floatingDiv = new Div().Add(new Paragraph(floatText.ToString()));
+                    floatingDiv.SetProperty(Property.FLOAT, FloatPropertyValue.LEFT);
+                    floatingDiv.SetWidth(100);
+                    Div positioned = new Div().Add(new Paragraph("PositionedMarker"));
+                    positioned.SetProperty(Property.POSITION, LayoutPosition.ABSOLUTE);
+                    positioned.SetProperty(Property.RIGHT, 6f);
+                    positioned.SetProperty(Property.TOP, 6f);
+                    container.Add(floatingDiv);
+                    container.Add(new Paragraph("Short text next to the float"));
+                    container.Add(positioned);
+                    doc.Add(container);
+                }
+            }
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFileName, DESTINATION_FOLDER)
+                );
+        }
+
         public class WrongParentTreeDivRenderer : DivRenderer {
             public WrongParentTreeDivRenderer(Div modelElement)
                 : base(modelElement) {
