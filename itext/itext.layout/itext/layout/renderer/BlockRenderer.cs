@@ -359,9 +359,7 @@ namespace iText.Layout.Renderer {
                 splitRenderer_1 = CreateSplitRenderer(layoutResult_1);
                 splitRenderer_1.childRenderers = new List<IRenderer>(childRenderers);
                 ReplaceSplitRendererKidFloats(waitingFloatsSplitRenderers, splitRenderer_1);
-                if (overflowRenderer_1 != null) {
-                    HandlePositionedRenderers(layoutResult_1, splitRenderer_1, overflowRenderer_1);
-                }
+                HandlePositionedRenderers(layoutResult_1, splitRenderer_1, overflowRenderer_1);
                 float usedHeight = occupiedArea.GetBBox().GetHeight();
                 if (!includeFloatsInOccupiedArea) {
                     Rectangle commonRectangle = Rectangle.GetCommonRectangle(layoutBox, occupiedArea.GetBBox());
@@ -1146,11 +1144,15 @@ namespace iText.Layout.Renderer {
             // If the first fragment is actually NOTHING, then the overflow is the first placed fragment.
             // If POSITIONED_ELEMENT_OVERFLOWS property is set, follow this property instruction instead.
             if (!this.positionedRenderers.IsEmpty()) {
-                if (layoutStatus == LayoutResult.NOTHING) {
-                    overflowRenderer.positionedRenderers = new List<IRenderer>(this.positionedRenderers);
+                if (layoutStatus == LayoutResult.FULL) {
+                    splitRenderer.positionedRenderers = new List<IRenderer>(this.positionedRenderers);
                 }
                 else {
-                    if (layoutStatus == LayoutResult.PARTIAL) {
+                    if (layoutStatus == LayoutResult.NOTHING) {
+                        overflowRenderer.positionedRenderers = new List<IRenderer>(this.positionedRenderers);
+                    }
+                    else {
+                        // PARTIAL
                         splitRenderer.positionedRenderers = new List<IRenderer>(this.positionedRenderers.Count);
                         overflowRenderer.positionedRenderers = new List<IRenderer>(this.positionedRenderers.Count);
                         foreach (IRenderer positionedRenderer in this.positionedRenderers) {
@@ -1168,8 +1170,10 @@ namespace iText.Layout.Renderer {
                         }
                     }
                 }
-                foreach (IRenderer positionedChild in overflowRenderer.positionedRenderers) {
-                    positionedChild.SetParent(overflowRenderer);
+                if (overflowRenderer != null) {
+                    foreach (IRenderer positionedChild in overflowRenderer.positionedRenderers) {
+                        positionedChild.SetParent(overflowRenderer);
+                    }
                 }
                 foreach (IRenderer positionedChild in splitRenderer.positionedRenderers) {
                     positionedChild.SetParent(splitRenderer);

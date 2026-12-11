@@ -278,6 +278,40 @@ namespace iText.Layout.Renderer {
                 );
         }
 
+        [NUnit.Framework.Test]
+        [LogMessage(iText.IO.Logs.IoLogMessageConstant.CLIP_ELEMENT)]
+        public virtual void SplitFloatWithoutOverflowRendererKeepsPositionedChildTest() {
+            String cmpFileName = SOURCE_FOLDER + "cmp_splitFloatWithoutOverflowRendererKeepsPositionedChild.pdf";
+            String outFile = DESTINATION_FOLDER + "splitFloatWithoutOverflowRendererKeepsPositionedChild.pdf";
+            using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFile))) {
+                using (Document doc = new Document(pdfDoc)) {
+                    // The height is clipped by max-height, so overflowed floats are not processed and no overflow renderer
+                    // is created, yet the float is still split. Positioned children must not cause an NPE in this case.
+                    Div container = new Div();
+                    container.SetProperty(Property.MAX_HEIGHT, UnitValue.CreatePointValue(50));
+                    // Relative position makes the container the anchor of the absolutely positioned child,
+                    // so the child ends up in the container's positionedRenderers
+                    container.SetProperty(Property.POSITION, LayoutPosition.RELATIVE);
+                    StringBuilder floatText = new StringBuilder();
+                    for (int i = 0; i < 150; ++i) {
+                        floatText.Append("Float line ").Append(i).Append(". ");
+                    }
+                    Div floatingDiv = new Div().Add(new Paragraph(floatText.ToString()));
+                    floatingDiv.SetProperty(Property.FLOAT, FloatPropertyValue.LEFT);
+                    floatingDiv.SetWidth(100);
+                    Div positioned = new Div().Add(new Paragraph("PositionedMarker"));
+                    positioned.SetProperty(Property.POSITION, LayoutPosition.ABSOLUTE);
+                    positioned.SetProperty(Property.RIGHT, 6f);
+                    positioned.SetProperty(Property.TOP, 6f);
+                    container.Add(floatingDiv);
+                    container.Add(positioned);
+                    doc.Add(container);
+                }
+            }
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFile, cmpFileName, DESTINATION_FOLDER)
+                );
+        }
+
         public class WrongParentTreeDivRenderer : DivRenderer {
             public WrongParentTreeDivRenderer(Div modelElement)
                 : base(modelElement) {
