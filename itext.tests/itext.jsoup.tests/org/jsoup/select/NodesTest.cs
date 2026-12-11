@@ -5,6 +5,7 @@ It may contain modifications beyond the original version.
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Select {
+    [NUnit.Framework.Category("UnitTest")]
     public class NodesTest {
         [NUnit.Framework.Test]
         public virtual void Before() {

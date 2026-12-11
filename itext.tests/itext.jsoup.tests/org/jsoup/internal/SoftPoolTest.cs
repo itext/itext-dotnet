@@ -7,6 +7,7 @@ using System.Threading;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class SoftPoolTest {
         private const int BufSize = 12;
 

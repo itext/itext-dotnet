@@ -15,6 +15,7 @@ using Org.Jsoup.Select;
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests for Document.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class DocumentTest {
         private const String charsetUtf8 = "UTF-8";
 

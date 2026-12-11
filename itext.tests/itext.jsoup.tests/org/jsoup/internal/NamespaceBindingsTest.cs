@@ -5,6 +5,7 @@ It may contain modifications beyond the original version.
 using System;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class NamespaceBindingsTest {
         [NUnit.Framework.Test]
         public virtual void RestoresBindingsAfterNestedScopes() {

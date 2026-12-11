@@ -6,6 +6,7 @@ using System;
 using System.Text;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class QuietAppendableTest {
         [NUnit.Framework.Test]
         public virtual void Supplemental() {

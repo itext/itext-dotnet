@@ -13,6 +13,7 @@ using Org.Jsoup.Select;
 namespace Org.Jsoup.Parser {
     /// <summary>Tests XmlTreeBuilder.</summary>
     /// <author>Jonathan Hedley</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class XmlTreeBuilderTest {
         [NUnit.Framework.Test]
         public virtual void TestSimpleXmlParse() {

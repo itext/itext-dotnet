@@ -5,6 +5,7 @@ It may contain modifications beyond the original version.
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class TagSetTest {
         [NUnit.Framework.Test]
         public virtual void CanRetrieveNewTagsSensitive() {

@@ -7,6 +7,7 @@ using System.Text;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class NodeIteratorTest {
 //\cond DO_NOT_DOCUMENT
         internal String html = "<div id=1><p>One<p>Two</div><div id=2><p>Three<p>Four</div>";

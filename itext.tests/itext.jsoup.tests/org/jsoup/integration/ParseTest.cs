@@ -13,6 +13,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Integration {
     /// <summary>Integration test: parses from real-world example HTML.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("IntegrationTest")]
     public class ParseTest {
         [NUnit.Framework.Test]
         public virtual void TestHtml5Charset() {
@@ -143,14 +144,16 @@ namespace Org.Jsoup.Integration {
         }
 
         public static FileInfo GetFile(String resourceName) {
-            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext.CurrentContext.TestDirectory), "resources",
+            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(System.IO.Path.GetDirectoryName(
+                typeof(Org.Jsoup.Integration.ParseTest).Assembly.Location)), "resources",
                 resourceName.TrimStart('/'));
             return File.Exists(path) || Directory.Exists(path) ? new FileInfo(path) : new FileInfo("/404");
         }
 
 
         public static String GetPath(String resourceName) {
-            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext.CurrentContext.TestDirectory), "resources",
+            String path = System.IO.Path.Combine(iText.Test.TestUtil.GetParentProjectDirectory(System.IO.Path.GetDirectoryName(
+                typeof(Org.Jsoup.Integration.ParseTest).Assembly.Location)), "resources",
                 resourceName.TrimStart('/'));
             return File.Exists(path) || Directory.Exists(path) ? path : "/404";
         }

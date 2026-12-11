@@ -11,6 +11,7 @@ using Org.Jsoup.Nodes;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Helper {
+    [NUnit.Framework.Category("UnitTest")]
     public class DataUtilTest {
         [NUnit.Framework.Test]
         public virtual void TestCharset() {

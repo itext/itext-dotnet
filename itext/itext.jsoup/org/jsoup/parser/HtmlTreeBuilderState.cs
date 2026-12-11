@@ -2963,7 +2963,76 @@ namespace Org.Jsoup.Parser {
 //\endcond
 
         public override string ToString() {
-            return iText.Sharpen.Runtime.JavaEnum.Name(this);
+            if (ReferenceEquals(this, Initial)) {
+                return "Initial";
+            }
+            if (ReferenceEquals(this, BeforeHtml)) {
+                return "BeforeHtml";
+            }
+            if (ReferenceEquals(this, BeforeHead)) {
+                return "BeforeHead";
+            }
+            if (ReferenceEquals(this, InHead)) {
+                return "InHead";
+            }
+            if (ReferenceEquals(this, AfterHead)) {
+                return "AfterHead";
+            }
+            if (ReferenceEquals(this, InBody)) {
+                return "InBody";
+            }
+            if (ReferenceEquals(this, Text)) {
+                return "Text";
+            }
+            if (ReferenceEquals(this, InTable)) {
+                return "InTable";
+            }
+            if (ReferenceEquals(this, InTableText)) {
+                return "InTableText";
+            }
+            if (ReferenceEquals(this, InCaption)) {
+                return "InCaption";
+            }
+            if (ReferenceEquals(this, InColumnGroup)) {
+                return "InColumnGroup";
+            }
+            if (ReferenceEquals(this, InTableBody)) {
+                return "InTableBody";
+            }
+            if (ReferenceEquals(this, InRow)) {
+                return "InRow";
+            }
+            if (ReferenceEquals(this, InCell)) {
+                return "InCell";
+            }
+            if (ReferenceEquals(this, InSelect)) {
+                return "InSelect";
+            }
+            if (ReferenceEquals(this, InSelectInTable)) {
+                return "InSelectInTable";
+            }
+            if (ReferenceEquals(this, InTemplate)) {
+                return "InTemplate";
+            }
+            if (ReferenceEquals(this, AfterBody)) {
+                return "AfterBody";
+            }
+            if (ReferenceEquals(this, InFrameset)) {
+                return "InFrameset";
+            }
+            if (ReferenceEquals(this, AfterFrameset)) {
+                return "AfterFrameset";
+            }
+            if (ReferenceEquals(this, AfterAfterBody)) {
+                return "AfterAfterBody";
+            }
+            if (ReferenceEquals(this, AfterAfterFrameset)) {
+                return "AfterAfterFrameset";
+            }
+            if (ReferenceEquals(this, ForeignContent)) {
+                return "ForeignContent";
+            }
+            return base.ToString();
         }
     }
 //\endcond

@@ -13,6 +13,7 @@ using static Org.Jsoup.Parser.Parser;
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests Nodes</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class NodeTest {
         [NUnit.Framework.Test]
         public virtual void HandlesBaseUri() {

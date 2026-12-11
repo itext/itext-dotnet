@@ -8,6 +8,7 @@ using Org.Jsoup.Nodes;
 namespace Org.Jsoup.Select {
     /// <summary>Tests for the Selector Query Parser.</summary>
     /// <author>Jonathan Hedley</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class QueryParserTest {
         [NUnit.Framework.Test]
         public virtual void TestConsumeSubQuery() {

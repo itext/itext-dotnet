@@ -688,7 +688,9 @@ public class JsoupSharpenMapping implements MappingConfiguration {
      */
     private static void mapTestReflection(MappingConfigurator mappingConfigurator) {
         // the test resources are copied next to the test assembly as files (see the test project), embedded
-        // resources (Class.getResource) are not
+        // resources (Class.getResource) are not. The folder of the test assembly is taken from the assembly itself:
+        // the test case sources look up resources during test discovery, where NUnit 3.7 (net461 and netcoreapp2.0)
+        // gives the folder of nunit.framework as TestContext.CurrentContext.TestDirectory
         for (String method : List.of("getFile", "getPath")) {
             String type = "getFile".equals(method) ? "FileInfo" : "String";
             String name = "getFile".equals(method) ? "GetFile" : "GetPath";
@@ -698,7 +700,8 @@ public class JsoupSharpenMapping implements MappingConfiguration {
                     "Org.Jsoup.Integration.ParseTest." + name,
                     "        public static " + type + " " + name + "(String resourceName) {\n"
                             + "            String path = System.IO.Path.Combine(iText.Test.TestUtil." 
-                            + "GetParentProjectDirectory(NUnit.Framework.TestContext.CurrentContext.TestDirectory), "
+                            + "GetParentProjectDirectory(System.IO.Path.GetDirectoryName(\n"
+                            + "                typeof(Org.Jsoup.Integration.ParseTest).Assembly.Location)), "
                             + "\"resources\",\n"
                             + "                resourceName.TrimStart('/'));\n"
                             + "            return File.Exists(path) || Directory.Exists(path) ? " + found + " : " + missing + ";\n"
@@ -711,6 +714,19 @@ public class JsoupSharpenMapping implements MappingConfiguration {
                         + "        public static String GetResourcePath(Type type, String resourceName) {\n"
                         + "            return GetPath(resourceName);\n"
                         + "        }\n");
+
+        // NUnit 3.7 (net461 and netcoreapp2.0) calls the test case sources during test discovery, where an assertion
+        // fails with a NullReferenceException: there is no test to count it for
+        for (String test : List.of("FuzzFixesTest", "ParserSoakIT")) {
+            mappingConfigurator.mapMethodToCustomMember("org.jsoup.integration." + test + ".testFiles", "TestFiles",
+                    "        private static System.Collections.Generic.IEnumerable<FileInfo> TestFiles() {\n"
+                            + "            FileInfo[] files = iText.Sharpen.Runtime.JavaFile.ListFiles(testDir);\n"
+                            + "            if (files == null || files.Length <= 10) {\n"
+                            + "                throw new System.InvalidOperationException(\"No fuzz test files in \" + testDir);\n"
+                            + "            }\n"
+                            + "            return iText.Sharpen.Runtime.JavaStreams.Of<FileInfo>(files);\n"
+                            + "        }\n");
+        }
 
         mappingConfigurator.mapMethodToCustomMember("org.jsoup.parser.TagSetTest.tagSetNamespaceCount",
                 "TagSetTest.TagSetNamespaceCount",

@@ -12,6 +12,7 @@ using Org.Jsoup.Nodes;
 namespace Org.Jsoup.Parser {
     /// <summary>Tag tests.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class TagTest {
         [NUnit.Framework.Test]
         public virtual void IsCaseSensitive() {

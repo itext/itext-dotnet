@@ -10,6 +10,7 @@ using Org.Jsoup.Select;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class ElementIT {
         [NUnit.Framework.Test]
         public virtual void TestFastReparent() {
@@ -156,7 +157,7 @@ namespace Org.Jsoup.Nodes {
             // Document#clone now correctly clones its parser.
             String templateHtml = "<html><body><div id='content'></div></body></html>";
             Document templateDoc = Org.Jsoup.Jsoup.Parse(templateHtml);
-            _T792499293 merger = new _T792499293(this, templateDoc);
+            _T193863671 merger = new _T193863671(this, templateDoc);
             ThreadStart mergeTask = () => {
                 try {
                     for (int i = 0; i < 1000; i++) {
@@ -184,10 +185,10 @@ namespace Org.Jsoup.Nodes {
         }
 
 //\cond DO_NOT_DOCUMENT
-        internal class _T792499293 {
+        internal class _T193863671 {
             private readonly Document templateDoc;
 
-            public _T792499293(ElementIT _enclosing, Document template) {
+            public _T193863671(ElementIT _enclosing, Document template) {
                 this._enclosing = _enclosing;
                 this.templateDoc = template;
             }

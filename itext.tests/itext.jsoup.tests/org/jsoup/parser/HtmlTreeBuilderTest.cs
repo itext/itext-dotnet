@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class HtmlTreeBuilderTest {
         [NUnit.Framework.Test]
         public virtual void EnsureSearchArraysAreSorted() {

@@ -7,6 +7,7 @@ using System.Text;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Select {
+    [NUnit.Framework.Category("UnitTest")]
     public class CssTest {
         private Document html = null;
 

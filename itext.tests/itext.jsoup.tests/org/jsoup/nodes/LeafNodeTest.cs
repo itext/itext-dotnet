@@ -6,6 +6,7 @@ using System;
 using Org.Jsoup.Select;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class LeafNodeTest {
         [NUnit.Framework.Test]
         public virtual void DoesNotGetAttributesTooEasily() {

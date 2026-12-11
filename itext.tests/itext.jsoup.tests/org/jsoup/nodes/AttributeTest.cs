@@ -6,6 +6,7 @@ using System;
 using Org.Jsoup.Parser;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class AttributeTest {
         [NUnit.Framework.Test]
         public virtual void Html() {

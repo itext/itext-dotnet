@@ -2991,7 +2991,214 @@ namespace Org.Jsoup.Parser {
         }
 
         public override string ToString() {
-            return iText.Sharpen.Runtime.JavaEnum.Name(this);
+            if (ReferenceEquals(this, Data)) {
+                return "Data";
+            }
+            if (ReferenceEquals(this, CharacterReferenceInData)) {
+                return "CharacterReferenceInData";
+            }
+            if (ReferenceEquals(this, Rcdata)) {
+                return "Rcdata";
+            }
+            if (ReferenceEquals(this, CharacterReferenceInRcdata)) {
+                return "CharacterReferenceInRcdata";
+            }
+            if (ReferenceEquals(this, Rawtext)) {
+                return "Rawtext";
+            }
+            if (ReferenceEquals(this, ScriptData)) {
+                return "ScriptData";
+            }
+            if (ReferenceEquals(this, PLAINTEXT)) {
+                return "PLAINTEXT";
+            }
+            if (ReferenceEquals(this, TagOpen)) {
+                return "TagOpen";
+            }
+            if (ReferenceEquals(this, EndTagOpen)) {
+                return "EndTagOpen";
+            }
+            if (ReferenceEquals(this, TagName)) {
+                return "TagName";
+            }
+            if (ReferenceEquals(this, RcdataLessthanSign)) {
+                return "RcdataLessthanSign";
+            }
+            if (ReferenceEquals(this, RCDATAEndTagOpen)) {
+                return "RCDATAEndTagOpen";
+            }
+            if (ReferenceEquals(this, RCDATAEndTagName)) {
+                return "RCDATAEndTagName";
+            }
+            if (ReferenceEquals(this, RawtextLessthanSign)) {
+                return "RawtextLessthanSign";
+            }
+            if (ReferenceEquals(this, RawtextEndTagOpen)) {
+                return "RawtextEndTagOpen";
+            }
+            if (ReferenceEquals(this, RawtextEndTagName)) {
+                return "RawtextEndTagName";
+            }
+            if (ReferenceEquals(this, ScriptDataLessthanSign)) {
+                return "ScriptDataLessthanSign";
+            }
+            if (ReferenceEquals(this, ScriptDataEndTagOpen)) {
+                return "ScriptDataEndTagOpen";
+            }
+            if (ReferenceEquals(this, ScriptDataEndTagName)) {
+                return "ScriptDataEndTagName";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapeStart)) {
+                return "ScriptDataEscapeStart";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapeStartDash)) {
+                return "ScriptDataEscapeStartDash";
+            }
+            if (ReferenceEquals(this, ScriptDataEscaped)) {
+                return "ScriptDataEscaped";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapedDash)) {
+                return "ScriptDataEscapedDash";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapedDashDash)) {
+                return "ScriptDataEscapedDashDash";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapedLessthanSign)) {
+                return "ScriptDataEscapedLessthanSign";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapedEndTagOpen)) {
+                return "ScriptDataEscapedEndTagOpen";
+            }
+            if (ReferenceEquals(this, ScriptDataEscapedEndTagName)) {
+                return "ScriptDataEscapedEndTagName";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscapeStart)) {
+                return "ScriptDataDoubleEscapeStart";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscaped)) {
+                return "ScriptDataDoubleEscaped";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscapedDash)) {
+                return "ScriptDataDoubleEscapedDash";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscapedDashDash)) {
+                return "ScriptDataDoubleEscapedDashDash";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscapedLessthanSign)) {
+                return "ScriptDataDoubleEscapedLessthanSign";
+            }
+            if (ReferenceEquals(this, ScriptDataDoubleEscapeEnd)) {
+                return "ScriptDataDoubleEscapeEnd";
+            }
+            if (ReferenceEquals(this, BeforeAttributeName)) {
+                return "BeforeAttributeName";
+            }
+            if (ReferenceEquals(this, AttributeName)) {
+                return "AttributeName";
+            }
+            if (ReferenceEquals(this, AfterAttributeName)) {
+                return "AfterAttributeName";
+            }
+            if (ReferenceEquals(this, BeforeAttributeValue)) {
+                return "BeforeAttributeValue";
+            }
+            if (ReferenceEquals(this, AttributeValue_doubleQuoted)) {
+                return "AttributeValue_doubleQuoted";
+            }
+            if (ReferenceEquals(this, AttributeValue_singleQuoted)) {
+                return "AttributeValue_singleQuoted";
+            }
+            if (ReferenceEquals(this, AttributeValue_unquoted)) {
+                return "AttributeValue_unquoted";
+            }
+            if (ReferenceEquals(this, AfterAttributeValue_quoted)) {
+                return "AfterAttributeValue_quoted";
+            }
+            if (ReferenceEquals(this, SelfClosingStartTag)) {
+                return "SelfClosingStartTag";
+            }
+            if (ReferenceEquals(this, BogusComment)) {
+                return "BogusComment";
+            }
+            if (ReferenceEquals(this, MarkupDeclarationOpen)) {
+                return "MarkupDeclarationOpen";
+            }
+            if (ReferenceEquals(this, MarkupProcessingOpen)) {
+                return "MarkupProcessingOpen";
+            }
+            if (ReferenceEquals(this, CommentStart)) {
+                return "CommentStart";
+            }
+            if (ReferenceEquals(this, CommentStartDash)) {
+                return "CommentStartDash";
+            }
+            if (ReferenceEquals(this, Comment)) {
+                return "Comment";
+            }
+            if (ReferenceEquals(this, CommentEndDash)) {
+                return "CommentEndDash";
+            }
+            if (ReferenceEquals(this, CommentEnd)) {
+                return "CommentEnd";
+            }
+            if (ReferenceEquals(this, CommentEndBang)) {
+                return "CommentEndBang";
+            }
+            if (ReferenceEquals(this, Doctype)) {
+                return "Doctype";
+            }
+            if (ReferenceEquals(this, BeforeDoctypeName)) {
+                return "BeforeDoctypeName";
+            }
+            if (ReferenceEquals(this, DoctypeName)) {
+                return "DoctypeName";
+            }
+            if (ReferenceEquals(this, AfterDoctypeName)) {
+                return "AfterDoctypeName";
+            }
+            if (ReferenceEquals(this, AfterDoctypePublicKeyword)) {
+                return "AfterDoctypePublicKeyword";
+            }
+            if (ReferenceEquals(this, BeforeDoctypePublicIdentifier)) {
+                return "BeforeDoctypePublicIdentifier";
+            }
+            if (ReferenceEquals(this, DoctypePublicIdentifier_doubleQuoted)) {
+                return "DoctypePublicIdentifier_doubleQuoted";
+            }
+            if (ReferenceEquals(this, DoctypePublicIdentifier_singleQuoted)) {
+                return "DoctypePublicIdentifier_singleQuoted";
+            }
+            if (ReferenceEquals(this, AfterDoctypePublicIdentifier)) {
+                return "AfterDoctypePublicIdentifier";
+            }
+            if (ReferenceEquals(this, BetweenDoctypePublicAndSystemIdentifiers)) {
+                return "BetweenDoctypePublicAndSystemIdentifiers";
+            }
+            if (ReferenceEquals(this, AfterDoctypeSystemKeyword)) {
+                return "AfterDoctypeSystemKeyword";
+            }
+            if (ReferenceEquals(this, BeforeDoctypeSystemIdentifier)) {
+                return "BeforeDoctypeSystemIdentifier";
+            }
+            if (ReferenceEquals(this, DoctypeSystemIdentifier_doubleQuoted)) {
+                return "DoctypeSystemIdentifier_doubleQuoted";
+            }
+            if (ReferenceEquals(this, DoctypeSystemIdentifier_singleQuoted)) {
+                return "DoctypeSystemIdentifier_singleQuoted";
+            }
+            if (ReferenceEquals(this, AfterDoctypeSystemIdentifier)) {
+                return "AfterDoctypeSystemIdentifier";
+            }
+            if (ReferenceEquals(this, BogusDoctype)) {
+                return "BogusDoctype";
+            }
+            if (ReferenceEquals(this, DoctypeInternalSubset)) {
+                return "DoctypeInternalSubset";
+            }
+            if (ReferenceEquals(this, CdataSection)) {
+                return "CdataSection";
+            }
+            return base.ToString();
         }
     }
 //\endcond

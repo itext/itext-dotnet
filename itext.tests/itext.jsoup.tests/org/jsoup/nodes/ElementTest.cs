@@ -16,6 +16,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests for Element (DOM stuff mostly).</summary>
     /// <author>Jonathan Hedley</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class ElementTest {
         private readonly String reference = "<div id=div1><p>Hello</p><p>Another <b>element</b></p><div id=div2><img src=foo.png></div></div>";
 
@@ -2478,17 +2479,17 @@ namespace Org.Jsoup.Nodes {
             Element div = doc.SelectFirst("div");
             NUnit.Framework.Assert.IsNotNull(div);
             iText.Sharpen.Runtime.JavaAtomicInteger counter = new iText.Sharpen.Runtime.JavaAtomicInteger(0);
-            Element div2 = ((Element)div.Traverse(new _LambdaAdapter90088((node, depth) => counter.IncrementAndGet()))
+            Element div2 = ((Element)div.Traverse(new _LambdaAdapter90127((node, depth) => counter.IncrementAndGet()))
                 );
             NUnit.Framework.Assert.AreEqual(7, counter.Get());
             iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals(div2, div, _failure_ => new NUnit.Framework.AssertionException(_failure_.Message
                 , _failure_.InnerException));
         }
 
-        private sealed class _LambdaAdapter90088 : NodeVisitor {
+        private sealed class _LambdaAdapter90127 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter90088(System.Action<Node, int> callback) {
+            public _LambdaAdapter90127(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -2524,17 +2525,17 @@ namespace Org.Jsoup.Nodes {
         [NUnit.Framework.Test]
         public virtual void TestFilterAsLambda() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>One<p id=2>Two<p>Three");
-            doc.Filter(new _LambdaAdapter91053((node, depth) => node.Attr("id").Equals("2") ? NodeFilter.FilterResult.
+            doc.Filter(new _LambdaAdapter91092((node, depth) => node.Attr("id").Equals("2") ? NodeFilter.FilterResult.
                 REMOVE : NodeFilter.FilterResult.CONTINUE));
             iText.Sharpen.Runtime.Testing.JavaAssertions.AssertEquals("<div><p>One</p><p>Three</p></div>", TextUtil.StripNewlines
                 (doc.Body().Html()), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
                 );
         }
 
-        private sealed class _LambdaAdapter91053 : NodeFilter {
+        private sealed class _LambdaAdapter91092 : NodeFilter {
             private System.Func<Node, int, NodeFilter.FilterResult> callback;
 
-            public _LambdaAdapter91053(System.Func<Node, int, NodeFilter.FilterResult> callback) {
+            public _LambdaAdapter91092(System.Func<Node, int, NodeFilter.FilterResult> callback) {
                 this.callback = callback;
             }
 

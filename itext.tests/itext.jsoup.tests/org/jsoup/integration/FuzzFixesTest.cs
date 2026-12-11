@@ -3,9 +3,7 @@ This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Integration {
@@ -15,15 +13,18 @@ namespace Org.Jsoup.Integration {
     /// Tests fixes for issues raised by the OSS Fuzz project @ https://oss-fuzz.com/testcases?project=jsoup. Contains inline
     /// string cases causing exceptions. Timeout tests are in ParserSoakIT.
     /// </remarks>
+    [NUnit.Framework.Category("IntegrationTest")]
     public class FuzzFixesTest {
         private static readonly FileInfo testDir = Org.Jsoup.Integration.ParseTest.GetFile("/fuzztests/");
 
-        private static IEnumerable<FileInfo> TestFiles() {
+        private static System.Collections.Generic.IEnumerable<FileInfo> TestFiles() {
             FileInfo[] files = iText.Sharpen.Runtime.JavaFile.ListFiles(testDir);
-            NUnit.Framework.Assert.IsNotNull(files);
-            NUnit.Framework.Assert.IsTrue(files.Length > 10);
+            if (files == null || files.Length <= 10) {
+                throw new System.InvalidOperationException("No fuzz test files in " + testDir);
+            }
             return iText.Sharpen.Runtime.JavaStreams.Of<FileInfo>(files);
         }
+
 
         [NUnit.Framework.Test]
         public virtual void BlankAbsAttr() {

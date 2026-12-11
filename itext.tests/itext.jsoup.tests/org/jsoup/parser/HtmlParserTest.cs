@@ -17,6 +17,7 @@ using Org.Jsoup.Select;
 namespace Org.Jsoup.Parser {
     /// <summary>Tests for the Parser</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class HtmlParserTest {
         [NUnit.Framework.Test]
         public virtual void ParsesSimpleDocument() {
@@ -3326,6 +3327,7 @@ namespace Org.Jsoup.Parser {
                 );
         }
 
+        [NUnit.Framework.Category("UnitTest")]
         public class DeepHtmlTrees {
             private int Depth(Element el) {
                 int depth = 0;

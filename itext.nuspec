@@ -21,9 +21,11 @@
       <group targetFramework="net461">
         <dependency id="itext.commons" version="9.9.0-SNAPSHOT" />
 		<dependency id="System.Security.Cryptography.Xml" version="6.0.2" />
+        <dependency id="itext.sharpen.runtime" version="1.8" />
       </group>
       <group targetFramework="netstandard2.0">
         <dependency id="itext.commons" version="9.9.0-SNAPSHOT" />
+        <dependency id="itext.sharpen.runtime" version="1.8" />
         <dependency id="System.Runtime.Loader" version="4.3.0" />
         <dependency id="Microsoft.Extensions.DependencyModel" version="10.0.2" />
 		<dependency id="System.Security.Cryptography.Xml" version="6.0.2" />
@@ -85,6 +87,6 @@
 	<file src="itext\itext.io\NOTICE.txt" target="NOTICE_io.txt" />
 	<file src="itext\itext.kernel\NOTICE.txt" target="NOTICE_kernel.txt" />
 	<file src="itext\itext.layout\NOTICE.txt" target="NOTICE_layout.txt" />
-	<file src="itext\itext.jsoup\NOTICE.txt" target="NOTICE_jsoup.txt" />
+	<file src="itext\itext.jsoup\LICENSE" target="LICENSE_jsoup.txt" />
   </files>
 </package>

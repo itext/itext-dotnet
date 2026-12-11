@@ -5,8 +5,9 @@ It may contain modifications beyond the original version.
 using System;
 
 namespace Org.Jsoup.Helper {
+    // keeps tests for ensureNotNull
+    [NUnit.Framework.Category("UnitTest")]
     public class ValidateTest {
-        // keeps tests for ensureNotNull
         [NUnit.Framework.Test]
         public virtual void TestNotNull() {
             Validate.NotNull("foo");

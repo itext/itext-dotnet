@@ -8,6 +8,7 @@ using System.Linq;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Select {
+    [NUnit.Framework.Category("UnitTest")]
     public class StructuralEvaluatorTest {
         private const String Html = "<div id=outer>" + "  <div class=a>" + "    <p class=p1>One</p>" + "    <p class=p2>Two</p>"
              + "  </div>" + "  <div class=b>" + "    <span>Span1</span>" + "    <a href=# class=link>Link</a>" + "  </div>"

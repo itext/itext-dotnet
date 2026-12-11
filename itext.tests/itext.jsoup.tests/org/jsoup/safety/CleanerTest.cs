@@ -15,6 +15,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Safety {
     /// <summary>Tests for the cleaner.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class CleanerTest {
         [NUnit.Framework.Test]
         public virtual void SimpleBehaviourTest() {

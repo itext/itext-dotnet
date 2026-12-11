@@ -12,6 +12,7 @@ using Org.Jsoup.Nodes;
 namespace Org.Jsoup.Select {
     /// <summary>Tests that the selector selects correctly.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class SelectorTest {
         /// <summary>Test that the selected elements match exactly the specified IDs.</summary>
         public static void AssertSelectedIds(Elements els, params String[] ids) {

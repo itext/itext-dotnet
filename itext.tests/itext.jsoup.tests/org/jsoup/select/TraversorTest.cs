@@ -9,6 +9,7 @@ using Org.Jsoup;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Select {
+    [NUnit.Framework.Category("UnitTest")]
     public class TraversorTest {
         // Note: NodeTraversor.traverse(new NodeVisitor) is tested in
         // ElementsTest#traverse()
@@ -226,14 +227,14 @@ namespace Org.Jsoup.Select {
             // really, a compilation test - works as a lambda if just head
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p>One</p></div>");
             int[] count = new int[] { 0 };
-            NodeTraversor.Traverse(new _LambdaAdapter7260((node, depth) => count[0]++), doc);
+            NodeTraversor.Traverse(new _LambdaAdapter7299((node, depth) => count[0]++), doc);
             NUnit.Framework.Assert.AreEqual(7, count[0]);
         }
 
-        private sealed class _LambdaAdapter7260 : NodeVisitor {
+        private sealed class _LambdaAdapter7299 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter7260(System.Action<Node, int> callback) {
+            public _LambdaAdapter7299(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -245,7 +246,7 @@ namespace Org.Jsoup.Select {
         [NUnit.Framework.Test]
         public virtual void CanRemoveDuringHead() {
             Document doc = Org.Jsoup.Jsoup.Parse("<div><p id=1>Zero<p id=1>One<p id=2>Two<p>Three</div>");
-            NodeTraversor.Traverse(new _LambdaAdapter7507((node, depth) => {
+            NodeTraversor.Traverse(new _LambdaAdapter7546((node, depth) => {
                 if (node.Attr("id").Equals("1")) {
                     node.Remove();
                 }
@@ -261,10 +262,10 @@ namespace Org.Jsoup.Select {
                 , _failure_.InnerException));
         }
 
-        private sealed class _LambdaAdapter7507 : NodeVisitor {
+        private sealed class _LambdaAdapter7546 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter7507(System.Action<Node, int> callback) {
+            public _LambdaAdapter7546(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -455,7 +456,19 @@ namespace Org.Jsoup.Select {
 //\endcond
 
             public override string ToString() {
-                return iText.Sharpen.Runtime.JavaEnum.Name(this);
+                if (ReferenceEquals(this, Remove)) {
+                    return "Remove";
+                }
+                if (ReferenceEquals(this, Replace)) {
+                    return "Replace";
+                }
+                if (ReferenceEquals(this, BeforeRemove)) {
+                    return "BeforeRemove";
+                }
+                if (ReferenceEquals(this, AfterRemove)) {
+                    return "AfterRemove";
+                }
+                return base.ToString();
             }
         }
 
@@ -560,7 +573,13 @@ namespace Org.Jsoup.Select {
 //\endcond
 
             public override string ToString() {
-                return iText.Sharpen.Runtime.JavaEnum.Name(this);
+                if (ReferenceEquals(this, Before)) {
+                    return "Before";
+                }
+                if (ReferenceEquals(this, After)) {
+                    return "After";
+                }
+                return base.ToString();
             }
         }
 
@@ -889,7 +908,7 @@ namespace Org.Jsoup.Select {
             Element body = doc.Body();
             iText.Sharpen.Runtime.JavaAtomicInteger seenCount = new iText.Sharpen.Runtime.JavaAtomicInteger();
             iText.Sharpen.Runtime.JavaAtomicInteger deepest = new iText.Sharpen.Runtime.JavaAtomicInteger();
-            body.Traverse(new _LambdaAdapter21889((node, depth) => {
+            body.Traverse(new _LambdaAdapter21928((node, depth) => {
                 seenCount.IncrementAndGet();
                 if (depth > deepest.Get()) {
                     deepest.Set(depth);
@@ -901,10 +920,10 @@ namespace Org.Jsoup.Select {
             NUnit.Framework.Assert.AreEqual(3, deepest.Get());
         }
 
-        private sealed class _LambdaAdapter21889 : NodeVisitor {
+        private sealed class _LambdaAdapter21928 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter21889(System.Action<Node, int> callback) {
+            public _LambdaAdapter21928(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -917,7 +936,7 @@ namespace Org.Jsoup.Select {
         public virtual void SeesDocRoot() {
             Document doc = Org.Jsoup.Jsoup.Parse("<p>One");
             iText.Sharpen.Runtime.JavaAtomicBoolean seen = new iText.Sharpen.Runtime.JavaAtomicBoolean(false);
-            doc.Traverse(new _LambdaAdapter22284((node, depth) => {
+            doc.Traverse(new _LambdaAdapter22323((node, depth) => {
                 if (node.Equals(doc)) {
                     seen.Set(true);
                 }
@@ -926,10 +945,10 @@ namespace Org.Jsoup.Select {
             NUnit.Framework.Assert.IsTrue(seen.Get());
         }
 
-        private sealed class _LambdaAdapter22284 : NodeVisitor {
+        private sealed class _LambdaAdapter22323 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter22284(System.Action<Node, int> callback) {
+            public _LambdaAdapter22323(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 
@@ -943,7 +962,7 @@ namespace Org.Jsoup.Select {
             // https://github.com/jhy/jsoup/issues/2355
             Document doc = Org.Jsoup.Jsoup.Parse("<div id=1><div><em>first</em><b>last</b></div></div>");
             HashSet<Node> visited = new HashSet<Node>();
-            NodeTraversor.Traverse(new _LambdaAdapter22766((node, depth) => {
+            NodeTraversor.Traverse(new _LambdaAdapter22805((node, depth) => {
                 if (!iText.Sharpen.Runtime.JavaSet.Add(visited, node)) {
                     iText.Sharpen.Runtime.Testing.JavaAssertions.Fail<Object>(iText.Sharpen.Runtime.JavaString.Format("node '%s' is being visited for the second time"
                         , node), _failure_ => new NUnit.Framework.AssertionException(_failure_.Message, _failure_.InnerException)
@@ -958,10 +977,10 @@ namespace Org.Jsoup.Select {
 
         private static readonly object[] DoesntVisitAgainAfterRemovingArguments = new object[] { "em", "b" };
 
-        private sealed class _LambdaAdapter22766 : NodeVisitor {
+        private sealed class _LambdaAdapter22805 : NodeVisitor {
             private System.Action<Node, int> callback;
 
-            public _LambdaAdapter22766(System.Action<Node, int> callback) {
+            public _LambdaAdapter22805(System.Action<Node, int> callback) {
                 this.callback = callback;
             }
 

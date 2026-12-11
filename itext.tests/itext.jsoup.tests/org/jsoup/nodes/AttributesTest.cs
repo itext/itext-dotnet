@@ -9,6 +9,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests for Attributes.</summary>
     /// <author>Jonathan Hedley</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class AttributesTest {
         [NUnit.Framework.Test]
         public virtual void Html() {

@@ -8,6 +8,7 @@ using Org.Jsoup.Internal;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class HtmlTreeBuilderStateTest {
         internal static IList<Object[]> FindConstantArrays(Type aClass) {
             List<Object[]> array = new List<Object[]>();

@@ -11,6 +11,7 @@ using Org.Jsoup.Internal;
 namespace Org.Jsoup.Nodes {
     /// <summary>Test TextNodes</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class TextNodeTest {
         [NUnit.Framework.Test]
         public virtual void TestBlank() {

@@ -3,9 +3,7 @@ This file is part of jsoup, see LICENSE in the root of the repository.
 It may contain modifications beyond the original version.
 */
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Integration {
@@ -18,7 +16,8 @@ namespace Org.Jsoup.Integration {
     /// <c>mvn -Plong-running -Dit.test=ParserSoakIT verify</c>
     /// 
     /// </remarks>
-    [NUnit.Framework.Category("long-running")]
+    [NUnit.Framework.Category("IntegrationTest")]
+    [NUnit.Framework.Ignore("Long-running soak test, in java it only runs with the long-running profile")]
     public class ParserSoakIT {
 //\cond DO_NOT_DOCUMENT
         internal static int numIters = 50;
@@ -33,12 +32,14 @@ namespace Org.Jsoup.Integration {
         internal static FileInfo testDir = Org.Jsoup.Integration.ParseTest.GetFile("/fuzztests/");
 //\endcond
 
-        private static IEnumerable<FileInfo> TestFiles() {
+        private static System.Collections.Generic.IEnumerable<FileInfo> TestFiles() {
             FileInfo[] files = iText.Sharpen.Runtime.JavaFile.ListFiles(testDir);
-            NUnit.Framework.Assert.IsNotNull(files);
-            NUnit.Framework.Assert.IsTrue(files.Length > 10);
+            if (files == null || files.Length <= 10) {
+                throw new System.InvalidOperationException("No fuzz test files in " + testDir);
+            }
             return iText.Sharpen.Runtime.JavaStreams.Of<FileInfo>(files);
         }
+
 
         [NUnit.Framework.TestCaseSource("TestFiles")]
         public virtual void TestHtmlParse(FileInfo file) {

@@ -9,6 +9,7 @@ using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Parser {
     /// <summary>Token queue tests.</summary>
+    [NUnit.Framework.Category("UnitTest")]
     public class TokenQueueTest {
         [NUnit.Framework.Test]
         public virtual void ChompBalanced() {

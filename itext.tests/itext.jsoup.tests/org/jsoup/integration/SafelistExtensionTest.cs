@@ -9,6 +9,7 @@ using Org.Jsoup.Safety;
 
 namespace Org.Jsoup.Integration {
     /// <summary>Check that we can extend Safelist methods</summary>
+    [NUnit.Framework.Category("IntegrationTest")]
     public class SafelistExtensionTest {
         [NUnit.Framework.Test]
         public virtual void CanCustomizeSafeTests() {

@@ -5,6 +5,7 @@ It may contain modifications beyond the original version.
 using System;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class CommentTest {
         private Comment comment = new Comment(" This is one heck of a comment! ");
 

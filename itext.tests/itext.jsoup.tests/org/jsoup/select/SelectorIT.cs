@@ -6,6 +6,7 @@ using System;
 using System.Threading;
 
 namespace Org.Jsoup.Select {
+    [NUnit.Framework.Category("UnitTest")]
     public class SelectorIT {
         [NUnit.Framework.Test]
         public virtual void MultiThreadHas() {

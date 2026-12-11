@@ -12,6 +12,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Parser {
     /// <summary>Test suite for character reader.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class CharacterReaderTest {
         public const int maxBufferLen = CharacterReader.BufferSize;
 

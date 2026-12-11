@@ -10,6 +10,7 @@ using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Parser {
     /// <summary>Longer running Parser tests.</summary>
+    [NUnit.Framework.Category("UnitTest")]
     public class ParserIT {
         [NUnit.Framework.Test]
         public virtual void HandlesDeepStack() {

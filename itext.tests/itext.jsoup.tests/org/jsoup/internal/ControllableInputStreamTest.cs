@@ -6,6 +6,7 @@ using System.IO;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class ControllableInputStreamTest {
         [NUnit.Framework.Test]
         public virtual void RespectsMaxCapDuringFill() {

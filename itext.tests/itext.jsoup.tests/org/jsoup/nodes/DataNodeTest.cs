@@ -6,6 +6,7 @@ using System.Text;
 using Org.Jsoup.Internal;
 
 namespace Org.Jsoup.Nodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class DataNodeTest {
 //\cond DO_NOT_DOCUMENT
         internal static QuietAppendable Appendable() {

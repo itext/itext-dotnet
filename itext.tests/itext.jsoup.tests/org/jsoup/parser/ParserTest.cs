@@ -8,6 +8,7 @@ using System.Text;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class ParserTest {
         [NUnit.Framework.Test]
         public virtual void UnescapeEntities() {

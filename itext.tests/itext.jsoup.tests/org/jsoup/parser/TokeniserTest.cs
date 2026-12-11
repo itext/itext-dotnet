@@ -9,6 +9,7 @@ using Org.Jsoup.Select;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class TokeniserTest {
         [NUnit.Framework.Test]
         public virtual void BufferUpInAttributeVal() {

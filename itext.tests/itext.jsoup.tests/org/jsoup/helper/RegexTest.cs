@@ -6,6 +6,7 @@ using System;
 using Org.Jsoup.Select;
 
 namespace Org.Jsoup.Helper {
+    [NUnit.Framework.Category("UnitTest")]
     public class RegexTest {
         private bool originalUseRe2j;
 

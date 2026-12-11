@@ -7,6 +7,7 @@ using System;
 namespace Org.Jsoup.Nodes {
     /// <summary>Tests for the DocumentType node</summary>
     /// <author>Jonathan Hedley, http://jonathanhedley.com/</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class DocumentTypeTest {
         [NUnit.Framework.Test]
         public virtual void ConstructorValidationOkWithBlankName() {

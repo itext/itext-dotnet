@@ -7,6 +7,7 @@ using Org.Jsoup.Helper;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup.Safety {
+    [NUnit.Framework.Category("UnitTest")]
     public class SafelistTest {
         private const String TEST_TAG = "testTag";
 

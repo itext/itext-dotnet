@@ -6,6 +6,7 @@ using System;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class StringUtilTest {
         [NUnit.Framework.Test]
         public virtual void Join() {

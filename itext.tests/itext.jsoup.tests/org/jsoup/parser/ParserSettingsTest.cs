@@ -7,6 +7,7 @@ using System.Globalization;
 using Org.Jsoup;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class ParserSettingsTest {
         [MultiLocaleExtension.MultiLocaleTest]
         public virtual void CaseSupport(CultureInfo locale) {

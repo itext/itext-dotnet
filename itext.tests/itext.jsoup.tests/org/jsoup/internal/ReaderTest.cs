@@ -8,6 +8,7 @@ using System.Text;
 using Org.Jsoup.Parser;
 
 namespace Org.Jsoup.Internal {
+    [NUnit.Framework.Category("UnitTest")]
     public class ReaderTest {
         [NUnit.Framework.Test]
         public virtual void ReaderOfStringAndFile() {

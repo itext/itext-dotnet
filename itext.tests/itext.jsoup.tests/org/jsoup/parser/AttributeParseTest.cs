@@ -10,6 +10,7 @@ using Org.Jsoup.Select;
 namespace Org.Jsoup.Parser {
     /// <summary>Test suite for attribute parser.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class AttributeParseTest {
         [NUnit.Framework.Test]
         public virtual void ParsesRoughAttributeString() {

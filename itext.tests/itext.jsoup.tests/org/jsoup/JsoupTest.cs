@@ -7,6 +7,7 @@ using Org.Jsoup.Integration;
 using Org.Jsoup.Nodes;
 
 namespace Org.Jsoup {
+    [NUnit.Framework.Category("UnitTest")]
     public class JsoupTest {
         // Tests for the Jsoup class. Mostly for code coverage for methods that haven't been covered elsewhere already.
         [NUnit.Framework.Test]

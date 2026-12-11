@@ -9,6 +9,7 @@ using Org.Jsoup.Integration;
 namespace Org.Jsoup.Nodes {
     /// <summary>Test for the HTML / XML serialization of elements, including the Pretty Printer, Outline mode, and the base.
     ///     </summary>
+    [NUnit.Framework.Category("UnitTest")]
     public class PrinterTest {
         [NUnit.Framework.Test]
         public virtual void Pretty() {

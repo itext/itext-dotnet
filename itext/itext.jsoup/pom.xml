@@ -14,7 +14,7 @@
     <packaging>pom</packaging>
 
     <properties>
-        <sharpen.version>1.7</sharpen.version>
+        <sharpen.version>1.8</sharpen.version>
         <java.executable>java</java.executable>
         <mvn.executable>mvn</mvn.executable>
         <skipTests>false</skipTests>
@@ -103,38 +103,7 @@
                                     </arguments>
                                 </configuration>
                             </execution>
-                            <execution>
-                                <id>dotnet-pack</id>
-                                <phase>package</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <configuration>
-                                    <executable>dotnet</executable>
-                                    <arguments>
-                                        <argument>pack</argument>
-                                        <argument>${project.basedir}/../../iTextCore.sln</argument>
-                                        <argument>--configuration</argument>
-                                        <argument>Release</argument>
-                                        <argument>--no-build</argument>
-                                        <argument>--output</argument>
-                                        <argument>${project.basedir}/nupkgs</argument>
-                                    </arguments>
-                                </configuration>
-                            </execution>
                         </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-clean-plugin</artifactId>
-                        <configuration>
-                            <filesets>
-                                <!-- Drop the packages of an earlier pack, so the output only holds the current ones. -->
-                                <fileset>
-                                    <directory>${project.basedir}/nupkgs</directory>
-                                </fileset>
-                            </filesets>
-                        </configuration>
                     </plugin>
                 </plugins>
             </build>

@@ -12,6 +12,7 @@ using Org.Jsoup.Select;
 
 namespace Org.Jsoup.Parser {
     /// <summary>Functional tests for the Position tracking behavior (across nodes, treebuilder, etc.)</summary>
+    [NUnit.Framework.Category("UnitTest")]
     public class PositionTest {
 //\cond DO_NOT_DOCUMENT
         internal static Org.Jsoup.Parser.Parser TrackingHtmlParser = Org.Jsoup.Parser.Parser.HtmlParser().SetTrackPosition

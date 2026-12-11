@@ -12,6 +12,7 @@ using iText.Sharpen.Runtime;
 namespace Org.Jsoup.Select {
     /// <summary>Tests for ElementList.</summary>
     /// <author>Jonathan Hedley, jonathan@hedley.net</author>
+    [NUnit.Framework.Category("UnitTest")]
     public class ElementsTest {
         [NUnit.Framework.Test]
         public virtual void Filter() {

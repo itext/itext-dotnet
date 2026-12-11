@@ -8,7 +8,8 @@ Sharpen port of jsoup
   * `upstream-overlay.xml` is the sharpen configuration of the upstream pom: a `with-sharpen` profile for it.
   * `PatchUpstream.java` applies that overlay to the submodule, copies `sharpenConfiguration.xml` into it and sets
     the package version in `Directory.Build.props` to the upstream version and `SharpenVersion` to the sharpen
-    version the code is ported with.
+    version the code is ported with. It also tags the upstream test classes with the categories of the iText tests,
+    `UnitTest`, or `IntegrationTest` for `org.jsoup.integration`, because the build runs the tests by category.
   * `sharpenConfiguration.xml` lists the upstream files that are not ported, like the HTTP layer and the
     `org.w3c.dom` conversion.
   * `sharpen-jsoup-mapping` holds the jsoup specific sharpen mappings.
@@ -29,14 +30,9 @@ Install sharpen and run in the root of this repository:
 mvn clean package -Pwith-sharpen [-DskipTests] [-Dsharpen.version=<version>]
 ```
 
-This patches the pom of the submodule, installs `sharpen-jsoup-mapping`, builds the submodule with its
-`with-sharpen` profile, runs `dotnet test` on the ported projects (skipped with `-DskipTests`) and packs them into
-`nupkgs/`.
-To only repack the C# projects, without porting them again, run:
-
-```bash
-dotnet pack main.sln -c Release -o nupkgs
-```
+This patches the pom of the submodule, installs `sharpen-jsoup-mapping` and builds the submodule with its
+`with-sharpen` profile, which ports it to the C# projects. The ported assemblies are shipped in the itext package,
+see `itext.nuspec` in the root of the repository.
 The submodule is configured with `ignore = dirty`, so the patched pom does not show up as changes,
 `git -C java checkout .` restores it and `git -C java clean -f sharpenConfiguration.xml` removes the copied
 configuration.
@@ -51,5 +47,5 @@ by hand.
 
 Command example:
 ```bash
-mvn clean install -Pwith-sharpen -DskipTests -Dsharpen.version=1.7 -T 4 -Dmaven.javadoc.skip=true
+mvn clean install -Pwith-sharpen -DskipTests -T 4 -Dmaven.javadoc.skip=true
 ```

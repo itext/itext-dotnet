@@ -10,6 +10,7 @@ using Org.Jsoup.Select;
 using iText.Sharpen.Runtime;
 
 namespace Org.Jsoup.Parser {
+    [NUnit.Framework.Category("UnitTest")]
     public class TokeniserStateTest {
 //\cond DO_NOT_DOCUMENT
         internal readonly char[] whiteSpace = new char[] { '\t', '\n', '\r', '\f', ' ' };
