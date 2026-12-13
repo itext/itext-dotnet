@@ -446,6 +446,9 @@ namespace iText.Signatures {
                     contentsLevel++;
                 }
                 try {
+                    // The endpoint check above only proves that the covered bytes reach the end of the file. Reparse the
+                    // signature object to verify that the omitted interval is exactly the serialized /Contents value;
+                    // otherwise an arbitrary gap could be excluded while still appearing to cover the whole document.
                     tokens.Seek(signatureOffset);
                     tokens.NextValidToken();
                     ReadObject(false, false);

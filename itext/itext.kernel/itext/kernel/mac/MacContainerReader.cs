@@ -35,6 +35,8 @@ namespace iText.Kernel.Mac {
 
         private readonly byte[] macContainer;
 
+        private readonly byte[] excludedValue;
+
         private readonly long[] byteRange;
 
         private readonly byte[] signature;
@@ -42,6 +44,7 @@ namespace iText.Kernel.Mac {
 //\cond DO_NOT_DOCUMENT
         internal MacContainerReader(PdfDictionary authDictionary) {
             this.macContainer = ParseMacContainer(authDictionary);
+            this.excludedValue = ParseExcludedValue(authDictionary);
             this.byteRange = ParseByteRange(authDictionary);
             this.signature = ParseSignature(authDictionary);
         }
@@ -72,6 +75,16 @@ namespace iText.Kernel.Mac {
 
 //\cond DO_NOT_DOCUMENT
         internal abstract byte[] ParseMacContainer(PdfDictionary authDictionary);
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
+        internal abstract byte[] ParseExcludedValue(PdfDictionary authDictionary);
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
+        internal virtual byte[] GetExcludedValue() {
+            return excludedValue;
+        }
 //\endcond
 
 //\cond DO_NOT_DOCUMENT

@@ -21,6 +21,8 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.IO;
+using System.Text;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.Kernel.Exceptions;
@@ -61,6 +63,39 @@ namespace iText.Signatures.Mac {
 
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
+        public virtual void IncrementalUpdateReusingAuthCodeTest() {
+            byte[] original = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER + "thirdPartyMacProtectedAndSignedDocument.pdf"
+                ));
+            String originalString = iText.Commons.Utils.JavaUtil.GetStringForBytes(original, iText.Commons.Utils.EncodingUtil.ISO_8859_1
+                );
+            int trailerStart = originalString.LastIndexOf("trailer");
+            int trailerEnd = originalString.LastIndexOf(">>", originalString.LastIndexOf("startxref"));
+            String trailer = originalString.JSubstring(trailerStart, trailerEnd);
+            String prevXref = originalString.JSubstring(originalString.LastIndexOf("startxref") + "startxref".Length, 
+                originalString.LastIndexOf("%%EOF")).Trim();
+            // Append an incremental update which modifies the page and copies the original /AuthCode into its trailer.
+            String page = "\n4 0 obj\n<</Contents 5 0 R/MediaBox[0 0 100 100]/Parent 2 0 R/Resources<<>>/Type/Page>>" 
+                + "\nendobj\n";
+            int pageOffset = original.Length + 1;
+            int xrefOffset = original.Length + page.Length;
+            String update = page + "xref\n0 1\n0000000000 65535 f \n4 1\n" + FormatXrefOffset(pageOffset) + " 00000 n \n"
+                 + trailer + "/Prev " + prevXref + ">>\nstartxref\n" + xrefOffset + "\n%%EOF\n";
+            MemoryStream tampered = new MemoryStream();
+            tampered.Write(original);
+            tampered.Write(update.GetBytes(iText.Commons.Utils.EncodingUtil.ISO_8859_1));
+            String exceptionMessage = NUnit.Framework.Assert.Catch<PdfException>(() => {
+                using (PdfDocument ignored = new PdfDocument(new PdfReader(new MemoryStream(tampered.ToArray()), new ReaderProperties
+                    ().SetPassword(ENCRYPTION_PASSWORD)))) {
+                }
+            }
+            ).Message;
+            // Do nothing.
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.MAC_VALIDATION_BYTE_RANGE_DOES_NOT_COVER_WHOLE_DOCUMENT
+                , exceptionMessage);
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void UpdateSignedMacProtectedDocumentTest() {
             String fileName = "updateSignedMacProtectedDocumentTest.pdf";
             String srcFileName = SOURCE_FOLDER + "thirdPartyMacProtectedAndSignedDocument.pdf";
@@ -73,6 +108,11 @@ namespace iText.Signatures.Mac {
             // Do nothing.
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outputFileName, cmpFileName, DESTINATION_FOLDER
                 , "diff", ENCRYPTION_PASSWORD, ENCRYPTION_PASSWORD));
+        }
+
+        private static String FormatXrefOffset(long offset) {
+            StringBuilder formatted = new StringBuilder("0000000000").Append(offset);
+            return formatted.JSubstring(formatted.Length - 10, formatted.Length);
         }
     }
 }
