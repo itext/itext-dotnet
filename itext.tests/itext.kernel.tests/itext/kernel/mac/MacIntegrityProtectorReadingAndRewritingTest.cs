@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.IO;
 using NUnit.Framework;
 using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle.Cert;
@@ -316,12 +317,42 @@ namespace iText.Kernel.Mac {
 
         [NUnit.Framework.Test]
         [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
+        public virtual void IncrementalUpdateReusingAuthCodeTest() {
+            byte[] original = File.ReadAllBytes(System.IO.Path.Combine(SOURCE_FOLDER + "macProtectedDocument.pdf"));
+            String originalString = iText.Commons.Utils.JavaUtil.GetStringForBytes(original, iText.Commons.Utils.EncodingUtil.ISO_8859_1
+                );
+            int trailerStart = originalString.LastIndexOf("trailer");
+            int trailerEnd = originalString.LastIndexOf(">>", originalString.LastIndexOf("startxref"));
+            String trailer = originalString.JSubstring(trailerStart, trailerEnd);
+            String prevXref = originalString.JSubstring(originalString.LastIndexOf("startxref") + "startxref".Length, 
+                originalString.LastIndexOf("%%EOF")).Trim();
+            // Append an incremental update which modifies the page and copies the original /AuthCode into its trailer.
+            String page = "\n4 0 obj\n<</Contents 5 0 R/MediaBox[0 0 100 100]/Parent 2 0 R/Resources<<>>/Type/Page>>" 
+                + "\nendobj\n";
+            int pageOffset = original.Length + 1;
+            int xrefOffset = original.Length + page.Length;
+            String update = page + "xref\n0 1\n0000000000 65535 f \n4 1\n" + String.Format("%010d", pageOffset) + " 00000 n \n"
+                 + trailer + "/Prev " + prevXref + ">>\nstartxref\n" + xrefOffset + "\n%%EOF\n";
+            MemoryStream tampered = new MemoryStream();
+            tampered.Write(original);
+            tampered.Write(update.GetBytes(iText.Commons.Utils.EncodingUtil.ISO_8859_1));
+            String message = NUnit.Framework.Assert.Catch<PdfException>(() => {
+                using (PdfDocument ignored = new PdfDocument(new PdfReader(new MemoryStream(tampered.ToArray()), new ReaderProperties
+                    ().SetPassword(PASSWORD)))) {
+                }
+            }
+            ).Message;
+            NUnit.Framework.Assert.AreEqual(KernelExceptionMessageConstant.MAC_VALIDATION_FAILED, message);
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(KernelLogMessageConstant.MD5_IS_NOT_FIPS_COMPLIANT, Ignore = true)]
         public virtual void DoNotThrowOnValidationTest1() {
             String fileName = "doNotThrowOnValidationTest1.pdf";
             String outputFileName = DESTINATION_FOLDER + fileName;
             String cmpFileName = SOURCE_FOLDER + "cmp_" + fileName;
             StampingProperties stampingProperties = new StampingProperties();
-            stampingProperties.RegisterDependency(typeof(IMacContainerLocator), () => new _StandaloneMacContainerLocator_359
+            stampingProperties.RegisterDependency(typeof(IMacContainerLocator), () => new _StandaloneMacContainerLocator_395
                 ());
             // do nothing
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "macProtectionStrippedTest.pdf", 
@@ -331,8 +362,8 @@ namespace iText.Kernel.Mac {
             new CompareTool().CompareByContent(outputFileName, cmpFileName, DESTINATION_FOLDER, "diff");
         }
 
-        private sealed class _StandaloneMacContainerLocator_359 : StandaloneMacContainerLocator {
-            public _StandaloneMacContainerLocator_359() {
+        private sealed class _StandaloneMacContainerLocator_395 : StandaloneMacContainerLocator {
+            public _StandaloneMacContainerLocator_395() {
             }
 
             public override void HandleMacValidationError(MacValidationException exception) {
@@ -346,7 +377,7 @@ namespace iText.Kernel.Mac {
             String outputFileName = DESTINATION_FOLDER + fileName;
             String cmpFileName = SOURCE_FOLDER + "cmp_" + fileName;
             StampingProperties stampingProperties = new StampingProperties();
-            stampingProperties.RegisterDependency(typeof(IMacContainerLocator), () => new _StandaloneMacContainerLocator_383
+            stampingProperties.RegisterDependency(typeof(IMacContainerLocator), () => new _StandaloneMacContainerLocator_419
                 ());
             // do nothing
             using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(SOURCE_FOLDER + "thirdPartyMacProtectedDocumentTampered.pdf"
@@ -356,8 +387,8 @@ namespace iText.Kernel.Mac {
             new CompareTool().CompareByContent(outputFileName, cmpFileName, DESTINATION_FOLDER, "diff");
         }
 
-        private sealed class _StandaloneMacContainerLocator_383 : StandaloneMacContainerLocator {
-            public _StandaloneMacContainerLocator_383() {
+        private sealed class _StandaloneMacContainerLocator_419 : StandaloneMacContainerLocator {
+            public _StandaloneMacContainerLocator_419() {
             }
 
             public override void HandleMacValidationError(MacValidationException exception) {
