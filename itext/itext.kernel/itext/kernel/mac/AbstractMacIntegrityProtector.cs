@@ -142,6 +142,9 @@ namespace iText.Kernel.Mac {
                 long[] byteRange = macContainerReader.GetByteRange();
                 byte[] dataDigest;
                 IRandomAccessSource randomAccessSource = document.GetReader().GetSafeFile().CreateSourceView();
+                if (!IsByteRangeCoveringWholeDocument(byteRange, randomAccessSource.Length())) {
+                    throw new MacValidationException(KernelExceptionMessageConstant.MAC_VALIDATION_FAILED);
+                }
                 using (Stream rg = new RASInputStream(new RandomAccessSourceFactory().CreateRanged(randomAccessSource, byteRange
                     ))) {
                     dataDigest = DigestBytes(rg);
@@ -377,6 +380,13 @@ namespace iText.Kernel.Mac {
             byte[] randomBytes = new byte[length];
             BC_FACTORY.GetSecureRandom().GetBytes(randomBytes);
             return randomBytes;
+        }
+
+        private static bool IsByteRangeCoveringWholeDocument(long[] byteRange, long documentLength) {
+            // MAC shall cover the whole file except for the MAC value itself, otherwise any content appended after
+            // the protected range, e.g. an incremental update, wouldn't be detected.
+            return byteRange.Length == 4 && byteRange[0] == 0 && byteRange[1] >= 0 && byteRange[2] >= byteRange[1] && 
+                byteRange[3] >= 0 && byteRange[2] + byteRange[3] == documentLength;
         }
 
         private static MacProperties.MacDigestAlgorithm GetMacDigestAlgorithm(String oid) {
