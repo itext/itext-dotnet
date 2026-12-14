@@ -17,7 +17,7 @@ using System.Runtime.InteropServices;
 
 [assembly: AssemblyVersion("8.0.7.0")]
 [assembly: AssemblyFileVersion("8.0.7.0")]
-[assembly: AssemblyInformationalVersion("8.0.7-SNAPSHOT")]
+[assembly: AssemblyInformationalVersion("8.0.7")]
 
 #if !NETSTANDARD2_0
 [assembly: NUnit.Framework.Timeout(600000)]
