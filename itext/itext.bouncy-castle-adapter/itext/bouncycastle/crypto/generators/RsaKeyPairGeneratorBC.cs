@@ -26,7 +26,6 @@ using iText.Commons.Bouncycastle.Crypto.Generators;
 using iText.Commons.Utils;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Generators;
-using Org.BouncyCastle.Crypto.Prng;
 using Org.BouncyCastle.Security;
 
 namespace iText.Bouncycastle.Crypto.Generators {
@@ -38,11 +37,11 @@ namespace iText.Bouncycastle.Crypto.Generators {
 
         /// <summary>
         /// Creates new wrapper instance for
-        /// <see cref="RsaKeyPairGeneratorr"/>.
+        /// <see cref="RsaKeyPairGenerator"/>.
         /// </summary>
         public RsaKeyPairGeneratorBC() {
             generator = new RsaKeyPairGenerator();
-            generator.Init(new KeyGenerationParameters(new SecureRandom(new VmpcRandomGenerator()), 2048));
+            generator.Init(new KeyGenerationParameters(new SecureRandom(), 2048));
         }
         
         /// <summary>
