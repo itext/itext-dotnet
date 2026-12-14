@@ -38,7 +38,7 @@ namespace iText.Commons.Actions.Data {
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
-        internal const String COMMONS_VERSION = "8.0.6";
+        internal const String COMMONS_VERSION = "8.0.7";
 //\endcond
 
 //\cond DO_NOT_DOCUMENT

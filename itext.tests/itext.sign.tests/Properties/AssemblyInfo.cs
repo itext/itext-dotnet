@@ -15,9 +15,9 @@ using System.Runtime.InteropServices;
 
 [assembly: Guid("be15bdf3-b184-4e2f-8459-ebee3160e19d")]
 
-[assembly: AssemblyVersion("8.0.6.0")]
-[assembly: AssemblyFileVersion("8.0.6.0")]
-[assembly: AssemblyInformationalVersion("8.0.6")]
+[assembly: AssemblyVersion("8.0.7.0")]
+[assembly: AssemblyFileVersion("8.0.7.0")]
+[assembly: AssemblyInformationalVersion("8.0.7")]
 
 #if !NETSTANDARD2_0
 [assembly: NUnit.Framework.Timeout(300000)]

@@ -24,6 +24,6 @@ using Versions.Attributes;
 
 [assembly: TypographyVersion("4.0.2.0")]
 
-[assembly: AssemblyVersion("8.0.6.0")]
-[assembly: AssemblyFileVersion("8.0.6.0")]
-[assembly: AssemblyInformationalVersion("8.0.6")]
+[assembly: AssemblyVersion("8.0.7.0")]
+[assembly: AssemblyFileVersion("8.0.7.0")]
+[assembly: AssemblyInformationalVersion("8.0.7")]
