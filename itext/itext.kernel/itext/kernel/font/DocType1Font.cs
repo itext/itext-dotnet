@@ -25,6 +25,7 @@ using iText.Commons.Internal.Runtime;
 using iText.Commons.Logs;
 using iText.IO.Font;
 using iText.IO.Font.Cmap;
+using iText.IO.Font.Constants;
 using iText.IO.Font.Otf;
 using iText.Kernel.Pdf;
 
@@ -50,6 +51,7 @@ namespace iText.Kernel.Font {
              toUnicode) {
             String baseFont = GetBaseFont(fontDictionary);
             if (!fontDictionary.ContainsKey(PdfName.FontDescriptor)) {
+                // Only standard fonts are resolved by name, see getType1Font
                 Type1Font type1StdFont = GetType1Font(baseFont, fontEncoding);
                 if (type1StdFont != null) {
                     return type1StdFont;
@@ -111,6 +113,9 @@ namespace iText.Kernel.Font {
 
 //\cond DO_NOT_DOCUMENT
         internal static Type1Font GetType1Font(String baseFont, FontEncoding fontEncoding) {
+            if (!StandardFonts.IsStandardFont(baseFont)) {
+                return null;
+            }
             try {
                 return (Type1Font)FontProgramFactory.CreateType1Font(baseFont, fontEncoding, true);
             }

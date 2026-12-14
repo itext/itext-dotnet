@@ -41,6 +41,8 @@ namespace iText.StyledXmlParser.Resolver.Resource {
 
         private iText.IO.Resolver.Resource.DefaultResourceRetriever proxy;
 
+        private long resourceSizeByteLimit = long.MaxValue;
+
         /// <summary>
         /// Creates a new
         /// <see cref="DefaultResourceRetriever"/>
@@ -57,6 +59,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         public DefaultResourceRetriever() {
             // empty constructor
             this.proxy = new iText.IO.Resolver.Resource.DefaultResourceRetriever();
+            proxy.GetRequestSettings().WithUrlFilter((u) => UrlFilter(u));
         }
 
         /// <summary>Gets the resource size byte limit.</summary>
@@ -66,7 +69,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         /// </remarks>
         /// <returns>the resource size byte limit</returns>
         public virtual long GetResourceSizeByteLimit() {
-            return proxy.GetResourceSizeByteLimit();
+            return resourceSizeByteLimit;
         }
 
         /// <summary>Sets the resource size byte limit.</summary>
@@ -81,7 +84,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         /// instance
         /// </returns>
         public virtual IResourceRetriever SetResourceSizeByteLimit(long resourceSizeByteLimit) {
-            proxy.SetResourceSizeByteLimit(resourceSizeByteLimit);
+            this.resourceSizeByteLimit = resourceSizeByteLimit;
             return this;
         }
 
@@ -144,13 +147,7 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         /// <param name="url">the source URL</param>
         /// <returns>the limited input stream or null if the URL was filtered</returns>
         public virtual Stream GetInputStreamByUrl(Uri url) {
-            if (!UrlFilter(url)) {
-                LOGGER.Warn(() => MessageFormatUtil.Format(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT
-                    , url));
-                return null;
-            }
-            return new LimitedInputStream(UrlUtil.GetInputStreamOfFinalConnection(url, proxy.GetConnectTimeout(), proxy
-                .GetReadTimeout()), proxy.GetResourceSizeByteLimit());
+            return new LimitedInputStream(proxy.GetInputStreamByUrl(url), resourceSizeByteLimit);
         }
 
         /// <summary>Gets the byte array that are retrieved from the source URL.</summary>
@@ -162,15 +159,12 @@ namespace iText.StyledXmlParser.Resolver.Resource {
         public virtual byte[] GetByteArrayByUrl(Uri url) {
             try {
                 using (Stream stream = GetInputStreamByUrl(url)) {
-                    if (stream == null) {
-                        return null;
-                    }
                     return StreamUtil.InputStreamToArray(stream);
                 }
             }
             catch (ReadingByteLimitException) {
                 LOGGER.Warn(() => MessageFormatUtil.Format(iText.StyledXmlParser.Logs.StyledXmlParserLogMessageConstant.UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT
-                    , url, proxy.GetResourceSizeByteLimit()));
+                    , url, resourceSizeByteLimit));
             }
             return null;
         }

@@ -320,6 +320,10 @@ namespace iText.Commons.Utils {
             return a.CompareTo(b);
         }
 
+        public static int LongCompare(long a, long b) {
+            return a.CompareTo(b);
+        }
+
         public static T[] ArraysCopyOf<T>(T[] original, int newLength) {
             T[] copy = new T[newLength];
             System.Array.Copy(original, 0, copy, 0, Math.Min(original.Length, newLength));
@@ -354,6 +358,10 @@ namespace iText.Commons.Utils {
 
         public static String CharToString(char ch) {
             return ch.ToString();
+        }
+
+        public static bool IsFinite(double d) {
+            return !double.IsNaN(d) && !double.IsInfinity(d);
         }
     }
 }

@@ -25,6 +25,7 @@ using System.Collections.Generic;
 using iText.Bouncycastleconnector;
 using iText.Commons.Bouncycastle;
 using iText.Commons.Utils;
+using iText.Forms.Logs;
 using iText.Kernel.Pdf;
 using iText.Layout;
 using iText.Layout.Element;
@@ -32,6 +33,7 @@ using iText.Signatures;
 using iText.Signatures.Validation.Context;
 using iText.Signatures.Validation.Report;
 using iText.Test;
+using iText.Test.Attributes;
 
 namespace iText.Signatures.Validation {
     [NUnit.Framework.Category("BouncyCastleIntegrationTest")]
@@ -476,6 +478,234 @@ namespace iText.Signatures.Validation {
             }
         }
 
+        [NUnit.Framework.Test]
+        public virtual void TwoSignaturesWithAppearancesTest() {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(true);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "simpleTaggedDoc.pdf"))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (1).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                    .TOO_MANY_SIGNATURES_WITH_APPEARANCES).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TwoSignaturesWith1AppearanceTest() {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(true);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "2signatures1Appearance.pdf"))
+                ) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID).HasNumberOfFailures
+                    (0));
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void ContinueAfterStrictModeValidationFailureTest(bool continueValidationAfterFail) {
+            SetUp(continueValidationAfterFail);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(true);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "taggedDocRemoveStructTreeElement.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (continueValidationAfterFail) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .TOO_MANY_SIGNATURES_WITH_APPEARANCES).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) =>
+                         l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator.STRUCT_TREE_ROOT_MODIFIED
+                        ).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (1).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .TOO_MANY_SIGNATURES_WITH_APPEARANCES).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceModifiedLevel2Test(bool strictDocumentRevisionsValidation) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedLevel2.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil
+                        .Format(DocumentRevisionsValidator.FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus
+                        .INVALID)).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .NOT_ALLOWED_ACROFORM_CHANGES).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceModifiedLevel3Test(bool strictDocumentRevisionsValidation) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedLevel3.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil
+                        .Format(DocumentRevisionsValidator.FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus
+                        .INVALID)).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .NOT_ALLOWED_ACROFORM_CHANGES).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceModifiedSplitFieldLevel2Test(bool strictDocumentRevisionsValidation
+            ) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedSplitFieldLevel2.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (3).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .ANNOTATIONS_MODIFIED).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil.Format(DocumentRevisionsValidator
+                        .FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator.NOT_ALLOWED_ACROFORM_CHANGES
+                        ).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceModifiedSplitFieldLevel3Test(bool strictDocumentRevisionsValidation
+            ) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedSplitFieldLevel3.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (3).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .STRICT_ANNOTATIONS_MODIFIED).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil.Format(DocumentRevisionsValidator
+                        .FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator.NOT_ALLOWED_ACROFORM_CHANGES
+                        ).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SignatureAppearanceModifiedForSigningLevel2Test() {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(true);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedForSigningLevel2.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void SignatureAppearanceModifiedForSigningLevel3Test() {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(true);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceModifiedForSigningLevel3.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceAddedAsKidLevel2Test(bool strictDocumentRevisionsValidation) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceAddedAsKidLevel2.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                // We do not allow adding a new annotation as a kid of an existing signature field even in not strict mode.
+                // Though Acrobat allows.
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (3).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                    .ANNOTATIONS_MODIFIED).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                    (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil.Format(DocumentRevisionsValidator
+                    .FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                    (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator.NOT_ALLOWED_ACROFORM_CHANGES
+                    ).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceAddedAsKidLevel3Test(bool strictDocumentRevisionsValidation) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceAddedAsKidLevel3.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (3).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .STRICT_ANNOTATIONS_MODIFIED).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil.Format(DocumentRevisionsValidator
+                        .FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus.INVALID)).HasLogItem((l) => l.WithCheckName
+                        (DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator.NOT_ALLOWED_ACROFORM_CHANGES
+                        ).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
+        [NUnit.Framework.TestCaseSource("CreateParameters")]
+        public virtual void SignatureAppearanceAddedAsKidToMergedFieldLevel3Test(bool strictDocumentRevisionsValidation
+            ) {
+            SetUp(false);
+            builder.GetProperties().SetStrictDocumentRevisionsValidation(strictDocumentRevisionsValidation);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "signatureAppearanceAddedAsKidToMergedFieldLevel3.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                if (strictDocumentRevisionsValidation) {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                        (2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(MessageFormatUtil
+                        .Format(DocumentRevisionsValidator.FIELD_REMOVED, "Signature1")).WithStatus(ReportItem.ReportItemStatus
+                        .INVALID)).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                        .NOT_ALLOWED_ACROFORM_CHANGES).WithStatus(ReportItem.ReportItemStatus.INVALID)));
+                }
+                else {
+                    AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+                }
+            }
+        }
+
         [NUnit.Framework.TestCaseSource("CreateParameters")]
         public virtual void SimpleTaggedDocTest(bool continueValidationAfterFail) {
             SetUp(continueValidationAfterFail);
@@ -776,6 +1006,79 @@ namespace iText.Signatures.Validation {
                 DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
                 ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
                 AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void FieldLockParentInheritedValueChangedTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "fieldLockParentInheritedValueChanged.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (1).HasNumberOfLogs(1).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.FIELD_MDP_CHECK).WithMessage
+                    (DocumentRevisionsValidator.LOCKED_FIELD_MODIFIED, (i) => "group.child").WithStatus(ReportItem.ReportItemStatus
+                    .INVALID)));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void FieldLockParentDAChangedTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "fieldLockParentDAChanged.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (1).HasNumberOfLogs(1).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.FIELD_MDP_CHECK).WithMessage
+                    (DocumentRevisionsValidator.LOCKED_FIELD_MODIFIED, (i) => "group.child").WithStatus(ReportItem.ReportItemStatus
+                    .INVALID)));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        [LogMessage(FormsLogMessageConstants.FORM_FIELD_HAS_CYCLED_PARENT_STRUCTURE, Count = 3)]
+        public virtual void ParentRecursionTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "parentRecursion.pdf"))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void LinearizedMainRevisionSignedTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "linearizedMainRevisionSigned.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID).HasNumberOfFailures
+                    (0).HasNumberOfLogs(0));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void HiddenSignatureInFakeLinearizedRevisionTest() {
+            SetUp(false);
+            using (PdfDocument document = new PdfDocument(new PdfReader(SOURCE_FOLDER + "hiddenSignatureInFakeLinearizedRevision.pdf"
+                ))) {
+                DocumentRevisionsValidator validator = builder.BuildDocumentRevisionsValidator();
+                ValidationReport report = validator.ValidateAllDocumentRevisions(validationContext, document);
+                // The idea of this test is to check that the validator does not merge revisions when the signature is
+                // in the first page linearized revision but absent in its xref table. It does not merge.
+                // But later iText is not able to read the first page revision and throws an exception
+                // (REVISIONS_READING_EXCEPTION). So that the validator can't determine the revision of the signature
+                // instead of reporting PAGE_MODIFIED.
+                // If the validator merged revisions, it would report only SIGNATURE_REVISION_NOT_FOUND
+                // and not REVISIONS_READING_EXCEPTION.
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.INVALID).HasNumberOfFailures
+                    (2).HasNumberOfLogs(2).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage
+                    (DocumentRevisionsValidator.REVISIONS_READING_EXCEPTION).WithStatus(ReportItem.ReportItemStatus.INDETERMINATE
+                    )).HasLogItem((l) => l.WithCheckName(DocumentRevisionsValidator.DOC_MDP_CHECK).WithMessage(DocumentRevisionsValidator
+                    .SIGNATURE_REVISION_NOT_FOUND).WithStatus(ReportItem.ReportItemStatus.INVALID)));
             }
         }
     }

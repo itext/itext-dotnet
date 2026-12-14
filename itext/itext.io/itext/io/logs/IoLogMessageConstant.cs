@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using iText.IO.Exceptions;
 
 namespace iText.IO.Logs {
     /// <summary>Class containing constants to be used in logging.</summary>
@@ -69,6 +70,8 @@ namespace iText.IO.Logs {
              + "be used.";
 
         public const String CLIP_ELEMENT = "Element content was clipped because some height properties are set.";
+
+        public const String CMAP_RANGE_IS_TOO_LARGE = "Invalid CMap range: it covers {0} character codes, " + "but a single range bigger than {1} is not supported.";
 
         public const String COLLECTION_DICTIONARY_ALREADY_EXISTS_IT_WILL_BE_MODIFIED = "Collection dictionary already exists. It will be modified.";
 
@@ -382,9 +385,23 @@ namespace iText.IO.Logs {
         public const String XREF_ERROR_WHILE_READING_TABLE_WILL_BE_REBUILT_WITH_CAUSE = "Error occurred while " + 
             "reading cross reference table. Cross reference table will be rebuilt. Reason: {0}";
 
-        public const String UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT = "Unable to retrieve resource with given URL ({0}) and resource size byte limit ({1}).";
+        /// <summary>Old log message when resource with given URL was not retrieved due to the resource size byte limit.
+        ///     </summary>
+        /// <remarks>
+        /// Old log message when resource with given URL was not retrieved due to the resource size byte limit.
+        /// This is now an exception instead of a warning.
+        /// </remarks>
+        [System.ObsoleteAttribute(@"since 9.7.0, replaced by com.itextpdf.io.exceptions.IoExceptionMessageConstant# UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT"
+            )]
+        public const String UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT = IoExceptionMessageConstant
+            .UNABLE_TO_RETRIEVE_RESOURCE_WITH_GIVEN_RESOURCE_SIZE_BYTE_LIMIT;
 
-        public const String RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT = "Resource with given URL ({0}) was filtered out.";
+        /// <summary>Old log message when resource with given URL was filtered out.</summary>
+        /// <remarks>Old log message when resource with given URL was filtered out. This is now an exception instead of a warning.
+        ///     </remarks>
+        [System.ObsoleteAttribute(@"since 9.7.0, replaced by com.itextpdf.io.logs.IoLogMessageConstant#RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT"
+            )]
+        public const String RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT = IoExceptionMessageConstant.RESOURCE_WITH_GIVEN_URL_WAS_FILTERED_OUT;
 
         private IoLogMessageConstant() {
         }

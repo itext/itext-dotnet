@@ -44,6 +44,10 @@ namespace iText.Kernel.Exceptions {
         public const String BAD_USER_PASSWORD = "Bad user password. Password is not provided or wrong password provided. Correct password should be passed "
              + "to PdfReader constructor with properties. See ReaderProperties#setPassword() method.";
 
+        public const String BEZIER_CURVE_TOLERANCE_IS_NOT_VALID = "Bezier curve approximation tolerances must be finite and non-negative.";
+
+        public const String BEZIER_CURVE_CONTROL_POINT_IS_NOT_FINITE = "Bezier curve control points coordinates must be finite.";
+
         public const String BROTLI_DICTIONARY_IS_NOT_A_STREAM = "Brotli dictionary is not a stream.";
 
         public const String CANNOT_ADD_KID_TO_THE_FLUSHED_ELEMENT = "Cannot add kid to the flushed element.";
@@ -425,6 +429,10 @@ namespace iText.Kernel.Exceptions {
         public const String MAC_VALIDATION_EXCEPTION = "Unexpected exception occurred during MAC token validation.";
 
         public const String MAC_VALIDATION_FAILED = "MAC integrity protection was compromised. Document content was modified.";
+
+        public const String MAC_VALIDATION_BYTE_RANGE_DOES_NOT_COVER_WHOLE_DOCUMENT = "MAC integrity protection byte range does not cover the whole document.";
+
+        public const String MAC_VALIDATION_MAC_VALUE_NOT_EXCLUDED = "MAC integrity protection byte range does not exclude the expected MAC value.";
 
         public const String MAC_VALIDATION_NO_SALT = "MAC token validation failed. Salt is not found.";
 

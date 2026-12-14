@@ -142,6 +142,13 @@ namespace iText.Kernel.Mac {
                 long[] byteRange = macContainerReader.GetByteRange();
                 byte[] dataDigest;
                 IRandomAccessSource randomAccessSource = document.GetReader().GetSafeFile().CreateSourceView();
+                if (!IsByteRangeCoveringWholeDocument(byteRange, randomAccessSource)) {
+                    throw new MacValidationException(KernelExceptionMessageConstant.MAC_VALIDATION_BYTE_RANGE_DOES_NOT_COVER_WHOLE_DOCUMENT
+                        );
+                }
+                if (!IsMacValueExcluded(byteRange, randomAccessSource, macContainerReader.GetExcludedValue())) {
+                    throw new MacValidationException(KernelExceptionMessageConstant.MAC_VALIDATION_MAC_VALUE_NOT_EXCLUDED);
+                }
                 using (Stream rg = new RASInputStream(new RandomAccessSourceFactory().CreateRanged(randomAccessSource, byteRange
                     ))) {
                     dataDigest = DigestBytes(rg);
@@ -377,6 +384,35 @@ namespace iText.Kernel.Mac {
             byte[] randomBytes = new byte[length];
             BC_FACTORY.GetSecureRandom().GetBytes(randomBytes);
             return randomBytes;
+        }
+
+        private static bool IsMacValueExcluded(long[] byteRange, IRandomAccessSource source, byte[] excludedValue) {
+            using (PdfTokenizer tokenizer = new PdfTokenizer(new RandomAccessFileOrArray(source))) {
+                tokenizer.Seek(byteRange[1]);
+                return tokenizer.NextToken() && tokenizer.GetTokenType() == PdfTokenizer.TokenType.String && tokenizer.IsHexString
+                    () && source.Get(byteRange[1]) == '<' && tokenizer.GetPosition() == byteRange[2] && JavaUtil.ArraysEquals
+                    (tokenizer.GetDecodedStringContent(), excludedValue);
+            }
+        }
+
+        private static bool IsByteRangeCoveringWholeDocument(long[] byteRange, IRandomAccessSource source) {
+            long documentLength = source.Length();
+            if (byteRange.Length != 4 || documentLength < 0 || byteRange[0] != 0 || byteRange[1] < 0 || byteRange[2] <
+                 byteRange[1] || byteRange[2] > documentLength || byteRange[3] < 0) {
+                return false;
+            }
+            long coveredEnd = byteRange[2] + byteRange[3];
+            // Up to four bytes beyond the document length are allowed, but they must be EOL bytes.
+            if (coveredEnd - documentLength > 4 || documentLength - coveredEnd > 4) {
+                return false;
+            }
+            for (long position = coveredEnd; position < documentLength; position++) {
+                int value = source.Get(position);
+                if (value != '\r' && value != '\n') {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private static MacProperties.MacDigestAlgorithm GetMacDigestAlgorithm(String oid) {

@@ -52,6 +52,12 @@ namespace iText.Kernel.Mac {
             return authDictionary.GetAsString(PdfName.MAC).GetValueBytes();
         }
 //\endcond
+
+//\cond DO_NOT_DOCUMENT
+        internal override byte[] ParseExcludedValue(PdfDictionary authDictionary) {
+            return ParseMacContainer(authDictionary);
+        }
+//\endcond
     }
 //\endcond
 }

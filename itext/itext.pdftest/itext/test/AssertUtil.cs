@@ -20,9 +20,11 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
-using System;
-using System.Threading;
 using NUnit.Framework;
+using System;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
 
 namespace iText.Test {
     /// <summary>Utilities class for assertion operation.</summary>
@@ -125,5 +127,68 @@ namespace iText.Test {
         {
             Assert.AreEqual(expected, actual, messageGenerator());
         }
+
+        /// <summary>
+        /// Assert that the actual log message matches the expected message constant.
+        /// </summary>
+        /// <param name="messageConstant">the expected message constant with placeholders for parameters</param>
+        /// <param name="actual">the actual log message to be checked</param>
+        public static void AssertLogMessage(string messageConstant, string actual)
+        {
+            AssertLogMessage(messageConstant, actual, false);
+        }
+
+        /// <summary>
+        /// Assert that the actual log message matches the expected message constant.
+        /// </summary>
+        /// <param name="messageConstant">the expected message constant with placeholders for parameters</param>
+        /// <param name="actual">the actual log message to be checked</param>
+        /// <param name="params">the values to complete the message</param>
+        public static void AssertLogMessage(string messageConstant, string actual, params object[] @params)
+        {
+            string expectedResult = messageConstant;
+            for (int i = 0; i < @params.Length; i++)
+            {
+                expectedResult = expectedResult.Replace("{" + i + "}", @params[i].ToString());
+            }
+            Assert.AreEqual(expectedResult, actual, $"Expected message to match: {expectedResult}, but was: {actual}");
+        }
+
+        /// <summary>
+        /// Assert that the actual log message matches the expected message constant,
+        /// allowing for empty parameters if specified.
+        /// </summary>
+        /// <param name="messageConstant">the expected message constant with placeholders for parameters</param>
+        /// <param name="actual">the actual log message to be checked</param>
+        /// <param name="allowEmptyParameters">whether to allow empty parameters in the actual log message</param>
+        public static void AssertLogMessage(string messageConstant, string actual, bool allowEmptyParameters)
+        {
+            char wildcard = '+';
+            if (allowEmptyParameters)
+            {
+                wildcard = '*';
+            }
+
+            Regex placeholders = new Regex(@"\{\d+\}");
+            StringBuilder regexBuilder = new StringBuilder();
+            int start = 0;
+
+            foreach (Match match in placeholders.Matches(messageConstant))
+            {
+                regexBuilder.Append(Regex.Escape(messageConstant.Substring(start, match.Index - start)));
+                regexBuilder.Append('.').Append(wildcard).Append('?');
+                start = match.Index + match.Length;
+            }
+
+            regexBuilder.Append(Regex.Escape(messageConstant.Substring(start)));
+            string pattern = regexBuilder.ToString();
+            Regex regex = new Regex("^" + pattern + "$");
+
+            if (!regex.IsMatch(actual))
+            {
+                Assert.Fail($"Expected message to match pattern: {pattern}, but was: {actual}");                
+            }
+        }
+
     }
 }

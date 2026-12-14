@@ -124,7 +124,7 @@ namespace iText.Signatures {
             if (url == null) {
                 return null;
             }
-            return CertificateUtil.ParseCrlFromStream(UrlUtil.OpenStream(new Uri(url)));
+            return CertificateUtil.ParseCrlFromStream(UrlUtil.Get(new Uri(url)));
         }
 
         /// <summary>Parses a CRL from an InputStream.</summary>

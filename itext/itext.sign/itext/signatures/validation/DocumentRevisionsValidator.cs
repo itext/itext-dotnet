@@ -62,6 +62,10 @@ namespace iText.Signatures.Validation {
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
+        internal const String STRICT_ANNOTATIONS_MODIFIED = "Signature field appearance was modified or added in strict mode.";
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
         internal const String BASE_VERSION_DECREASED = "Base version number in developer extension \"{0}\" dictionary was decreased.";
 //\endcond
 
@@ -200,6 +204,10 @@ namespace iText.Signatures.Validation {
 //\endcond
 
 //\cond DO_NOT_DOCUMENT
+        internal const String TOO_MANY_SIGNATURES_WITH_APPEARANCES = "The second signature with an appearance stream is not allowed.";
+//\endcond
+
+//\cond DO_NOT_DOCUMENT
         internal const String STRUCT_TREE_CONTENT_MODIFIED = "Struct tree content element is unexpectedly modified.";
 //\endcond
 
@@ -249,6 +257,10 @@ namespace iText.Signatures.Validation {
         private static readonly PdfDictionary DUMMY_STRUCT_TREE_ELEMENT = new PdfDictionary(JavaCollectionsUtil.SingletonMap
             (PdfName.K, (PdfObject)new PdfArray()));
 
+        private static readonly IList<PdfName> INHERITABLE_FIELD_PROPERTIES = JavaCollectionsUtil.UnmodifiableList
+            (JavaUtil.ArraysAsList(PdfName.FT, PdfName.Ff, PdfName.DV, PdfName.AA, PdfName.DA, PdfName.Q, PdfName.
+            V, PdfName.MaxLen));
+
         private readonly ICollection<String> lockedFields = new HashSet<String>();
 
         private readonly SignatureValidationProperties properties;
@@ -258,6 +270,8 @@ namespace iText.Signatures.Validation {
         private AccessPermissions accessPermissions = AccessPermissions.ANNOTATION_MODIFICATION;
 
         private AccessPermissions requestedAccessPermissions = AccessPermissions.UNSPECIFIED;
+
+        private bool strictDocumentRevisionsValidation;
 
         private ReportItem.ReportItemStatus unexpectedXrefChangesStatus = ReportItem.ReportItemStatus.INFO;
 
@@ -269,7 +283,7 @@ namespace iText.Signatures.Validation {
 
         private ICollection<PdfDictionary> addedTaggedObjects;
 
-        private Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>> usuallyModifiedObjects;
+        private DocumentRevisionPdfObjectComparator.UsuallyModifiedObjects usuallyModifiedObjects;
 
         /// <summary>
         /// Creates new instance of
@@ -403,6 +417,7 @@ namespace iText.Signatures.Validation {
                 try {
                     RandomAccessFileOrArray raf = document.GetReader().GetSafeFile();
                     long fileLength = raf.Length();
+                    // Revisions are sorted in file order, so the last one ends at the last %%EOF.
                     long lastEofOffset = documentRevisions[documentRevisions.Count - 1].GetEofOffset();
                     if (lastEofOffset < fileLength && HasNonWhitespaceBytesAfter(raf, lastEofOffset, fileLength)) {
                         report.AddReportItem(new ReportItem(DOC_MDP_CHECK, DATA_AFTER_LAST_REVISION, ReportItem.ReportItemStatus.INVALID
@@ -427,6 +442,14 @@ namespace iText.Signatures.Validation {
                 report.AddReportItem(new ReportItem(DOC_MDP_CHECK, DOCUMENT_WITHOUT_SIGNATURES, ReportItem.ReportItemStatus
                     .INFO));
                 return report;
+            }
+            strictDocumentRevisionsValidation = properties.GetStrictDocumentRevisionsValidation(localContext);
+            if (strictDocumentRevisionsValidation && CountSignatureAppearanceStreams(signatureUtil, signatures) > 1) {
+                report.AddReportItem(new ReportItem(DOC_MDP_CHECK, TOO_MANY_SIGNATURES_WITH_APPEARANCES, ReportItem.ReportItemStatus
+                    .INVALID));
+                if (StopValidation(report, localContext)) {
+                    return report;
+                }
             }
             bool updateAccessPermissions = true;
             bool documentSigned = false;
@@ -507,31 +530,90 @@ namespace iText.Signatures.Validation {
         private void MergeRevisionsInLinearizedDocument(PdfDocument document, IList<DocumentRevision> documentRevisions
             ) {
             if (documentRevisions.Count > 1) {
-                // We need to check if document is linearized in first revision
-                // We don't need to populate validation report in case of exceptions, it will happen later
-                CreateDocumentAndPerformOperation(documentRevisions[0], document, new ValidationReport(), (firstRevisionDocument
-                    ) => {
-                    if (IsLinearizedPdf(firstRevisionDocument)) {
-                        ICollection<PdfIndirectReference> mergedModifiedReferences = new HashSet<PdfIndirectReference>(documentRevisions
-                            [0].GetModifiedObjects());
-                        mergedModifiedReferences.AddAll(documentRevisions[1].GetModifiedObjects());
-                        DocumentRevision mergedRevision = new DocumentRevision(documentRevisions[0].GetEofOffset(), mergedModifiedReferences
-                            );
-                        documentRevisions.Add(0, mergedRevision);
-                        documentRevisions.JRemoveAt(1);
-                        documentRevisions.JRemoveAt(1);
-                    }
+                // Revisions are sorted in file order. For a linearized document the first page revision (with the
+                // Linearized dictionary) is the first entry and the main revision is the second one.
+                // The first page revision can't be opened as a standalone document, so the check is done against
+                // the objects it introduces.
+                DocumentRevision firstPageRevision = documentRevisions[0];
+                DocumentRevision mainRevision = documentRevisions[1];
+                if (IsLinearizationIntroducedBy(document, firstPageRevision) && !IsSignatureIntroducedBy(document, firstPageRevision
+                    )) {
+                    ICollection<PdfIndirectReference> mergedModifiedReferences = new HashSet<PdfIndirectReference>(firstPageRevision
+                        .GetModifiedObjects());
+                    mergedModifiedReferences.AddAll(mainRevision.GetModifiedObjects());
+                    documentRevisions[0] = new DocumentRevision(mainRevision.GetEofOffset(), mergedModifiedReferences);
+                    documentRevisions.JRemoveAt(1);
+                }
+            }
+        }
+
+        private static bool IsLinearizationIntroducedBy(PdfDocument document, DocumentRevision revision) {
+            foreach (PdfIndirectReference reference in revision.GetModifiedObjects()) {
+                if (reference.GetOffset() >= revision.GetEofOffset()) {
+                    continue;
+                }
+                PdfObject @object = document.GetPdfObject(reference.GetObjNumber());
+                if (@object is PdfDictionary && ((PdfDictionary)@object).ContainsKey(PdfName.Linearized) && IsReferenceIntroducedBy
+                    (@object.GetIndirectReference(), revision)) {
                     return true;
                 }
-                );
             }
+            return false;
+        }
+
+        private static bool IsSignatureIntroducedBy(PdfDocument document, DocumentRevision revision) {
+            SignatureUtil signatureUtil = new SignatureUtil(document);
+            foreach (String signatureName in signatureUtil.GetSignatureNames()) {
+                PdfSignature signature = signatureUtil.GetSignature(signatureName);
+                // A signature belongs to a revision if the bytes it signs end within that revision.
+                if (signature == null || IsSignedWithin(signature, revision.GetEofOffset())) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool IsSignedWithin(PdfSignature signature, long eofOffset) {
+            PdfArray byteRange = signature.GetByteRange();
+            // A malformed byte range is reported as signed within the revision,
+            // so that the revisions are not merged in broken cases.
+            if (byteRange == null || byteRange.Size() != 4) {
+                return true;
+            }
+            long[] range = new long[4];
+            for (int i = 0; i < range.Length; ++i) {
+                PdfNumber number = byteRange.GetAsNumber(i);
+                if (number == null) {
+                    return true;
+                }
+                range[i] = number.LongValue();
+            }
+            return range[2] + range[3] <= eofOffset;
+        }
+
+        private static bool IsReferenceIntroducedBy(PdfIndirectReference reference, DocumentRevision revision) {
+            if (reference == null) {
+                return false;
+            }
+            // The xref of a linearized first page revision can list objects whose bytes are located after its EOF
+            // (the first page xref index can cover objects of the whole document), so the object also has to be
+            // located before the end of the revision.
+            foreach (PdfIndirectReference modifiedReference in revision.GetModifiedObjects()) {
+                if (modifiedReference.GetObjNumber() == reference.GetObjNumber() && modifiedReference.GetGenNumber() == reference
+                    .GetGenNumber() && modifiedReference.GetOffset() < revision.GetEofOffset()) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private bool ValidateRevision(ValidationReport validationReport, ValidationContext context, PdfDocument documentWithoutRevision
             , PdfDocument documentWithRevision, DocumentRevision currentRevision) {
-            usuallyModifiedObjects = new Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>>(
-                CreateUsuallyModifiedObjectsSet(documentWithoutRevision), CreateUsuallyModifiedObjectsSet(documentWithRevision
-                ));
+            usuallyModifiedObjects = new DocumentRevisionPdfObjectComparator.UsuallyModifiedObjects(new Tuple2<ICollection
+                <PdfIndirectReference>, ICollection<PdfIndirectReference>>(CreateUsuallyModifiedObjectsSet(documentWithoutRevision
+                ), CreateUsuallyModifiedObjectsSet(documentWithRevision)), new Tuple2<ICollection<PdfIndirectReference
+                >, ICollection<PdfIndirectReference>>(CreateStructTreeElementsSet(documentWithoutRevision), CreateStructTreeElementsSet
+                (documentWithRevision)));
             if (!CompareCatalogs(documentWithoutRevision, documentWithRevision, validationReport, context)) {
                 return false;
             }
@@ -586,23 +668,6 @@ namespace iText.Signatures.Validation {
             return new RASInputStream(source);
         }
 
-        private static bool IsLinearizedPdf(PdfDocument firstRevisionDocument) {
-            // The first revision (0 revision if linearized) must not contain any signatures, not linearized otherwise
-            if (!new SignatureUtil(firstRevisionDocument).GetSignatureNames().IsEmpty()) {
-                return false;
-            }
-            for (int i = 0; i < firstRevisionDocument.GetNumberOfPdfObjects(); ++i) {
-                PdfObject @object = firstRevisionDocument.GetPdfObject(i);
-                if (@object is PdfDictionary) {
-                    PdfDictionary dictionary = (PdfDictionary)@object;
-                    if (dictionary.ContainsKey(PdfName.Linearized)) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-
         private static bool IsStructTreeElement(PdfObject @object) {
             if (@object is PdfDictionary) {
                 PdfDictionary objectDictionary = (PdfDictionary)@object;
@@ -614,6 +679,72 @@ namespace iText.Signatures.Validation {
 
         private static PdfObject GetObjectFromStructTreeContent(PdfObject structTreeContent) {
             return structTreeContent is PdfDictionary ? ((PdfDictionary)structTreeContent).Get(PdfName.Obj) : null;
+        }
+
+        private static int CountSignatureAppearanceStreams(SignatureUtil signatureUtil, IList<String> signatures) {
+            int signaturesWithAppearances = 0;
+            foreach (String signatureName in signatures) {
+                PdfDictionary signatureField = signatureUtil.GetSignatureFormFieldDictionary(signatureName);
+                if (HasSignatureAppearanceStream(signatureField)) {
+                    signaturesWithAppearances++;
+                }
+            }
+            return signaturesWithAppearances;
+        }
+
+        private static bool HasSignatureAppearanceStream(PdfDictionary signatureField) {
+            if (signatureField == null) {
+                return false;
+            }
+            PdfObject appearance = signatureField.Get(PdfName.AP);
+            if (appearance != null) {
+                return true;
+            }
+            PdfArray kids = signatureField.GetAsArray(PdfName.Kids);
+            if (kids != null) {
+                for (int i = 0; i < kids.Size(); ++i) {
+                    PdfDictionary kid = kids.GetAsDictionary(i);
+                    if (kid != null && HasSignatureAppearanceStream(kid)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private static bool IsSignatureWidget(PdfDictionary widget) {
+            // We are safe from endless recursion here because we fix it on forms level
+            PdfName widgetType = widget.GetAsName(PdfName.FT);
+            if (PdfName.Sig.Equals(widgetType)) {
+                return true;
+            }
+            else {
+                if (widgetType != null) {
+                    return false;
+                }
+            }
+            PdfDictionary parent = widget.GetAsDictionary(PdfName.Parent);
+            return parent != null && IsSignatureWidget(parent);
+        }
+
+        private static bool HasFieldValue(PdfDictionary widget) {
+            // We are safe from endless recursion here because we fix it on forms level
+            PdfObject fieldValue = widget.Get(PdfName.V);
+            if (fieldValue != null) {
+                return true;
+            }
+            PdfDictionary parent = widget.GetAsDictionary(PdfName.Parent);
+            return parent != null && HasFieldValue(parent);
+        }
+
+        private static PdfObject GetEffectiveFieldProperty(PdfDictionary field, PdfName key) {
+            // We are safe from endless recursion here because we fix it on forms level
+            PdfObject value = field.Get(key);
+            if (value != null) {
+                return value;
+            }
+            PdfDictionary parent = field.GetAsDictionary(PdfName.Parent);
+            return parent != null ? GetEffectiveFieldProperty(parent, key) : null;
         }
 
         private bool StopValidation(ValidationReport result, ValidationContext validationContext) {
@@ -822,6 +953,7 @@ namespace iText.Signatures.Validation {
         private void ResetClassFields() {
             lockedFields.Clear();
             accessPermissions = AccessPermissions.ANNOTATION_MODIFICATION;
+            strictDocumentRevisionsValidation = false;
         }
 
         //
@@ -946,6 +1078,38 @@ namespace iText.Signatures.Validation {
 
         private bool CompareStructTreeElementKids(PdfDictionary previousStructElement, PdfDictionary currentStructElement
             , ValidationReport report) {
+            return CompareStructTreeElementKids(previousStructElement, currentStructElement, report, new HashSet<PdfDictionary
+                >(), new HashSet<PdfDictionary>());
+        }
+
+        private bool CompareStructTreeElementKids(PdfDictionary previousStructElement, PdfDictionary currentStructElement
+            , ValidationReport report, ICollection<PdfDictionary> previousStructElementsInComparison, ICollection<
+            PdfDictionary> currentStructElementsInComparison) {
+            if (previousStructElementsInComparison.Contains(previousStructElement) || currentStructElementsInComparison
+                .Contains(currentStructElement)) {
+                // Structure element is its own descendant. It is already being compared,
+                // the result is going to be calculated there.
+                return true;
+            }
+            if (previousStructElement != DUMMY_STRUCT_TREE_ELEMENT) {
+                previousStructElementsInComparison.Add(previousStructElement);
+            }
+            if (currentStructElement != DUMMY_STRUCT_TREE_ELEMENT) {
+                currentStructElementsInComparison.Add(currentStructElement);
+            }
+            try {
+                return CompareStructTreeElementKidsNotInComparison(previousStructElement, currentStructElement, report, previousStructElementsInComparison
+                    , currentStructElementsInComparison);
+            }
+            finally {
+                previousStructElementsInComparison.Remove(previousStructElement);
+                currentStructElementsInComparison.Remove(currentStructElement);
+            }
+        }
+
+        private bool CompareStructTreeElementKidsNotInComparison(PdfDictionary previousStructElement, PdfDictionary
+             currentStructElement, ValidationReport report, ICollection<PdfDictionary> previousStructElementsInComparison
+            , ICollection<PdfDictionary> currentStructElementsInComparison) {
             PdfArray previousKids;
             if (previousStructElement.Get(PdfName.K) is PdfArray) {
                 previousKids = previousStructElement.GetAsArray(PdfName.K);
@@ -982,7 +1146,7 @@ namespace iText.Signatures.Validation {
                 }
                 if (IsStructTreeElement(previousKid) && IsStructTreeElement(currentKid)) {
                     bool kidsComparisonResult = CompareStructTreeElementKids((PdfDictionary)previousKid, (PdfDictionary)currentKid
-                        , report);
+                        , report, previousStructElementsInComparison, currentStructElementsInComparison);
                     if (removedTaggedObjects.Contains(previousKid)) {
                         i++;
                         continue;
@@ -1006,7 +1170,8 @@ namespace iText.Signatures.Validation {
                     }
                     else {
                         if (IsStructTreeElement(previousKid)) {
-                            CompareStructTreeElementKids((PdfDictionary)previousKid, DUMMY_STRUCT_TREE_ELEMENT, report);
+                            CompareStructTreeElementKids((PdfDictionary)previousKid, DUMMY_STRUCT_TREE_ELEMENT, report, previousStructElementsInComparison
+                                , currentStructElementsInComparison);
                             if (removedTaggedObjects.Contains(previousKid)) {
                                 i++;
                                 continue;
@@ -1014,7 +1179,8 @@ namespace iText.Signatures.Validation {
                             return false;
                         }
                         else {
-                            CompareStructTreeElementKids(DUMMY_STRUCT_TREE_ELEMENT, (PdfDictionary)currentKid, report);
+                            CompareStructTreeElementKids(DUMMY_STRUCT_TREE_ELEMENT, (PdfDictionary)currentKid, report, previousStructElementsInComparison
+                                , currentStructElementsInComparison);
                             if (addedTaggedObjects.Contains(currentKid)) {
                                 j++;
                                 continue;
@@ -1035,7 +1201,8 @@ namespace iText.Signatures.Validation {
             return true;
         }
 
-        private bool CompareStructTreeElements(PdfDictionary previousStructElement, PdfDictionary currentStructElement
+//\cond DO_NOT_DOCUMENT
+        internal virtual bool CompareStructTreeElements(PdfDictionary previousStructElement, PdfDictionary currentStructElement
             , ValidationReport report) {
             PdfDictionary previousStructElementCopy = new PdfDictionary(previousStructElement);
             previousStructElementCopy.Remove(PdfName.K);
@@ -1053,12 +1220,14 @@ namespace iText.Signatures.Validation {
                     .INVALID));
                 return false;
             }
-            return CompareIndirectReferencesObjNums(previousStructElement.Get(PdfName.P), currentStructElement.Get(PdfName
-                .P), report, "Struct tree element parent entry") && CompareIndirectReferencesObjNums(previousStructElement
-                .Get(PdfName.Ref), currentStructElement.Get(PdfName.Ref), report, "Struct tree element ref entry") && 
-                CompareIndirectReferencesObjNums(previousStructElement.Get(PdfName.Pg), currentStructElement.Get(PdfName
-                .Pg), report, "Struct tree element page entry");
+            return DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousStructElement.Get(PdfName
+                .P), currentStructElement.Get(PdfName.P), report, "Struct tree element parent entry") && DocumentRevisionPdfObjectComparator
+                .CompareIndirectReferencesObjNums(previousStructElement.Get(PdfName.Ref), currentStructElement.Get(PdfName
+                .Ref), report, "Struct tree element ref entry") && DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums
+                (previousStructElement.Get(PdfName.Pg), currentStructElement.Get(PdfName.Pg), report, "Struct tree element page entry"
+                );
         }
+//\endcond
 
         private bool CompareStructTreeContents(PdfObject previousStructTreeContent, PdfObject currentStructTreeContent
             , ValidationReport report) {
@@ -1077,9 +1246,10 @@ namespace iText.Signatures.Validation {
                         .INVALID));
                     return false;
                 }
-                return CompareIndirectReferencesObjNums(previousContentDictionary.Get(PdfName.Pg), currentContentDictionary
-                    .Get(PdfName.Pg), report, "Object reference dictionary page entry") && CompareIndirectReferencesObjNums
-                    (previousContentDictionary.Get(PdfName.Obj), currentContentDictionary.Get(PdfName.Obj), report, "Object reference dictionary obj entry"
+                return DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousContentDictionary.Get(
+                    PdfName.Pg), currentContentDictionary.Get(PdfName.Pg), report, "Object reference dictionary page entry"
+                    ) && DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousContentDictionary.Get
+                    (PdfName.Obj), currentContentDictionary.Get(PdfName.Obj), report, "Object reference dictionary obj entry"
                     );
             }
             else {
@@ -1258,8 +1428,8 @@ namespace iText.Signatures.Validation {
                     ), ReportItem.ReportItemStatus.INVALID));
                 return false;
             }
-            PdfObject prevValue = previousField.Get(PdfName.V);
-            PdfObject currValue = currentField.Get(PdfName.V);
+            PdfObject prevValue = GetEffectiveFieldProperty(previousField, PdfName.V);
+            PdfObject currValue = GetEffectiveFieldProperty(currentField, PdfName.V);
             if (PdfName.Sig.Equals(currentField.GetAsName(PdfName.FT))) {
                 if (!CompareSignatureDictionaries(prevValue, currValue, report)) {
                     report.AddReportItem(new ReportItem(FIELD_MDP_CHECK, MessageFormatUtil.Format(LOCKED_FIELD_MODIFIED, fieldName
@@ -1274,9 +1444,26 @@ namespace iText.Signatures.Validation {
                     return false;
                 }
             }
-            if (!CompareIndirectReferencesObjNums(previousField.Get(PdfName.P), currentField.Get(PdfName.P), report, "Page object with which field annotation is associated"
-                ) || !CompareIndirectReferencesObjNums(previousField.Get(PdfName.Parent), currentField.Get(PdfName.Parent
-                ), report, "Form field parent")) {
+            // Here we check all inheritable and inherited field properties, except for V, which is checked above.
+            // Not inherited are checked in the previous step, so we don't need to check them here.
+            foreach (PdfName inheritedKey in INHERITABLE_FIELD_PROPERTIES) {
+                if (PdfName.V.Equals(inheritedKey) || previousField.Get(inheritedKey) != null || currentField.Get(inheritedKey
+                    ) != null) {
+                    continue;
+                }
+                PdfObject prevInherited = GetEffectiveFieldProperty(previousField, inheritedKey);
+                PdfObject currInherited = GetEffectiveFieldProperty(currentField, inheritedKey);
+                if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(prevInherited, currInherited, usuallyModifiedObjects
+                    )) {
+                    report.AddReportItem(new ReportItem(FIELD_MDP_CHECK, MessageFormatUtil.Format(LOCKED_FIELD_MODIFIED, fieldName
+                        ), ReportItem.ReportItemStatus.INVALID));
+                    return false;
+                }
+            }
+            if (!DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousField.Get(PdfName.P), currentField
+                .Get(PdfName.P), report, "Page object with which field annotation is associated") || !DocumentRevisionPdfObjectComparator
+                .CompareIndirectReferencesObjNums(previousField.Get(PdfName.Parent), currentField.Get(PdfName.Parent), 
+                report, "Form field parent")) {
                 report.AddReportItem(new ReportItem(FIELD_MDP_CHECK, MessageFormatUtil.Format(LOCKED_FIELD_MODIFIED, fieldName
                     ), ReportItem.ReportItemStatus.INVALID));
                 return false;
@@ -1388,17 +1575,23 @@ namespace iText.Signatures.Validation {
         private PdfDictionary RetrieveTheSameField(ICollection<PdfDictionary> currFields, PdfDictionary previousField
             ) {
             foreach (PdfDictionary currentField in currFields) {
-                PdfDictionary prevFormDict = CopyFieldDictionary(previousField);
-                PdfDictionary currFormDict = CopyFieldDictionary(currentField);
+                bool allowAPModification = AllowAppearanceModification(previousField, currentField);
+                PdfDictionary prevFormDict = CopyFieldDictionary(previousField, allowAPModification);
+                PdfDictionary currFormDict = CopyFieldDictionary(currentField, allowAPModification);
                 if (DocumentRevisionPdfObjectComparator.ComparePdfObjects(prevFormDict, currFormDict, usuallyModifiedObjects
-                    ) && CompareIndirectReferencesObjNums(prevFormDict.Get(PdfName.Parent), currFormDict.Get(PdfName.Parent
-                    ), new ValidationReport(), "Form field parent") && CompareIndirectReferencesObjNums(prevFormDict.Get(PdfName
-                    .P), currFormDict.Get(PdfName.P), new ValidationReport(), "Page object with which field annotation is associated"
-                    )) {
+                    ) && DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(prevFormDict.Get(PdfName.Parent
+                    ), currFormDict.Get(PdfName.Parent), new ValidationReport(), "Form field parent") && DocumentRevisionPdfObjectComparator
+                    .CompareIndirectReferencesObjNums(prevFormDict.Get(PdfName.P), currFormDict.Get(PdfName.P), new ValidationReport
+                    (), "Page object with which field annotation is associated")) {
                     return currentField;
                 }
             }
             return null;
+        }
+
+        private bool AllowAppearanceModification(PdfDictionary prevField, PdfDictionary currField) {
+            return !strictDocumentRevisionsValidation || !IsSignatureWidget(prevField) || !IsSignatureWidget(currField
+                ) || !HasFieldValue(prevField) || !HasFieldValue(currField);
         }
 
         /// <summary>DocMDP level &gt;= 2 allows setting values of the fields and accordingly update the widget appearances of them.
@@ -1436,8 +1629,8 @@ namespace iText.Signatures.Validation {
                 }
             }
             else {
-                if (GetAccessPermissions() == AccessPermissions.NO_CHANGES_PERMITTED && !DocumentRevisionPdfObjectComparator.ComparePdfObjects
-                    (prevValue, currValue, usuallyModifiedObjects)) {
+                if (GetAccessPermissions() == AccessPermissions.NO_CHANGES_PERMITTED && !DocumentRevisionPdfObjectComparator
+                    .ComparePdfObjects(prevValue, currValue, usuallyModifiedObjects)) {
                     return false;
                 }
             }
@@ -1490,8 +1683,9 @@ namespace iText.Signatures.Validation {
                     // Apart from the data, dictionaries are expected to be equal. Data is an indirect reference
                     // to the object in the document upon which the object modification analysis should be performed.
                     if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousReferenceCopy, currentReferenceCopy, usuallyModifiedObjects
-                        ) || !CompareIndirectReferencesObjNums(previousReferences.GetAsDictionary(i).Get(PdfName.Data), currentReferences
-                        .GetAsDictionary(i).Get(PdfName.Data), report, "Data entry in the signature reference dictionary")) {
+                        ) || !DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousReferences.GetAsDictionary
+                        (i).Get(PdfName.Data), currentReferences.GetAsDictionary(i).Get(PdfName.Data), report, "Data entry in the signature reference dictionary"
+                        )) {
                         report.AddReportItem(new ReportItem(DOC_MDP_CHECK, REFERENCE_REMOVED, ReportItem.ReportItemStatus.INVALID)
                             );
                         return false;
@@ -1503,7 +1697,8 @@ namespace iText.Signatures.Validation {
 
         private bool CompareWidgets(PdfArray prevFields, PdfArray currFields, ValidationReport report) {
             if (GetAccessPermissions() == AccessPermissions.ANNOTATION_MODIFICATION) {
-                return true;
+                return !strictDocumentRevisionsValidation || VerifySignatureWidgetAppearances(prevFields, currFields, report
+                    );
             }
             IList<PdfDictionary> prevAnnots = PopulateWidgetAnnotations(prevFields);
             IList<PdfDictionary> currAnnots = PopulateWidgetAnnotations(currFields);
@@ -1513,14 +1708,16 @@ namespace iText.Signatures.Validation {
                 return false;
             }
             for (int i = 0; i < prevAnnots.Count; i++) {
+                bool allowAPModification = AllowAppearanceModification(prevAnnots[i], currAnnots[i]);
                 PdfDictionary prevAnnot = new PdfDictionary(prevAnnots[i]);
-                RemoveAppearanceRelatedProperties(prevAnnot);
+                RemoveAppearanceRelatedProperties(prevAnnot, allowAPModification);
                 PdfDictionary currAnnot = new PdfDictionary(currAnnots[i]);
-                RemoveAppearanceRelatedProperties(currAnnot);
+                RemoveAppearanceRelatedProperties(currAnnot, allowAPModification);
                 if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(prevAnnot, currAnnot, usuallyModifiedObjects) ||
-                     !CompareIndirectReferencesObjNums(prevAnnots[i].Get(PdfName.P), currAnnots[i].Get(PdfName.P), report, 
-                    "Page object with which annotation is associated") || !CompareIndirectReferencesObjNums(prevAnnots[i].
-                    Get(PdfName.Parent), currAnnots[i].Get(PdfName.Parent), report, "Annotation parent")) {
+                     !DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(prevAnnots[i].Get(PdfName.P), currAnnots
+                    [i].Get(PdfName.P), report, "Page object with which annotation is associated") || !DocumentRevisionPdfObjectComparator
+                    .CompareIndirectReferencesObjNums(prevAnnots[i].Get(PdfName.Parent), currAnnots[i].Get(PdfName.Parent)
+                    , report, "Annotation parent")) {
                     report.AddReportItem(new ReportItem(DOC_MDP_CHECK, ANNOTATIONS_MODIFIED, ReportItem.ReportItemStatus.INVALID
                         ));
                     return false;
@@ -1529,6 +1726,51 @@ namespace iText.Signatures.Validation {
                 checkedAnnots.Add(currAnnots[i]);
             }
             return true;
+        }
+
+        private bool VerifySignatureWidgetAppearances(PdfArray prevFields, PdfArray currFields, ValidationReport report
+            ) {
+            IList<PdfDictionary> prevSignatureWidgets = PopulateWidgetAnnotations(prevFields).Where((widget) => iText.Signatures.Validation.DocumentRevisionsValidator
+                .IsSignatureWidget(widget)).ToList();
+            IList<PdfDictionary> currSignatureWidgets = PopulateWidgetAnnotations(currFields).Where((widget) => iText.Signatures.Validation.DocumentRevisionsValidator
+                .IsSignatureWidget(widget)).ToList();
+            ICollection<PdfDictionary> currSignatureWidgetsSet = new HashSet<PdfDictionary>(currSignatureWidgets);
+            IList<PdfDictionary> matchedSignatureFields = new List<PdfDictionary>(currSignatureWidgets.Count);
+            foreach (PdfDictionary prevWidget in prevSignatureWidgets) {
+                PdfDictionary currWidget = RetrieveTheSameField(currSignatureWidgetsSet, prevWidget);
+                if (currWidget == null) {
+                    report.AddReportItem(new ReportItem(DOC_MDP_CHECK, STRICT_ANNOTATIONS_MODIFIED, ReportItem.ReportItemStatus
+                        .INVALID));
+                    return false;
+                }
+                matchedSignatureFields.Add(GetSignatureField(currWidget));
+                currSignatureWidgetsSet.Remove(currWidget);
+            }
+            // Go over remaining widgets and check if they belong to previously signed fields.
+            // If yes, then it is not allowed to modify them (in strict mode), a new kid was added.
+            foreach (PdfDictionary currWidget in currSignatureWidgetsSet) {
+                if (BelongsToField(currWidget, matchedSignatureFields)) {
+                    report.AddReportItem(new ReportItem(DOC_MDP_CHECK, STRICT_ANNOTATIONS_MODIFIED, ReportItem.ReportItemStatus
+                        .INVALID));
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static PdfDictionary GetSignatureField(PdfDictionary widget) {
+            PdfDictionary field = widget.GetAsDictionary(PdfName.Parent);
+            return field == null ? widget : field;
+        }
+
+        private static bool BelongsToField(PdfDictionary widget, IList<PdfDictionary> signatureFields) {
+            PdfDictionary currField = GetSignatureField(widget);
+            foreach (PdfDictionary field in signatureFields) {
+                if (field == currField) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private bool ComparePages(PdfDictionary prevPages, PdfDictionary currPages, ValidationReport report) {
@@ -1546,8 +1788,8 @@ namespace iText.Signatures.Validation {
             currentPagesCopy.Remove(PdfName.Kids);
             currentPagesCopy.Remove(PdfName.Parent);
             if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPagesCopy, currentPagesCopy, usuallyModifiedObjects
-                ) || !CompareIndirectReferencesObjNums(prevPages.Get(PdfName.Parent), currPages.Get(PdfName.Parent), report
-                , "Page tree node parent")) {
+                ) || !DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(prevPages.Get(PdfName.Parent
+                ), currPages.Get(PdfName.Parent), report, "Page tree node parent")) {
                 report.AddReportItem(new ReportItem(DOC_MDP_CHECK, PAGES_MODIFIED, ReportItem.ReportItemStatus.INVALID));
                 return false;
             }
@@ -1579,8 +1821,8 @@ namespace iText.Signatures.Validation {
                     currentPageCopy.Remove(PdfName.StructParents);
                     currentPageCopy.Remove(PdfName.Tabs);
                     if (!DocumentRevisionPdfObjectComparator.ComparePdfObjects(previousPageCopy, currentPageCopy, usuallyModifiedObjects
-                        ) || !CompareIndirectReferencesObjNums(previousKid.Get(PdfName.Parent), currentKid.Get(PdfName.Parent)
-                        , report, "Page parent")) {
+                        ) || !DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(previousKid.Get(PdfName.Parent
+                        ), currentKid.Get(PdfName.Parent), report, "Page parent")) {
                         report.AddReportItem(new ReportItem(DOC_MDP_CHECK, PAGE_MODIFIED, ReportItem.ReportItemStatus.INVALID));
                         return false;
                     }
@@ -1671,32 +1913,13 @@ namespace iText.Signatures.Validation {
                 }
             }
             return DocumentRevisionPdfObjectComparator.ComparePdfObjects(prevAnnotCopy, currAnnotCopy, usuallyModifiedObjects
-                ) && CompareIndirectReferencesObjNums(prevAnnot.Get(PdfName.P), currAnnot.Get(PdfName.P), report, "Page object with which annotation is associated"
-                ) && CompareIndirectReferencesObjNums(prevAnnot.Get(PdfName.Parent), currAnnot.Get(PdfName.Parent), report
+                ) && DocumentRevisionPdfObjectComparator.CompareIndirectReferencesObjNums(prevAnnot.Get(PdfName.P), currAnnot
+                .Get(PdfName.P), report, "Page object with which annotation is associated") && DocumentRevisionPdfObjectComparator
+                .CompareIndirectReferencesObjNums(prevAnnot.Get(PdfName.Parent), currAnnot.Get(PdfName.Parent), report
                 , "Annotation parent");
         }
 
         // Compare catalogs util methods section:
-        private bool CompareIndirectReferencesObjNums(PdfObject prevObj, PdfObject currObj, ValidationReport report
-            , String type) {
-            if (prevObj == null ^ currObj == null) {
-                return false;
-            }
-            if (prevObj == null) {
-                return true;
-            }
-            PdfIndirectReference prevObjRef = prevObj.GetIndirectReference();
-            PdfIndirectReference currObjRef = currObj.GetIndirectReference();
-            if (prevObjRef == null || currObjRef == null) {
-                if (report != null) {
-                    report.AddReportItem(new ReportItem(DOC_MDP_CHECK, MessageFormatUtil.Format(DIRECT_OBJECT, type), ReportItem.ReportItemStatus
-                        .INVALID));
-                }
-                return false;
-            }
-            return DocumentRevisionPdfObjectComparator.IsSameReference(prevObjRef, currObjRef);
-        }
-
         /// <summary>
         /// DocMDP level &lt;=2 allows adding new fields in the following cases:
         /// docMDP level 1: allows adding only DocTimeStamp signature fields;
@@ -1789,34 +2012,40 @@ namespace iText.Signatures.Validation {
             return acroFormCopy;
         }
 
-        private PdfDictionary CopyFieldDictionary(PdfDictionary field) {
+        private PdfDictionary CopyFieldDictionary(PdfDictionary field, bool allowAppearanceModification) {
             PdfDictionary formDict = new PdfDictionary(field);
             formDict.Remove(PdfName.V);
             // Value for the choice fields could be specified by the /I key.
             formDict.Remove(PdfName.I);
-            formDict.Remove(PdfName.Parent);
             formDict.Remove(PdfName.Kids);
             // Remove also annotation related properties (e.g. in case of the merged field).
-            RemoveAppearanceRelatedProperties(formDict);
+            RemoveAppearanceRelatedProperties(formDict, allowAppearanceModification);
             return formDict;
         }
 
-        private void RemoveAppearanceRelatedProperties(PdfDictionary annotDict) {
-            annotDict.Remove(PdfName.P);
-            annotDict.Remove(PdfName.Parent);
+        private void RemoveAppearanceRelatedProperties(PdfDictionary annotDict, bool allowAppearanceModification) {
             if (GetAccessPermissions() == AccessPermissions.FORM_FIELDS_MODIFICATION) {
-                annotDict.Remove(PdfName.AP);
+                if (allowAppearanceModification) {
+                    // Do not allow to modify AP of signature field in strict mode
+                    annotDict.Remove(PdfName.AP);
+                }
                 annotDict.Remove(PdfName.AS);
                 annotDict.Remove(PdfName.M);
                 annotDict.Remove(PdfName.F);
             }
-            if (GetAccessPermissions() == AccessPermissions.ANNOTATION_MODIFICATION) {
-                foreach (PdfName key in new PdfDictionary(annotDict).KeySet()) {
-                    if (!PdfFormField.GetFormFieldKeys().Contains(key)) {
-                        annotDict.Remove(key);
+            else {
+                if (GetAccessPermissions() == AccessPermissions.ANNOTATION_MODIFICATION) {
+                    foreach (PdfName key in new PdfDictionary(annotDict).KeySet()) {
+                        if (!PdfFormField.GetFormFieldKeys().Contains(key) && (!PdfName.AP.Equals(key) || allowAppearanceModification
+                            )) {
+                            // Do not allow to modify AP of signature field in strict mode
+                            annotDict.Remove(key);
+                        }
                     }
                 }
             }
+            annotDict.Remove(PdfName.P);
+            annotDict.Remove(PdfName.Parent);
         }
 
         //
@@ -1824,6 +2053,41 @@ namespace iText.Signatures.Validation {
         // Allowed references section:
         //
         //
+        private static ICollection<PdfIndirectReference> CreateStructTreeElementsSet(PdfDocument document) {
+            ICollection<PdfIndirectReference> structTreeElementsSet = new HashSet<PdfIndirectReference>();
+            PdfDictionary structTreeRoot = document.GetCatalog().GetPdfObject().GetAsDictionary(PdfName.StructTreeRoot
+                );
+            if (structTreeRoot != null) {
+                AddStructTreeElementsToSet(structTreeRoot.Get(PdfName.K), structTreeElementsSet);
+            }
+            return structTreeElementsSet;
+        }
+
+        private static void AddStructTreeElementsToSet(PdfObject structTreeKids, ICollection<PdfIndirectReference>
+             set) {
+            if (structTreeKids == null) {
+                return;
+            }
+            PdfArray structTreeKidsArray = structTreeKids is PdfArray ? (PdfArray)structTreeKids : new PdfArray(structTreeKids
+                );
+            foreach (PdfObject kid in structTreeKidsArray) {
+                // Only objects, which can actually be structure elements, are collected. Other struct tree kids
+                // (e.g. content items or any other objects, which are not dictionaries) are not expected to be
+                // modified anywhere else, so they are compared as is later.
+                if (kid is PdfStream || !IsStructTreeElement(kid)) {
+                    continue;
+                }
+                PdfIndirectReference kidReference = kid.GetIndirectReference();
+                bool alreadyPresent = set.Contains(kidReference);
+                if (kidReference != null) {
+                    set.Add(kidReference);
+                }
+                if (kidReference == null || !alreadyPresent) {
+                    AddStructTreeElementsToSet(((PdfDictionary)kid).Get(PdfName.K), set);
+                }
+            }
+        }
+
         private ICollection<PdfIndirectReference> CreateUsuallyModifiedObjectsSet(PdfDocument document) {
             ICollection<PdfIndirectReference> usuallyModifiedObjectsSet = new HashSet<PdfIndirectReference>();
             usuallyModifiedObjectsSet.Add(document.GetCatalog().GetPdfObject().GetIndirectReference());
@@ -1836,36 +2100,8 @@ namespace iText.Signatures.Validation {
             }
             if (catalog.Get(PdfName.StructTreeRoot) != null) {
                 usuallyModifiedObjectsSet.Add(catalog.Get(PdfName.StructTreeRoot).GetIndirectReference());
-                if (catalog.GetAsDictionary(PdfName.StructTreeRoot) != null && catalog.GetAsDictionary(PdfName.StructTreeRoot
-                    ).Get(PdfName.K) != null) {
-                    AddStructTreeElementsToSet(catalog.GetAsDictionary(PdfName.StructTreeRoot).Get(PdfName.K), usuallyModifiedObjectsSet
-                        );
-                }
             }
             return usuallyModifiedObjectsSet;
-        }
-
-        private void AddStructTreeElementsToSet(PdfObject structTreeRootKids, ICollection<PdfIndirectReference> set
-            ) {
-            if (structTreeRootKids is PdfArray) {
-                set.Add(structTreeRootKids.GetIndirectReference());
-                AddStructTreeElementsToSet((PdfArray)structTreeRootKids, set);
-            }
-            else {
-                AddStructTreeElementsToSet(new PdfArray(structTreeRootKids), set);
-            }
-        }
-
-        private void AddStructTreeElementsToSet(PdfArray structTreeRootKids, ICollection<PdfIndirectReference> set
-            ) {
-            foreach (PdfObject kid in structTreeRootKids) {
-                if (kid != null) {
-                    set.Add(kid.GetIndirectReference());
-                    if (IsStructTreeElement(kid) && ((PdfDictionary)kid).Get(PdfName.K) != null) {
-                        AddStructTreeElementsToSet(((PdfDictionary)kid).Get(PdfName.K), set);
-                    }
-                }
-            }
         }
 
         private void AddPageEntriesToSet(PdfDictionary page, ICollection<PdfIndirectReference> set) {
@@ -2070,6 +2306,11 @@ namespace iText.Signatures.Validation {
             > allowedReferences) {
             foreach (PdfObject kid in structTreeRootKids) {
                 if (kid != null) {
+                    if (kid.GetIndirectReference() != null && allowedReferences.Any((reference) => DocumentRevisionPdfObjectComparator
+                        .IsSameReference(reference, kid.GetIndirectReference()))) {
+                        // Required to not end up in an infinite loop.
+                        continue;
+                    }
                     allowedReferences.Add(kid.GetIndirectReference());
                     if (IsStructTreeElement(kid)) {
                         PdfDictionary structTreeElementCopy = new PdfDictionary((PdfDictionary)kid);
@@ -2189,8 +2430,8 @@ namespace iText.Signatures.Validation {
              dictionary) {
             foreach (KeyValuePair<PdfName, PdfObject> entry in dictionary.EntrySet()) {
                 PdfObject value = entry.Value;
-                if (value.GetIndirectReference() != null && allowedReferences.Any((reference) => DocumentRevisionPdfObjectComparator.IsSameReference
-                    (reference, value.GetIndirectReference()))) {
+                if (value.GetIndirectReference() != null && allowedReferences.Any((reference) => DocumentRevisionPdfObjectComparator
+                    .IsSameReference(reference, value.GetIndirectReference()))) {
                     // Required to not end up in an infinite loop.
                     continue;
                 }
@@ -2208,8 +2449,8 @@ namespace iText.Signatures.Validation {
             ) {
             for (int i = 0; i < pdfArray.Size(); ++i) {
                 PdfObject arrayEntry = pdfArray.Get(i);
-                if (arrayEntry.GetIndirectReference() != null && allowedReferences.Any((reference) => DocumentRevisionPdfObjectComparator.IsSameReference
-                    (reference, arrayEntry.GetIndirectReference()))) {
+                if (arrayEntry.GetIndirectReference() != null && allowedReferences.Any((reference) => DocumentRevisionPdfObjectComparator
+                    .IsSameReference(reference, arrayEntry.GetIndirectReference()))) {
                     // Required to not end up in an infinite loop.
                     continue;
                 }

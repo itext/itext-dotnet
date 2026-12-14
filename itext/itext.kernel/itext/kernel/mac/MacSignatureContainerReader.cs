@@ -66,6 +66,15 @@ namespace iText.Kernel.Mac {
         }
 //\endcond
 
+//\cond DO_NOT_DOCUMENT
+        internal override byte[] ParseExcludedValue(PdfDictionary authDictionary) {
+            PdfDictionary signatureDictionary = GetSignatureDictionary(authDictionary);
+            PdfString contentsString = signatureDictionary.GetAsString(PdfName.Contents);
+            contentsString.MarkAsUnencryptedObject();
+            return contentsString.GetValueBytes();
+        }
+//\endcond
+
         private static byte[] ParseSignatureValueFromSignatureContainer(byte[] signature) {
             try {
                 IAsn1Sequence signerInfoSeq = ParseSignerInfoSequence(signature);

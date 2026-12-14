@@ -37,9 +37,10 @@ namespace iText.Signatures.Validation {
             stream2.SetData(new byte[] { 0x01, 0x02, 0x03 });
             stream2.Put(PdfName.Filter, PdfName.JBIG2Decode);
             NUnit.Framework.Assert.DoesNotThrow(() => {
-                DocumentRevisionPdfObjectComparator.ComparePdfObjects(stream1, stream2, new Tuple2<ICollection<PdfIndirectReference
-                    >, ICollection<PdfIndirectReference>>(new HashSet<PdfIndirectReference>(), new HashSet<PdfIndirectReference
-                    >()));
+                DocumentRevisionPdfObjectComparator.ComparePdfObjects(stream1, stream2, new DocumentRevisionPdfObjectComparator.UsuallyModifiedObjects
+                    (new Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference>>(new HashSet<PdfIndirectReference
+                    >(), new HashSet<PdfIndirectReference>()), new Tuple2<ICollection<PdfIndirectReference>, ICollection<PdfIndirectReference
+                    >>(new HashSet<PdfIndirectReference>(), new HashSet<PdfIndirectReference>())));
             }
             );
         }
