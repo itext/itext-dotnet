@@ -1,0 +1,27 @@
+<!--
+    Trimmer roots of the NativeAOT run of the tests, see the NativeAOT section of itext.tests/Directory.Build.props.
+    What BUILDING.md (Building AOT) asks of an AOT application that uses iText, so the tests run like in one.
+    A test project that does not use one of the assemblies does not compile it in, the entry is then ignored.
+-->
+<linker>
+    <!-- Loaded with reflection by DIContainerConfigurations -->
+    <assembly fullname="itext.kernel">
+        <type fullname="iText.Kernel.Utils.RegisterDefaultDiContainer" preserve="all"/>
+    </assembly>
+    <assembly fullname="itext.forms">
+        <type fullname="iText.Forms.Util.RegisterDefaultDiContainer" preserve="all"/>
+    </assembly>
+    <assembly fullname="itext.layout">
+        <type fullname="iText.Layout.Utils.RegisterDefaultDiContainer" preserve="all"/>
+    </assembly>
+    <assembly fullname="itext.webp-image-support">
+        <type fullname="iText.Webpimagesupport.WebPLoader" preserve="all"/>
+    </assembly>
+    <!-- Assemblies of resources only, which would otherwise be left out with their resources -->
+    <assembly fullname="itext.font_asian">
+        <type fullname="iText.FontAsian.FontAsianDummyInitializer" preserve="all"/>
+    </assembly>
+    <assembly fullname="itext.hyph">
+        <type fullname="iText.Hyph.HyphDummyInitializer" preserve="all"/>
+    </assembly>
+</linker>

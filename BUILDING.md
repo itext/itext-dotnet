@@ -77,6 +77,9 @@ To fix usage within iText you need some additional annotations so the algorithms
   <assembly fullname="itext.forms">
     <type fullname="iText.Forms.Util.RegisterDefaultDiContainer" preserve="all" />
   </assembly>
+  <assembly fullname="itext.layout">
+    <type fullname="iText.Layout.Utils.RegisterDefaultDiContainer" preserve="all" />
+  </assembly>
 </linker>
 ```
 If you didn't set up an `ILLink descriptors file` already for your project you can do it by adding a file called `ILLink.Descriptors.xml` and adding the required configuration to you `project.csrpoj` file.
@@ -100,6 +103,38 @@ new iText.Hyph.HyphDummyInitializer(); // Hyph module
     <type fullname="iText.Webpimagesupport.WebPLoader" preserve="all" />
 </assembly>
 ```
+
+
+# Testing AOT
+
+The `net10.0` tests can also run as NativeAOT executables, to check that iText still works when it is compiled ahead
+of time and trimmed. This is opt-in with `-p:AotTests=true`; a normal build and `dotnet test` are not affected.
+Like any AOT build, it needs a native toolchain: clang or gcc on Linux, the Visual Studio C++ build tools on Windows.
+
+Run all test projects (Release by default):
+```
+dotnet build itext.tests/aot-tests.proj
+```
+Run one test project:
+```
+dotnet publish itext.tests/itext.kernel.tests/itext.kernel.tests.csproj -f net10.0 -c Release -p:AotTests=true
+```
+Each test project is compiled into a native executable in `bin/Release/net10.0/<rid>/publish`, which is run right after
+the publish. It prints the failed tests and a summary, and the build fails when a test fails. The executable can also
+be started again directly, without compiling it again.
+
+How it works:
+- `dotnet test` cannot run a native executable, so `itext.tests/AotTestRunner.cs` is the entry point of the
+  executable. It runs the NUnit tests of the assembly with the NUnit builders, so attributes like `SetUp` and
+  `TestCaseSource` keep working, and in the same order as `dotnet test`.
+- Some tests cannot pass in a native executable because of how the test is written (for example reflection on the
+  test itself), these are listed in `NotRunnableTests` of `AotTestRunner` and reported as skipped. A test that fails
+  because of iText does not belong there.
+- The test assembly and NUnit are not trimmed, so every test is found. The iText assemblies are trimmed like in any AOT
+  application.
+- The test run does what this file asks of an AOT application (see Building AOT), with
+  `itext.tests/AotTests.ILLink.Descriptors.xml` and the `DynamicDependency` attributes of `AotTestRunner`. When the
+  instructions for applications change, update them there too.
 
 
 

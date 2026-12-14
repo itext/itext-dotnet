@@ -128,7 +128,8 @@ namespace iText.Test
             var loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();
             foreach (var asm in loadedAssemblies)
             {
-                if (asm.IsDynamic || !asm.CodeBase.ToLower().EndsWith("tests.dll"))
+                // The name instead of the file of the assembly, which an assembly compiled into a NativeAOT executable does not have
+                if (asm.IsDynamic || !asm.GetName().Name.EndsWith("tests", StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }

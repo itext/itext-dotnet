@@ -15,4 +15,43 @@
             <VSTestTestAdapterPath>$(TargetDir);$(TeamCityVSTestAdapterPath)</VSTestTestAdapterPath>
         </PropertyGroup>
     </Target>
+
+    <!--
+        Logs the output of a test run the way dotnet test does, as a TLTESTOUTPUT message. The terminal logger, the
+        default of dotnet in an interactive terminal, does not show the output of Exec nor a high importance message,
+        but it does show this message for a project that runs tests. Other loggers show it as a high importance message.
+    -->
+    <UsingTask TaskName="LogTestOutput" TaskFactory="RoslynCodeTaskFactory"
+               AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+        <ParameterGroup>
+            <Text ParameterType="System.String" Required="true"/>
+        </ParameterGroup>
+        <Task>
+            <Code Type="Fragment" Language="cs"><![CDATA[
+                BuildEngine.LogMessageEvent(new ExtendedBuildMessageEventArgs("TLTESTOUTPUT", Text, null, null,
+                    MessageImportance.High));
+            ]]></Code>
+        </Task>
+    </UsingTask>
+
+    <!-- Runs the tests compiled into a native executable, see the NativeAOT section of Directory.Build.props -->
+    <Target Name="RunAotTests" AfterTargets="Publish" Condition=" '$(PublishAot)' == 'true' AND '$(AotTests)' == 'true' ">
+        <PropertyGroup>
+            <!-- Like dotnet test, which runs the tests in their output directory -->
+            <AotTestsDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))</AotTestsDirectory>
+        </PropertyGroup>
+        <!--
+            The empty target of the SDK that dotnet test also calls before it runs the tests, it marks this project as
+            one that runs tests for the terminal logger, so that it shows the output of LogTestOutput
+        -->
+        <CallTarget Targets="_TestRunStart"/>
+        <Exec Command="&quot;$(AotTestsDirectory)$(TargetName)$(NativeBinaryExt)&quot;" WorkingDirectory="$(AotTestsDirectory)"
+              ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
+            <Output TaskParameter="ConsoleOutput" ItemName="AotTestsOutput"/>
+            <Output TaskParameter="ExitCode" PropertyName="AotTestsExitCode"/>
+        </Exec>
+        <!-- Also when the tests pass, to show that they ran as a native executable and how many -->
+        <LogTestOutput Text="@(AotTestsOutput, '%0A')"/>
+        <Error Condition=" '$(AotTestsExitCode)' != '0' " Text="The NativeAOT tests of $(TargetName) failed, see the output above"/>
+    </Target>
 </Project>

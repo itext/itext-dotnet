@@ -1,0 +1,32 @@
+<Project DefaultTargets="Build">
+    <!--
+        Runs the net10.0 tests of all test projects as NativeAOT executables, see the NativeAOT section of
+        Directory.Build.props: dotnet build itext.tests/aot-tests.proj
+        The solution cannot be published for net10.0 instead, the iText projects do not target it.
+        One test project only: dotnet publish itext.tests/itext.kernel.tests/itext.kernel.tests.csproj -f net10.0 -c Release -p:AotTests=true
+    -->
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+        <!--
+            _IsPublishing like dotnet publish, also for the restore: PublishAot only compiles to native code (for the
+            runtime of this machine) with it
+        -->
+        <AotTestsProperties>AotTests=true;Configuration=$(Configuration);_IsPublishing=true</AotTestsProperties>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AotTestProject Include="$(MSBuildThisFileDirectory)*/*tests.csproj"/>
+    </ItemGroup>
+
+    <Target Name="Restore">
+        <!-- A new session id so the restore is not taken from the cache of an earlier evaluation -->
+        <MSBuild Projects="@(AotTestProject)" Targets="Restore"
+                 Properties="$(AotTestsProperties);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())"/>
+    </Target>
+
+    <!-- One test project after the other: compiling one to native code already takes a lot of memory and cores -->
+    <Target Name="Build">
+        <MSBuild Projects="@(AotTestProject)" Targets="Publish" BuildInParallel="false"
+                 Properties="$(AotTestsProperties);TargetFramework=net10.0"/>
+    </Target>
+</Project>

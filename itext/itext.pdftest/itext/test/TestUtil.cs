@@ -31,6 +31,11 @@ namespace iText.Test {
 
         private static Func<String, String> resourceLocator = (path) =>
         {
+            // A test compiled into a NativeAOT executable has no assembly location, it runs in the output directory
+            if (String.IsNullOrEmpty(path))
+            {
+                path = AppContext.BaseDirectory;
+            }
             DirectoryInfo projectDirectoryInfo = new DirectoryInfo(path);
             while (!projectDirectoryInfo.Name.Equals("bin", StringComparison.OrdinalIgnoreCase))
             {
