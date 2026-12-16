@@ -177,14 +177,17 @@ public static class AotTestRunner {
         private const String REFLECTION_JSON = "Not run under NativeAOT: uses reflection based System.Text.Json "
             + "(JsonUtil without an IJsonTypeInfoResolver), which NativeAOT disables";
 
+        private const String REFLECTION_FIELDS = "Not run under NativeAOT: reads the fields of iText classes with "
+            + "reflection, which trimming removes";
+
         private static readonly Dictionary<String, String> REASONS = new Dictionary<String, String> {
             { "iText.Commons.Utils.ZipFileWriterTest.AddJsonEntryTest", REFLECTION_JSON },
             { "iText.Commons.Utils.ZipFileWriterTest.AddEntryWithSameFilePathTwiceTest", REFLECTION_JSON },
             { "iText.Commons.Utils.ZipFileWriterTest.AddSeveralEntriesToZipTest", REFLECTION_JSON },
             { "iText.Signatures.Sign.TwoPhaseSigningTest.TestWithCMS",
                 "Not run under NativeAOT: reads its key with XmlSerializer, which needs runtime code generation" },
-            { "iText.StyledXmlParser.Jsoup.Parser.HtmlTreeBuilderStateTest.EnsureArraysAreSorted",
-                "Not run under NativeAOT: reads private fields of iText classes with reflection, which trimming removes" },
+            { "Org.Jsoup.Parser.HtmlTreeBuilderStateTest.EnsureArraysAreSorted", REFLECTION_FIELDS },
+            { "Org.Jsoup.Parser.HtmlTreeBuilderTest.EnsureSearchArraysAreSorted", REFLECTION_FIELDS },
         };
 
         /// <summary>Marks the not runnable tests among the given test and its descendants as ignored.</summary>
