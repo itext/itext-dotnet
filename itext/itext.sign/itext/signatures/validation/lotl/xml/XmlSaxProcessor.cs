@@ -28,14 +28,40 @@ using iText.Kernel.Exceptions;
 
 namespace iText.Signatures.Validation.Lotl.Xml {
     internal class XmlSaxProcessor {
+        private const String XMLDSIG_NAMESPACE = "http://www.w3.org/2000/09/xmldsig#";
+        private const String SIGNATURE_TAG = "Signature";
+
+        /// <summary>Processes the XML document from the given input stream using the provided handler.</summary>
+        /// <remarks>
+        /// Processes the XML document from the given input stream using the provided handler.
+        /// <para />
+        /// Content of the
+        /// <c>ds:Signature</c>
+        /// element is not reported to the handler: an enveloped signature does not
+        /// cover the signature element itself, so that content carries no integrity guarantee.
+        /// </remarks>
+        /// <param name="inputStream">the input stream containing the XML document</param>
+        /// <param name="handler">the handler to process the XML elements</param>
         public virtual void Process(Stream inputStream, IDefaultXmlHandler handler) {
             XmlReaderSettings settings = new XmlReaderSettings();
             settings.Async = true;
+            // Number of elements currently open, starting from the outermost signature element. 0 means outside of it.
+            int signatureDepth = 0;
             try {
                 using (XmlReader reader = XmlReader.Create(inputStream, settings)) {
                     while (reader.Read()) {
                         switch (reader.NodeType) {
                             case XmlNodeType.Element:
+                                // XmlReader reports <a/> as a single Element node with no matching EndElement,
+                                // so an empty element must not change the depth.
+                                bool isEmptyElement = reader.IsEmptyElement;
+                                if (signatureDepth > 0 || (SIGNATURE_TAG.Equals(reader.LocalName)
+                                    && XMLDSIG_NAMESPACE.Equals(reader.NamespaceURI))) {
+                                    if (!isEmptyElement) {
+                                        ++signatureDepth;
+                                    }
+                                    break;
+                                }
                                 Dictionary<string, string> attributes = new Dictionary<string, string>();
                                 string name = reader.Name;
                                 if (reader.HasAttributes) {
@@ -49,10 +75,17 @@ namespace iText.Signatures.Validation.Lotl.Xml {
                                     attributes);
                                 break;
                             case XmlNodeType.Text:
+                                if (signatureDepth > 0) {
+                                    break;
+                                }
                                 String value = reader.Value;
                                 handler.Characters(value.ToCharArray(0, value.Length), 0, value.Length);
                                 break;
                             case XmlNodeType.EndElement:
+                                if (signatureDepth > 0) {
+                                    --signatureDepth;
+                                    break;
+                                }
                                 handler.EndElement(reader.BaseURI, RemoveNamespace(reader.Name), reader.Name);
                                 break;
                             default:

@@ -51,7 +51,7 @@ namespace iText.Signatures.Validation.Lotl {
             String xmlPath = SOURCE_FOLDER + "eu-lotl.xml";
             IList<IX509Certificate> certificateList = new XmlCertificateRetriever(new XmlDefaultCertificateHandler()).
                 GetCertificates(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(xmlPath)));
-            NUnit.Framework.Assert.AreEqual(142, certificateList.Count);
+            NUnit.Framework.Assert.AreEqual(141, certificateList.Count);
         }
 
         [NUnit.Framework.Test]
@@ -61,7 +61,7 @@ namespace iText.Signatures.Validation.Lotl {
                 ());
             IList<IX509Certificate> certificateList = xmlCertificateRetriever.GetCertificates(iText.Commons.Utils.FileUtil.GetInputStreamForFile
                 (System.IO.Path.Combine(xmlPath)));
-            NUnit.Framework.Assert.AreEqual(126, certificateList.Count);
+            NUnit.Framework.Assert.AreEqual(125, certificateList.Count);
             IServiceContext context = xmlCertificateRetriever.GetServiceContexts()[0];
             NUnit.Framework.Assert.IsNotNull(context);
             NUnit.Framework.Assert.IsTrue(typeof(SimpleServiceContext) == context.GetType());
@@ -72,7 +72,7 @@ namespace iText.Signatures.Validation.Lotl {
             String xmlPath = SOURCE_FOLDER + "austriaTrustedList.xml";
             IList<IX509Certificate> certificateList = new XmlCertificateRetriever(new XmlDefaultCertificateHandler()).
                 GetCertificates(iText.Commons.Utils.FileUtil.GetInputStreamForFile(System.IO.Path.Combine(xmlPath)));
-            NUnit.Framework.Assert.AreEqual(104, certificateList.Count);
+            NUnit.Framework.Assert.AreEqual(103, certificateList.Count);
         }
 
         [NUnit.Framework.Test]

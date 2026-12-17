@@ -21,8 +21,10 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.Collections.Generic;
 using System.IO;
 using iText.Commons.Bouncycastle.Cert;
+using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.Kernel.Exceptions;
 using iText.Signatures.Testutils;
@@ -237,6 +239,28 @@ namespace iText.Signatures.Validation.Lotl {
                     (0).HasNumberOfLogs(1).HasLogItem((la) => la.WithCheckName(XmlSignatureValidator.XML_SIGNATURE_VERIFICATION
                     ).WithMessage(XmlSignatureValidator.CERTIFICATE_TRUSTED, (l) => ((IX509Certificate)certificateChain[0]
                     ).GetSubjectDN()).WithCertificate(((IX509Certificate)certificateChain[0]))));
+            }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void DataInsideSignatureElementIsNotTrustedTest() {
+            String chainName = SRC + "signing_cert_rsa.pem";
+            IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
+            IX509Certificate injectedCertificate = PemFileHelper.ReadFirstChain(SRC + "signing_cert_ecdsa.pem")[0];
+            TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
+            trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
+            XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
+            using (Stream inputStream = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithDataInsideSignature.xml")) {
+                ValidationReport report = validator.Validate(inputStream);
+                AssertValidationReport.AssertThat(report, (a) => a.HasStatus(ValidationReport.ValidationResult.VALID).HasNumberOfFailures
+                    (0));
+            }
+            using (Stream inputStream_1 = FileUtil.GetInputStreamForFile(SRC + "signedXmlWithDataInsideSignature.xml")
+                ) {
+                IList<IX509Certificate> certificates = new XmlCertificateRetriever(new XmlCountryCertificateHandler(JavaCollectionsUtil
+                    .EmptySet<String>())).GetCertificates(inputStream_1);
+                NUnit.Framework.Assert.IsFalse(certificates.Contains(injectedCertificate));
+                NUnit.Framework.Assert.IsTrue(certificates.IsEmpty());
             }
         }
     }
