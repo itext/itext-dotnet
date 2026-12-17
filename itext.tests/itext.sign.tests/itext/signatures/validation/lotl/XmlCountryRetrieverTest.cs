@@ -23,6 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.IO;
+using iText.Commons.Internal.Runtime;
 using iText.Test;
 
 namespace iText.Signatures.Validation.Lotl {
@@ -30,6 +31,13 @@ namespace iText.Signatures.Validation.Lotl {
     public class XmlCountryRetrieverTest : ExtendedITextTest {
         private static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/signatures/validation/lotl" + "/XmlCertificateRetrieverTest/";
+
+        private const String INJECTED_TSL_LOCATION = "attacker.example/tl.xml";
+
+        private const String OTHER_TSL_POINTER = "<OtherTSLPointer>" + "<TSLLocation>" + INJECTED_TSL_LOCATION + "</TSLLocation>"
+             + "<AdditionalInformation>" + "<OtherInformation><SchemeTerritory>XX</SchemeTerritory></OtherInformation>"
+             + "<OtherInformation><MimeType>application/vnd.etsi.tsl+xml</MimeType></OtherInformation>" + "</AdditionalInformation>"
+             + "</OtherTSLPointer>";
 
         [NUnit.Framework.Test]
         public virtual void ReadLotlCertificatesTest() {
@@ -45,6 +53,29 @@ namespace iText.Signatures.Validation.Lotl {
                 NUnit.Framework.Assert.IsNotNull(countrySpecificLotl.GetTslLocation(), "TSL location should not be null for country: "
                      + countrySpecificLotl.GetSchemeTerritory());
             }
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TslPointerOutsideSignatureIsReadTest() {
+            IList<CountrySpecificLotl> otherCountryList = new XmlCountryRetriever().GetAllCountriesLotlFilesLocation(CreateLotl
+                (OTHER_TSL_POINTER, ""), new LotlFetchingProperties(new ThrowExceptionOnFailingCountryData()));
+            NUnit.Framework.Assert.AreEqual(1, otherCountryList.Count);
+            NUnit.Framework.Assert.AreEqual("XX", otherCountryList[0].GetSchemeTerritory());
+            NUnit.Framework.Assert.AreEqual(INJECTED_TSL_LOCATION, otherCountryList[0].GetTslLocation());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void TslPointerInsideSignatureIsIgnoredTest() {
+            IList<CountrySpecificLotl> otherCountryList = new XmlCountryRetriever().GetAllCountriesLotlFilesLocation(CreateLotl
+                ("", OTHER_TSL_POINTER), new LotlFetchingProperties(new ThrowExceptionOnFailingCountryData()));
+            NUnit.Framework.Assert.IsTrue(otherCountryList.IsEmpty());
+        }
+
+        private static Stream CreateLotl(String pointersContent, String signatureObjectContent) {
+            String xml = "<TrustServiceStatusList xmlns=\"http://uri.etsi.org/02231/v2#\">" + "<SchemeInformation><PointersToOtherTSL>"
+                 + pointersContent + "</PointersToOtherTSL>" + "</SchemeInformation>" + "<ds:Signature xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\">"
+                 + "<ds:Object>" + signatureObjectContent + "</ds:Object>" + "</ds:Signature>" + "</TrustServiceStatusList>";
+            return new MemoryStream(xml.GetBytes(System.Text.Encoding.UTF8));
         }
     }
 }

@@ -246,7 +246,6 @@ namespace iText.Signatures.Validation.Lotl {
         public virtual void DataInsideSignatureElementIsNotTrustedTest() {
             String chainName = SRC + "signing_cert_rsa.pem";
             IX509Certificate[] certificateChain = PemFileHelper.ReadFirstChain(chainName);
-            IX509Certificate injectedCertificate = PemFileHelper.ReadFirstChain(SRC + "signing_cert_ecdsa.pem")[0];
             TrustedCertificatesStore trustedStore = new TrustedCertificatesStore();
             trustedStore.AddGenerallyTrustedCertificates(JavaUtil.ArraysAsList<IX509Certificate>(certificateChain));
             XmlSignatureValidator validator = new XmlSignatureValidator(trustedStore);
@@ -259,7 +258,6 @@ namespace iText.Signatures.Validation.Lotl {
                 ) {
                 IList<IX509Certificate> certificates = new XmlCertificateRetriever(new XmlCountryCertificateHandler(JavaCollectionsUtil
                     .EmptySet<String>())).GetCertificates(inputStream_1);
-                NUnit.Framework.Assert.IsFalse(certificates.Contains(injectedCertificate));
                 NUnit.Framework.Assert.IsTrue(certificates.IsEmpty());
             }
         }

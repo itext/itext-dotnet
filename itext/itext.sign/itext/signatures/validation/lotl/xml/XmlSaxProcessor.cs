@@ -27,66 +27,73 @@ using System.Xml;
 using iText.Kernel.Exceptions;
 
 namespace iText.Signatures.Validation.Lotl.Xml {
-    internal class XmlSaxProcessor {
-        private const String XMLDSIG_NAMESPACE = "http://www.w3.org/2000/09/xmldsig#";
-        private const String SIGNATURE_TAG = "Signature";
+    /// <summary>This class provides an autoport independent SAX processor for XML documents.</summary>
+    public class XmlSaxProcessor {
+        private const String XMLNS_NAMESPACE = "http://www.w3.org/2000/xmlns/";
+
+        /// <summary>Processes the XML document from the given input stream using the provided handler.</summary>
+        /// <param name="inputStream">the input stream containing the XML document</param>
+        /// <param name="handler">the handler to process the XML elements</param>
+        [System.ObsoleteAttribute(@"in favour of Process(System.IO.Stream, HandlerProxy). To keep the same behaviour pass new HandlerProxy(handler), to skip the unsigned content of the signature element pass new SignatureSkippingHandlerProxy(handler)."
+            )]
+        public virtual void Process(Stream inputStream, IDefaultXmlHandler handler) {
+            Process(inputStream, new HandlerProxy(handler));
+        }
 
         /// <summary>Processes the XML document from the given input stream using the provided handler.</summary>
         /// <remarks>
         /// Processes the XML document from the given input stream using the provided handler.
         /// <para />
-        /// Content of the
+        /// The reader is namespace aware: the handler receives the namespace URI and the local name of every element.
+        /// Use
+        /// <see cref="HandlerProxy"/>
+        /// to forward the events to an
+        /// <see cref="IDefaultXmlHandler"/>
+        /// , or
+        /// <see cref="SignatureSkippingHandlerProxy"/>
+        /// to also skip the content of the
         /// <c>ds:Signature</c>
-        /// element is not reported to the handler: an enveloped signature does not
-        /// cover the signature element itself, so that content carries no integrity guarantee.
+        /// element, which is not covered by an enveloped signature.
         /// </remarks>
         /// <param name="inputStream">the input stream containing the XML document</param>
         /// <param name="handler">the handler to process the XML elements</param>
-        public virtual void Process(Stream inputStream, IDefaultXmlHandler handler) {
+        public virtual void Process(Stream inputStream, HandlerProxy handler) {
             XmlReaderSettings settings = new XmlReaderSettings();
             settings.Async = true;
-            // Number of elements currently open, starting from the outermost signature element. 0 means outside of it.
-            int signatureDepth = 0;
             try {
                 using (XmlReader reader = XmlReader.Create(inputStream, settings)) {
                     while (reader.Read()) {
                         switch (reader.NodeType) {
                             case XmlNodeType.Element:
-                                // XmlReader reports <a/> as a single Element node with no matching EndElement,
-                                // so an empty element must not change the depth.
+                                String uri = reader.NamespaceURI;
+                                String localName = reader.LocalName;
+                                String qName = reader.Name;
+                                // Read before moving to the attributes, which changes the current node.
                                 bool isEmptyElement = reader.IsEmptyElement;
-                                if (signatureDepth > 0 || (SIGNATURE_TAG.Equals(reader.LocalName)
-                                    && XMLDSIG_NAMESPACE.Equals(reader.NamespaceURI))) {
-                                    if (!isEmptyElement) {
-                                        ++signatureDepth;
-                                    }
-                                    break;
-                                }
-                                Dictionary<string, string> attributes = new Dictionary<string, string>();
-                                string name = reader.Name;
+                                Dictionary<String, String> attributes = new Dictionary<String, String>();
                                 if (reader.HasAttributes) {
                                     for (int i = 0; i < reader.AttributeCount; i++) {
                                         reader.MoveToAttribute(i);
-                                        attributes.Add(reader.Name, reader.Value);
+                                        // Like a namespace aware SAX parser, namespace declarations are not reported
+                                        // as attributes.
+                                        if (!XMLNS_NAMESPACE.Equals(reader.NamespaceURI)) {
+                                            attributes.Add(reader.Name, reader.Value);
+                                        }
                                     }
+                                    reader.MoveToElement();
                                 }
-
-                                handler.StartElement(reader.BaseURI, RemoveNamespace(name), name,
-                                    attributes);
+                                handler.StartElement(uri, localName, qName, attributes);
+                                // XmlReader reports <a/> as a single node, SAX reports a start and an end element.
+                                if (isEmptyElement) {
+                                    handler.EndElement(uri, localName, qName);
+                                }
                                 break;
                             case XmlNodeType.Text:
-                                if (signatureDepth > 0) {
-                                    break;
-                                }
                                 String value = reader.Value;
                                 handler.Characters(value.ToCharArray(0, value.Length), 0, value.Length);
                                 break;
                             case XmlNodeType.EndElement:
-                                if (signatureDepth > 0) {
-                                    --signatureDepth;
-                                    break;
-                                }
-                                handler.EndElement(reader.BaseURI, RemoveNamespace(reader.Name), reader.Name);
+                                handler.EndElement(reader.NamespaceURI, reader.LocalName, reader.Name);
                                 break;
                             default:
                                 break;
@@ -96,16 +103,6 @@ namespace iText.Signatures.Validation.Lotl.Xml {
             }
             catch (XmlException e) {
                 throw new PdfException(e.Message);
-            }
-        }
-
-        private String RemoveNamespace(String name) {
-            int indexOfNamespace = name.IndexOf(":", StringComparison.Ordinal);
-            if (indexOfNamespace != -1) {
-                return name.Remove(0, indexOfNamespace + 1);
-            }
-            else {
-                return name;
             }
         }
     }

@@ -42,7 +42,7 @@ namespace iText.Signatures.Validation.Lotl {
             if (!handler.GetCertificateList().IsEmpty()) {
                 handler.Clear();
             }
-            new XmlSaxProcessor().Process(inputStream, handler);
+            new XmlSaxProcessor().Process(inputStream, new SignatureSkippingHandlerProxy(handler));
             return handler.GetCertificateList();
         }
 //\endcond

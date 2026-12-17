@@ -56,7 +56,7 @@ namespace iText.Signatures.Validation.Lotl {
             ) {
             XmlCountryRetriever.TSLLocationExtractor tslLocationExtractor = new XmlCountryRetriever.TSLLocationExtractor
                 ();
-            new XmlSaxProcessor().Process(data, tslLocationExtractor);
+            new XmlSaxProcessor().Process(data, new SignatureSkippingHandlerProxy(tslLocationExtractor));
             IList<CountrySpecificLotl> countrySpecificLotls = tslLocationExtractor.tslLocations;
             // Ignored country specific Lotl files which were not requested.
             return countrySpecificLotls.Where((countrySpecificLotl) => lotlFetchingProperties.ShouldProcessCountry(countrySpecificLotl

@@ -143,7 +143,7 @@ namespace iText.Signatures.Validation.Lotl {
         /// <returns>list of pivots xml files, including OJ entries</returns>
         protected internal virtual IList<String> GetPivotsUrlList(byte[] lotlXml) {
             XmlPivotsHandler pivotsHandler = new XmlPivotsHandler();
-            new XmlSaxProcessor().Process(new MemoryStream(lotlXml), pivotsHandler);
+            new XmlSaxProcessor().Process(new MemoryStream(lotlXml), new SignatureSkippingHandlerProxy(pivotsHandler));
             return pivotsHandler.GetPivots();
         }
 
