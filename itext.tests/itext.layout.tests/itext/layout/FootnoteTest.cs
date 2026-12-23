@@ -88,5 +88,51 @@ namespace iText.Layout {
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, DESTINATION_FOLDER
                 ));
         }
+
+        [NUnit.Framework.Test]
+        public virtual void FootnoteReferencedOnlyInsideAnotherFootnoteTest() {
+            String fileName = "footnoteReferencedOnlyInsideAnotherFootnote";
+            String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
+            String cmpFileName = SOURCE_FOLDER + "cmp_" + fileName + ".pdf";
+            using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
+                using (Document document = new Document(pdfDoc)) {
+                    Footnote innerFootnote = new Footnote("Inner footnote referenced only from the outer footnote");
+                    innerFootnote.SetBorder(new SolidBorder(ColorConstants.BLUE, 1));
+                    FootnoteAnchor innerAnchor = new FootnoteAnchor("[2]", innerFootnote);
+                    Footnote outerFootnote = new Footnote(new Paragraph("Outer footnote with reference to inner one").Add(innerAnchor
+                        ));
+                    outerFootnote.SetBorder(new SolidBorder(ColorConstants.LIGHT_GRAY, 1));
+                    FootnoteAnchor outerAnchor = new FootnoteAnchor("[1]", outerFootnote);
+                    document.Add(new Paragraph("Reference to outer footnote").Add(outerAnchor));
+                    document.Add(new Paragraph(TestResourceUtil.GetByronStanza()));
+                }
+            }
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, DESTINATION_FOLDER
+                ));
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void InnerFootnoteAlsoReferencedInTextTest() {
+            String fileName = "innerFootnoteAlsoReferencedInText";
+            String outFileName = DESTINATION_FOLDER + fileName + ".pdf";
+            String cmpFileName = SOURCE_FOLDER + "cmp_" + fileName + ".pdf";
+            using (PdfDocument pdfDoc = new PdfDocument(CompareTool.CreateTestPdfWriter(outFileName))) {
+                using (Document document = new Document(pdfDoc)) {
+                    Footnote innerFootnote = new Footnote("Inner footnote referenced from the outer footnote and the text");
+                    innerFootnote.SetBorder(new SolidBorder(ColorConstants.BLUE, 1));
+                    FootnoteAnchor innerAnchorInFootnote = new FootnoteAnchor("[2]", innerFootnote);
+                    FootnoteAnchor innerAnchorInText = new FootnoteAnchor("[2]", innerFootnote);
+                    Footnote outerFootnote = new Footnote(new Paragraph("Outer footnote with reference to inner one").Add(innerAnchorInFootnote
+                        ));
+                    outerFootnote.SetBorder(new SolidBorder(ColorConstants.LIGHT_GRAY, 1));
+                    FootnoteAnchor outerAnchor = new FootnoteAnchor("[1]", outerFootnote);
+                    document.Add(new Paragraph("Reference to outer footnote").Add(outerAnchor));
+                    document.Add(new Paragraph(TestResourceUtil.GetByronStanza()));
+                    document.Add(new Paragraph("Reference to inner footnote directly from the text").Add(innerAnchorInText));
+                }
+            }
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(outFileName, cmpFileName, DESTINATION_FOLDER
+                ));
+        }
     }
 }
