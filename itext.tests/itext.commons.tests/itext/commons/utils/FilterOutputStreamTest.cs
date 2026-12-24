@@ -31,15 +31,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace iText.Commons.Utils
-{
-    internal class FilterOutputStreamTest : ExtendedITextTest
-    {
+namespace iText.Commons.Utils {
+    [NUnit.Framework.Category("UnitTest")]
+    internal class FilterOutputStreamTest : ExtendedITextTest {
         private byte[] STREAM_BYTES = new byte[] { (byte)'h', (byte)'e', (byte)'l', (byte)'l', (byte)'e', (byte)'_', (byte)'w', (byte)'o', (byte)'r', (byte)'l', (byte)'d', };
 
         [Test]
-        public virtual void WriteByteArrayTest()
-        {
+        public virtual void WriteByteArrayTest() {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             FilterOutputStream stream = new FilterOutputStream(byteArrayOutputStream);
 
@@ -50,8 +48,7 @@ namespace iText.Commons.Utils
         }
 
         [Test]
-        public virtual void WriteByteArrayPartTest()
-        {
+        public virtual void WriteByteArrayPartTest() {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             FilterOutputStream stream = new FilterOutputStream(byteArrayOutputStream);
             stream.Write(STREAM_BYTES, 0, 5);
@@ -62,8 +59,7 @@ namespace iText.Commons.Utils
         }
 
         [Test]
-        public virtual void CloseTest()
-        {
+        public virtual void CloseTest() {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             FilterOutputStream stream = new FilterOutputStream(byteArrayOutputStream);
             stream.Write(STREAM_BYTES);
@@ -72,24 +68,21 @@ namespace iText.Commons.Utils
         }
 
         [Test]
-        public virtual void ReadExceptionTest()
-        {
+        public virtual void ReadExceptionTest() {
             FilterOutputStream stream = new FilterOutputStream(new ByteArrayOutputStream());
             Exception ex = NUnit.Framework.Assert.Catch(typeof(System.NotSupportedException), () => stream.Read(new byte[10], 1, 1));
             NUnit.Framework.Assert.AreEqual("You can't read from FilterOutputStream", ex.Message);
         }
 
         [Test]
-        public virtual void SeekExceptionTest()
-        {
+        public virtual void SeekExceptionTest() {
             FilterOutputStream stream = new FilterOutputStream(new ByteArrayOutputStream());
             Exception ex = NUnit.Framework.Assert.Catch(typeof(System.NotSupportedException), () => stream.Seek(10, SeekOrigin.Begin));
             NUnit.Framework.Assert.AreEqual("You can't set position for FilterOutputStream", ex.Message);
         }
 
         [Test]
-        public virtual void SetPositionExceptionTest()
-        {
+        public virtual void SetPositionExceptionTest() {
             FilterOutputStream stream = new FilterOutputStream(new ByteArrayOutputStream());
             Exception ex = NUnit.Framework.Assert.Catch(typeof(System.NotSupportedException), () => stream.Position = 45);
             NUnit.Framework.Assert.AreEqual("You can't set position for FilterOutputStream", ex.Message);

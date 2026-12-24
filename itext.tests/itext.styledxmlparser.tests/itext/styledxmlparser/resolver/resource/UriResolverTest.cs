@@ -26,6 +26,7 @@ using iText.Commons.Internal.Runtime;
 using iText.Test;
 
 namespace iText.StyledXmlParser.Resolver.Resource {
+    [NUnit.Framework.Category("UnitTest")]
     public class UriResolverTest : ExtendedITextTest {
         
         public static readonly String SOURCE_FOLDER = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext

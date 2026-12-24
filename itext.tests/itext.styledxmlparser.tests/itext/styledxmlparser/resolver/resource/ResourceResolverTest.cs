@@ -33,6 +33,7 @@ using iText.Test.Attributes;
 using NUnit.Framework;
 
 namespace iText.StyledXmlParser.Resolver.Resource {
+    [NUnit.Framework.Category("UnitTest")]
     class ResourceResolverTest : ExtendedITextTest {
         private static readonly String baseUri = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework
                                                      .TestContext

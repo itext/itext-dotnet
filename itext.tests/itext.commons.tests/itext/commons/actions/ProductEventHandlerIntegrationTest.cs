@@ -29,6 +29,7 @@ using iText.Commons.Utils;
 using iText.Test;
 
 namespace iText.Commons.Actions {
+    [NUnit.Framework.Category("IntegrationTest")]
     public class ProductEventHandlerIntegrationTest : ExtendedITextTest { 
         private TextWriter outBackup;
 

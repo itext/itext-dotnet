@@ -28,10 +28,9 @@ using iText.Kernel.Crypto;
 using iText.Test;
 using NUnit.Framework;
 
-namespace iText.Signatures
-{
-    class CertificateSupportedCriticalExtensionsTest : ExtendedITextTest
-    {
+namespace iText.Signatures {
+    [NUnit.Framework.Category("BouncyCastleUnitTest")]
+    class CertificateSupportedCriticalExtensionsTest : ExtendedITextTest {
         [Test]
         public void SupportedCriticalOIDsTest()
         {

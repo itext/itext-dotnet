@@ -29,10 +29,9 @@ using iText.Kernel.Exceptions;
 using iText.Test;
 using NUnit.Framework;
 
-namespace iText.Kernel.Utils
-{
-    public class XmlProcessorCreatorSecurityTest : ExtendedITextTest
-    {
+namespace iText.Kernel.Utils { 
+    [NUnit.Framework.Category("UnitTest")]
+    public class XmlProcessorCreatorSecurityTest : ExtendedITextTest {
         private const String XML_WITHOUT_DTD = "<?xml version=\"1.0\"?>\n" + "<employees>\n" +
                                                "  <employee>Artem B</employee>\n"
                                                + "  <employee>Nikita K</employee>\n" + "</employees>";

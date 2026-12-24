@@ -24,6 +24,7 @@ using System.Collections.Generic;
 using iText.Test;
 
 namespace iText.Kernel.Pdf.Canvas.Parser.ClipperLib {
+    [NUnit.Framework.Category("UnitTest")]
     public class PolyNodeTest : ExtendedITextTest {
 
         [NUnit.Framework.Test]

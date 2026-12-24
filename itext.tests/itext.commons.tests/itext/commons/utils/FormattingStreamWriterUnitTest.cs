@@ -26,8 +26,8 @@ using System.IO;
 using System.Threading;
 using iText.Test;
 
-namespace iText.Commons.Utils
-{
+namespace iText.Commons.Utils {
+    [NUnit.Framework.Category("UnitTest")]
     public class FormattingStreamWriterUnitTest : ExtendedITextTest {
         
         [NUnit.Framework.OneTimeSetUp]

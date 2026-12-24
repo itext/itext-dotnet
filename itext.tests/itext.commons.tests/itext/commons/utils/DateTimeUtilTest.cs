@@ -26,6 +26,7 @@ using iText.Test;
 using NUnit.Framework;
 
 namespace iText.Commons.Utils {
+    [NUnit.Framework.Category("UnitTest")]
     public class DateTimeUtilTest : ExtendedITextTest {
         
         private const double ZERO_DELTA = 1e-6;

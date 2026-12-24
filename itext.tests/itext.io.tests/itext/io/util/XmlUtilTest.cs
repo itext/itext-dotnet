@@ -24,6 +24,7 @@ using System.Xml;
 using iText.Test;
 
 namespace iText.IO.Util {
+    [NUnit.Framework.Category("UnitTest")]
     public class XmlUtilTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void InitNewXmlDocumentTest() {

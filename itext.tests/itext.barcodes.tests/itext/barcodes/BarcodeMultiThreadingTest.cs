@@ -24,8 +24,8 @@ using System.Threading;
 using iText.Test;
 using NUnit.Framework;
 
-namespace iText.Barcodes
-{
+namespace iText.Barcodes {
+    [NUnit.Framework.Category("UnitTest")]
     public class BarcodeMultiThreadingTest : ExtendedITextTest {
         [Test]
         public void test() {

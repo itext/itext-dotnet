@@ -33,6 +33,7 @@ using iText.Test;
 using NUnit.Framework;
 
 namespace iText.Forms.Xfa {
+    [NUnit.Framework.Category("IntegrationTest")]
     public class XFAFormTest : ExtendedITextTest {
         public static readonly String sourceFolder = iText.Test.TestUtil.GetParentProjectDirectory(NUnit.Framework.TestContext
             .CurrentContext.TestDirectory) + "/resources/itext/forms/xfa/XFAFormTest/";

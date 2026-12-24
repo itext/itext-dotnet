@@ -25,6 +25,7 @@ using iText.Commons.Internal.Runtime;
 using iText.Test;
 
 namespace iText.Kernel.Pdf.Canvas.Parser.ClipperLib {
+    [NUnit.Framework.Category("UnitTest")]
     public class PolyTreeTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ClearPolyTreeTest() {

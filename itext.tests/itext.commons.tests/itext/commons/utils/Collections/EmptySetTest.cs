@@ -23,6 +23,7 @@ Copyright (c) 1998-2026 Apryse Group NV
 using iText.Test;
 
 namespace iText.Commons.Utils.Collections {
+    [NUnit.Framework.Category("UnitTest")]
     public class EmptySetTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void RemoveValueFromEmptySetTest() {

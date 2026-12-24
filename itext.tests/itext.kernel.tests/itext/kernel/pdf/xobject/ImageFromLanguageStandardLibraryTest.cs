@@ -36,6 +36,7 @@ using iText.Test;
 
 namespace iText.Kernel.Pdf.Xobject 
 {
+    [NUnit.Framework.Category("IntegrationTest")]
     public class ImageFromLanguageStandardLibraryTest : ExtendedITextTest 
     {
         public static readonly String destinationFolder = NUnit.Framework.TestContext.CurrentContext.TestDirectory

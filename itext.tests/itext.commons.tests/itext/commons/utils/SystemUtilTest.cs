@@ -26,6 +26,7 @@ using System.Text;
 using iText.Test;
 
 namespace iText.Commons.Utils {
+    [NUnit.Framework.Category("UnitTest")]
     public class SystemUtilTest : ExtendedITextTest {
         private const String MAGICK_COMPARE_ENVIRONMENT_VARIABLE_LEGACY = "compareExec";
         private const String MAGICK_COMPARE_ENVIRONMENT_VARIABLE = "ITEXT_MAGICK_COMPARE_EXEC";

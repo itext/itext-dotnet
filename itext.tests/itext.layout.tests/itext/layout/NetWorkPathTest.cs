@@ -31,10 +31,10 @@ using iText.Test;
 using NUnit.Framework;
 
 namespace iText.Layout {
-    // This test is present only in c#
-    // Also this test in only for windows OS 
+    // This test is present only in C#. Also, this test in only for Windows OS.
+    [NUnit.Framework.Category("UnitTest")]
     public class NetWorkPathTest : ExtendedITextTest {
-        
+
 #if NETSTANDARD2_0
         [NUnit.Framework.Test]
         public virtual void NetworkPathImageTest() {
@@ -53,12 +53,14 @@ namespace iText.Layout {
                  NUnit.Framework.Assert.AreNotEqual("Could not find file", startOfMsg);
             }
         }
-#endif        
+#endif
+
         [NUnit.Framework.Test]
         [Ignore("Manual run only")]
         public virtual void NetworkPathImageTest02() {
             // TODO This test can work only if shared folder exists on some local network computer.
-            // Suggested apporach is to create such folder on your computer and input corresponding names as variables values below.
+            // Suggested approach is to create such folder on your computer
+            // and input corresponding names as variables values below.
             String comupterNameAndSharedFolderPath = @"INSERT_YOUR_COMPUTER_NAME"; // e.g. \\DESKTOP-ABCD3TQ\_inbox
             String outPath = "INSERT_OUTPUT_PATH";
             

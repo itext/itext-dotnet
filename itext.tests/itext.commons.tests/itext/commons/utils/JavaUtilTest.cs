@@ -26,6 +26,7 @@ using System.Linq;
 using NUnit.Framework;
 
 namespace iText.Commons.Utils {
+    [NUnit.Framework.Category("UnitTest")]
     public class JavaUtilTest {
         [Test]
         public virtual void LinkedHashSetTest() {
