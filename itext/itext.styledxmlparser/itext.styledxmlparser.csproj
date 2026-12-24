@@ -14,6 +14,7 @@
     <ProjectReference Include="..\itext.io\itext.io.csproj" />
     <ProjectReference Include="..\itext.kernel\itext.kernel.csproj" />
     <ProjectReference Include="..\itext.layout\itext.layout.csproj" />
-    <ProjectReference Include="..\itext.jsoup\itext.jsoup.csproj" />
+    <!-- The ported jsoup, its assembly is shipped inside the itext package, see itext.nuspec -->
+    <ProjectReference Include="..\..\jsoup\src\jsoup.csproj" />
   </ItemGroup>
 </Project>

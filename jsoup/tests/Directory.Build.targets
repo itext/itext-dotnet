@@ -1,0 +1,4 @@
+<Project>
+    <!-- Run like the iText tests, see Directory.Build.props -->
+    <Import Project="$(MSBuildThisFileDirectory)../../itext.tests/Directory.Build.targets" />
+</Project>

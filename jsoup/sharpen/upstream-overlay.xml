@@ -15,10 +15,10 @@
             <sharpen.builddotnet>false</sharpen.builddotnet>
             <sharpen.showdiff>false</sharpen.showdiff>
             <sharpen.projectName>jsoup</sharpen.projectName>
-            <!-- The C# project lives in the root of this repository, under the name of the module. -->
+            <!-- The C# projects live in the jsoup folder of iText core -->
             <sharpen.cSharpTargetFolder>..</sharpen.cSharpTargetFolder>
-            <sharpen.cSharpSourceCodeDestination>./</sharpen.cSharpSourceCodeDestination>
-            <sharpen.cSharpTestCodeDestination>../../itext.tests/itext.jsoup.tests/</sharpen.cSharpTestCodeDestination>
+            <sharpen.cSharpSourceCodeDestination>src/</sharpen.cSharpSourceCodeDestination>
+            <sharpen.cSharpTestCodeDestination>tests/</sharpen.cSharpTestCodeDestination>
             <sharpen.javaVersionSource>8</sharpen.javaVersionSource>
             <sharpen.javaVersionTest>11</sharpen.javaVersionTest>
         </properties>

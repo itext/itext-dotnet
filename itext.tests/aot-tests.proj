@@ -16,6 +16,8 @@
 
     <ItemGroup>
         <AotTestProject Include="$(MSBuildThisFileDirectory)*/*tests.csproj"/>
+        <!-- The tests of the ported jsoup, which lives outside of the iText modules -->
+        <AotTestProject Include="$(MSBuildThisFileDirectory)../jsoup/tests/*tests.csproj"/>
     </ItemGroup>
 
     <Target Name="Restore">

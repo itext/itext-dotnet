@@ -1,0 +1,24 @@
+<Project>
+    <!-- The versions shared with src/ -->
+    <Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
+
+    <!--
+        Built and run like the iText tests: the same target frameworks, test packages, signing (with itext.snk of
+        this project) and NativeAOT run.
+    -->
+    <Import Project="$(MSBuildThisFileDirectory)../../itext.tests/Directory.Build.props" />
+
+    <PropertyGroup>
+        <!--
+            Like in src/, only the version attributes are generated, from the Version in ../Directory.Build.props,
+            the descriptive ones live in Properties/AssemblyInfo.cs
+        -->
+        <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+        <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+        <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+        <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+        <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+        <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+        <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+    </PropertyGroup>
+</Project>
