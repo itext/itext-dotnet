@@ -27,6 +27,7 @@ using iText.Commons.Bouncycastle.Cert;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.IO.Resolver.Resource;
+using iText.Kernel.Exceptions;
 using iText.Signatures.Testutils;
 using iText.Signatures.Validation;
 using iText.Signatures.Validation.Report;
@@ -43,10 +44,6 @@ namespace iText.Signatures.Validation.Lotl {
 
         private const String TSL_LOCATION = "https://example.com/xx-trusted-list.xml";
 
-        private const String CA_QC = "http://uri.etsi.org/TrstSvc/Svctype/CA/QC";
-
-        private const String GRANTED = "http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted";
-
         [NUnit.Framework.Test]
         public virtual void CountryListSignedByIdIsReadTest() {
             CountrySpecificLotlFetcher.Result result = FetchCountryList("xx-tl-signed-by-id.xml");
@@ -57,34 +54,36 @@ namespace iText.Signatures.Validation.Lotl {
         }
 
         [NUnit.Framework.Test]
-        public virtual void UnsignedContentAroundSignedCountryListTest() {
-            CountrySpecificLotlFetcher.Result result = FetchCountryList("xx-tl-signed-by-id-wrapped.xml");
-            // The signature only covers the inner TrustServiceStatusList, so the wrapped document still validates and
-            // everything else inside the wrapper is parsed as list data: both injected CAs become trusted granted services.
-            // TODO DEVSIX-10446: the signed element must be the document root, the expected status is INVALID and no
-            //  service contexts must be collected.
+        public virtual void SignedValuesInCdataAreReadTest() {
+            // The signed values of xx-tl-signed-by-id.xml were wrapped in CDATA sections after signing. Canonicalization
+            // replaces them with their text, so the signature stays valid and the values must be read as usual.
+            CountrySpecificLotlFetcher.Result result = FetchCountryList("xx-tl-signed-by-id-cdata.xml");
             AssertValidationReport.AssertThat(result.GetLocalReport(), (a) => a.HasStatus(ValidationReport.ValidationResult
                 .VALID).HasNumberOfFailures(0));
-            NUnit.Framework.Assert.AreEqual(3, result.GetContexts().Count);
-            // Signed content.
-            AssertGrantedCaQcService(result, ReadCertificate("rootRsa.pem"));
-            // Unsigned TrustServiceStatusList placed next to the signed one.
-            AssertGrantedCaQcService(result, ReadCertificate("signCertEcc01.pem"));
-            // Unsigned TSPService placed directly inside the wrapper.
-            AssertGrantedCaQcService(result, ReadCertificate("tsCertRsa.pem"));
+            NUnit.Framework.Assert.AreEqual(JavaCollectionsUtil.SingletonList(ReadCertificate("rootRsa.pem")), GetCertificates
+                (result));
+            NUnit.Framework.Assert.AreEqual(1, result.GetContexts().Count);
+            CountryServiceContext context = (CountryServiceContext)result.GetContexts()[0];
+            NUnit.Framework.Assert.AreEqual("http://uri.etsi.org/TrstSvc/Svctype/CA/QC", context.GetServiceType());
+            ServiceChronologicalInfo info = context.GetCurrentChronologicalInfo();
+            NUnit.Framework.Assert.AreEqual("http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted", info.GetServiceStatus
+                ());
+            NUnit.Framework.Assert.AreEqual(iText.Commons.Utils.DateTimeUtil.CreateDateTime(2020, 1, 1, 0, 0), info.GetServiceStatusStartingTime
+                ());
         }
 
-        private static void AssertGrantedCaQcService(CountrySpecificLotlFetcher.Result result, IX509Certificate certificate
-            ) {
-            CountryServiceContext serviceContext = null;
-            foreach (IServiceContext context in result.GetContexts()) {
-                if (context.GetCertificates().Contains(certificate)) {
-                    serviceContext = (CountryServiceContext)context;
-                }
-            }
-            NUnit.Framework.Assert.IsNotNull(serviceContext, "No service context collected for the certificate");
-            NUnit.Framework.Assert.AreEqual(CA_QC, serviceContext.GetServiceType());
-            NUnit.Framework.Assert.AreEqual(GRANTED, serviceContext.GetCurrentChronologicalInfo().GetServiceStatus());
+        [NUnit.Framework.Test]
+        public virtual void UnsignedContentAroundSignedCountryListTest() {
+            CountrySpecificLotlFetcher.Result result = FetchCountryList("xx-tl-signed-by-id-wrapped.xml");
+            // The signature only covers the inner TrustServiceStatusList, not the document root, so the list is rejected
+            // and nothing from it, neither the signed nor the unsigned services, is collected.
+            AssertValidationReport.AssertThat(result.GetLocalReport(), (a) => a.HasStatus(ValidationReport.ValidationResult
+                .INVALID).HasLogItem((la) => la.WithCheckName(XmlSignatureValidator.XML_SIGNATURE_VERIFICATION).WithMessage
+                (XmlSignatureValidator.XML_SIGNATURE_VERIFICATION_EXCEPTION).WithExceptionCauseType(typeof(PdfException
+                ))));
+            NUnit.Framework.Assert.AreEqual(XmlValidationUtils.DOCUMENT_ROOT_NOT_SIGNED, result.GetLocalReport().GetFailures
+                ()[0].GetExceptionCause().Message);
+            NUnit.Framework.Assert.IsTrue(result.GetContexts().IsEmpty());
         }
 
         private static CountrySpecificLotlFetcher.Result FetchCountryList(String fileName) {

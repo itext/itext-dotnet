@@ -89,6 +89,9 @@ namespace iText.Signatures.Validation.Lotl.Xml {
                                 }
                                 break;
                             case XmlNodeType.Text:
+                            // Like a SAX parser, report CDATA sections as character data. Canonicalization replaces
+                            // them with their text, so the signature doesn't tell them apart from plain text.
+                            case XmlNodeType.CDATA:
                                 String value = reader.Value;
                                 handler.Characters(value.ToCharArray(0, value.Length), 0, value.Length);
                                 break;

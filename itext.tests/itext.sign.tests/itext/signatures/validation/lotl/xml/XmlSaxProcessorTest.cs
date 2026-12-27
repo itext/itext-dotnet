@@ -65,6 +65,15 @@ namespace iText.Signatures.Validation.Lotl.Xml {
         }
 
         [NUnit.Framework.Test]
+        public virtual void CdataIsReportedAsCharactersTest() {
+            // Canonicalization replaces CDATA sections with their text, so they are covered by the signature like text.
+            RecordingXmlHandler handler = new RecordingXmlHandler();
+            new XmlSaxProcessor().Process(ToStream("<root><a>plain <![CDATA[cdata]]> plain</a><b><![CDATA[only]]></b>"
+                 + "</root>"), new HandlerProxy(handler));
+            NUnit.Framework.Assert.AreEqual("<root><a>plain cdata plain</a><b>only</b></root>", handler.GetEvents());
+        }
+
+        [NUnit.Framework.Test]
         public virtual void MalformedXmlThrowsPdfExceptionTest() {
             NUnit.Framework.Assert.Catch<PdfException>(() => new XmlSaxProcessor().Process(ToStream("<root><a></root>"
                 ), new HandlerProxy(new RecordingXmlHandler())));
