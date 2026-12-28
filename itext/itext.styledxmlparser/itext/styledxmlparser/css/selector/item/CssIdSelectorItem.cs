@@ -43,6 +43,12 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
             this.id = id;
         }
 
+        /// <summary>Gets the id this selector item matches.</summary>
+        /// <returns>the id</returns>
+        public virtual String GetId() {
+            return id;
+        }
+
         /* (non-Javadoc)
         * @see com.itextpdf.styledxmlparser.css.selector.item.ICssSelectorItem#getSpecificity()
         */

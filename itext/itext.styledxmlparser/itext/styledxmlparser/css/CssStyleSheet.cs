@@ -37,7 +37,10 @@ namespace iText.StyledXmlParser.Css {
     /// <summary>Class that stores all the CSS statements, and thus acts as a CSS style sheet.</summary>
     public class CssStyleSheet {
         /// <summary>The list of CSS statements.</summary>
-        private IList<CssStatement> statements;
+        private readonly IList<CssStatement> statements;
+
+        // Needs to be volatile, because CssStyleSheet can be created in a static context, see UserAgentCss#defaultCss.
+        private volatile CssRuleSetIndex ruleSetIndex;
 
         /// <summary>
         /// Creates a new
@@ -52,12 +55,15 @@ namespace iText.StyledXmlParser.Css {
         /// <param name="statement">the CSS statement</param>
         public virtual void AddStatement(CssStatement statement) {
             statements.Add(statement);
+            OnStatementsAppended(1);
         }
 
         /// <summary>Append another CSS style sheet to this one.</summary>
         /// <param name="anotherCssStyleSheet">the other CSS style sheet</param>
         public virtual void AppendCssStyleSheet(iText.StyledXmlParser.Css.CssStyleSheet anotherCssStyleSheet) {
+            int appendedCount = anotherCssStyleSheet.statements.Count;
             statements.AddAll(anotherCssStyleSheet.statements);
+            OnStatementsAppended(appendedCount);
         }
 
         /* (non-Javadoc)
@@ -141,12 +147,26 @@ namespace iText.StyledXmlParser.Css {
         /// <param name="deviceDescription">the device description</param>
         /// <returns>the css rule sets</returns>
         public virtual IList<CssRuleSet> GetCssRuleSets(INode node, MediaDeviceDescription deviceDescription) {
-            IList<CssRuleSet> ruleSets = new List<CssRuleSet>();
-            foreach (CssStatement statement in statements) {
-                ruleSets.AddAll(statement.GetCssRuleSets(node, deviceDescription));
-            }
+            IList<CssRuleSet> ruleSets = GetRuleSetIndex().GetCssRuleSets(node, deviceDescription);
             JavaCollectionsUtil.Sort(ruleSets, new CssRuleSetComparator());
             return ruleSets;
+        }
+
+        private CssRuleSetIndex GetRuleSetIndex() {
+            CssRuleSetIndex index = ruleSetIndex;
+            if (index == null) {
+                index = new CssRuleSetIndex(statements);
+                ruleSetIndex = index;
+            }
+            return index;
+        }
+
+        private void OnStatementsAppended(int amount) {
+            CssRuleSetIndex index = ruleSetIndex;
+            if (index == null) {
+                return;
+            }
+            index.AddStatements(statements.SubList(statements.Count - amount, statements.Count));
         }
 
         /// <summary>Puts a declaration in a styles map if the declaration is valid.</summary>

@@ -47,6 +47,30 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
             this.isUniversal = "*".Equals(tagName);
         }
 
+        /// <summary>Gets the lower-cased tag name this selector item matches.</summary>
+        /// <returns>
+        /// the tag name, or
+        /// <c>*</c>
+        /// for the universal selector item
+        /// </returns>
+        public virtual String GetTagName() {
+            return tagName;
+        }
+
+        /// <summary>
+        /// Checks whether this is the universal (
+        /// <c>*</c>
+        /// ) selector item.
+        /// </summary>
+        /// <returns>
+        /// 
+        /// <see langword="true"/>
+        /// if this selector item matches any tag
+        /// </returns>
+        public virtual bool IsUniversal() {
+            return isUniversal;
+        }
+
         /* (non-Javadoc)
         * @see com.itextpdf.styledxmlparser.css.selector.item.ICssSelectorItem#getSpecificity()
         */

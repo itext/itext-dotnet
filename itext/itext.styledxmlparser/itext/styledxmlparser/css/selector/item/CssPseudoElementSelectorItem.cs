@@ -43,6 +43,12 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
             this.pseudoElementName = pseudoElementName;
         }
 
+        /// <summary>Gets the name of the pseudo element this selector item matches.</summary>
+        /// <returns>the pseudo element name</returns>
+        public virtual String GetPseudoElementName() {
+            return pseudoElementName;
+        }
+
         /* (non-Javadoc)
         * @see com.itextpdf.styledxmlparser.css.selector.item.ICssSelectorItem#getSpecificity()
         */

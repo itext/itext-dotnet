@@ -82,6 +82,41 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
             }
         }
 
+        /// <summary>Gets the name of the attribute this selector item checks.</summary>
+        /// <returns>the attribute name</returns>
+        public virtual String GetProperty() {
+            return property;
+        }
+
+        /// <summary>
+        /// Gets the match symbol of this selector item, e.g.
+        /// <c>^</c>
+        /// for
+        /// <c>[attr^=value]</c>.
+        /// </summary>
+        /// <returns>
+        /// the match symbol, or
+        /// <c>0</c>
+        /// for the exact match
+        /// <c>[attr=value]</c>
+        /// and the presence check
+        /// <c>[attr]</c>
+        /// </returns>
+        public virtual char GetMatchSymbol() {
+            return matchSymbol;
+        }
+
+        /// <summary>Gets the value the attribute value is matched against.</summary>
+        /// <returns>
+        /// the value, or
+        /// <see langword="null"/>
+        /// for the presence check
+        /// <c>[attr]</c>
+        /// </returns>
+        public virtual String GetValue() {
+            return value;
+        }
+
         /* (non-Javadoc)
         * @see com.itextpdf.styledxmlparser.css.selector.item.ICssSelectorItem#getSpecificity()
         */

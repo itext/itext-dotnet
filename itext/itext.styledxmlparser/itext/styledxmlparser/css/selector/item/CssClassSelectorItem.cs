@@ -43,6 +43,12 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
             this.className = className;
         }
 
+        /// <summary>Gets the class name this selector item matches.</summary>
+        /// <returns>the class name</returns>
+        public virtual String GetClassName() {
+            return className;
+        }
+
         /* (non-Javadoc)
         * @see com.itextpdf.styledxmlparser.css.selector.item.ICssSelectorItem#getSpecificity()
         */
@@ -65,16 +71,38 @@ namespace iText.StyledXmlParser.Css.Selector.Item {
                 return false;
             }
             IElementNode element = (IElementNode)node;
-            String classAttr = element.GetAttribute(CommonAttributeConstants.CLASS);
-            if (classAttr != null && classAttr.Length > 0) {
-                String[] classNames = iText.Commons.Utils.StringUtil.Split(classAttr, " ");
-                foreach (String currClassName in classNames) {
-                    if (this.className.Equals(currClassName.Trim())) {
-                        return true;
-                    }
+            foreach (String currClassName in SplitClassNames(element.GetAttribute(CommonAttributeConstants.CLASS))) {
+                if (this.className.Equals(currClassName)) {
+                    return true;
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// Splits the value of the
+        /// <c>class</c>
+        /// attribute into the class names.
+        /// </summary>
+        /// <param name="classAttr">
+        /// the value of the
+        /// <c>class</c>
+        /// attribute
+        /// </param>
+        /// <returns>
+        /// the class names, or an empty array if the attribute is
+        /// <see langword="null"/>
+        /// or empty
+        /// </returns>
+        public static String[] SplitClassNames(String classAttr) {
+            if (classAttr == null || String.IsNullOrEmpty(classAttr)) {
+                return new String[0];
+            }
+            String[] classNames = iText.Commons.Utils.StringUtil.Split(classAttr, " ");
+            for (int i = 0; i < classNames.Length; ++i) {
+                classNames[i] = classNames[i].Trim();
+            }
+            return classNames;
         }
     }
 }
