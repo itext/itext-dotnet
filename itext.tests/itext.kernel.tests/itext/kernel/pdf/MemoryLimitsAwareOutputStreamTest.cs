@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using iText.Commons.Internal.Runtime;
+using iText.Commons.Utils;
 using iText.Kernel.Exceptions;
 using iText.Test;
 
@@ -29,7 +30,7 @@ namespace iText.Kernel.Pdf {
     [NUnit.Framework.Category("UnitTest")]
     public class MemoryLimitsAwareOutputStreamTest : ExtendedITextTest {
         [NUnit.Framework.Test]
-        public virtual void TestMaxSize() {
+        public virtual void MaxSizeTest() {
             byte[] bigArray = new byte[70];
             byte[] smallArray = new byte[31];
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
@@ -37,35 +38,42 @@ namespace iText.Kernel.Pdf {
             NUnit.Framework.Assert.AreEqual(100, stream.GetMaxStreamSize());
             stream.Write(bigArray, 0, bigArray.Length);
             NUnit.Framework.Assert.AreEqual(bigArray.Length, stream.Length);
-            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(smallArray, 0, smallArray.Length
-                ));
+            MemoryLimitsAwareException exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream
+                .Write(smallArray, 0, smallArray.Length));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
+                , "0MB"), exception.Message);
         }
 
         [NUnit.Framework.Test]
-        public virtual void TestNegativeSize() {
+        public virtual void NegativeSizeTest() {
             byte[] zeroArray = new byte[0];
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
             stream.SetMaxStreamSize(-100);
             NUnit.Framework.Assert.AreEqual(-100, stream.GetMaxStreamSize());
-            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(zeroArray, 0, zeroArray.Length
-                ));
+            MemoryLimitsAwareException exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream
+                .Write(zeroArray, 0, zeroArray.Length));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
+                , "0MB"), exception.Message);
         }
 
         [NUnit.Framework.Test]
-        public virtual void TestIncorrectLength() {
+        public virtual void IncorrectLengthTest() {
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
             NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => stream.Write(new byte[1], 0, -1));
         }
 
         [NUnit.Framework.Test]
-        public virtual void TestMaxSizeSingleByteWrites() {
+        public virtual void MaxSizeSingleByteWritesTest() {
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
             stream.SetMaxStreamSize(100);
             for (int i = 0; i < 100; i++) {
                 stream.Write(0);
             }
             NUnit.Framework.Assert.AreEqual(100, stream.Length);
-            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(0));
+            MemoryLimitsAwareException exception = NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream
+                .Write(0));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
+                , "0MB"), exception.Message);
         }
     }
 }

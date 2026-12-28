@@ -22,6 +22,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using iText.Commons.Internal.Runtime;
+using iText.Commons.Utils;
+using iText.IO.Exceptions;
 using iText.IO.Image;
 using iText.Test;
 
@@ -123,6 +125,21 @@ namespace iText.IO.Source {
             stream.Write(1);
             stream.Write(2);
             NUnit.Framework.Assert.AreEqual(2, stream.Length);
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void MaxSizeSingleByteWritesTest() {
+            int maxSize = 100;
+            MemoryLimitOutputStream stream = new MemoryLimitOutputStream(new ImageMemoryQuota(0, new ImageMemoryLimit(
+                maxSize)));
+            for (int i = 0; i < maxSize; i++) {
+                stream.Write(0);
+            }
+            NUnit.Framework.Assert.AreEqual(maxSize, stream.Length);
+            iText.IO.Exceptions.IOException exception = NUnit.Framework.Assert.Catch<iText.IO.Exceptions.IOException>(
+                () => stream.Write(0));
+            NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(IoExceptionMessageConstant.DURING_DECOMPRESSION_SINGLE_STREAM_OCCUPIED_MORE_MEMORY_THAN_ALLOWED
+                , maxSize), exception.Message);
         }
 
         [NUnit.Framework.Test]
