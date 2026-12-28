@@ -82,11 +82,22 @@ namespace iText.Kernel.Pdf {
         }
 
         /// <summary><inheritDoc/></summary>
+        public override void WriteByte(byte b) {
+            EnsureCapacity(1);
+            base.WriteByte(b);
+        }
+
+        /// <summary><inheritDoc/></summary>
         public override void Write(byte[] b, int off, int len) {
             // NOTE: in case this method is updated, the ManualCompressionTest should be run!
             if ((off < 0) || (off > b.Length) || (len < 0) || ((off + len) - b.Length > 0)) {
                 throw new IndexOutOfRangeException();
             }
+            EnsureCapacity(len);
+            base.Write(b, off, len);
+        }
+
+        private void EnsureCapacity(int len) {
             int minCapacity = (int) this.Position + len;
             if (minCapacity < 0) {
                 // overflow
@@ -116,7 +127,6 @@ namespace iText.Kernel.Pdf {
                 newCapacity = maxStreamSize;
                 this.Capacity = newCapacity;
             }
-            base.Write(b, off, len);
         }
     }
    //\endcond 

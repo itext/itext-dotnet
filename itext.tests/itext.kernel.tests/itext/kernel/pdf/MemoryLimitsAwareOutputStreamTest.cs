@@ -56,5 +56,16 @@ namespace iText.Kernel.Pdf {
             MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
             NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => stream.Write(new byte[1], 0, -1));
         }
+
+        [NUnit.Framework.Test]
+        public virtual void TestMaxSizeSingleByteWrites() {
+            MemoryLimitsAwareOutputStream stream = new MemoryLimitsAwareOutputStream();
+            stream.SetMaxStreamSize(100);
+            for (int i = 0; i < 100; i++) {
+                stream.Write(0);
+            }
+            NUnit.Framework.Assert.AreEqual(100, stream.Length);
+            NUnit.Framework.Assert.Catch<MemoryLimitsAwareException>(() => stream.Write(0));
+        }
     }
 }
